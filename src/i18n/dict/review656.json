@@ -1,0 +1,62 @@
+{
+  "書きかけの記憶メモを保存できなかったため、チャットは変更していません。もう一度操作すると、保存し直します。": [
+    "The chat was not changed, because the memo being written could not be saved. Try again to save it first.",
+    "正在编写的记忆备忘未能保存，因此没有更改聊天。再次操作时会重新保存。",
+    "正在編寫的記憶備忘未能儲存，因此沒有變更聊天。再次操作時會重新儲存。",
+    "작성 중인 기억 메모를 저장하지 못해 채팅을 변경하지 않았습니다. 다시 조작하면 먼저 저장합니다."
+  ],
+  "表示中の応答が切り替わりました。内容を確かめてから、もう一度操作してください。": [
+    "The reply on screen has changed to another variant. Check it, then try again.",
+    "显示中的回复已切换。请确认内容后再操作一次。",
+    "顯示中的回覆已切換。請確認內容後再操作一次。",
+    "표시 중인 응답이 바뀌었습니다. 내용을 확인한 뒤 다시 조작하세요."
+  ],
+  "編集を始めたあとで、この発言が変わっています。書いた文を控えてから、編集し直してください。": [
+    "This message has changed since you began to edit it. Copy what you wrote, then edit it again.",
+    "开始编辑后，这条发言已发生变化。请先复制所写内容，再重新编辑。",
+    "開始編輯後，這則發言已有變化。請先複製所寫內容，再重新編輯。",
+    "편집을 시작한 뒤 이 발언이 바뀌었습니다. 쓴 글을 복사해 둔 다음 다시 편집하세요."
+  ],
+  "AIに渡す台本がほかの画面で変わったため、送信していません。表示を更新したので、確かめてからもう一度送信してください。": [
+    "Nothing was sent, because the script given to the AI was changed in another window. It is now shown as it stands; check it and send again.",
+    "交给AI的剧本已在其他窗口更改，因此没有发送。显示已更新，请确认后再次发送。",
+    "交給AI的劇本已在其他視窗變更，因此沒有傳送。顯示已更新，請確認後再次傳送。",
+    "AI에 전달하는 대본이 다른 화면에서 바뀌어 보내지 않았습니다. 표시를 갱신했으니 확인한 뒤 다시 보내세요."
+  ],
+  "台本がほかの画面で変わったため、送信していません。作品を開き直し、台本を確かめてからもう一度送信してください。": [
+    "Nothing was sent, because the script was changed in another window. Open the work again, check the script, and send again.",
+    "剧本已在其他窗口更改，因此没有发送。请重新打开作品，确认剧本后再次发送。",
+    "劇本已在其他視窗變更，因此沒有傳送。請重新開啟作品，確認劇本後再次傳送。",
+    "대본이 다른 화면에서 바뀌어 보내지 않았습니다. 작품을 다시 열어 대본을 확인한 뒤 다시 보내세요."
+  ],
+  "保存できていない変更があります。次に編集または送信するときに、保存し直します。": [
+    "Some changes are not saved yet. They will be saved again when you next edit or send.",
+    "有尚未保存的更改。下次编辑或发送时会重新保存。",
+    "有尚未儲存的變更。下次編輯或傳送時會重新儲存。",
+    "저장되지 않은 변경이 있습니다. 다음에 편집하거나 보낼 때 다시 저장합니다."
+  ],
+  "長期記憶の保存に失敗しました。": [
+    "The long-term memory could not be saved.",
+    "长期记忆保存失败。",
+    "長期記憶儲存失敗。",
+    "장기 기억을 저장하지 못했습니다."
+  ],
+  "次の行は、長さの都合で終わりの部分だけがAIに送られています": [
+    "Of the next line only the end was sent to the AI, because of its length",
+    "由于长度限制，下一行只有结尾部分发送给了AI",
+    "由於長度限制，下一行只有結尾部分傳送給了AI",
+    "다음 행은 길이 때문에 끝부분만 AI에 전달되었습니다"
+  ],
+  "次の画像が見つからないため、鑑賞版では表示されません。このまま書き出しますか？": [
+    "These pictures were not found and will not be shown in the viewing copy. Export anyway?",
+    "找不到以下图片，鉴赏版中将不会显示。仍要导出吗？",
+    "找不到以下圖片，鑑賞版中將不會顯示。仍要匯出嗎？",
+    "다음 이미지를 찾을 수 없어 감상판에서는 표시되지 않습니다. 그대로 내보낼까요?"
+  ],
+  "{0}行目": [
+    "Line {0}",
+    "第{0}行",
+    "第{0}行",
+    "{0}행"
+  ]
+}

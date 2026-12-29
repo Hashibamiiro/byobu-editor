@@ -1,0 +1,92 @@
+{
+  "これまでの台本": [
+    "The script so far",
+    "到目前为止的剧本",
+    "到目前為止的劇本",
+    "지금까지의 대본"
+  ],
+  "直すときは本編台本で編集します": [
+    "To change it, edit the main script",
+    "如需修改，请在正篇剧本中编辑",
+    "如需修改，請在正篇劇本中編輯",
+    "고치려면 본편 대본에서 편집합니다"
+  ],
+  "前の台本を表示（あと{0}行）": [
+    "Show earlier lines ({0} more)",
+    "显示前面的剧本（还有{0}行）",
+    "顯示前面的劇本（還有{0}行）",
+    "이전 대본 보기(남은 {0}행)"
+  ],
+  "たたむ": [
+    "Collapse",
+    "收起",
+    "收合",
+    "접기"
+  ],
+  "ここからチャット": [
+    "The chat starts here",
+    "聊天从这里开始",
+    "聊天從這裡開始",
+    "여기부터 채팅"
+  ],
+  "ここより前の台本は、長さの都合でAIに送られていません": [
+    "Script lines before this are not sent to the AI, for reasons of length",
+    "由于长度限制，此处之前的剧本未发送给AI",
+    "由於長度限制，此處之前的劇本未傳送給AI",
+    "길이 제한으로 이 앞의 대본은 AI에 전송되지 않았습니다"
+  ],
+  "長さの都合で、台本はAIに送られていません": [
+    "The script is not sent to the AI, for reasons of length",
+    "由于长度限制，剧本未发送给AI",
+    "由於長度限制，劇本未傳送給AI",
+    "길이 제한으로 대본이 AI에 전송되지 않았습니다"
+  ],
+  "下の入力欄からメッセージを送信すると、この台本の続きとして会話が始まります。": [
+    "Send a message from the box below, and the conversation goes on from this script.",
+    "在下方输入框发送消息后，对话将接着这段剧本开始。",
+    "在下方輸入框傳送訊息後，對話將接著這段劇本開始。",
+    "아래 입력란에서 메시지를 보내면 이 대본에 이어서 대화가 시작됩니다."
+  ],
+  "LLM設定を確認してください。": [
+    "Please check the LLM settings.",
+    "请检查LLM设置。",
+    "請檢查LLM設定。",
+    "LLM 설정을 확인해 주세요."
+  ],
+  "ほかの画面で会話が変わったため、スクリプトの結果は反映していません。": [
+    "The chat was changed in another window, so the result of the script was not applied.",
+    "聊天已在其他画面中更改，因此未应用脚本的结果。",
+    "聊天已在其他畫面中變更，因此未套用腳本的結果。",
+    "다른 화면에서 대화가 바뀌어 스크립트 결과를 반영하지 않았습니다."
+  ],
+  "スクリプトの結果を保存できませんでした。": [
+    "The result of the script could not be saved.",
+    "脚本的结果未能保存。",
+    "腳本的結果未能儲存。",
+    "스크립트 결과를 저장하지 못했습니다."
+  ],
+  "要約中に元の発言または記憶が変更されたため、保存をスキップしました。": [
+    "The messages or the memory changed during the summary, so it was not saved.",
+    "生成摘要期间原消息或记忆已更改，未保存摘要。",
+    "產生摘要期間原訊息或記憶已變更，未儲存摘要。",
+    "요약하는 동안 원래 메시지나 기억이 바뀌어 저장하지 않았습니다."
+  ],
+  "モデル名を入力してください。": [
+    "Enter a model name.",
+    "请输入模型名称。",
+    "請輸入模型名稱。",
+    "모델 이름을 입력해 주세요."
+  ],
+  "接続先URLを入力してください。": [
+    "Enter the endpoint URL.",
+    "请输入连接地址URL。",
+    "請輸入連線網址URL。",
+    "연결 대상 URL을 입력해 주세요."
+  ],
+  "接続先URLに認証情報（ユーザー名・パスワード）を含めることはできません。": [
+    "The endpoint URL cannot contain credentials (user name or password).",
+    "连接地址URL中不能包含认证信息（用户名、密码）。",
+    "連線網址URL中不能包含認證資訊（使用者名稱、密碼）。",
+    "연결 대상 URL에 인증 정보(사용자 이름·비밀번호)를 포함할 수 없습니다."
+  ]
+}

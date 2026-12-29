@@ -1,0 +1,26 @@
+{
+  "作品がほかの画面で復元されたため、変更しませんでした。作品を開き直してから、もう一度操作してください。": [
+    "The work was restored on another screen, so nothing was changed. Open the work again, then repeat this.",
+    "作品已在其他画面中恢复，因此未作更改。请重新打开作品后再操作。",
+    "作品已在其他畫面中還原，因此未作變更。請重新開啟作品後再操作。",
+    "다른 화면에서 작품이 복원되어 변경하지 않았습니다. 작품을 다시 연 뒤 다시 시도하세요."
+  ],
+  "この作品はほかの画面で復元されたため、削除しませんでした。作品棚を新しくしたので、確かめてからもう一度操作してください。": [
+    "This work was restored on another screen, so it was not deleted. The shelf is up to date now; check it, then repeat this.",
+    "此作品已在其他画面中恢复，因此未删除。作品架已更新，请确认后再操作。",
+    "此作品已在其他畫面中還原，因此未刪除。作品架已更新，請確認後再操作。",
+    "다른 화면에서 이 작품이 복원되어 삭제하지 않았습니다. 작품 선반을 새로 고쳤으니 확인한 뒤 다시 시도하세요."
+  ],
+  "作品を削除できませんでした。もう一度操作してください。": [
+    "The work could not be deleted. Please try again.",
+    "无法删除作品。请再试一次。",
+    "無法刪除作品。請再試一次。",
+    "작품을 삭제하지 못했습니다. 다시 시도하세요."
+  ],
+  "データを削除できませんでした。作品と設定は残っています。もう一度操作してください。": [
+    "The data could not be deleted. The works and settings are still there. Please try again.",
+    "无法删除数据。作品和设置仍然保留。请再试一次。",
+    "無法刪除資料。作品和設定仍然保留。請再試一次。",
+    "데이터를 삭제하지 못했습니다. 작품과 설정은 그대로 있습니다. 다시 시도하세요."
+  ]
+}

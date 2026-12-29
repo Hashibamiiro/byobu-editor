@@ -1,0 +1,20 @@
+{
+  "設定変更を保存できませんでした。ほかの画面には反映されていません。保存できる状態にして、もう一度切り替えてください。": [
+    "The change could not be saved. Other tabs still use the saved choice. Restore storage access and try the switch again.",
+    "无法保存此更改，其他窗口仍使用原设置。请恢复存储后再次切换。",
+    "無法儲存此變更，其他視窗仍使用原設定。請恢復儲存後再次切換。",
+    "변경 사항을 저장할 수 없습니다. 다른 창에는 적용되지 않았습니다. 저장이 가능한 상태에서 다시 전환하세요."
+  ],
+  "「{0}」の画像を開けないため、書き出しを中止しました。画像を保存し直すか、差し替えてください。": [
+    "The export was stopped, since the picture “{0}” cannot be opened. Save it anew or replace it.",
+    "无法打开图像“{0}”，已停止导出。请重新保存或替换该图像。",
+    "無法開啟圖像「{0}」，已停止匯出。請重新儲存或替換該圖像。",
+    "‘{0}’ 그림을 열 수 없어 내보내기를 중단했습니다. 다시 저장하거나 바꾸세요."
+  ],
+  "衣装がほかの画面で変更されたため、送信していません。作品を開き直してから、もう一度選んでください。": [
+    "The outfits have been changed elsewhere, so nothing was sent. Open the work again, then choose once more.",
+    "服装已在别处更改，未发送。请重新打开作品后再选择。",
+    "服裝已在別處變更，未傳送。請重新開啟作品後再選擇。",
+    "의상이 다른 화면에서 바뀌어 보내지 않았습니다. 작품을 다시 연 뒤 다시 고르세요."
+  ]
+}

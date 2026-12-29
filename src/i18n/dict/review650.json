@@ -1,0 +1,140 @@
+{
+  "場面の声": [
+    "Voices of the scene",
+    "场景语音",
+    "場景語音",
+    "장면의 목소리"
+  ],
+  "始めたとき": [
+    "On entering",
+    "开始时",
+    "開始時",
+    "시작할 때"
+  ],
+  "手を選び始めたとき": [
+    "On starting to choose a hand",
+    "开始选择手势时",
+    "開始選擇手勢時",
+    "손을 고르기 시작할 때"
+  ],
+  "手を出すとき": [
+    "As the hands are shown",
+    "出手时",
+    "出手時",
+    "손을 낼 때"
+  ],
+  "人物が勝ったとき": [
+    "When the character wins",
+    "人物获胜时",
+    "人物獲勝時",
+    "인물이 이겼을 때"
+  ],
+  "人物が負けたとき": [
+    "When the character loses",
+    "人物输掉时",
+    "人物輸掉時",
+    "인물이 졌을 때"
+  ],
+  "あいこのとき": [
+    "On a draw",
+    "平局时",
+    "平手時",
+    "비겼을 때"
+  ],
+  "終えるとき": [
+    "On leaving",
+    "结束时",
+    "結束時",
+    "마칠 때"
+  ],
+  "音声素材を選ぶとそれを、選ばなければ読み上げ文をTTSで鳴らします。どちらも空なら鳴りません。読み上げ文だけの声は、TTSをつないでいない人の画面では鳴りません。": [
+    "A sound material is played if one is chosen; otherwise the text is read by TTS. With neither, nothing is heard. A voice with text only stays silent for people without a TTS connection.",
+    "选择音频素材时播放该素材，否则用 TTS 朗读文字。两者皆空则不发声。只有朗读文字的语音，在未连接 TTS 的用户那里不会发声。",
+    "選擇音訊素材時播放該素材，否則以 TTS 朗讀文字。兩者皆空則不發聲。只有朗讀文字的語音，在未連接 TTS 的使用者那裡不會發聲。",
+    "음성 소재를 고르면 그것을, 고르지 않으면 낭독문을 TTS로 재생합니다. 둘 다 비어 있으면 소리가 나지 않습니다. 낭독문만 있는 목소리는 TTS를 연결하지 않은 사람에게는 들리지 않습니다."
+  ],
+  "1回の勝負で、最初に手を選んだときだけ鳴ります。": [
+    "Heard once per round, when a hand is first chosen.",
+    "每次对决仅在首次选择手势时播放。",
+    "每次對決僅在首次選擇手勢時播放。",
+    "한 승부에서 처음 손을 골랐을 때만 재생됩니다."
+  ],
+  "確定したとき、人物の手と一緒に鳴り、続けて勝敗の声が鳴ります。": [
+    "Heard on confirming, together with the character's hand; the voice for the result follows.",
+    "确定时与人物的手势一起播放，随后播放胜负语音。",
+    "確定時與人物的手勢一起播放，隨後播放勝負語音。",
+    "확정하면 인물의 손과 함께 재생되고, 이어서 승패의 목소리가 재생됩니다."
+  ],
+  "音声素材": [
+    "Sound material",
+    "音频素材",
+    "音訊素材",
+    "음성 소재"
+  ],
+  "＋ 音声ファイルを追加": [
+    "+ Add an audio file",
+    "＋ 添加音频文件",
+    "＋ 新增音訊檔案",
+    "+ 음성 파일 추가"
+  ],
+  "読み上げ文（TTS）": [
+    "Text to read (TTS)",
+    "朗读文字（TTS）",
+    "朗讀文字（TTS）",
+    "낭독문(TTS)"
+  ],
+  "暗い部分は鳴りません。元の音声は切らずに残るので、同じ素材の残りを別の場面で使えます。": [
+    "The dark part is not played. The original sound is kept whole, so the rest of it can be used at another moment.",
+    "暗色部分不会播放。原音频完整保留，因此其余部分可用于其他时机。",
+    "暗色部分不會播放。原音訊完整保留，因此其餘部分可用於其他時機。",
+    "어두운 부분은 재생되지 않습니다. 원본 음성은 자르지 않고 남으므로 나머지를 다른 때에 쓸 수 있습니다."
+  ],
+  "場面の声を消す": [
+    "Mute the voices of the scene",
+    "关闭场景语音",
+    "關閉場景語音",
+    "장면의 목소리 끄기"
+  ],
+  "場面の声を出す": [
+    "Turn on the voices of the scene",
+    "开启场景语音",
+    "開啟場景語音",
+    "장면의 목소리 켜기"
+  ],
+  "音声を追加できませんでした。": [
+    "The sound could not be added.",
+    "无法添加音频。",
+    "無法新增音訊。",
+    "음성을 추가하지 못했습니다."
+  ],
+  "{0}の音声「{1}」が見つかりません。": [
+    "The sound “{1}” for {0} was not found.",
+    "找不到{0}的音频“{1}”。",
+    "找不到{0}的音訊「{1}」。",
+    "{0}의 음성 \"{1}\"을(를) 찾을 수 없습니다."
+  ],
+  "人物の場面が変更されたため、書き出しを中止しました。作品を開き直してください。": [
+    "The export was stopped because the scenes of the characters were changed. Please reopen the work.",
+    "由于人物场景已更改，导出已中止。请重新打开作品。",
+    "由於人物場景已變更，匯出已中止。請重新開啟作品。",
+    "인물의 장면이 변경되어 내보내기를 중단했습니다. 작품을 다시 열어 주세요."
+  ],
+  "チャットの変数の入れ子が深すぎるため、1つのファイルに保存できません。作品棚のバックアップなら保存できます。": [
+    "The variables in this chat are nested too deeply to be saved as one file. A backup from the shelf can hold them.",
+    "此聊天的变量嵌套过深，无法保存为单个文件。可使用作品架的备份保存。",
+    "此聊天的變數巢狀過深，無法儲存為單一檔案。可使用作品架的備份儲存。",
+    "이 채팅의 변수 중첩이 너무 깊어 한 파일로 저장할 수 없습니다. 작품 선반의 백업으로는 저장할 수 있습니다."
+  ],
+  "インストール不要。画像・文章・音声の作品を、ブラウザで読んで、演じて、作れるエディタです。": [
+    "No installation needed. An editor for reading, performing, and creating works of image, text, and voice in your browser.",
+    "无需安装。这是一款可在浏览器中阅读、演绎和创作图文与声音作品的编辑器。",
+    "無需安裝。這是一款可在瀏覽器中閱讀、演繹與創作圖文與聲音作品的編輯器。",
+    "설치가 필요 없습니다. 이미지·글·음성 작품을 브라우저에서 읽고, 연기하고, 만들 수 있는 에디터입니다."
+  ],
+  ".charxカートリッジを読み込めば、作者が同梱した本文・画像・音声だけでも鑑賞でき、LLMやTTSを繋げば会話や読み上げも広がります。作品とログはこのブラウザの中に保存されます。": [
+    "Load a .charx cartridge to enjoy a work from the text, images, and audio its author bundled, or connect an LLM or TTS to expand it with conversation and narration. Your works and logs are stored in this browser.",
+    "加载 .charx 卡带后，仅凭作者随附的正文、图片和音频即可欣赏作品；连接 LLM 或 TTS 后，还可扩展对话与朗读。作品和日志保存在此浏览器中。",
+    "載入 .charx 卡匣後，僅憑作者隨附的正文、圖片與音訊即可欣賞作品；連接 LLM 或 TTS 後，還可擴展對話與朗讀。作品與日誌保存在此瀏覽器中。",
+    ".charx 카트리지를 불러오면 작가가 함께 넣은 본문·이미지·음성만으로도 감상할 수 있고, LLM이나 TTS를 연결하면 대화와 낭독으로 확장됩니다. 작품과 로그는 이 브라우저에 저장됩니다."
+  ]
+}

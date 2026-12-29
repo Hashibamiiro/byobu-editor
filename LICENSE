@@ -1,0 +1,125 @@
+Required Notice: Copyright (c) 2026 Hashibamiiro
+
+# Additional Permissions for Byobu Editor
+
+The additional permissions below are granted by the licensor in addition to
+the PolyForm Strict License 1.0.0 that follows. The license text itself is
+unchanged.
+
+## 追加許可（日本語）
+
+### 1. カートリッジと制作物の権利
+
+屏風エディタで読み込んだ、または屏風エディタを使って制作したカートリッジ、画像、文章、音声、その他の制作物の権利は、それぞれの作者に帰属します。本ライセンスは、それらの制作物へ権利を主張するものではありません。
+
+### 2. 制作目的の利用
+
+利用者は、販売を目的とする場合を含め、カートリッジやその他の制作物を作成、編集、書き出しするために屏風エディタを利用できます。
+
+### 3. カートリッジと制作物の販売・配布
+
+作者は、必要な権利を有する場合に限り、自らのカートリッジや制作物を、有償・無償を問わず販売、配布、公開できます。屏風エディタの公式配布先へのリンクや案内を添えることもできます。
+
+### 4. 追加許可の範囲外
+
+上記の追加許可は、屏風エディタ本体そのものの商用利用、改変、再配布、同梱配布を許可するものではありません。屏風エディタ本体を作品パッケージへ同梱して販売・配布すること、改変版や無改変版を第三者がホスティングして公開することは、別途の許可がない限りできません。
+
+### 5. 第三者の権利
+
+カートリッジや制作物に第三者の画像、文章、音声、キャラクター、その他の素材が含まれる場合、その利用可否は各権利者の条件に従います。本追加許可は、第三者の権利を許諾するものではありません。
+
+### 6. ブランド素材
+
+本リポジトリに含まれる看板娘画像その他のブランド素材は、上記の追加許可の対象ではなく、再利用は許可されません。
+
+README、紹介動画、サンプル作品等に登場する七色のキャラクター（ヤンタリ、プルプラ、セリュレアン、胡粉、アトラメント、ロッビア、シーリュ）ならびにその画像、名称、設定、台詞、音声も、本項のブランド素材に含まれます。これらは本ライセンスおよび追加許可の対象ではなく、私的鑑賞や法令で認められる引用等を除き、複製、改変、配布、公開、商用利用、自作カートリッジ等への組み込みは許可されません。ただし、非商用の二次創作（ファンアート等）は、公式作品と誤認される形でなければ許可します。素材そのものの再配布や、自作カートリッジ等への組み込みは引き続き許可されません。
+
+## Additional Permissions (English)
+
+### 1. Rights in Cartridges and Works
+
+Rights in cartridges, images, text, audio, and other works that you load into Byobu Editor or create using Byobu Editor belong to their respective creators. This license does not claim rights in those works.
+
+### 2. Use for Creating Works
+
+You may use Byobu Editor to create, edit, and export cartridges and other works, including works intended for sale.
+
+### 3. Sale and Distribution of Cartridges and Works
+
+Provided you hold the necessary rights, you may sell, distribute, and publish your own cartridges and works, whether for a fee or free of charge. You may link to or refer users to the official distribution site for Byobu Editor.
+
+### 4. Limits of These Additional Permissions
+
+These additional permissions do not permit commercial use, modification, redistribution, or bundled distribution of Byobu Editor itself. Without separate permission, you may not bundle Byobu Editor into a work package for sale or distribution, and third parties may not host modified or unmodified copies of Byobu Editor for public use.
+
+### 5. Third-Party Rights
+
+If a cartridge or work contains third-party images, text, audio, characters, or other material, use of that material remains subject to the relevant rights holders' terms. These additional permissions do not grant rights in third-party material.
+
+### 6. Brand Assets
+
+Mascot images and other brand assets included in this repository are not covered by the additional permissions above, and reuse is not permitted.
+
+The seven color-themed characters appearing in the README, promotional videos, sample works, and similar materials (Yantari, Purpura, Cerulean, Gofun, Atrament, Robbia, and Shilu), together with their images, names, settings, dialogue, and voices, are also Brand Assets under this section. They are not covered by this license or the additional permissions, and may not be reproduced, modified, distributed, published, used commercially, or incorporated into your own cartridges or other works, except for private viewing and quotation or other uses permitted by law. Noncommercial derivative works, such as fan art, are permitted provided they are not presented in a way that could be mistaken for official works; redistribution of the assets themselves and incorporation into your own cartridges or other works remain prohibited.
+
+---
+
+# PolyForm Strict License 1.0.0
+
+<https://polyformproject.org/licenses/strict/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose, other than distributing the software or making changes or new works based on the software.
+
+## Patent License
+
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice. Otherwise, all your licenses end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization. **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise. Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.

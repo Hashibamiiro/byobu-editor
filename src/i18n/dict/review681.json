@@ -1,0 +1,38 @@
+{
+  "閉じたタブで変えた設定を、ブラウザの空き容量が足りないため、まだ保存できていません。空き容量を増やすと保存されます。": [
+    "Settings changed in a tab that was closed are not stored yet, because the browser is out of space. They will be stored once there is room.",
+    "由于浏览器空间不足，在已关闭的标签页中更改的设置尚未保存。腾出空间后会保存。",
+    "由於瀏覽器空間不足，在已關閉的分頁中變更的設定尚未儲存。騰出空間後會儲存。",
+    "브라우저 저장 공간이 부족해, 닫은 탭에서 바꾼 설정을 아직 저장하지 못했습니다. 공간을 늘리면 저장됩니다."
+  ],
+  "ブラウザの空き容量が足りないため、削除を始められませんでした。作品は消していません。ほかのサイトデータを減らしてから、もう一度操作してください。": [
+    "Deleting could not start because the browser is out of space. No work was deleted. Free some site data and try again.",
+    "由于浏览器空间不足，无法开始删除。作品没有被删除。请减少其他网站数据后重试。",
+    "由於瀏覽器空間不足，無法開始刪除。作品沒有被刪除。請減少其他網站資料後再試一次。",
+    "브라우저 저장 공간이 부족해 삭제를 시작하지 못했습니다. 작품은 지우지 않았습니다. 다른 사이트 데이터를 줄인 뒤 다시 시도해 주세요."
+  ],
+  "作品と設定は削除しましたが、ほかのタブへ知らせられませんでした。屏風を開いているほかのタブがあれば、閉じてください。": [
+    "The works and settings were deleted, but the other tabs could not be told. Close any other tab that has Byobu open.",
+    "作品和设置已删除，但无法通知其他标签页。如果还有其他标签页打开着屏风，请将其关闭。",
+    "作品和設定已刪除，但無法通知其他分頁。如果還有其他分頁開著屏風，請將其關閉。",
+    "작품과 설정은 삭제했지만 다른 탭에 알리지 못했습니다. 병풍을 연 다른 탭이 있으면 닫아 주세요."
+  ],
+  "保管庫または設定が変更されたため、処理を中止しました。もう一度操作してください。": [
+    "The vault or the settings have changed, so this was stopped. Please try again.",
+    "保管库或设置已更改，处理已中止。请重新操作。",
+    "保管庫或設定已變更，處理已中止。請重新操作。",
+    "보관함 또는 설정이 바뀌어 처리를 중지했습니다. 다시 시도해 주세요."
+  ],
+  "「」を台詞に分ける": [
+    "Make the quotes lines",
+    "将「」分成台词",
+    "將「」分成台詞",
+    "「」를 대사로 나누기"
+  ],
+  "地の文に残った「」を、台詞の行にします。話者は、そのあと選べます。": [
+    "Turns the 「」 left in the narration into lines of their own. You can choose who says them afterwards.",
+    "将留在叙述中的「」变成单独的台词行。之后可以选择说话人。",
+    "將留在敘述中的「」變成單獨的台詞行。之後可以選擇說話者。",
+    "지문에 남은 「」를 대사 줄로 만듭니다. 말하는 사람은 나중에 고를 수 있습니다."
+  ]
+}

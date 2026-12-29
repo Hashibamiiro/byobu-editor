@@ -1,0 +1,44 @@
+{
+  "LLM設定の変更を保存できなかったため、送信していません。もう一度送信すると、保存し直してから送ります。取り消すときは、LLM設定の「変更を取り消す」を押してください。": [
+    "Nothing was sent, because a change to the LLM settings could not be saved. Send again to save it first. To drop the change, press “Discard changes” in the LLM settings.",
+    "LLM设置的更改未能保存，因此没有发送。再次发送时会先重新保存。如要放弃，请在LLM设置中点击“放弃更改”。",
+    "LLM設定的變更未能儲存，因此沒有傳送。再次傳送時會先重新儲存。如要放棄，請在LLM設定中按「放棄變更」。",
+    "LLM 설정의 변경을 저장하지 못해 보내지 않았습니다. 다시 보내면 먼저 저장한 뒤 보냅니다. 취소하려면 LLM 설정의 “변경 취소”를 누르세요."
+  ],
+  "LLM設定の変更を保存できなかったため、要約していません。もう一度実行すると、保存し直します。": [
+    "No summary was made, because a change to the LLM settings could not be saved. Try again to save it first.",
+    "LLM设置的更改未能保存，因此没有生成摘要。再次执行时会重新保存。",
+    "LLM設定的變更未能儲存，因此沒有產生摘要。再次執行時會重新儲存。",
+    "LLM 설정의 변경을 저장하지 못해 요약하지 않았습니다. 다시 실행하면 먼저 저장합니다."
+  ],
+  "このチャットはほかの画面で削除されています。別のチャットを選ぶか、新しいチャットを作ってください。": [
+    "This chat was deleted in another window. Choose another chat or create a new one.",
+    "此聊天已在其他窗口中删除。请选择其他聊天或新建聊天。",
+    "此聊天已在其他視窗中刪除。請選擇其他聊天或建立新聊天。",
+    "이 채팅은 다른 화면에서 삭제되었습니다. 다른 채팅을 선택하거나 새 채팅을 만드세요."
+  ],
+  "直前の変更を保存できなかったため、送信していません。{0}": [
+    "Nothing was sent, because the change before it could not be saved. {0}",
+    "之前的更改未能保存，因此没有发送。{0}",
+    "先前的變更未能儲存，因此沒有傳送。{0}",
+    "직전의 변경을 저장하지 못해 보내지 않았습니다. {0}"
+  ],
+  "今すぐ保存し直す": [
+    "Save again now",
+    "立即重新保存",
+    "立即重新儲存",
+    "지금 다시 저장"
+  ],
+  "変更を取り消す": [
+    "Discard changes",
+    "放弃更改",
+    "放棄變更",
+    "변경 취소"
+  ],
+  "鑑賞版の書き出しを取り消しました。": [
+    "The export of the viewing copy was cancelled.",
+    "已取消导出鉴赏版。",
+    "已取消匯出鑑賞版。",
+    "감상판 내보내기를 취소했습니다."
+  ]
+}

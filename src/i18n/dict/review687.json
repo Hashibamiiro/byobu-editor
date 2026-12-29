@@ -1,0 +1,20 @@
+{
+  "作品がほかの画面で削除されたため、変更しませんでした。作品棚に戻って確かめてください。": [
+    "The work was deleted on another screen, so nothing was changed. Go back to the shelf and check.",
+    "作品已在其他画面中删除，因此未作更改。请返回作品架确认。",
+    "作品已在其他畫面中刪除，因此未作變更。請返回作品架確認。",
+    "다른 화면에서 작품이 삭제되어 변경하지 않았습니다. 작품 선반으로 돌아가 확인하세요."
+  ],
+  "この作品は、ほかの画面ですでに削除されています。作品棚を新しくしました。": [
+    "This work has already been deleted on another screen. The shelf is up to date now.",
+    "此作品已在其他画面中删除。作品架已更新。",
+    "此作品已在其他畫面中刪除。作品架已更新。",
+    "이 작품은 다른 화면에서 이미 삭제되었습니다. 작품 선반을 새로 고쳤습니다."
+  ],
+  "ほかのタブやウィンドウで屏風を開いている場合は、先にすべて閉じてください。古い版の画面が残っていると、復元した作品がそこから変わったり、消えたりすることがあります。": [
+    "If Byobu is open in other tabs or windows, close all of them first. If a screen of an older version is left open, it may change or delete the restored works.",
+    "如果在其他标签页或窗口中打开了屏风，请先全部关闭。如果仍留有旧版本的画面，恢复的作品可能会从那里被更改或删除。",
+    "如果在其他分頁或視窗中開啟了屏風，請先全部關閉。如果仍留有舊版本的畫面，還原的作品可能會從那裡被變更或刪除。",
+    "다른 탭이나 창에서 병풍을 열어 두었다면 먼저 모두 닫아 주세요. 이전 버전의 화면이 남아 있으면 복원한 작품이 그곳에서 바뀌거나 삭제될 수 있습니다."
+  ]
+}

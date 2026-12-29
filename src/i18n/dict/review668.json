@@ -1,0 +1,38 @@
+{
+  "モデルが画像に対応していないか、プロンプトや頼んだ長さがモデルの上限を超えているのかもしれません。画像を読めるモデルを選ぶか、短くしてください。": [
+    "The model may not be able to see pictures, or the prompts and the length asked for may be more than it can take. Choose a model that can see, or make them shorter.",
+    "该模型可能不支持图像，或提示词与要求的长度超出了模型上限。请选择能读取图像的模型，或缩短内容。",
+    "該模型可能不支援圖像，或提示詞與要求的長度超出了模型上限。請選擇能讀取圖像的模型，或縮短內容。",
+    "모델이 그림을 지원하지 않거나, 프롬프트나 요청한 길이가 모델의 상한을 넘은 것일 수 있습니다. 그림을 읽을 수 있는 모델을 고르거나 줄이세요."
+  ],
+  "文章を書き始める前に、応答の上限に達しました。LLM 設定の最大トークン数を増やすか、短めにしてください。": [
+    "The limit of the answer was reached before any text was written. Raise the maximum tokens in the LLM settings, or ask for a shorter one.",
+    "尚未开始写正文就达到了回复上限。请在LLM设置中增加最大令牌数，或选择较短。",
+    "尚未開始寫正文就達到了回覆上限。請在LLM設定中增加最大權杖數，或選擇較短。",
+    "글을 쓰기 시작하기 전에 응답 상한에 도달했습니다. LLM 설정에서 최대 토큰 수를 늘리거나 짧게 하세요."
+  ],
+  "応答の上限は{0}トークンで頼みます。": [
+    "The answer may take up to {0} tokens.",
+    "回复上限为{0}令牌。",
+    "回覆上限為{0}權杖。",
+    "응답 상한은 {0}토큰으로 요청합니다."
+  ],
+  "作品または台本が変更されました。入れる位置と画像を確認してからやり直してください。": [
+    "The work or its script has changed. Check the place and the picture, then try again.",
+    "作品或剧本已更改。请确认插入位置和图像后重试。",
+    "作品或劇本已變更。請確認插入位置和圖像後重試。",
+    "작품이나 대본이 바뀌었습니다. 넣을 위치와 그림을 확인한 뒤 다시 하세요."
+  ],
+  "選んだ画像が変更または削除されました。画像を選び直し、案を確認してください。": [
+    "The chosen picture has been changed or deleted. Choose it again and check the draft.",
+    "所选图像已被更改或删除。请重新选择图像并确认草稿。",
+    "所選圖像已被變更或刪除。請重新選擇圖像並確認草稿。",
+    "고른 그림이 바뀌었거나 삭제되었습니다. 그림을 다시 고르고 초안을 확인하세요."
+  ],
+  "接続先から完了通知がありませんでした。受信した分は案に残しています。末尾が欠けていないか確認してください。": [
+    "The service did not say that the answer was complete. What arrived is in the draft; check that its end is not missing.",
+    "连接方未发送完成通知。已收到的内容保留在草稿中，请确认结尾是否缺失。",
+    "連接方未傳送完成通知。已收到的內容保留在草稿中，請確認結尾是否缺失。",
+    "접속처에서 완료 알림이 없었습니다. 받은 만큼 초안에 남겼으니 끝이 빠지지 않았는지 확인하세요."
+  ]
+}

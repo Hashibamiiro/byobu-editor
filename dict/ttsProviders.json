@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "defaultProvider": "irodori",
+  "storageKey": "byobu.tts.providers.v1",
+  "apiKeyStorage": "session-memory-only",
+  "providers": [
+    {
+      "id": "irodori",
+      "name": "Irodori-TTS",
+      "label": "Irodori-TTS（ローカル・既定）",
+      "endpointUrl": "http://127.0.0.1:8092/v1/audio/speech",
+      "defaultModel": "Irodori-TTS-v5-Small",
+      "requiresApiKey": false,
+      "keyHeader": null,
+      "auth": "none",
+      "endpointMode": "speech",
+      "defaultResponseFormat": "wav",
+      "models": [
+        {
+          "id": "Irodori-TTS-v5-Small",
+          "label": "Irodori-TTS v5 Small",
+          "features": {
+            "seed": true,
+            "caption": "voice_caption",
+            "periodMode": true,
+            "splitMode": true,
+            "instructions": false,
+            "speed": false,
+            "voiceSettings": false,
+            "outputFormats": ["wav"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "openai",
+      "name": "OpenAI Compatible",
+      "label": "OpenAI 互換（/v1/audio/speech）",
+      "endpointUrl": "https://api.openai.com/v1/audio/speech",
+      "defaultModel": "gpt-4o-mini-tts",
+      "requiresApiKey": false,
+      "requiresApiKeyForOfficialEndpoint": true,
+      "keyHeader": "Authorization: Bearer <key>",
+      "auth": "bearer",
+      "endpointMode": "speech",
+      "defaultResponseFormat": "wav",
+      "notes": "OpenAI 公式エンドポイントでは API キー必須。ローカルの OpenAI 互換サーバーでは空欄可。",
+      "models": [
+        {
+          "id": "gpt-4o-mini-tts",
+          "label": "GPT-4o mini TTS",
+          "features": {
+            "seed": false,
+            "caption": "instructions",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": true,
+            "speed": true,
+            "voiceSettings": false,
+            "outputFormats": ["wav"]
+          }
+        },
+        {
+          "id": "gpt-4o-mini-tts-2025-03-20",
+          "label": "GPT-4o mini TTS (2025-03-20)",
+          "features": {
+            "seed": false,
+            "caption": "instructions",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": true,
+            "speed": true,
+            "voiceSettings": false,
+            "outputFormats": ["wav"]
+          }
+        },
+        {
+          "id": "gpt-4o-mini-tts-2025-12-15",
+          "label": "GPT-4o mini TTS (2025-12-15)",
+          "features": {
+            "seed": false,
+            "caption": "instructions",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": true,
+            "speed": true,
+            "voiceSettings": false,
+            "outputFormats": ["wav"]
+          }
+        },
+        {
+          "id": "tts-1",
+          "label": "TTS-1",
+          "features": {
+            "seed": false,
+            "caption": "none",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": false,
+            "speed": true,
+            "voiceSettings": false,
+            "outputFormats": ["wav"]
+          }
+        },
+        {
+          "id": "tts-1-hd",
+          "label": "TTS-1 HD",
+          "features": {
+            "seed": false,
+            "caption": "none",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": false,
+            "speed": true,
+            "voiceSettings": false,
+            "outputFormats": ["wav"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "drama3",
+      "name": "Drama 3",
+      "label": "Drama 3（speech.cpp 互換）",
+      "endpointUrl": "http://127.0.0.1:8080/v1/audio/speech",
+      "defaultModel": "drama-3",
+      "requiresApiKey": false,
+      "keyHeader": null,
+      "auth": "none",
+      "endpointMode": "speech",
+      "defaultResponseFormat": "wav",
+      "notes": "speech.cpp の drama-3。voice は none または --add-voice で登録した名前。caption: は本文先頭の [説明] キューに変換。",
+      "models": [
+        {
+          "id": "drama-3",
+          "label": "Drama 3 (Q4_K)",
+          "features": {
+            "seed": true,
+            "caption": "text_cue",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": false,
+            "speed": false,
+            "voiceSettings": false,
+            "outputFormats": ["wav"]
+          }
+        },
+        {
+          "id": "drama-3:q8_0",
+          "label": "Drama 3 (Q8_0)",
+          "features": {
+            "seed": true,
+            "caption": "text_cue",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": false,
+            "speed": false,
+            "voiceSettings": false,
+            "outputFormats": ["wav"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "elevenlabs",
+      "name": "ElevenLabs",
+      "label": "ElevenLabs",
+      "endpointUrl": "https://api.elevenlabs.io",
+      "defaultModel": "eleven_multilingual_v2",
+      "requiresApiKey": true,
+      "keyHeader": "xi-api-key: <key>",
+      "auth": "xi-api-key",
+      "endpointMode": "text-to-speech/{voiceId}",
+      "defaultResponseFormat": "pcm_44100",
+      "notes": "PCM 出力を WAV に変換して保存・再生します。話者または既定の音声IDに ElevenLabs の voice_id を指定してください。",
+      "models": [
+        {
+          "id": "eleven_multilingual_v2",
+          "label": "Eleven Multilingual v2",
+          "features": {
+            "seed": false,
+            "caption": "none",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": false,
+            "speed": false,
+            "voiceSettings": true,
+            "style": true,
+            "speakerBoost": true,
+            "outputFormats": ["pcm_44100", "pcm_24000", "pcm_22050", "pcm_16000"]
+          }
+        },
+        {
+          "id": "eleven_turbo_v2_5",
+          "label": "Eleven Turbo v2.5",
+          "features": {
+            "seed": false,
+            "caption": "none",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": false,
+            "speed": false,
+            "voiceSettings": true,
+            "style": true,
+            "speakerBoost": true,
+            "outputFormats": ["pcm_44100", "pcm_24000", "pcm_22050", "pcm_16000"]
+          }
+        },
+        {
+          "id": "eleven_flash_v2_5",
+          "label": "Eleven Flash v2.5",
+          "features": {
+            "seed": false,
+            "caption": "none",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": false,
+            "speed": false,
+            "voiceSettings": true,
+            "style": true,
+            "speakerBoost": true,
+            "outputFormats": ["pcm_44100", "pcm_24000", "pcm_22050", "pcm_16000"]
+          }
+        },
+        {
+          "id": "eleven_v3",
+          "label": "Eleven v3",
+          "features": {
+            "seed": false,
+            "caption": "none",
+            "periodMode": false,
+            "splitMode": true,
+            "instructions": false,
+            "speed": false,
+            "voiceSettings": true,
+            "style": false,
+            "speakerBoost": false,
+            "outputFormats": ["pcm_44100", "pcm_24000"]
+          }
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "APIキーはこのタブのメモリだけに保持します（セッション限定）。再読み込みやタブ終了で消え、作品・バックアップ・端末保存には含めません。",
+    "Irodori の句点変換・読み辞書・<whisper> 等のスコープタグ・caption: の voice_caption 送信は Irodori でのみ有効です。",
+    "Drama 3 の caption: は voice=none と本文先頭の [説明] キューに変換します。voice_caption パラメータは送りません。",
+    "Drama 3 の話者タグ <|speaker:N|> は自動付与せず、行の読み上げ文をそのまま送ります。声ファイルは speech voice と --add-voice で事前に登録してください。",
+    "Drama 3 本体は約20.8GBのモデルと大きなメモリを必要とし、初回起動や推論速度は speech.cpp 側の環境に依存します。",
+    "OpenAI 互換は /v1/audio/speech と Bearer 認証のみ対応します。Azure の api-key ヘッダーや Realtime API は未対応です。",
+    "OpenAI の tts-1 / tts-1-hd は instructions 非対応のため、caption: 指定はエラーになります。gpt-4o-mini-tts 系でのみ instructions を使えます。",
+    "ElevenLabs は PCM（pcm_44100 等）を WAV に変換して扱います。mp3/opus 出力、caption:、ダイアログや音声クローン管理画面は未対応です。",
+    "長文の自動分割は Irodori/その他とも 220 文字（120 モードは 120 文字）基準です。プロバイダ側の上限より小さく分割するため、長文は複数リクエストになります。",
+    "ローカル以外の HTTP 接続先へは API キーを送信できません。HTTPS またはローカル／プライベートネットワークの URL を指定してください。",
+    "speech.cpp の HTTP サーバーは認証を持たないため、必要な場合は --cors-origin でこのアプリのオリジンを許可し、信頼できるローカル接続先のみを指定してください。",
+    "「全データ削除」は暗号化保管庫のキーを消去しますが、TTSのセッションキーはこのタブを閉じるまでメモリに残ります。共有端末ではタブを閉じてください。",
+    "音声キャッシュはプロバイダ・モデル・音声・各種設定ごとに別キーですが、プロバイダを切り替えても既存の Irodori キャッシュは互換のため旧キー形式のままです。"
+  ]
+}

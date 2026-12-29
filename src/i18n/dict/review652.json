@@ -1,0 +1,14 @@
+{
+  "台本や作品の設定が変更されたため、書き出しを中止しました。作品を開き直してください。": [
+    "The export was stopped because the script or the settings of the work were changed. Please reopen the work.",
+    "由于剧本或作品设置已更改，导出已中止。请重新打开作品。",
+    "由於劇本或作品設定已變更，匯出已中止。請重新開啟作品。",
+    "대본이나 작품 설정이 변경되어 내보내기를 중단했습니다. 작품을 다시 열어 주세요."
+  ],
+  "採用テイクが変更されたため、書き出しを中止しました。作品を開き直してください。": [
+    "The export was stopped because an adopted take was changed. Please reopen the work.",
+    "由于采用的 Take 已更改，导出已中止。请重新打开作品。",
+    "由於採用的 Take 已變更，匯出已中止。請重新開啟作品。",
+    "채택한 테이크가 변경되어 내보내기를 중단했습니다. 작품을 다시 열어 주세요."
+  ]
+}

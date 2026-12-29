@@ -1,0 +1,32 @@
+{
+  "目を微小に動かす": [
+    "Tiny eye movements",
+    "眼球的细微移动",
+    "眼球的細微移動",
+    "눈의 미세한 움직임"
+  ],
+  "ほかの画面で、この素材の表示名・メモが変わりました。ここの入力は保存していません。必要なら控えてから、素材管理を開き直してください。": [
+    "The display name or note of this asset was changed on another screen. What you typed here was not saved. Copy it if you need it, then reopen the Asset manager.",
+    "此素材的显示名称或备注已在其他画面中更改。此处输入的内容未保存。如有需要请先复制保存，再重新打开素材管理。",
+    "此素材的顯示名稱或備註已在其他畫面中變更。此處輸入的內容未儲存。如有需要請先複製保存，再重新開啟素材管理。",
+    "다른 화면에서 이 소재의 표시 이름이나 메모가 바뀌었습니다. 여기에 입력한 내용은 저장하지 않았습니다. 필요하면 옮겨 적은 뒤 소재 관리를 다시 여세요."
+  ],
+  "同じ名前の素材が、ほかの画面で追加されました。CGの画像を選び直してください。": [
+    "An asset with the same name was added on another screen. Choose the CG image again.",
+    "其他画面中已添加同名素材。请重新选择CG图片。",
+    "其他畫面中已新增同名素材。請重新選擇CG圖片。",
+    "다른 화면에서 같은 이름의 소재가 추가되었습니다. CG 이미지를 다시 선택하세요."
+  ],
+  "ごみ箱の素材「{0}」の表示名が上限{1}文字を超えているため、バックアップに入れられません。ごみ箱から戻して素材管理で短くするか、不要ならごみ箱から完全に削除してから、もう一度お試しください。今の内容は端末に残っています。": [
+    "The display name of the asset “{0}” in the trash is longer than the limit of {1} characters and cannot go into the backup. Restore the asset from the trash and shorten it in the Asset manager, or delete it permanently if you no longer need it, then try again. What is there now stays on this device.",
+    "回收站中素材“{0}”的显示名称超过上限 {1} 个字符，无法放入备份。请先从回收站还原该素材并在素材管理中缩短，或在不需要时将其从回收站永久删除，然后重试。现有内容仍保留在本设备上。",
+    "資源回收桶中素材「{0}」的顯示名稱超過上限 {1} 個字元，無法放入備份。請先從資源回收桶還原該素材並在素材管理中縮短，或在不需要時將其從資源回收桶永久刪除，然後再試。現有內容仍保留在此裝置上。",
+    "휴지통에 있는 소재 “{0}”의 표시 이름이 상한 {1}자를 넘어 백업에 넣을 수 없습니다. 휴지통에서 소재를 복원해 소재 관리에서 줄이거나, 필요 없으면 휴지통에서 완전히 삭제한 뒤 다시 시도하세요. 현재 내용은 기기에 그대로 남아 있습니다."
+  ],
+  "ごみ箱の素材「{0}」のメモが上限{1}文字を超えているため、バックアップに入れられません。ごみ箱から戻して素材管理で短くするか、不要ならごみ箱から完全に削除してから、もう一度お試しください。今の内容は端末に残っています。": [
+    "The note of the asset “{0}” in the trash is longer than the limit of {1} characters and cannot go into the backup. Restore the asset from the trash and shorten it in the Asset manager, or delete it permanently if you no longer need it, then try again. What is there now stays on this device.",
+    "回收站中素材“{0}”的备注超过上限 {1} 个字符，无法放入备份。请先从回收站还原该素材并在素材管理中缩短，或在不需要时将其从回收站永久删除，然后重试。现有内容仍保留在本设备上。",
+    "資源回收桶中素材「{0}」的備註超過上限 {1} 個字元，無法放入備份。請先從資源回收桶還原該素材並在素材管理中縮短，或在不需要時將其從資源回收桶永久刪除，然後再試。現有內容仍保留在此裝置上。",
+    "휴지통에 있는 소재 “{0}”의 메모가 상한 {1}자를 넘어 백업에 넣을 수 없습니다. 휴지통에서 소재를 복원해 소재 관리에서 줄이거나, 필요 없으면 휴지통에서 완전히 삭제한 뒤 다시 시도하세요. 현재 내용은 기기에 그대로 남아 있습니다."
+  ]
+}

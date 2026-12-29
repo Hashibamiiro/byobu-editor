@@ -1,0 +1,242 @@
+{
+  "新しいチャットを作れませんでした。{0}": [
+    "The new chat could not be created. {0}",
+    "无法创建新聊天。{0}",
+    "無法建立新聊天。{0}",
+    "새 채팅을 만들지 못했습니다. {0}"
+  ],
+  "チャットを削除できませんでした。{0}": [
+    "The chat could not be deleted. {0}",
+    "无法删除聊天。{0}",
+    "無法刪除聊天。{0}",
+    "채팅을 삭제하지 못했습니다. {0}"
+  ],
+  "返事を待つ間に、ほかの画面でこのチャットが変更されました。返事は追加していません。チャットを開き直してください。": [
+    "This chat was changed in another window while the reply was being written. The reply was not added. Please open the chat again.",
+    "等待回复期间，此聊天在其他窗口中被更改。回复未添加。请重新打开聊天。",
+    "等待回覆期間，此聊天在其他視窗中被變更。回覆未加入。請重新開啟聊天。",
+    "답장을 기다리는 동안 다른 화면에서 이 채팅이 변경되었습니다. 답장은 추가하지 않았습니다. 채팅을 다시 열어 주세요."
+  ],
+  "ほかの画面で長期記憶が変わっていたため、消去していません。一覧を新しくしました。内容を確かめてから、もう一度消去してください。": [
+    "Nothing was erased, because the long-term memory had changed in another window. The list is up to date now. Check it before erasing again.",
+    "长期记忆已在其他窗口中更改，因此未清除。列表已更新。请确认内容后再次清除。",
+    "長期記憶已在其他視窗中變更，因此未清除。清單已更新。請確認內容後再次清除。",
+    "다른 화면에서 장기 기억이 바뀌어 지우지 않았습니다. 목록을 새로 고쳤습니다. 내용을 확인한 뒤 다시 지워 주세요."
+  ],
+  "直前の変更を保存できなかったため、要約していません。": [
+    "No summary was made, because the last change could not be saved.",
+    "上一次更改未能保存，因此没有生成摘要。",
+    "上一次變更未能儲存，因此沒有產生摘要。",
+    "직전 변경을 저장하지 못해 요약하지 않았습니다."
+  ],
+  "保存し直せませんでした。": [
+    "It still could not be saved.",
+    "仍未能保存。",
+    "仍未能儲存。",
+    "다시 저장하지 못했습니다."
+  ],
+  "画像を準備できませんでした。": [
+    "The picture could not be prepared.",
+    "无法准备图片。",
+    "無法準備圖片。",
+    "이미지를 준비하지 못했습니다."
+  ],
+  "このモデルでは精密画像参照を使えません。V4.5またはV5のモデルを選んでください。": [
+    "This model has no Precise Reference. Choose a V4.5 or V5 model.",
+    "此模型不支持精确参考。请选择V4.5或V5模型。",
+    "此模型不支援精確參考。請選擇V4.5或V5模型。",
+    "이 모델에서는 정밀 이미지 참조를 쓸 수 없습니다. V4.5 또는 V5 모델을 선택하세요."
+  ],
+  "人物と画風": [
+    "Character and style",
+    "人物与画风",
+    "人物與畫風",
+    "인물과 화풍"
+  ],
+  "画風": [
+    "Style",
+    "画风",
+    "畫風",
+    "화풍"
+  ],
+  "画像「{0}」を読み込めませんでした。": [
+    "The picture “{0}” could not be read.",
+    "无法读取图片“{0}”。",
+    "無法讀取圖片「{0}」。",
+    "이미지 “{0}”을(를) 읽지 못했습니다."
+  ],
+  "元にする画像（i2i）": [
+    "Picture to start from (i2i)",
+    "基础图片（i2i）",
+    "基礎圖片（i2i）",
+    "바탕 이미지 (i2i)"
+  ],
+  "変化の強さ": [
+    "Strength of change",
+    "变化强度",
+    "變化強度",
+    "변화 강도"
+  ],
+  "ノイズ": [
+    "Noise",
+    "噪声",
+    "雜訊",
+    "노이즈"
+  ],
+  "元の画像を選ぶ": [
+    "Choose a picture to start from",
+    "选择基础图片",
+    "選擇基礎圖片",
+    "바탕 이미지 선택"
+  ],
+  "強さが小さいほど元の画像に近くなります。サイズは元の画像の形に合わせました。": [
+    "The lower the strength, the closer to the original. The size has been set to the shape of the original.",
+    "强度越小越接近原图。尺寸已按原图的形状设置。",
+    "強度越小越接近原圖。尺寸已依原圖的形狀設定。",
+    "강도가 낮을수록 원본에 가까워집니다. 크기는 원본의 비율에 맞췄습니다."
+  ],
+  "選んだ画像を下絵にして描き直します。": [
+    "The chosen picture is drawn over.",
+    "以所选图片为底稿重新绘制。",
+    "以所選圖片為底稿重新繪製。",
+    "선택한 이미지를 밑그림 삼아 다시 그립니다."
+  ],
+  "精密画像参照": [
+    "Precise Reference",
+    "精确参考",
+    "精確參考",
+    "정밀 이미지 참조"
+  ],
+  "1枚生成するごとに +{0} Anlas（Opusでもかかります）": [
+    "+{0} Anlas for every picture (also with Opus)",
+    "每生成一张 +{0} Anlas（Opus也会消耗）",
+    "每產生一張 +{0} Anlas（Opus也會消耗）",
+    "한 장 생성할 때마다 +{0} Anlas (Opus도 소비됩니다)"
+  ],
+  "精密画像参照は、V4.5とV5のモデルで使えます。": [
+    "Precise Reference works with the V4.5 and V5 models.",
+    "精确参考可用于V4.5和V5模型。",
+    "精確參考可用於V4.5和V5模型。",
+    "정밀 이미지 참조는 V4.5와 V5 모델에서 쓸 수 있습니다."
+  ],
+  "参照する内容": [
+    "What to follow",
+    "参考内容",
+    "參考內容",
+    "참조할 내용"
+  ],
+  "衣装の参照はV5だけで使えます。このモデルでは送りません。": [
+    "Only V5 can follow an outfit. It is not sent to this model.",
+    "服装参考仅限V5。不会发送给此模型。",
+    "服裝參考僅限V5。不會傳送給此模型。",
+    "의상 참조는 V5에서만 쓸 수 있습니다. 이 모델에는 보내지 않습니다."
+  ],
+  "参照の強さ": [
+    "Strength of the reference",
+    "参考强度",
+    "參考強度",
+    "참조 강도"
+  ],
+  "忠実度": [
+    "Fidelity",
+    "忠实度",
+    "忠實度",
+    "충실도"
+  ],
+  "衣装も同じにする": [
+    "Same outfit, too",
+    "服装也保持一致",
+    "服裝也保持一致",
+    "의상도 같게"
+  ],
+  "参照する画像を足す": [
+    "Add a reference picture",
+    "添加参考图片",
+    "加入參考圖片",
+    "참조 이미지 추가"
+  ],
+  "生成モード": [
+    "Generation mode",
+    "生成模式",
+    "產生模式",
+    "생성 모드"
+  ],
+  "節約": [
+    "Economy",
+    "节省",
+    "節省",
+    "절약"
+  ],
+  "精密画像参照を使う間は、通常モードで生成します。": [
+    "With a Precise Reference, pictures are made in normal mode.",
+    "使用精确参考时，以普通模式生成。",
+    "使用精確參考時，以一般模式產生。",
+    "정밀 이미지 참조를 쓰는 동안은 일반 모드로 생성합니다."
+  ],
+  "軽いモデルで、14ステップに固定して生成します。消費は約4割減ります。": [
+    "Uses the lighter model with 14 steps. It takes about 40% less of your allowance.",
+    "使用轻量模型，固定14步生成。消耗约减少四成。",
+    "使用輕量模型，固定14步產生。消耗約減少四成。",
+    "가벼운 모델로 14스텝에 고정해 생성합니다. 소비가 약 40% 줄어듭니다."
+  ],
+  "V5 Fullをそのまま使います。": [
+    "Uses V5 Full as it is.",
+    "直接使用V5 Full。",
+    "直接使用V5 Full。",
+    "V5 Full을 그대로 씁니다."
+  ],
+  "顔の周りだけの差分にする（Nano Banana 3向け）": [
+    "Only the area around the face (for Nano Banana 3)",
+    "仅制作脸部周围的差分（适用于Nano Banana 3）",
+    "僅製作臉部周圍的差分（適用於Nano Banana 3）",
+    "얼굴 주변만 차분으로 만들기 (Nano Banana 3용)"
+  ],
+  "立ち絵に重ねて表示します。Museは透過画像を出力できないため、この形式には向きません。": [
+    "It is shown on top of the standing picture. Muse cannot make transparent pictures, so it does not suit this format.",
+    "会叠加显示在立绘上。Muse无法输出透明图片，因此不适合此形式。",
+    "會疊加顯示在立繪上。Muse無法輸出透明圖片，因此不適合此形式。",
+    "스탠딩 이미지 위에 겹쳐 표시합니다. Muse는 투명 이미지를 출력할 수 없어 이 형식에 맞지 않습니다."
+  ],
+  "外部生成画像 {0} 件を読み込みました。うち {1} 件は、立ち絵に重ねる顔の差分です。": [
+    "{0} picture(s) loaded, {1} of them faces to lay over the standing picture.",
+    "已载入{0}张外部生成图片，其中{1}张是叠加在立绘上的脸部差分。",
+    "已載入{0}張外部產生圖片，其中{1}張是疊加在立繪上的臉部差分。",
+    "외부 생성 이미지 {0}장을 불러왔습니다. 그중 {1}장은 스탠딩 이미지에 겹치는 얼굴 차분입니다."
+  ],
+  "立ち絵と縦横比が違うため、重ねる位置が分かりません：{0}": [
+    "The proportions differ from the standing picture, so there is no telling where these belong: {0}",
+    "宽高比与立绘不同，无法确定叠加位置：{0}",
+    "寬高比與立繪不同，無法確定疊加位置：{0}",
+    "스탠딩 이미지와 가로세로 비율이 달라 겹칠 위치를 알 수 없습니다: {0}"
+  ],
+  "ベース立ち絵を下絵にして、表情ごとに描き直します（i2i）。人物の「画像生成プロンプト」も使います。顔が変わりすぎるときは、強さを下げてください。": [
+    "The base picture is drawn over for each expression (i2i), with the image prompt of the character. Lower the strength if the face changes too much.",
+    "以基础立绘为底稿，为每个表情重新绘制（i2i）。也会使用人物的图像生成提示词。如果脸部变化过大，请降低强度。",
+    "以基礎立繪為底稿，為每個表情重新繪製（i2i）。也會使用人物的圖像產生提示詞。如果臉部變化過大，請降低強度。",
+    "기본 스탠딩 이미지를 밑그림으로 표정마다 다시 그립니다(i2i). 인물의 이미지 생성 프롬프트도 사용합니다. 얼굴이 너무 바뀌면 강도를 낮추세요."
+  ],
+  "この画像の表情": [
+    "Expression of this picture",
+    "此图片的表情",
+    "此圖片的表情",
+    "이 이미지의 표정"
+  ],
+  "立ち絵に重ねる顔の差分": [
+    "Face to lay over the standing picture",
+    "叠加在立绘上的脸部差分",
+    "疊加在立繪上的臉部差分",
+    "스탠딩 이미지에 겹치는 얼굴 차분"
+  ],
+  "外部生成アシスタント (Nano Banana 3 / Muse Web版)": [
+    "External assistant (Nano Banana 3 / Muse on the web)",
+    "外部生成助手（Nano Banana 3 / Muse 网页版）",
+    "外部產生助手（Nano Banana 3 / Muse 網頁版）",
+    "외부 생성 도우미 (Nano Banana 3 / Muse 웹)"
+  ],
+  "この衣装の表情": [
+    "Expressions of this outfit",
+    "此服装的表情",
+    "此服裝的表情",
+    "이 의상의 표정"
+  ]
+}

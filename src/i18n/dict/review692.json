@@ -1,0 +1,38 @@
+{
+  "素材の表示名・メモを読み取れませんでした。ブラウザの保存設定を確認してください。": [
+    "Could not read the display name and note of the asset. Check the storage settings of your browser.",
+    "无法读取素材的显示名称和备注。请检查浏览器的存储设置。",
+    "無法讀取素材的顯示名稱和備註。請檢查瀏覽器的儲存設定。",
+    "소재의 표시 이름과 메모를 읽지 못했습니다. 브라우저의 저장 설정을 확인하세요."
+  ],
+  "素材の表示名・メモを読み取れませんでした。端末の保存容量が不足しています（QuotaExceededError）。": [
+    "Could not read the display name and note of the asset. This device is out of storage space (QuotaExceededError).",
+    "无法读取素材的显示名称和备注。设备存储空间不足（QuotaExceededError）。",
+    "無法讀取素材的顯示名稱和備註。裝置儲存空間不足（QuotaExceededError）。",
+    "소재의 표시 이름과 메모를 읽지 못했습니다. 기기의 저장 공간이 부족합니다(QuotaExceededError)."
+  ],
+  "素材の表示名・メモを保存できませんでした。ブラウザの保存設定を確認してください。": [
+    "Could not save the display name and note of the asset. Check the storage settings of your browser.",
+    "无法保存素材的显示名称和备注。请检查浏览器的存储设置。",
+    "無法儲存素材的顯示名稱和備註。請檢查瀏覽器的儲存設定。",
+    "소재의 표시 이름과 메모를 저장하지 못했습니다. 브라우저의 저장 설정을 확인하세요."
+  ],
+  "素材の表示名・メモを保存できませんでした。端末の保存容量が不足しています（QuotaExceededError）。": [
+    "Could not save the display name and note of the asset. This device is out of storage space (QuotaExceededError).",
+    "无法保存素材的显示名称和备注。设备存储空间不足（QuotaExceededError）。",
+    "無法儲存素材的顯示名稱和備註。裝置儲存空間不足（QuotaExceededError）。",
+    "소재의 표시 이름과 메모를 저장하지 못했습니다. 기기의 저장 공간이 부족합니다(QuotaExceededError)."
+  ],
+  "素材「{0}」の表示名が上限{1}文字を超えています（現在{2}文字）。素材管理で{1}文字以内に短くしてから、もう一度お試しください。": [
+    "The display name of the asset “{0}” is longer than the limit of {1} characters (now {2}). Shorten it to {1} characters or fewer in the Asset manager, then try again.",
+    "素材“{0}”的显示名称超过上限 {1} 个字符（当前 {2} 个）。请在素材管理中缩短至 {1} 个字符以内，然后重试。",
+    "素材「{0}」的顯示名稱超過上限 {1} 個字元（目前 {2} 個）。請在素材管理中縮短至 {1} 個字元以內，然後再試。",
+    "소재 “{0}”의 표시 이름이 상한 {1}자를 넘었습니다(현재 {2}자). 소재 관리에서 {1}자 이내로 줄인 뒤 다시 시도하세요."
+  ],
+  "素材「{0}」のメモが上限{1}文字を超えています（現在{2}文字）。素材管理で{1}文字以内に短くしてから、もう一度お試しください。": [
+    "The note of the asset “{0}” is longer than the limit of {1} characters (now {2}). Shorten it to {1} characters or fewer in the Asset manager, then try again.",
+    "素材“{0}”的备注超过上限 {1} 个字符（当前 {2} 个）。请在素材管理中缩短至 {1} 个字符以内，然后重试。",
+    "素材「{0}」的備註超過上限 {1} 個字元（目前 {2} 個）。請在素材管理中縮短至 {1} 個字元以內，然後再試。",
+    "소재 “{0}”의 메모가 상한 {1}자를 넘었습니다(현재 {2}자). 소재 관리에서 {1}자 이내로 줄인 뒤 다시 시도하세요."
+  ]
+}

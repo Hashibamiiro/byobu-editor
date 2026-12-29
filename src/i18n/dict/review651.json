@@ -1,0 +1,32 @@
+{
+  "素材「{0}」が変更されたため、書き出しを中止しました。もう一度書き出してください。": [
+    "The export was stopped because the material “{0}” was changed. Please export again.",
+    "由于素材“{0}”已更改，导出已中止。请重新导出。",
+    "由於素材「{0}」已變更，匯出已中止。請重新匯出。",
+    "소재 \"{0}\"이(가) 변경되어 내보내기를 중단했습니다. 다시 내보내 주세요."
+  ],
+  "収録した素材を確認中": [
+    "Checking the packed materials",
+    "正在确认收录的素材",
+    "正在確認收錄的素材",
+    "수록한 소재를 확인하는 중"
+  ],
+  "ブラウザから ollama.com へは直接つながりません。PCのOllamaにサインインし、「＋ Ollama Cloud」で追加した設定を使ってください。": [
+    "A browser cannot connect to ollama.com directly. Sign in to Ollama on your PC and use the preset added with “＋ Ollama Cloud”.",
+    "浏览器无法直接连接 ollama.com。请在电脑上的 Ollama 中登录，并使用通过“＋ Ollama Cloud”添加的预设。",
+    "瀏覽器無法直接連接 ollama.com。請在電腦上的 Ollama 登入，並使用以「＋ Ollama Cloud」新增的預設。",
+    "브라우저에서 ollama.com에 직접 연결할 수 없습니다. PC의 Ollama에 로그인하고 \"＋ Ollama Cloud\"로 추가한 설정을 사용해 주세요."
+  ],
+  "PCで動いているOllamaを通して、クラウドのモデルを使います。先にOllamaへのサインインが必要です。APIキーは要りません。会話の内容はOllamaのクラウドへ送られます。": [
+    "Uses a cloud model through the Ollama running on your PC. Sign in to Ollama first; no API key is needed. The conversation is sent to Ollama's cloud.",
+    "通过电脑上运行的 Ollama 使用云端模型。需先登录 Ollama，无需 API 密钥。对话内容会发送到 Ollama 云端。",
+    "透過電腦上執行的 Ollama 使用雲端模型。需先登入 Ollama，不需要 API 金鑰。對話內容會傳送到 Ollama 雲端。",
+    "PC에서 실행 중인 Ollama를 통해 클라우드 모델을 사용합니다. 먼저 Ollama에 로그인해야 하며 API 키는 필요 없습니다. 대화 내용은 Ollama 클라우드로 전송됩니다."
+  ],
+  "Ollamaのクラウドを使えませんでした（HTTP {0}）：PCのOllamaでサインインしているか、契約で使えるモデルかを確認してください。": [
+    "Ollama's cloud could not be used (HTTP {0}): check that you are signed in to Ollama on your PC and that your plan includes the model.",
+    "无法使用 Ollama 云端（HTTP {0}）：请确认已在电脑上的 Ollama 中登录，且您的方案包含该模型。",
+    "無法使用 Ollama 雲端（HTTP {0}）：請確認已在電腦上的 Ollama 登入，且您的方案包含該模型。",
+    "Ollama 클라우드를 사용할 수 없습니다(HTTP {0}): PC의 Ollama에 로그인했는지, 요금제에서 쓸 수 있는 모델인지 확인해 주세요."
+  ]
+}

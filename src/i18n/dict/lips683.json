@@ -1,0 +1,50 @@
+{
+  "口パク差分の指示をコピー": [
+    "Copy the request for lip sync",
+    "复制口型差分的指示",
+    "複製口型差分的指示",
+    "립싱크 차분 지시 복사"
+  ],
+  "口パクを付ける絵を1つ以上選択してください。": [
+    "Choose at least one picture to add a speaking mouth to.",
+    "请至少选择一张要添加口型的图片。",
+    "請至少選擇一張要加上口型的圖片。",
+    "립싱크를 붙일 그림을 하나 이상 선택하세요."
+  ],
+  "口パクを付ける絵（複数選択可）": [
+    "Pictures to add a speaking mouth to (choose any number)",
+    "要添加口型的图片（可多选）",
+    "要加上口型的圖片（可複選）",
+    "립싱크를 붙일 그림(여러 개 선택 가능)"
+  ],
+  "口パク差分（少し開いた口・開いた口・すぼめた口）": [
+    "Lip sync (mouth slightly open, open and rounded)",
+    "口型差分（微张、张开、嘟起的嘴）",
+    "口型差分（微張、張開、嘟起的嘴）",
+    "립싱크 차분(살짝 벌린 입·벌린 입·오므린 입)"
+  ],
+  "口パク差分の指示": [
+    "The request for lip sync",
+    "口型差分的指示",
+    "口型差分的指示",
+    "립싱크 차분 지시"
+  ],
+  "できた画像は、画像サイズを変えずに、口とそのまわりの肌だけを残して透明にしてください。あごの線・頬・髪は含めません。": [
+    "Without changing the size of the images you get, keep only the mouth and the skin around it and make the rest transparent. Leave out the line of the chin, the cheeks and the hair.",
+    "请在不改变图像尺寸的情况下，只保留生成图片中的嘴和周围的皮肤，其余部分设为透明。不要包含下巴线条、脸颊和头发。",
+    "請在不改變圖片尺寸的情況下，只保留產生圖片中的嘴和周圍的皮膚，其餘部分設為透明。不要包含下巴線條、臉頰和頭髮。",
+    "만들어진 이미지는 크기를 바꾸지 말고 입과 그 주변 피부만 남기고 나머지는 투명하게 해 주세요. 턱선, 볼, 머리카락은 포함하지 않습니다."
+  ],
+  "名前の終わりを _lip1（微開）・_lip2（開）・_lip3（円唇）にして、人物管理で取り込みます。": [
+    "End their names with _lip1 (slightly open), _lip2 (open) and _lip3 (rounded), and add them in the Character manager.",
+    "将文件名结尾设为 _lip1（微张）、_lip2（张开）、_lip3（圆唇），然后在人物管理中导入。",
+    "將檔名結尾設為 _lip1（微張）、_lip2（張開）、_lip3（圓唇），然後在人物管理中匯入。",
+    "파일 이름 끝을 _lip1(살짝 벌림)·_lip2(벌림)·_lip3(오므림)으로 하고 인물 관리에서 가져옵니다."
+  ],
+  "例：{0}": [
+    "Example: {0}",
+    "例：{0}",
+    "例：{0}",
+    "예: {0}"
+  ]
+}

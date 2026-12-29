@@ -1,0 +1,20 @@
+{
+  "衣装がほかの画面で変更されたため、着替えを保存しませんでした。作品を開き直してから、もう一度選んでください。": [
+    "The outfits have been changed elsewhere, so the change of clothes was not saved. Open the work again, then choose once more.",
+    "服装已在别处更改，未保存换装。请重新打开作品后再选择。",
+    "服裝已在別處變更，未儲存換裝。請重新開啟作品後再選擇。",
+    "의상이 다른 화면에서 바뀌어 갈아입기를 저장하지 않았습니다. 작품을 다시 연 뒤 다시 고르세요."
+  ],
+  "「{0}」から撮影情報などを取り除けないため、書き出しを中止しました。画像を保存し直してから、もう一度書き出してください。": [
+    "The export was stopped, since the metadata of “{0}” could not be taken out. Save the picture anew, then export again.",
+    "无法从“{0}”中移除拍摄信息等元数据，已停止导出。请重新保存图像后再导出。",
+    "無法從「{0}」中移除拍攝資訊等中繼資料，已停止匯出。請重新儲存圖像後再匯出。",
+    "‘{0}’에서 촬영 정보 등을 지울 수 없어 내보내기를 중단했습니다. 그림을 다시 저장한 뒤 내보내세요."
+  ],
+  "作品、プロンプト、または共有設定が変更されました。画面を再読込して、送る内容を確認してください。案の文章は残りますが、画像と作った効果音は選び直しになります。": [
+    "The work, the prompts or what is shared has been changed elsewhere. Nothing was sent. Reload the page and check what will be sent. The text of the draft stays; the picture and the sounds have to be chosen again.",
+    "作品、提示词或共享设置已在别处更改，未发送。请重新加载页面并确认要发送的内容。草稿文字会保留，但图像和已生成的音效需要重新选择。",
+    "作品、提示詞或共享設定已在別處變更，未傳送。請重新載入頁面並確認要傳送的內容。草稿文字會保留，但圖像和已產生的音效需要重新選擇。",
+    "작품, 프롬프트 또는 공유 설정이 바뀌어 보내지 않았습니다. 페이지를 새로 고쳐 보낼 내용을 확인하세요. 초안의 글은 남지만, 그림과 만든 효과음은 다시 골라야 합니다."
+  ]
+}

@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {sprite} from '../src/core/theatre.ts';test('transparent emotion and fallback',()=>{const map={normal:'a',happy:'b'};assert.equal(sprite(map,'happy'),'b');assert.equal(sprite(map,'sad'),'a')})

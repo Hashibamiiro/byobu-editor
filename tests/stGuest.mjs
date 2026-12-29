@@ -1,0 +1,4 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {planAddActor,planUpdateActor} from '../src/core/castManager.ts';import {buildCastStageGuide} from '../src/core/llmConfig.ts';
+test('guest profiles survive edits but are opt-in for the stage guide',()=>{
+ const src={cast:{snow:{name:'胡粉',slot:1,voice:''}},lines:[{speaker:'snow',text:'こんにちは'}],initialCast:['snow']};const input={name:'胡粉',slot:0,voice:'',guestProfile:'旅の画家',shareGuestProfile:false};const {script,actorId}=planAddActor(src,input);assert.notEqual(actorId,'snow');assert.equal(script.cast[actorId].guestProfile,'旅の画家');assert.ok(!buildCastStageGuide(script).includes('旅の画家'));const edit=planUpdateActor(script,actorId,{...input,shareGuestProfile:true}).script;assert.ok(buildCastStageGuide(edit).includes('旅の画家'));assert.deepEqual(Object.keys(src.cast),['snow']);assert.equal(planUpdateActor(edit,actorId,{name:'雪',slot:0}).script.cast[actorId].guestProfile,'旅の画家');
+});

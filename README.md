@@ -9,7 +9,9 @@
 LLMチャット、ローカルTTS、画像・効果音生成は、利用者自身の接続先を用意した場合に後から足せる拡張です。
 作品の取り込みと同梱音声の再生はブラウザ内で行います。音声生成時は、指定したTTSサーバーに読み上げ文などを送信します。
 
-https://github.com/user-attachments/assets/9345d344-c282-49ca-9b41-a4b3b6a2b513
+https://github.com/user-attachments/assets/e6911797-5d17-4e02-be57-68825a66cf7a
+
+
 
 ![屏風・読書・画集・朗読の4種類のレイアウト](docs/assets/screenshot-stage.jpg)
 

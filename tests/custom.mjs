@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import * as m from '../src/core/themes.ts';
+test('custom validates all keys, retains Byobu defaults',()=>{const p=m.palette({bg:'#123ABC',accent:'red'});assert.equal(p.bg,'#123ABC');assert.equal(p.accent,m.THEMES.Byobu.accent);assert.equal(m.palette(null).bg,'#161310')})

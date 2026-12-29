@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {readFileSync} from 'node:fs';
+const read=f=>readFileSync(f,'utf8');
+test('modal suppresses background transport',()=>{const src=read('src/components/LeftPane/ChatStream.tsx');for(const selector of ['dialog:modal','.byobu-floating-pane:not','[data-asr-modal]'])assert.ok(src.slice(src.indexOf('const onKey='),src.indexOf('const action=new Map')).includes(selector))});
+test('selected character survives reorder or is deselected on removal',()=>{const src=read('src/components/NaiStudioPanel.tsx');const code=src.match(/function targetIndex[^\n]+\n([\s\S]+?)\n}/);assert.ok(code);const resolve=Function('characters','target',code[1]);const a={uid:'auto'},b={uid:'manual'};assert.equal(resolve([b,a],'char:manual'),0);assert.equal(resolve([a],'char:manual'),-1);assert.equal(resolve([b,b],'char:manual'),-1)});
+test('custom palette persists selection',()=>assert.ok(read('src/components/SettingsModal.tsx').includes("setTheme('Default')")));
+test('opening explains paragraphs',()=>assert.ok(read('src/components/ByobuEmpty.tsx').includes('選んだ導入文を段落')));
+test('runners own their servers',()=>{for(const f of ['tests/browser/run-audienceExport630.mjs', 'tests/browser/run-r2goldTranslationUi5272.mjs', 'tests/browser/run-infoOnlyBackward630r1.mjs', 'tests/browser/run-infoOnlyForward630r2.mjs', 'tests/browser/run-worldBoardHotkeys.mjs']){const src=read(f);assert.ok(src.includes('strictPort: true') && src.includes('--lang=ja') && src.includes('CHROME_PATH'))}});

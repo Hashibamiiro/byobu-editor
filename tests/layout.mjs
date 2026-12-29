@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {stacked,ratio} from '../src/core/layout.ts';
+test('auto, override, narrow fallback',()=>{assert.ok(stacked('auto',1032,1376));assert.ok(!stacked('side',1032,1376));assert.ok(stacked('side',390,844));assert.ok(stacked('stack',1704,956));assert.ok(!stacked('auto',1704,956))});
+test('reverse drag and fit limits',()=>{assert.equal(ratio(.3,true,false),30);assert.equal(ratio(.3,false,false),70);assert.equal(ratio(.98,true,false),72)});

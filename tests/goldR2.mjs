@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {THEMES,THEME_ORDER} from '../src/core/themes.ts';import {normalizePrefs} from '../src/core/projectFormat.ts';
+test('preset order and identities',()=>{assert.deepEqual(THEME_ORDER,["Byobu", "Tankin", "nEverforest", "Zenbones", "Vesper", "Miasma", "Bearded Ruby", "Duskfox", "Light Owl", "Lackluster", "Default"]);assert.equal(THEMES.Byobu.bg,'#161310');assert.equal(THEMES.Tankin.accent,'#a18763')});
+test('stored dark and daylight remain distinct',()=>{const load=r=>normalizePrefs(r,{theme:'Byobu'});assert.equal(load({theme:'Tankin'}).theme,'Byobu');const light=load({theme:'淡金（ライト）'});assert.equal(light.theme,'Tankin');assert.equal(load(light).theme,'Tankin')});

@@ -1,0 +1,155 @@
+{
+  "note": "Synthetic fixture for r4 NAI/ImageGen UI regression. Contains no real work or personal data.",
+  "llmSummary": "rooftop, night wind, standing, gentle smile",
+  "llmConfig": {
+    "activePresetId": "mock-llm",
+    "presets": [
+      {
+        "id": "mock-llm",
+        "name": "Mock Local LLM (synthetic)",
+        "baseUrl": "http://localhost:5405/mock-llm/v1",
+        "model": "mock-model",
+        "temperature": 0,
+        "maxTokens": 256,
+        "stream": false,
+        "systemPrompt": "",
+        "customPrompts": [],
+        "phiPrompt": ""
+      }
+    ],
+    "autoSpeak": false,
+    "stageTagGuide": false
+  },
+  "imageGenConfig": {
+    "version": 1,
+    "activePresetId": "nai_r4",
+    "presets": [
+      {
+        "id": "nai_r4",
+        "name": "NovelAI R4 Synthetic",
+        "provider": "novelai",
+        "baseUrl": "/nai",
+        "model": "nai-diffusion-4-5-full",
+        "defaultSize": "832x1216",
+        "defaultNegativePrompt": "lowres, bad anatomy"
+      }
+    ]
+  },
+  "scriptLines": [
+    { "lineId": "l0", "speaker": "a", "text": "アリスはボブに微笑みかけた。" }
+  ],
+  "castOrderAB": {
+    "narrator": { "name": "地の文", "slot": 0, "voice": "" },
+    "a": {
+      "name": "アリス",
+      "slot": 1,
+      "voice": "v1",
+      "imagePrompt": "girl, silver hair, blue eyes",
+      "imageNegativePrompt": "hat"
+    },
+    "b": {
+      "name": "ボブ",
+      "slot": 2,
+      "voice": "v2",
+      "imagePrompt": "boy, black hair, green eyes",
+      "imageNegativePrompt": "glasses"
+    }
+  },
+  "castOrderBA": {
+    "narrator": { "name": "地の文", "slot": 0, "voice": "" },
+    "b": {
+      "name": "ボブ",
+      "slot": 2,
+      "voice": "v2",
+      "imagePrompt": "boy, black hair, green eyes",
+      "imageNegativePrompt": "glasses"
+    },
+    "a": {
+      "name": "アリス",
+      "slot": 1,
+      "voice": "v1",
+      "imagePrompt": "girl, silver hair, blue eyes",
+      "imageNegativePrompt": "hat"
+    }
+  },
+  "pngComments": {
+    "twoChars": {
+      "prompt": "1girl, 1boy, classroom, sunset",
+      "width": 832,
+      "height": 1216,
+      "steps": 28,
+      "scale": 5.5,
+      "cfg_rescale": 0,
+      "sampler": "k_euler_ancestral",
+      "seed": 123456,
+      "v4_prompt": {
+        "use_coords": true,
+        "caption": {
+          "base_caption": "two people, classroom, sunset",
+          "char_captions": [
+            { "char_caption": "girl, silver hair, blue eyes", "centers": [{ "x": 0.3, "y": 0.5 }] },
+            { "char_caption": "boy, black hair, blue eyes", "centers": [{ "x": 0.7, "y": 0.5 }] }
+          ]
+        }
+      },
+      "v4_negative_prompt": {
+        "caption": {
+          "base_caption": "lowres, bad anatomy",
+          "char_captions": [
+            { "char_caption": "hat", "centers": [{ "x": 0.3, "y": 0.5 }] },
+            { "char_caption": "glasses", "centers": [{ "x": 0.7, "y": 0.5 }] }
+          ]
+        }
+      }
+    },
+    "zeroChars": {
+      "prompt": "empty room",
+      "width": 832,
+      "height": 1216,
+      "steps": 23,
+      "scale": 5,
+      "cfg_rescale": 0,
+      "sampler": "k_euler",
+      "seed": 987654,
+      "v4_prompt": {
+        "use_coords": false,
+        "caption": {
+          "base_caption": "masterpiece, empty room, blue sky, night, rain",
+          "char_captions": []
+        }
+      },
+      "v4_negative_prompt": {
+        "caption": {
+          "base_caption": "lowres, blurry",
+          "char_captions": []
+        }
+      }
+    },
+    "oneChar": {
+      "prompt": "solo",
+      "width": 832,
+      "height": 1216,
+      "steps": 28,
+      "scale": 5.5,
+      "cfg_rescale": 0,
+      "sampler": "k_euler_ancestral",
+      "v4_prompt": {
+        "use_coords": false,
+        "caption": {
+          "base_caption": "masterpiece, portrait",
+          "char_captions": [
+            { "char_caption": "silver hair, hat", "centers": [] }
+          ]
+        }
+      },
+      "v4_negative_prompt": {
+        "caption": {
+          "base_caption": "lowres",
+          "char_captions": [
+            { "char_caption": "" }
+          ]
+        }
+      }
+    }
+  }
+}

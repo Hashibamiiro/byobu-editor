@@ -1,0 +1,1 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {summary,validSplit} from '../src/core/protect.ts';test('count project records without treating notes as audio',()=>assert.deepEqual(summary(['enabled','take:a','choice:2','note:a','chunk']),[1,1,1,1]));test('reject invalid pane sizes',()=>assert.equal(validSplit(-1),undefined));

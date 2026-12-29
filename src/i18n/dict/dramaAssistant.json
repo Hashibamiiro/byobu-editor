@@ -1,0 +1,16 @@
+{
+"台本化アシスタント":["Script assistant","剧本助手","劇本助手","대본 도우미"],
+"話者を選択":["Choose speaker","选择说话人","選擇說話者","화자 선택"],
+"先に編集中の本文を保存してください。":["Save the current text first.","请先保存正在编辑的正文。","請先儲存正在編輯的內文。","편집 중인 본문을 먼저 저장하세요."],
+"現在の行だけを端末内で解析します。原文は変更しません。":["Only this line is analyzed, on this device. The original wording is preserved.","仅在本机分析当前行，保留原文。","僅在本機分析目前這行，保留原文。","이 기기에서 현재 행만 분석하며 원문을 유지합니다."],
+"区切り方":["Split by","分割方式","分割方式","분할 방식"],
+"引用符の中が台詞":["Quoted text is dialogue","引号内为台词","引號內為台詞","따옴표 안은 대사"],
+"* の中が地の文":["Narration between asterisks","星号内为旁白","星號內為旁白","별표 안은 지문"],
+"台詞の標準話者":["Default dialogue speaker","默认台词说话人","預設台詞說話者","기본 대사 화자"],
+"読み上げだけ囲み記号を外す":["Omit delimiters only when reading aloud","仅朗读时去掉标记","僅朗讀時移除標記","읽을 때만 구분 기호 제거"],
+"この行に分割できる区切りがありません。":["No matching delimiters on this line.","当前行没有可用的分隔符。","此行沒有可用的分隔符。","이 행에 분할할 구분자가 없습니다."],
+"引用や看板は地の文に変更できます。個別指定が優先されます。":["You can mark quotations and signs as narration. Individual choices override the default.","引用和标牌可以改为旁白。单独指定优先。","引用和標牌可以改為旁白。個別指定優先。","인용문과 표지판은 지문으로 바꿀 수 있습니다. 개별 지정이 우선합니다."],
+"台詞候補":["Possible dialogue","候选台词","候選台詞","대사 후보"],
+"すべての話者を選択してください。":["Choose a speaker for each part.","请为每个片段选择说话人。","請為每個片段選擇說話者。","모든 부분에 화자를 지정하세요."],
+"分割して台本に反映":["Split and apply to script","分割并应用到剧本","分割並套用至劇本","분할해 대본에 적용"]
+}

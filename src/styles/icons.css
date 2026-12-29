@@ -1,0 +1,133 @@
+/* Shared original line SVG icon controls and matching panel header heights. */
+.byobu-icon {
+  display: block;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+}
+
+.byobu-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex: none;
+  line-height: 1;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.byobu-icon-button:disabled {
+  cursor: default;
+}
+
+.byobu-icon-button:focus-visible {
+  outline: 2px solid var(--fuf-accent);
+  outline-offset: 1px;
+}
+
+/* ViewerBar controls stay in fixed square slots so toggle state never shifts them. */
+.work-header .byobu-viewer-bar .byobu-icon-button {
+  width: 32px;
+  min-width: 32px;
+  padding: 0 !important;
+  gap: 0;
+}
+
+@container (max-width: 540px) {
+  .work-header .byobu-viewer-bar .byobu-icon-button {
+    width: 36px;
+    min-width: 36px;
+  }
+}
+
+/* SoundEditor / material pane icon controls: fixed size keeps minimize→restore coordinates. */
+.sound-editor .byobu-icon-button {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  gap: 0;
+  border-radius: 6px;
+}
+
+/* Keep the scrollbar gutter stable so minimize/restore never shifts header button coordinates. */
+html body .sound-editor {
+  scrollbar-gutter: stable;
+}
+
+html body .sound-editor.minimized {
+  overflow: auto !important;
+  scrollbar-gutter: stable;
+}
+
+@media (min-width: 700px) {
+  .sound-editor .byobu-icon-button.sound-reset {
+    display: inline-flex !important;
+  }
+}
+
+.sound-editor .sound-check-help {
+  flex: 1 1 100%;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1.45;
+  opacity: 0.88;
+}
+
+/* Settings close adopts theme tokens instead of inline light-mode colors. */
+html body .settings-head .byobu-icon-button {
+  width: 34px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 !important;
+  gap: 0;
+  border-radius: 6px;
+  background: var(--fuf-surface2);
+  border: 1px solid var(--fuf-border);
+  color: var(--fuf-text);
+}
+
+html body .settings-head .byobu-icon-button:hover:not(:disabled) {
+  background: var(--fuf-surface);
+  border-color: var(--fuf-accent);
+}
+
+/* Visible panel headers match the measured main title bar height at every width. */
+html body .sound-editor > header.mix-request,
+html body .sound-editor.material-pane > header,
+html body .settings-shade .settings-head {
+  height: var(--byobu-main-header-h, 44px) !important;
+  min-height: var(--byobu-main-header-h, 44px) !important;
+  max-height: var(--byobu-main-header-h, 44px) !important;
+  box-sizing: border-box !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  align-items: center !important;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
+}
+
+html body .settings-shade .settings-head {
+  padding-left: 14px !important;
+  padding-right: 10px !important;
+  border-bottom: 1px solid var(--fuf-border);
+}
+
+@media (max-width: 699px) {
+  .sound-editor .byobu-icon-button {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+  }
+
+  html body .settings-head .byobu-icon-button {
+    width: 38px;
+    min-width: 38px;
+    height: 38px;
+  }
+}

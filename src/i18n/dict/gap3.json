@@ -1,0 +1,566 @@
+{
+  "追加プロンプト": [
+    "Additional prompt",
+    "追加提示词",
+    "追加提示詞",
+    "추가 프롬프트"
+  ],
+  "CGの画像が見つかりません。": [
+    "CG image not found.",
+    "找不到 CG 图片。",
+    "找不到 CG 圖片。",
+    "CG 이미지를 찾을 수 없습니다."
+  ],
+  "作品素材が不足しています。": [
+    "The work is missing required assets.",
+    "作品素材不足。",
+    "作品素材不足。",
+    "작품 에셋이 부족합니다."
+  ],
+  "未生成の音声があります": [
+    "Some audio has not been generated",
+    "有尚未生成的音频",
+    "有尚未生成的音訊",
+    "아직 생성되지 않은 음성이 있습니다"
+  ],
+  "素材 {0}/{1}": [
+    "Assets {0}/{1}",
+    "素材 {0}/{1}",
+    "素材 {0}/{1}",
+    "에셋 {0}/{1}"
+  ],
+  "素材名が重複しています。": [
+    "Asset names are duplicated.",
+    "素材名称重复。",
+    "素材名稱重複。",
+    "에셋 이름이 중복되었습니다."
+  ],
+  "音声 {0}/{1}": [
+    "Audio {0}/{1}",
+    "音频 {0}/{1}",
+    "音訊 {0}/{1}",
+    "음성 {0}/{1}"
+  ],
+  "音響素材が不足しています。": [
+    "The work is missing required sound assets.",
+    "音响素材不足。",
+    "音響素材不足。",
+    "음향 에셋이 부족합니다."
+  ],
+  "以前の保存テイク情報が不正です。": [
+    "The previously saved take data is invalid.",
+    "以前保存的 Take 信息无效。",
+    "先前儲存的 Take 資訊無效。",
+    "이전에 저장된 테이크 정보가 잘못되었습니다."
+  ],
+  "本文は文字列で指定してください。": [
+    "The body text must be a string.",
+    "正文必须以字符串指定。",
+    "正文必須以字串指定。",
+    "본문은 문자열로 지정하세요."
+  ],
+  "行IDが不正です。": [
+    "Invalid line ID.",
+    "行 ID 无效。",
+    "行 ID 無效。",
+    "줄 ID가 잘못되었습니다."
+  ],
+  "行IDが重複しています。": [
+    "Duplicate line ID.",
+    "行 ID 重复。",
+    "行 ID 重複。",
+    "줄 ID가 중복되었습니다."
+  ],
+  "音声の確認結果が不正です。": [
+    "The audio confirmation result is invalid.",
+    "音频确认结果无效。",
+    "音訊確認結果無效。",
+    "음성 확인 결과가 잘못되었습니다."
+  ],
+  "音声確認情報がありません。": [
+    "Audio confirmation information is missing.",
+    "缺少音频确认信息。",
+    "缺少音訊確認資訊。",
+    "음성 확인 정보가 없습니다."
+  ],
+  "音声確認情報が不正です。": [
+    "The audio confirmation information is invalid.",
+    "音频确认信息无效。",
+    "音訊確認資訊無效。",
+    "음성 확인 정보가 잘못되었습니다."
+  ],
+  "✕ 閉じる": [
+    "✕ Close",
+    "✕ 关闭",
+    "✕ 關閉",
+    "✕ 닫기"
+  ],
+  "主人公の外見": [
+    "Protagonist appearance",
+    "主人公的外貌",
+    "主人公的外貌",
+    "주인공의 외모"
+  ],
+  "会員ランク:": [
+    "Member rank:",
+    "会员等级：",
+    "會員等級：",
+    "회원 등급:"
+  ],
+  "地図:": [
+    "Map:",
+    "地图：",
+    "地圖：",
+    "지도:"
+  ],
+  "所持品 (INVENTORY)": [
+    "Items (INVENTORY)",
+    "持有物 (INVENTORY)",
+    "持有物 (INVENTORY)",
+    "소지품 (INVENTORY)"
+  ],
+  "聖命教 会員アプリ": [
+    "Seimeikyo Member App",
+    "圣命教 会员应用",
+    "聖命教 會員應用程式",
+    "성명교 회원 앱"
+  ],
+  "NovelAI Diffusion (/nai プロキシ)": [
+    "NovelAI Diffusion (/nai proxy)",
+    "NovelAI Diffusion（/nai 代理）",
+    "NovelAI Diffusion（/nai 代理）",
+    "NovelAI Diffusion(/nai 프록시)"
+  ],
+  "OpenAI 互換 (gpt-image-1 / Proxy)": [
+    "OpenAI-compatible (gpt-image-1 / Proxy)",
+    "OpenAI 兼容（gpt-image-1 / Proxy）",
+    "OpenAI 相容（gpt-image-1 / Proxy）",
+    "OpenAI 호환(gpt-image-1 / Proxy)"
+  ],
+  "ローカル ComfyUI (/comfy プロキシ)": [
+    "Local ComfyUI (/comfy proxy)",
+    "本地 ComfyUI（/comfy 代理）",
+    "本機 ComfyUI（/comfy 代理）",
+    "로컬 ComfyUI(/comfy 프록시)"
+  ],
+  "ローカル生成 (Forge / A1111 WebUI)": [
+    "Local generation (Forge / A1111 WebUI)",
+    "本地生成（Forge / A1111 WebUI）",
+    "本機生成（Forge / A1111 WebUI）",
+    "로컬 생성(Forge / A1111 WebUI)"
+  ],
+  "外部生成アシスタント (Muse / Web版向け)": [
+    "External generation assistant (for Muse / web versions)",
+    "外部生成助手（面向 Muse / 网页版）",
+    "外部生成助手（適用於 Muse / 網頁版）",
+    "외부 생성 어시스턴트(Muse / 웹 버전용)"
+  ],
+  "{time}に「{pin}」で{action}。": [
+    "At {time}, {action} at \"{pin}\".",
+    "{time}，在“{pin}”{action}。",
+    "{time}，在「{pin}」{action}。",
+    "{time}에 \"{pin}\"에서 {action}."
+  ],
+  "{time}に「{pin}」へ行き、{target}と{action}。": [
+    "At {time}, go to \"{pin}\" and {action} with {target}.",
+    "{time}，前往“{pin}”，与{target}{action}。",
+    "{time}，前往「{pin}」，與{target}{action}。",
+    "{time}에 \"{pin}\"로 가서 {target}와 {action}."
+  ],
+  "「{pin}」で{action}。": [
+    "{action} at \"{pin}\".",
+    "在“{pin}”{action}。",
+    "在「{pin}」{action}。",
+    "\"{pin}\"에서 {action}."
+  ],
+  "「{pin}」で{target}と{action}。": [
+    "{action} with {target} at \"{pin}\".",
+    "在“{pin}”与{target}{action}。",
+    "在「{pin}」與{target}{action}。",
+    "\"{pin}\"에서 {target}와 {action}."
+  ],
+  "「{pin}」へ移動する。": [
+    "Move to \"{pin}\".",
+    "移动到“{pin}”。",
+    "移動到「{pin}」。",
+    "\"{pin}\"로 이동한다."
+  ],
+  "エンジン参照素材": [
+    "Engine-referenced assets",
+    "引擎引用素材",
+    "引擎參照素材",
+    "엔진 참조 에셋"
+  ],
+  "LLM応答エラー（HTTP {0}）{1}": [
+    "LLM response error (HTTP {0}) {1}",
+    "LLM 响应错误（HTTP {0}）{1}",
+    "LLM 回應錯誤（HTTP {0}）{1}",
+    "LLM 응답 오류(HTTP {0}) {1}"
+  ],
+  "ストリーム応答でエラーが発生しました。": [
+    "An error occurred during the streaming response.",
+    "流式响应发生错误。",
+    "串流回應發生錯誤。",
+    "스트리밍 응답 중 오류가 발생했습니다."
+  ],
+  "接続に成功しました。": [
+    "Connection succeeded.",
+    "连接成功。",
+    "連線成功。",
+    "연결에 성공했습니다."
+  ],
+  "接続先URLの形式が正しくありません。": [
+    "The endpoint URL format is invalid.",
+    "连接目标 URL 格式不正确。",
+    "連線目標 URL 格式不正確。",
+    "연결 대상 URL 형식이 잘못되었습니다."
+  ],
+  "接続先URLは http:// または https:// で指定してください。": [
+    "Specify the endpoint URL starting with http:// or https://.",
+    "请使用 http:// 或 https:// 指定连接目标 URL。",
+    "請使用 http:// 或 https:// 指定連線目標 URL。",
+    "연결 대상 URL은 http:// 또는 https://로 지정하세요."
+  ],
+  "送信するメッセージがありません。": [
+    "There is no message to send.",
+    "没有要发送的消息。",
+    "沒有要傳送的訊息。",
+    "보낼 메시지가 없습니다."
+  ],
+  "{0}読み上げ下書きの形式が不正です。": [
+    "The {0} read-aloud draft format is invalid.",
+    "{0}朗读草稿的格式无效。",
+    "{0}朗讀草稿的格式無效。",
+    "{0} 낭독 초안 형식이 잘못되었습니다."
+  ],
+  "下書きがほかの編集で更新されています。読み込み直してください。": [
+    "The draft was updated by another edit. Reload it.",
+    "草稿已被其他编辑更新，请重新加载。",
+    "草稿已被其他編輯更新，請重新載入。",
+    "초안이 다른 편집으로 업데이트되었습니다. 다시 불러오세요."
+  ],
+  "下書きのSeedは0以上の整数で指定してください。": [
+    "Specify the draft seed as an integer of 0 or greater.",
+    "草稿 Seed 请指定为 0 以上的整数。",
+    "草稿 Seed 請指定為 0 以上的整數。",
+    "초안 Seed는 0 이상의 정수로 지정하세요."
+  ],
+  "下書きの内容が不正です。": [
+    "The draft content is invalid.",
+    "草稿内容无效。",
+    "草稿內容無效。",
+    "초안 내용이 잘못되었습니다."
+  ],
+  "下書きの読み上げ文は{0}文字以内の文字列で指定してください。": [
+    "Specify the draft read-aloud text as a string of at most {0} characters.",
+    "草稿朗读文本请指定为 {0} 个字符以内的字符串。",
+    "草稿朗讀文字請指定為 {0} 個字元以內的字串。",
+    "초안 낭독문은 {0}자 이내의 문자열로 지정하세요."
+  ],
+  "下書きの音声IDは{0}文字以内の文字列で指定してください。": [
+    "Specify the draft audio ID as a string of at most {0} characters.",
+    "草稿音频 ID 请指定为 {0} 个字符以内的字符串。",
+    "草稿音訊 ID 請指定為 {0} 個字元以內的字串。",
+    "초안 음성 ID는 {0}자 이내의 문자열로 지정하세요."
+  ],
+  "この素材は置き換えできません。": [
+    "This asset cannot be replaced.",
+    "无法替换此素材。",
+    "無法替換此素材。",
+    "이 에셋은 교체할 수 없습니다."
+  ],
+  "ファイルは128MB以内で選択してください。": [
+    "Select a file within 128 MB.",
+    "请选择 128MB 以内的文件。",
+    "請選擇 128MB 以內的檔案。",
+    "128MB 이내의 파일을 선택하세요."
+  ],
+  "動画ファイルは音声素材として使用できません。": [
+    "Video files cannot be used as audio assets.",
+    "视频文件不能用作音频素材。",
+    "影片檔案不能用作音訊素材。",
+    "동영상 파일은 음성 에셋으로 사용할 수 없습니다."
+  ],
+  "画像素材は画像ファイルでのみ置き換えできます。": [
+    "Image assets can only be replaced with image files.",
+    "图片素材只能用图片文件替换。",
+    "圖片素材只能用圖片檔案替換。",
+    "이미지 에셋은 이미지 파일로만 교체할 수 있습니다."
+  ],
+  "空のファイルは置き換えできません。": [
+    "Empty files cannot be replaced.",
+    "无法替换空文件。",
+    "無法替換空檔案。",
+    "빈 파일은 교체할 수 없습니다."
+  ],
+  "ごみ箱が更新されました。選び直してください。": [
+    "The trash was updated. Please choose again.",
+    "回收站已更新，请重新选择。",
+    "回收桶已更新，請重新選擇。",
+    "휴지통이 업데이트되었습니다. 다시 선택하세요."
+  ],
+  "ごみ箱の素材が見つかりません。": [
+    "The asset was not found in the trash.",
+    "找不到回收站中的素材。",
+    "找不到回收桶中的素材。",
+    "휴지통에서 에셋을 찾을 수 없습니다."
+  ],
+  "削除する素材が見つかりません。": [
+    "The asset to delete was not found.",
+    "找不到要删除的素材。",
+    "找不到要刪除的素材。",
+    "삭제할 에셋을 찾을 수 없습니다."
+  ],
+  "復元できません。{0}": [
+    "Could not restore. {0}",
+    "无法恢复。{0}",
+    "無法還原。{0}",
+    "복원할 수 없습니다. {0}"
+  ],
+  "置き換える素材が見つかりません。": [
+    "The replacement asset was not found.",
+    "找不到要替换的素材。",
+    "找不到要替換的素材。",
+    "교체할 에셋을 찾을 수 없습니다."
+  ],
+  "保存先の台本が見つかりません。": [
+    "The saved script was not found.",
+    "找不到保存目标中的剧本。",
+    "找不到儲存目標中的劇本。",
+    "저장된 대본을 찾을 수 없습니다."
+  ],
+  "切り離し音声情報": [
+    "Detached audio data",
+    "分离音频信息",
+    "分離音訊資訊",
+    "분리된 음성 정보"
+  ],
+  "台本の形式が不正です。": [
+    "The script format is invalid.",
+    "剧本格式无效。",
+    "劇本格式無效。",
+    "대본 형식이 잘못되었습니다."
+  ],
+  "本文以外の台本設定は変更できません。": [
+    "Script settings other than the body text cannot be changed.",
+    "除正文外的剧本设置无法更改。",
+    "除正文外的劇本設定無法變更。",
+    "본문 외의 대본 설정은 변경할 수 없습니다."
+  ],
+  "音声参照": [
+    "Audio references",
+    "音频引用",
+    "音訊參照",
+    "음성 참조"
+  ],
+  "保存先の音声情報が不正です。": [
+    "The saved audio information is invalid.",
+    "保存目标中的音频信息无效。",
+    "儲存目標中的音訊資訊無效。",
+    "저장된 음성 정보가 잘못되었습니다."
+  ],
+  "台本の行数が不正です。": [
+    "The script line count is invalid.",
+    "剧本行数无效。",
+    "劇本行數無效。",
+    "대본의 줄 수가 잘못되었습니다."
+  ],
+  "行の削除位置が範囲外です。": [
+    "The line deletion position is out of range.",
+    "行的删除位置超出范围。",
+    "行的刪除位置超出範圍。",
+    "줄 삭제 위치가 범위를 벗어났습니다."
+  ],
+  "行の挿入位置が範囲外です。": [
+    "The line insertion position is out of range.",
+    "行的插入位置超出范围。",
+    "行的插入位置超出範圍。",
+    "줄 삽입 위치가 범위를 벗어났습니다."
+  ],
+  "行の移動位置が範囲外です。": [
+    "The line move position is out of range.",
+    "行的移动位置超出范围。",
+    "行的移動位置超出範圍。",
+    "줄 이동 위치가 범위를 벗어났습니다."
+  ],
+  "保存できませんでした": [
+    "Could not save",
+    "保存失败",
+    "儲存失敗",
+    "저장할 수 없습니다"
+  ],
+  "端末の保存容量が不足しています（QuotaExceededError）。": [
+    "Device storage is full (QuotaExceededError).",
+    "设备存储空间不足（QuotaExceededError）。",
+    "裝置儲存空間不足（QuotaExceededError）。",
+    "기기 저장 공간이 부족합니다(QuotaExceededError)."
+  ],
+  "素材「{0}」の{1}は文字列で保存してください。": [
+    "Save the {1} of asset \"{0}\" as a string.",
+    "素材“{0}”的{1}请保存为字符串。",
+    "素材「{0}」的{1}請儲存為字串。",
+    "에셋 \"{0}\"의 {1}은 문자열로 저장하세요."
+  ],
+  "読み取れませんでした": [
+    "Could not read",
+    "读取失败",
+    "讀取失敗",
+    "읽을 수 없습니다"
+  ],
+  "CommentがJSONとして読めない": [
+    "Could not read Comment as JSON",
+    "Comment 无法作为 JSON 读取",
+    "Comment 無法作為 JSON 讀取",
+    "Comment를 JSON으로 읽을 수 없음"
+  ],
+  "CommentがJSONオブジェクトではありません": [
+    "Comment is not a JSON object",
+    "Comment 不是 JSON 对象",
+    "Comment 不是 JSON 物件",
+    "Comment가 JSON 객체가 아님"
+  ],
+  "PNGファイルじゃないみたい": [
+    "It doesn't seem to be a PNG file",
+    "似乎不是 PNG 文件",
+    "似乎不是 PNG 檔案",
+    "PNG 파일이 아닌 것 같습니다"
+  ],
+  "差し込む外見が空": [
+    "The appearance to insert is empty",
+    "要插入的外貌为空",
+    "要插入的外貌為空",
+    "삽입할 외모가 비어 있음"
+  ],
+  "指定した話者が配役にありません。": [
+    "The specified speaker is not in the cast.",
+    "指定的说话者不在配役中。",
+    "指定的說話者不在配役中。",
+    "지정한 화자가 배역에 없습니다."
+  ],
+  "指定した話者はこの行では選べません。": [
+    "The specified speaker cannot be selected for this line.",
+    "此行无法选择指定的说话者。",
+    "此行無法選擇指定的說話者。",
+    "지정한 화자는 이 줄에서 선택할 수 없습니다."
+  ],
+  "配役「{0}」が不正です。": [
+    "Cast role \"{0}\" is invalid.",
+    "配役“{0}”无效。",
+    "配役「{0}」無效。",
+    "배역 \"{0}\"이(가) 잘못되었습니다."
+  ],
+  "通常立ち絵": [
+    "Normal sprite",
+    "普通立绘",
+    "一般立繪",
+    "일반 스프라이트"
+  ],
+  "まとめて元に戻す対象が見つかりません。": [
+    "No items were found to restore in bulk.",
+    "找不到可批量恢复的对象。",
+    "找不到可批次還原的對象。",
+    "일괄 복원할 대상을 찾을 수 없습니다."
+  ],
+  "置き換える素材が不正です。": [
+    "The replacement asset is invalid.",
+    "要替换的素材无效。",
+    "要替換的素材無效。",
+    "교체할 에셋이 잘못되었습니다."
+  ],
+  "byobuEngine Worker エラー: {0}": [
+    "byobuEngine Worker error: {0}",
+    "byobuEngine Worker 错误：{0}",
+    "byobuEngine Worker 錯誤：{0}",
+    "byobuEngine Worker 오류: {0}"
+  ],
+  "この環境では Web Worker が利用できません。": [
+    "Web Workers are not available in this environment.",
+    "此环境无法使用 Web Worker。",
+    "此環境無法使用 Web Worker。",
+    "이 환경에서는 Web Worker를 사용할 수 없습니다."
+  ],
+  "FUF / RisuAI 互換スターター": [
+    "FUF / RisuAI compatible starter",
+    "FUF / RisuAI 兼容入门模板",
+    "FUF / RisuAI 相容入門範本",
+    "FUF / RisuAI 호환 스타터"
+  ],
+  "JSONの構文が正しくありません。": [
+    "Invalid JSON syntax.",
+    "JSON 语法不正确。",
+    "JSON 語法不正確。",
+    "JSON 구문이 올바르지 않습니다."
+  ],
+  "JSONファイルが大きすぎます（最大 1MB）。": [
+    "The JSON file is too large (maximum 1 MB).",
+    "JSON 文件过大（最大 1MB）。",
+    "JSON 檔案過大（最大 1MB）。",
+    "JSON 파일이 너무 큽니다(최대 1MB)."
+  ],
+  "{0} の枠番号は0〜5で指定してください。": [
+    "Specify the slot number for {0} as 0–5.",
+    "{0} 的栏位编号请指定为 0〜5。",
+    "{0} 的欄位編號請指定為 0〜5。",
+    "{0}의 칸 번호는 0~5로 지정하세요."
+  ],
+  "台本の cast または lines が不足しています。": [
+    "The script is missing cast or lines.",
+    "剧本缺少 cast 或 lines。",
+    "劇本缺少 cast 或 lines。",
+    "대본에 cast 또는 lines가 부족합니다."
+  ],
+  "byobu/scenes.json の形式が不正です（version: 1 と scenes 配列が必要です）。": [
+    "The byobu/scenes.json format is invalid (version: 1 and a scenes array are required).",
+    "byobu/scenes.json 的格式无效（需要 version: 1 和 scenes 数组）。",
+    "byobu/scenes.json 的格式無效（需要 version: 1 和 scenes 陣列）。",
+    "byobu/scenes.json 형식이 잘못되었습니다(version: 1과 scenes 배열이 필요합니다)."
+  ],
+  "段階 {0}": [
+    "Stage {0}",
+    "阶段 {0}",
+    "階段 {0}",
+    "단계 {0}"
+  ],
+  "ZIP作成が完了しませんでした。": [
+    "ZIP creation did not complete.",
+    "ZIP 创建未完成。",
+    "ZIP 建立未完成。",
+    "ZIP 생성이 완료되지 않았습니다."
+  ],
+  "byobuEngine: Lua コードが空です。": [
+    "byobuEngine: The Lua code is empty.",
+    "byobuEngine：Lua 代码为空。",
+    "byobuEngine：Lua 程式碼為空。",
+    "byobuEngine: Lua 코드가 비어 있습니다."
+  ],
+  "byobuEngine: Worker にスクリプトが読み込まれていません。": [
+    "byobuEngine: No script has been loaded into the Worker.",
+    "byobuEngine：Worker 中尚未加载脚本。",
+    "byobuEngine：Worker 中尚未載入腳本。",
+    "byobuEngine: Worker에 스크립트가 로드되지 않았습니다."
+  ],
+  "機能": [
+    "Feature",
+    "功能",
+    "功能",
+    "기능"
+  ],
+  "RisuAIチャットログとして認識できませんでした（message / scriptstate がありません）。": [
+    "Could not recognize this as a RisuAI chat log (message / scriptstate is missing).",
+    "无法识别为 RisuAI 聊天记录（缺少 message / scriptstate）。",
+    "無法辨識為 RisuAI 聊天紀錄（缺少 message / scriptstate）。",
+    "RisuAI 채팅 로그로 인식할 수 없습니다(message / scriptstate가 없습니다)."
+  ],
+  "キャンセルすると台本から確認できます。": [
+    "If you cancel, you can check it from the script.",
+    "取消后可从剧本中确认。",
+    "取消後可從劇本中確認。",
+    "취소하면 대본에서 확인할 수 있습니다."
+  ],
+  "外部生成アシスタント (Web版 ElevenLabs / 効果音ツール向け)": [
+    "External generation assistant (for web ElevenLabs / sound effect tools)",
+    "外部生成助手（面向网页版 ElevenLabs / 音效工具）",
+    "外部生成助手（適用於網頁版 ElevenLabs / 音效工具）",
+    "외부 생성 어시스턴트(웹 버전 ElevenLabs / 효과음 도구용)"
+  ]
+}

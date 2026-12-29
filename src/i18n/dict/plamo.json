@@ -1,0 +1,18 @@
+{
+"PLaMo（ローカル翻訳サーバー）":["PLaMo (local translation server)","PLaMo（本地翻译服务器）","PLaMo（本機翻譯伺服器）","PLaMo (로컬 번역 서버)"],
+"翻訳サーバーのURL":["Translation server URL","翻译服务器 URL","翻譯伺服器 URL","번역 서버 URL"],
+"日本語訳専用。本文と用語のみを端末内で処理します。かなを含む行はスキップします。":["Japanese output only. Text and glossary stay on this device. Lines containing kana are skipped.","仅译成日语。正文与术语在本机处理。跳过含假名的行。","僅譯成日文。內文與術語在本機處理。跳過含假名的行。","일본어 번역 전용. 본문과 용어는 기기에서 처리하며 가나가 포함된 행은 건너뜁니다."],
+"敬体（です・ます）":["Polite Japanese","敬体（日语）","敬體（日文）","경어체"],"文脈優先（1行ずつ）":["Prioritize context (one line at a time)","上下文优先（逐行）","上下文優先（逐行）","문맥 우선(한 행씩)"],
+"用語集（原語 => 訳語）":["Glossary (source => translation)","术语表（原文 => 译文）","術語表（原文 => 譯文）","용어집(원어 => 번역어)"],
+"用語は1行ずつ「原語 => 訳語」で指定してください。":["Enter one source => translation pair per line.","请每行输入一组原文 => 译文。","請每行輸入一組原文 => 譯文。","한 줄에 원어 => 번역어 한 쌍을 입력하세요."],
+"同じ端末の翻訳サーバーのURLを確認してください。":["Check the translation server URL on this device.","请检查本机翻译服务器 URL。","請檢查本機翻譯伺服器 URL。","이 기기의 번역 서버 URL을 확인하세요."],
+"PLaMoで翻訳":["Translate with PLaMo","使用 PLaMo 翻译","使用 PLaMo 翻譯","PLaMo로 번역"],"翻訳失敗（原文を保持）：":["Failed (original kept): ","翻译失败（保留原文）：","翻譯失敗（保留原文）：","실패(원문 유지): "],"スキップした行：":["Skipped lines: ","跳过的行：","略過的行：","건너뛴 행: "],
+"翻訳失敗の理由：":["Failure reasons: ","失败原因：","失敗原因：","실패 이유: "],
+"通信エラー":["Connection error","通信错误","通訊錯誤","통신 오류"],
+"上限超過":["Limit exceeded","超出上限","超出上限","한도 초과"],
+"タイムアウト":["Timeout","超时","逾時","시간 초과"],
+"応答の停止":["Stopped response","响应停止","回應停止","응답 중지"],
+"応答形式エラー":["Invalid response format","响应格式错误","回應格式錯誤","응답 형식 오류"],
+"途中で切れた可能性":["Possibly truncated","可能被截断","可能被截斷","중간에 잘렸을 가능성"],
+"途中で切れた可能性がある訳文は採用せず、原文を保持しました。手動で訳文を確認してください：":["Possible truncated translations were not adopted; the original text was kept. Please review the translation manually: ","可能被截断的译文未采用，已保留原文。请手动确认译文：","可能被截斷的譯文未採用，已保留原文。請手動確認譯文：","중간에 잘렸을 가능성이 있는 번역문은 채택하지 않고 원문을 유지했습니다. 번역문을 수동으로 확인하세요: "]
+}

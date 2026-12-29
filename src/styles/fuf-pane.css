@@ -1,0 +1,445 @@
+/* Touch UI: suppress the browser's cyan tap flash. */
+.fuf-pane, .fuf-pane * {
+  -webkit-tap-highlight-color: transparent;
+}
+.fuf-pane {
+  touch-action: manipulation;
+}
+
+/* 状態パネル (.fufp) */
+.fufp {
+  pointer-events: auto;
+  width: min(640px, 100%);
+  color: var(--fuf-text);
+  background: var(--fuf-glass-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--fuf-border);
+  border-top: 2px solid var(--a, #c8a258);
+  border-radius: 10px;
+  box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.32);
+  padding: 8px 12px;
+  font-size: 12px;
+}
+
+.fufp .hd {
+  cursor: pointer;
+  user-select: none;
+}
+
+.fufp .hd .r {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+}
+
+.fufp .hd .r2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 11px;
+}
+
+.fufp .dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--a, #c8a258);
+  margin-right: 5px;
+}
+
+.fufp .k {
+  color: var(--fuf-prose);
+  margin-right: 4px;
+}
+
+.fufp .v {
+  color: var(--fuf-text);
+  font-weight: 600;
+}
+
+.fufp .rank {
+  font-weight: 700;
+  color: var(--fuf-text);
+}
+
+.fufp .house,
+.fufp .area {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--fuf-border);
+  color: var(--fuf-prose);
+  font-size: 10.5px;
+}
+
+.fufp .day {
+  margin-left: auto;
+  color: var(--fuf-prose);
+  font-size: 11px;
+}
+
+.fufp .tm {
+  font-weight: 700;
+  margin-right: 5px;
+  color: var(--fuf-text);
+}
+
+.fufp .togrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.fufp .tog {
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-size: 11px;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid var(--fuf-border);
+  color: var(--fuf-prose);
+  background: transparent;
+  transition: all 150ms ease;
+}
+
+.fufp .tog:hover {
+  color: var(--fuf-text);
+  border-color: var(--a);
+}
+
+.fufp .tog.on {
+  color: var(--fuf-surface);
+  background: var(--a);
+  border-color: var(--a);
+  font-weight: 700;
+}
+
+.fufp .more {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--fuf-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fufp.closed .more {
+  display: none;
+}
+
+.fufp .cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.fufp .bar {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--fuf-surface2);
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.fufp .bar > i {
+  display: block;
+  height: 100%;
+  background: var(--a);
+}
+
+.fufp .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.fufp .chip {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  border: 1px solid var(--fuf-border);
+  background: var(--fuf-surface2);
+  color: var(--fuf-text);
+}
+
+/* 右ペイン (.fuf-pane) */
+.fuf-pane {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: visible;
+}
+
+.fuf-tabs2 {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.fuf-tabs2 .t2 {
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  background: rgba(18, 17, 24, 0.85);
+  border: 1px solid var(--fuf-border);
+  color: var(--fuf-text);
+  cursor: pointer;
+  user-select: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.fuf-tabs2 .t2.on {
+  color: #f4ecd8;
+  border-color: #b08d3f;
+  background: rgba(176, 141, 63, 0.22);
+  font-weight: 700;
+}
+
+.fuf-shots2 {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--fuf-border);
+}
+
+.fuf-multi {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  background: #000;
+}
+
+.fuf-multi > figure {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  flex: 1 1 0%;
+  transition: flex-grow 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: flex-grow;
+  contain: layout paint;
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+/* Seven on-stage actors share seven equal slot panels; portraits overlap at the
+   shoulders from their bottom-center anchor (the slot frame and hit area stay 1/7). */
+.fuf-multi.n7 > figure { flex: 1 1 0%; }
+.fuf-multi.n7 > figure > img { object-position: var(--fx, 50.05%) top; }
+.fuf-multi.n7 > figure figcaption { padding-inline: 4px; }
+
+.fuf-multi > figure:not([aria-hidden="true"]) ~ figure:not([aria-hidden="true"]) {
+  margin-left: -1px;
+}
+.fuf-multi > figure[aria-hidden="true"] {
+  visibility: hidden;
+  flex: 0 0 0;
+  transition: flex-grow var(--cast-anim-ms, 500ms) cubic-bezier(0.4, 0, 0.2, 1), visibility 0s var(--cast-anim-ms, 500ms);
+}
+
+.fuf-multi.locked > figure.lock,
+.fuf-multi > figure.mob-exp {
+  flex-grow: 6;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .fuf-multi:not(.locked) > figure:hover {
+    flex-grow: 6;
+  }
+}
+
+.fuf-multi > figure > .swap-away > img,
+.fuf-multi > figure > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--fx, 50.05%) top;
+  transition: filter 250ms ease;
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.fuf-multi.n1 > figure > img {
+  object-fit: contain;
+  object-position: center center;
+}
+
+.fuf-multi.locked > figure:not(.lock) > img,
+.fuf-multi.mob-dim > figure:not(.mob-exp) > img {
+  filter: brightness(0.45);
+}
+
+.fuf-multi > figure figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 6px 8px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+  color: #f2eff7;
+  font-size: 11px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.fuf-multi > figure figcaption .st {
+  display: block;
+  font-size: 9.5px;
+  color: #b7b1c4;
+}
+
+.fuf-shot-single {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fuf-shot-single > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 服装バー */
+.fuf-sw {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: var(--fuf-surface);
+  border: 1px solid var(--fuf-border);
+  border-radius: 8px;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.fuf-sw .swb {
+  padding: 3px 7px;
+  border-radius: 5px;
+  border: 1px solid var(--fuf-border);
+  background: var(--fuf-surface2);
+  color: var(--fuf-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.fuf-sw .swb.on {
+  background: var(--a);
+  color: var(--fuf-surface);
+  border-color: var(--a);
+  font-weight: 700;
+}
+
+/* サブビュー (地図 / 外見 / アプリ / 所持品) */
+.fuf-subview {
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow-y: auto;
+  border-radius: 10px;
+  border: 1px solid var(--fuf-border);
+  background: var(--fuf-surface);
+  padding: 12px;
+}
+
+:where(html[data-split=stack]) {
+  .fufp .cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* PC scene tabs: position on the left edge, progress on the right edge. */
+.byobu-edge-tab {
+  position: absolute;
+  top: 50%;
+  z-index: 45;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: stretch;
+}
+.byobu-edge-tab.left { left: 0; flex-direction: row; }
+.byobu-edge-tab.right { right: 0; flex-direction: row-reverse; }
+.byobu-edge-label {
+  writing-mode: vertical-rl;
+  padding: 10px 4px;
+  border: 1px solid var(--fuf-border);
+  background: rgba(18, 17, 24, 0.88);
+  color: var(--fuf-text);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+.scene-sides .byobu-edge-tab.left .byobu-edge-label { border-radius: 0 8px 8px 0; border-left: none; }
+.scene-sides .byobu-edge-tab.right .byobu-edge-label { border-radius: 8px 0 0 8px; border-right: none; }
+.byobu-edge-panel {
+  width: 0;
+  max-width: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0;
+  background: rgba(18, 17, 24, 0.94);
+  border: 1px solid var(--fuf-border);
+  transition: max-width 220ms ease, opacity 180ms ease, padding 220ms ease;
+}
+.byobu-edge-tab:hover .byobu-edge-panel,
+.byobu-edge-tab:focus-within .byobu-edge-panel {
+  width: max-content;
+  max-width: 190px;
+  opacity: 1;
+  pointer-events: auto;
+  padding: 6px;
+}
+.byobu-edge-panel button {
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-surface2);
+  color: var(--fuf-text);
+  padding: 5px 9px;
+  font-size: 11.5px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.byobu-edge-panel button.on {
+  background: var(--a);
+  color: var(--fuf-surface);
+  border-color: var(--a);
+  font-weight: 700;
+}
+.byobu-edge-panel button.confirm { text-align: center; font-weight: 700; }
+.byobu-edge-panel button:disabled { opacity: 0.45; cursor: default; }

@@ -1,0 +1,11 @@
+{
+"白背景を除去する画像を開く":["Open image for white removal","打开图片去白底","開啟圖片去白底","흰 배경을 제거할 이미지 열기"],
+"参照画像の白背景を除去":["Remove white from reference","移除参考图白底","移除參考圖白底","참조 이미지 흰 배경 제거"],
+"白背景の仕上げ":["White background cleanup","白底修整","白底修整","흰 배경 정리"],
+"外側の白を自動除去します。髪の隙間に残った白だけを拡大してタップしてください。":["Outer white is removed automatically. Zoom in and tap only the white gaps between hair strands.","自动去除外围白底。请放大并只点击发丝间残留的白色。","自動移除外圍白底。請放大並只點選髮絲間殘留的白色。","바깥 흰색은 자동 제거됩니다. 확대 후 머리카락 사이에 남은 흰색만 누르세요."],
+"白の許容幅":["White tolerance","白色容差","白色容差","흰색 허용 범위"],
+"ひとつ戻す":["Undo last tap","撤销上次点击","復原上次點選","마지막 터치 취소"],
+"外周のみに戻す":["Reset to outer edges","重置为仅外围","重設為僅外圍","외곽만 제거로 초기화"],
+"画像を読み込めません。1600万画素以下の画像を選んでください。":["Could not process image. Choose an image up to 16 MP.","无法处理，请选择1600万像素以内的图片。","無法處理，請選擇1600萬畫素以內的圖片。","처리할 수 없습니다. 1600만 화소 이하 이미지를 선택하세요."],
+"透過PNGをプレビューに反映":["Apply transparent PNG to preview","应用透明 PNG 到预览","套用透明 PNG 至預覽","투명 PNG 미리보기에 적용"]
+}

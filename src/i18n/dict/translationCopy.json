@@ -1,0 +1,74 @@
+{
+  "翻訳版の指定が不正です。": [
+    "The translated-copy request is invalid.",
+    "译本请求无效。",
+    "譯本請求無效。",
+    "번역본 요청이 올바르지 않습니다."
+  ],
+  "作品が指定されていません。": [
+    "No work was specified.",
+    "未指定作品。",
+    "未指定作品。",
+    "작품이 지정되지 않았습니다."
+  ],
+  "台本の行データが不正です。": [
+    "A script line is invalid.",
+    "台本行数据无效。",
+    "劇本行資料無效。",
+    "대본 줄 데이터가 올바르지 않습니다."
+  ],
+  "翻訳元と翻訳後の本文は文字列で指定してください。": [
+    "Source and translated lines must be strings.",
+    "原文和译文必须按字符串指定。",
+    "原文和譯文必須以字串指定。",
+    "원문과 번역문은 문자열로 지정하세요."
+  ],
+  "翻訳元と翻訳後の行数が台本と一致しません。": [
+    "The source and translated line counts must match the script.",
+    "原文和译文的行数必须与台本一致。",
+    "原文和譯文的行數必須與劇本一致。",
+    "원문과 번역문의 줄 수가 대본과 일치하지 않습니다."
+  ],
+  "翻訳先の言語が指定されていません。": [
+    "No target language was specified.",
+    "未指定目标语言。",
+    "未指定目標語言。",
+    "번역 대상 언어가 지정되지 않았습니다."
+  ],
+  "翻訳元の本文が現在の台本と一致しません。台本を読み込み直してください。": [
+    "The source text no longer matches the current script. Reload the script.",
+    "原文与当前台本不一致。请重新加载台本。",
+    "原文與目前劇本不一致。請重新載入劇本。",
+    "원문이 현재 대본과 일치하지 않습니다. 대본을 다시 불러오세요."
+  ],
+  "翻訳後の本文が空の行があります。": [
+    "A translated line is empty.",
+    "有译文的正文为空。",
+    "有譯文的內文為空。",
+    "번역문이 비어 있는 줄이 있습니다."
+  ],
+  "翻訳版のIDを作成できませんでした。": [
+    "Could not create an ID for the translated copy.",
+    "无法为译本创建 ID。",
+    "無法為譯本建立 ID。",
+    "번역본 ID를 만들 수 없습니다."
+  ],
+  "翻訳版の保存先が重複しています。": [
+    "The translated copy destination already exists.",
+    "译本的保存位置重复。",
+    "譯本的儲存位置重複。",
+    "번역본 저장 위치가 중복됩니다."
+  ],
+  "翻訳版を作成できませんでした。": [
+    "Could not create the translated copy.",
+    "无法创建译本。",
+    "無法建立譯本。",
+    "번역본을 만들 수 없습니다."
+  ],
+  "翻訳版「{0}」を作品棚に追加しました。原作は変更していません。": [
+    "Added the translated copy \"{0}\" to the shelf. The original work is unchanged.",
+    "已将译本“{0}”添加到书架。原作未更改。",
+    "已將譯本「{0}」加入書架。原作未變更。",
+    "번역본 \"{0}\"을(를) 서재에 추가했습니다. 원작은 변경되지 않았습니다."
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "UIの表示言語を切り替えます（再読み込み不要）。": [
+    "Change the interface language without reloading.",
+    "切换界面语言，无需重新加载。",
+    "切換介面語言，無需重新載入。",
+    "새로고침 없이 화면 언어를 변경합니다."
+  ],
+  "表示言語": [
+    "Display language",
+    "显示语言",
+    "顯示語言",
+    "표시 언어"
+  ],
+  "制作バックアップ（ZIP）でだけ選べます。削除した台詞と、その行に保存されたテイク・採用・メモの音声を追加します。軽量版・制作保存（.byobu）・設定画面のバックアップには入りません。": [
+    "Only available in production backups (ZIP). Includes deleted lines and their saved takes, selections and notes. Excluded from lightweight, .byobu and settings backups.",
+    "仅限制作备份（ZIP）。包含已删除的台词及其录音、采用记录和备注。轻量版、.byobu 和设置备份不包含这些内容。",
+    "僅限製作備份（ZIP）。包含已刪除的台詞及其錄音、採用紀錄和備註。輕量版、.byobu 和設定備份不包含這些內容。",
+    "제작 백업(ZIP)에서만 선택할 수 있습니다. 삭제한 대사와 저장된 테이크, 채택 기록, 메모를 포함합니다. 경량판, .byobu, 설정 백업에서는 제외됩니다."
+  ],
+  "削除した台詞の保管分は、制作バックアップで「削除した台詞を含める」を選んだときだけ収録されます（軽量版・制作保存（.byobu）・設定画面のバックアップには入りません）。": [
+    " Deleted lines are saved only when you select Include deleted lines in a production backup, not in lightweight, .byobu or settings backups.",
+    "仅在制作备份中勾选包含已删除的台词时才会保存这些内容。轻量版、.byobu 和设置备份不包含这些内容。",
+    "僅在製作備份中勾選包含已刪除的台詞時才會儲存這些內容。輕量版、.byobu 和設定備份不包含這些內容。",
+    " 삭제한 대사는 제작 백업에서 해당 옵션을 선택한 경우에만 포함되며 경량판, .byobu 및 설정 백업에서는 제외됩니다."
+  ],
+  "端末に削除した台詞の保管分がある場合は「すべて置き換える」復元を実行できません。先に「削除した行」から保管分を復元・完全削除するか、「別作品として追加」を使用してください。": [
+    " Replace everything is unavailable while deleted lines remain on this device. Restore or permanently delete them first, or add the backup as separate works. ",
+    "本机仍保留已删除台词时不能全部替换。请先恢复或永久删除这些台词，或选择添加为独立作品。",
+    "本機仍保留已刪除台詞時不能全部取代。請先還原或永久刪除這些台詞，或選擇新增為獨立作品。",
+    " 기기에 삭제한 대사가 남아 있으면 모두 바꿀 수 없습니다. 먼저 복원하거나 영구 삭제하세요. 별도 작품으로 추가할 수도 있습니다. "
+  ]
+}

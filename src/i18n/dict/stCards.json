@@ -1,0 +1,68 @@
+{
+  "SillyTavern のキャラクターカード（.json / .png、V1/V2/V3）も新しい作品として取り込めます（外部通信なし）。": [
+    "SillyTavern character cards (.json / .png, V1/V2/V3) can also be imported as new works (no external network access).",
+    "也可以将 SillyTavern 角色卡（.json / .png，V1/V2/V3）作为新作品导入（不进行外部通信）。",
+    "也可以將 SillyTavern 角色卡（.json / .png，V1/V2/V3）作為新作品匯入（不進行外部通訊）。",
+    "SillyTavern 캐릭터 카드(.json / .png, V1/V2/V3)도 새 작품으로 가져올 수 있습니다(외부 통신 없음)."
+  ],
+  "カードJSON": [
+    "Card JSON",
+    "卡片 JSON",
+    "卡片 JSON",
+    "카드 JSON"
+  ],
+  "SillyTavern 形式のキャラクターカードJSONを書き出す": [
+    "Export a SillyTavern character card JSON",
+    "导出 SillyTavern 格式的角色卡 JSON",
+    "匯出 SillyTavern 格式的角色卡 JSON",
+    "SillyTavern 형식 캐릭터 카드 JSON 내보내기"
+  ],
+  "キャラクターカードJSONを書き出しました。ダウンロードを確認してください。": [
+    "Exported the character card JSON. Check your downloads.",
+    "已导出角色卡 JSON。请确认下载内容。",
+    "已匯出角色卡 JSON。請確認下載內容。",
+    "캐릭터 카드 JSON을 내보냈습니다. 다운로드를 확인하세요."
+  ],
+  "キャラクターカードJSONを書き出せませんでした。": [
+    "Could not export the character card JSON.",
+    "无法导出角色卡 JSON。",
+    "無法匯出角色卡 JSON。",
+    "캐릭터 카드 JSON을 내보낼 수 없습니다."
+  ],
+  "PNGにキャラクターカード情報（chara / ccv3）が含まれていません。": [
+    "This PNG does not contain character card data (chara / ccv3).",
+    "此 PNG 不包含角色卡数据（chara / ccv3）。",
+    "此 PNG 不包含角色卡資料（chara / ccv3）。",
+    "이 PNG에는 캐릭터 카드 정보(chara / ccv3)가 없습니다."
+  ],
+  "PNGファイルが壊れています。": [
+    "The PNG file is corrupted.",
+    "PNG 文件已损坏。",
+    "PNG 檔案已損壞。",
+    "PNG 파일이 손상되었습니다."
+  ],
+  "キャラクター名（name）がありません。": [
+    "The character card has no name.",
+    "角色卡缺少 name（名称）。",
+    "角色卡缺少 name（名稱）。",
+    "캐릭터 카드에 name(이름)이 없습니다."
+  ],
+  "SillyTavern のキャラクターカード形式ではありません（name または data が見つかりません）。": [
+    "Not a SillyTavern character card format (name or data not found).",
+    "不是 SillyTavern 角色卡格式（未找到 name 或 data）。",
+    "不是 SillyTavern 角色卡格式（找不到 name 或 data）。",
+    "SillyTavern 캐릭터 카드 형식이 아닙니다(name 또는 data 없음)."
+  ],
+  "カードJSONが大きすぎます（上限10MB）。": [
+    "The card JSON is too large (limit 10MB).",
+    "角色卡 JSON 过大（上限 10MB）。",
+    "角色卡 JSON 過大（上限 10MB）。",
+    "카드 JSON이 너무 큽니다(최대 10MB)."
+  ],
+  "キャラクターカードJSONをJSONとして読み取れませんでした。": [
+    "Could not read the character card file as JSON.",
+    "无法将角色卡文件作为 JSON 读取。",
+    "無法將角色卡檔案作為 JSON 讀取。",
+    "캐릭터 카드 파일을 JSON으로 읽을 수 없습니다."
+  ]
+}

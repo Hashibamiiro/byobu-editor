@@ -1,0 +1,170 @@
+{
+  "他の作品からロアを追加": [
+    "Add lore from another work",
+    "从其他作品添加世界书条目",
+    "從其他作品新增世界書條目",
+    "다른 작품에서 로어 추가"
+  ],
+  "ローカルに保存されている別の作品のロアブック項目を選んで、いまのロアへ追加できます。既存の項目は変更せず、IDが重複する場合は自動で付け替えます。": [
+    "Select lorebook entries from another work saved locally and append them to the current lore. Existing entries are kept untouched, and conflicting IDs are renamed automatically.",
+    "从本地保存的其他作品中选择世界书条目并追加到当前世界书。已有条目保持不变，ID 重复时会自动更改。",
+    "從本機儲存的其他作品中選擇世界書條目並新增到目前世界書。既有條目保持不變，ID 重複時會自動變更。",
+    "로컬에 저장된 다른 작품의 로어북 항목을 선택해 현재 로어에 추가할 수 있습니다. 기존 항목은 그대로 유지하며, ID가 겹치면 자동으로 바꿉니다."
+  ],
+  "追加先: この作品専用": [
+    "Destination: this work only",
+    "添加目标：仅此作品",
+    "新增目標：僅此作品",
+    "추가 대상: 이 작품 전용"
+  ],
+  "追加先: 共通（すべての作品）": [
+    "Destination: shared (all works)",
+    "添加目标：通用（所有作品）",
+    "新增目標：通用（所有作品）",
+    "추가 대상: 공통(모든 작품)"
+  ],
+  "他の作品がまだありません。作品棚に作品を追加すると、ここからロアブック項目を選んで追加できます。": [
+    "There are no other works yet. Add a work to the shelf to select and append its lorebook entries here.",
+    "还没有其他作品。向作品架添加作品后，即可在这里选择并追加世界书条目。",
+    "還沒有其他作品。向作品架新增作品後，即可在這裡選擇並新增世界書條目。",
+    "아직 다른 작품이 없습니다. 작품 선반에 작품을 추가하면 여기에서 로어북 항목을 선택해 추가할 수 있습니다."
+  ],
+  "追加元の作品": [
+    "Source work",
+    "来源作品",
+    "來源作品",
+    "원본 작품"
+  ],
+  "{0} 件のロア項目": [
+    "{0} lore entries",
+    "{0} 条世界书条目",
+    "{0} 筆世界書條目",
+    "로어 항목 {0}개"
+  ],
+  "この作品にはロアブック項目がありません。": [
+    "This work has no lorebook entries.",
+    "此作品没有世界书条目。",
+    "此作品沒有世界書條目。",
+    "이 작품에는 로어북 항목이 없습니다."
+  ],
+  "すべて選択": [
+    "Select all",
+    "全选",
+    "全選",
+    "모두 선택"
+  ],
+  "チェックをすべて外す": [
+    "Clear all",
+    "取消全部勾选",
+    "取消全部勾選",
+    "모든 선택 해제"
+  ],
+  "{0} 件選択中": [
+    "{0} selected",
+    "已选择 {0} 条",
+    "已選擇 {0} 筆",
+    "{0}개 선택됨"
+  ],
+  "この項目を追加対象にする: {0}": [
+    "Select this entry to append: {0}",
+    "选择要添加的条目：{0}",
+    "選擇要新增的條目：{0}",
+    "추가할 항목 선택: {0}"
+  ],
+  "追加する項目を1つ以上選択してください。": [
+    "Select at least one entry to append.",
+    "请至少选择一条要添加的条目。",
+    "請至少選擇一筆要新增的條目。",
+    "추가할 항목을 하나 이상 선택하세요."
+  ],
+  "追加内容をプレビュー": [
+    "Preview entries to append",
+    "预览要添加的内容",
+    "預覽要新增的內容",
+    "추가 내용 미리보기"
+  ],
+  "追加内容の確認": [
+    "Confirm entries to append",
+    "确认要添加的内容",
+    "確認要新增的內容",
+    "추가 내용 확인"
+  ],
+  "既存 {0} 件 ／ 追加 {1} 件 ／ 追加後 {2} 件": [
+    "Existing {0} / Appending {1} / After append {2}",
+    "已有 {0} 条 ／ 添加 {1} 条 ／ 添加后 {2} 条",
+    "既有 {0} 筆 ／ 新增 {1} 筆 ／ 新增後 {2} 筆",
+    "기존 {0}개 ／ 추가 {1}개 ／ 추가 후 {2}개"
+  ],
+  "IDの重複を避けるため {0} 件のIDを付け替えます。": [
+    "Renaming the IDs of {0} entries to avoid duplicates.",
+    "为避免 ID 重复，将更改 {0} 条条目的 ID。",
+    "為避免 ID 重複，將變更 {0} 筆條目的 ID。",
+    "ID 중복을 피하기 위해 {0}개 항목의 ID를 바꿉니다."
+  ],
+  "ID: {0} → {1}": [
+    "Entry ID: {0} → {1}",
+    "条目 ID：{0} → {1}",
+    "條目 ID：{0} → {1}",
+    "항목 ID: {0} → {1}"
+  ],
+  "追加しています…": [
+    "Appending…",
+    "正在添加…",
+    "正在新增…",
+    "추가 중…"
+  ],
+  "この内容をロアへ追加": [
+    "Append these entries to the lore",
+    "将这些内容添加到世界书",
+    "將這些內容新增至世界書",
+    "이 내용을 로어에 추가"
+  ],
+  "ロア {0} 件を追加しました。既存の項目はそのまま保持しています。": [
+    "Appended {0} lore entries. Existing entries were kept unchanged.",
+    "已添加 {0} 条世界书条目，已有条目保持不变。",
+    "已新增 {0} 筆世界書條目，既有條目保持不變。",
+    "로어 {0}개를 추가했습니다. 기존 항목은 그대로 유지됩니다."
+  ],
+  "プレビュー後にロアブックが変更されました。もう一度プレビューしてください。": [
+    "The lorebook changed after the preview. Preview again before appending.",
+    "预览后世界书已发生变化。请重新预览。",
+    "預覽後世界書已發生變更。請重新預覽。",
+    "미리보기 후 로어북이 변경되었습니다. 다시 미리보기하세요."
+  ],
+  "ロアの追加に失敗しました。": [
+    "Failed to append lore entries.",
+    "添加世界书条目失败。",
+    "新增世界書條目失敗。",
+    "로어 추가에 실패했습니다."
+  ],
+  "SillyTavern の V2/V3 カード（data.character_book.entries）、V1、単体の World Info（キー付き entries）の JSON も取り込めます。": [
+    "SillyTavern V2/V3 cards (data.character_book.entries), V1 cards, and standalone World Info JSON with keyed entries can also be imported.",
+    "也支持导入 SillyTavern V2/V3 卡片（data.character_book.entries）、V1 卡片以及带键名 entries 的独立 World Info JSON。",
+    "也支援匯入 SillyTavern V2/V3 卡片（data.character_book.entries）、V1 卡片以及含鍵名 entries 的獨立 World Info JSON。",
+    "SillyTavern V2/V3 카드(data.character_book.entries), V1 카드, 키가 있는 entries 형식의 단독 World Info JSON도 가져올 수 있습니다."
+  ],
+  "ロアブック項目を含むJSONではありません。": [
+    "This JSON does not contain lorebook entries.",
+    "该 JSON 不包含世界书条目。",
+    "此 JSON 不包含世界書條目。",
+    "로어북 항목이 포함된 JSON이 아닙니다."
+  ],
+  "インポートできるロアブック項目数の上限（300件）を超えています。": [
+    "The import exceeds the maximum of 300 lorebook entries.",
+    "超过可导入的世界书条目上限（300 条）。",
+    "超過可匯入的世界書條目上限（300 筆）。",
+    "가져올 수 있는 로어북 항목 상한(300개)을 초과했습니다."
+  ],
+  "このRisuカードの正規表現は200件まで読み込みます。残りの{0}件は使われていません。元のカードの内容は残っています。": [
+    "Up to 200 of the regex rules of this Risu card are read. The other {0} are not used. The card itself still has them.",
+    "此Risu卡的正则最多读取200条，其余{0}条未使用。原卡内容仍保留。",
+    "此Risu卡的正則最多讀取200條，其餘{0}條未使用。原卡內容仍保留。",
+    "이 Risu 카드의 정규식은 200개까지 읽습니다. 나머지 {0}개는 쓰이지 않습니다. 원래 카드의 내용은 남아 있습니다."
+  ],
+  "長すぎる正規表現が{0}件あり、途中までしか読み込めていません（パターン1000文字、置換後4000文字まで）。正しく動かないことがあります。": [
+    "{0} regex rules are too long and were read only in part (patterns up to 1000 letters, replacements up to 4000). They may not work as they should.",
+    "有{0}条正则过长，仅读取了一部分（模式最多1000字，替换最多4000字），可能无法正常工作。",
+    "有{0}條正則過長，僅讀取了一部分（模式最多1000字，替換最多4000字），可能無法正常運作。",
+    "너무 긴 정규식이 {0}개 있어 일부만 읽었습니다(패턴 1000자, 바꿀 내용 4000자까지). 제대로 작동하지 않을 수 있습니다."
+  ]
+}

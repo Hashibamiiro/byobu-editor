@@ -1,0 +1,158 @@
+{
+"LLM へ送信": [
+"Send to LLM",
+"发送到 LLM",
+"傳送到 LLM",
+"LLM으로 전송"
+],
+"保存済みの LLM プリセットと、入力中のプロンプト本文だけを使います。": [
+"Uses the saved LLM preset and only the prompt text currently being edited.",
+"仅使用已保存的 LLM 预设和当前输入的提示词正文。",
+"僅使用已儲存的 LLM 預設與目前輸入的提示詞正文。",
+"저장된 LLM 프리셋과 현재 입력 중인 프롬프트 본문만 사용합니다."
+],
+"接続先": [
+"Endpoint",
+"连接地址",
+"連線端點",
+"연결 대상"
+],
+"LLM モデル": [
+"Model",
+"模型",
+"模型",
+"모델"
+],
+"LLM 未設定": [
+"Not set",
+"未设置",
+"未設定",
+"미설정"
+],
+"未設定または不正な URL": [
+"Not set or invalid URL",
+"未设置或无效 URL",
+"未設定或無效 URL",
+"미설정 또는 잘못된 URL"
+],
+"送信すると、入力中のプロンプト本文だけが上記の接続先へ送信されます（会話履歴や追加のプロンプトは送信しません）。内容は外部の API 事業者に渡り、モデルに応じて従量課金などの利用料金が発生する場合があります。機密情報や個人情報は入力しないでください。": [
+"Sending transmits only the prompt text you are editing to the endpoint above (no chat history or extra prompts). The content is sent to an external API provider, and usage fees such as per-token charges may apply depending on the model. Do not include secrets or personal information.",
+"发送时仅将正在输入的提示词正文发送到上述连接地址（不会发送聊天记录或额外提示词）。内容会传输给外部 API 服务商，并可能根据模型产生按量计费等费用。请勿输入机密信息或个人隐私。",
+"傳送時僅將正在輸入的提示詞正文傳送到上述連線端點（不會傳送聊天記錄或額外提示詞）。內容會傳送給外部 API 服務商，並可能依模型產生按量計費等費用。請勿輸入機密資訊或個人隱私。",
+"전송하면 현재 입력 중인 프롬프트 본문만 위 연결 대상으로 전송됩니다(대화 기록이나 추가 프롬프트는 전송하지 않음). 내용은 외부 API 제공업체로 전달되며 모델에 따라 사용량 기반 요금 등 이용료가 발생할 수 있습니다. 기밀 정보나 개인정보는 입력하지 마세요."
+],
+"保存済みの LLM プリセットがありません。LLM 設定から保存してください。": [
+"No saved LLM preset. Save one in LLM settings.",
+"没有已保存的 LLM 预设。请在 LLM 设置中保存。",
+"沒有已儲存的 LLM 預設。請在 LLM 設定中儲存。",
+"저장된 LLM 프리셋이 없습니다. LLM 설정에서 저장하세요."
+],
+"接続先 URL が不正です。LLM 設定を確認してください。": [
+"The endpoint URL is invalid. Check LLM settings.",
+"连接地址 URL 无效。请检查 LLM 设置。",
+"連線端點 URL 無效。請檢查 LLM 設定。",
+"연결 대상 URL이 잘못되었습니다. LLM 설정을 확인하세요."
+],
+"モデル名が未設定です。LLM 設定を確認してください。": [
+"The model name is not set. Check LLM settings.",
+"未设置模型名称。请检查 LLM 设置。",
+"未設定模型名稱。請檢查 LLM 設定。",
+"모델 이름이 설정되지 않았습니다. LLM 설정을 확인하세요."
+],
+"LLM 設定の API キー保管庫がロックされています。解除してから送信してください。": [
+"The API key vault in LLM settings is locked. Unlock it before sending.",
+"LLM 设置中的 API 密钥保管库已锁定。请先解除锁定再发送。",
+"LLM 設定中的 API 金鑰保管庫已鎖定。請先解除鎖定再傳送。",
+"LLM 설정의 API 키 보관함이 잠겨 있습니다. 잠금을 해제한 후 전송하세요."
+],
+"送信の確認": [
+"Confirm send",
+"确认发送",
+"確認傳送",
+"전송 확인"
+],
+"この内容で送信しますか？": [
+"Send with these settings?",
+"要使用这些设置发送吗？",
+"要使用這些設定傳送嗎？",
+"이 설정으로 전송할까요?"
+],
+"送信すると API 利用料金が発生する場合があります。": [
+"Sending may incur API usage fees.",
+"发送可能会产生 API 使用费用。",
+"傳送可能會產生 API 使用費用。",
+"전송 시 API 사용 요금이 발생할 수 있습니다."
+],
+"確認して送信": [
+"Confirm and send",
+"确认并发送",
+"確認並傳送",
+"확인 후 전송"
+],
+"送信をキャンセル": [
+"Cancel",
+"取消",
+"取消",
+"취소"
+],
+"送信中…": [
+"Sending…",
+"发送中…",
+"傳送中…",
+"전송 중…"
+],
+"送信を中止": [
+"Abort",
+"中止",
+"中止",
+"중단"
+],
+"プロンプトが変更されたため確認を無効にしました。": [
+"The prompt changed, so the confirmation was invalidated.",
+"提示词已更改，因此确认已失效。",
+"提示詞已變更，因此確認已失效。",
+"프롬프트가 변경되어 확인이 무효화되었습니다."
+],
+"プロンプトが変更されたため送信を中止しました。": [
+"The prompt changed, so sending was aborted.",
+"提示词已更改，因此已中止发送。",
+"提示詞已變更，因此已中止傳送。",
+"프롬프트가 변경되어 전송을 중단했습니다."
+],
+"LLM から空の応答が返りました。": [
+"The LLM returned an empty response.",
+"LLM 返回了空响应。",
+"LLM 傳回了空回應。",
+"LLM에서 빈 응답이 반환되었습니다."
+],
+"返信を受け取りました。": [
+"Reply received.",
+"已收到回复。",
+"已收到回覆。",
+"응답을 받았습니다."
+],
+"送信を中止しました。": [
+"Sending aborted.",
+"已中止发送。",
+"已中止傳送。",
+"전송을 중단했습니다."
+],
+"LLM への送信に失敗しました。": [
+"Failed to send to the LLM.",
+"向 LLM 发送失败。",
+"傳送到 LLM 失敗。",
+"LLM으로 전송하지 못했습니다."
+],
+"LLM に送信…": [
+"Review and send to LLM",
+"确认后发送到 LLM",
+"確認後傳送到 LLM",
+"확인 후 LLM으로 전송"
+],
+"ドラマの応答が出力上限に達したため途中で切れました。対象を分割するか、LLM 設定で最大トークン数を増やして再試行してください。": [
+"The response was cut off because it reached the output limit. Split the target text or increase the maximum token count in LLM settings and try again.",
+"响应已达到输出上限并被截断。请拆分对象文本，或在 LLM 设置中增加最大 token 数后重试。",
+"回應已達到輸出上限而被截斷。請拆分對象文字，或在 LLM 設定中增加最大 token 數後重試。",
+"응답이 출력 한도에 도달해 중간에 잘렸습니다. 대상을 나누거나 LLM 설정에서 최대 토큰 수를 늘린 후 다시 시도하세요."
+]
+}

@@ -1,0 +1,158 @@
+{
+  "情報のみ": [
+    "Information only",
+    "仅信息",
+    "僅資訊",
+    "정보만"
+  ],
+  "情報のみ（音声なし）": [
+    "Information only (no audio)",
+    "仅信息（无音频）",
+    "僅資訊（無音訊）",
+    "정보만(음성 없음)"
+  ],
+  "通常の行": [
+    "Normal line",
+    "普通行",
+    "一般行",
+    "일반 줄"
+  ],
+  "情報のみの切り替え（音声なし・既存の音声とテイクは保持）": [
+    "Toggle information-only (no audio; existing audio and takes are kept)",
+    "切换为仅信息（无音频；保留现有音频和 Take）",
+    "切換為僅資訊（無音訊；保留現有音訊與 Take）",
+    "정보만 전환(음성 없음·기존 음성과 테이크 유지)"
+  ],
+  "情報のみの切り替え": [
+    "toggle information-only",
+    "切换仅信息",
+    "切換僅資訊",
+    "정보만 전환"
+  ],
+  "情報のみを解除": [
+    "clear information-only",
+    "解除仅信息",
+    "解除僅資訊",
+    "정보만 해제"
+  ],
+  "この行を情報のみにしました。音声は生成・再生されず、既存の音声・テイクは保持されます。": [
+    "Marked this line as information only. No audio is generated or played; existing audio and takes are kept.",
+    "已将此行设为仅信息。不会生成或播放音频；现有音频和 Take 会保留。",
+    "已將此行設為僅資訊。不會產生或播放音訊；現有音訊與 Take 會保留。",
+    "이 줄을 정보만으로 설정했습니다. 음성은 생성·재생되지 않으며 기존 음성과 테이크는 유지됩니다."
+  ],
+  "情報のみを解除しました。": [
+    "Cleared information-only.",
+    "已解除仅信息。",
+    "已解除僅資訊。",
+    "정보만을 해제했습니다."
+  ],
+  "音声の生成・再生は行わず、本文と演出だけを表示します。既存の音声・テイクは保持され、解除すると元に戻ります。": [
+    "No audio is generated or played; only the text and stage cues are shown. Existing audio and takes stay intact and return when turned off.",
+    "不生成或播放音频，只显示正文和演出。现有音频与 Take 会保留，关闭后会恢复原状。",
+    "不產生或播放音訊，只顯示正文與演出。現有音訊與 Take 會保留，關閉後會恢復原狀。",
+    "음성을 생성·재생하지 않고 본문과 연출만 표시합니다. 기존 음성·테이크는 유지되며 해제하면 원래대로 돌아옵니다."
+  ],
+  "情報のみの行は分割できません。先に情報のみを解除してください。": [
+    "An information-only line cannot be split. Clear information-only first.",
+    "仅信息的行无法分割。请先解除仅信息。",
+    "僅資訊的行無法分割。請先解除僅資訊。",
+    "정보만 줄은 분할할 수 없습니다. 먼저 정보만을 해제하세요."
+  ],
+  "情報のみの行は台本化アシスタントで分割できません。情報のみを解除してから操作してください。": [
+    "Information-only lines cannot be split with the script assistant. Clear information-only first.",
+    "仅信息的行无法通过剧本助手分割。请先解除仅信息。",
+    "僅資訊的行無法透過劇本助手分割。請先解除僅資訊。",
+    "정보만 줄은 대본 도우미로 분할할 수 없습니다. 정보만을 해제한 뒤 조작하세요."
+  ],
+  "情報のみの切り替え機能を利用できません。画面を読み込み直してください。": [
+    "The information-only toggle is unavailable. Reload the screen.",
+    "无法使用仅信息切换功能。请重新加载画面。",
+    "無法使用僅資訊切換功能。請重新載入畫面。",
+    "정보만 전환 기능을 사용할 수 없습니다. 화면을 다시 불러오세요."
+  ],
+  "情報のみを保存できませんでした。": [
+    "Could not save the information-only setting.",
+    "无法保存仅信息设置。",
+    "無法儲存僅資訊設定。",
+    "정보만 설정을 저장하지 못했습니다."
+  ],
+  "情報のみの設定を保存できませんでした。": [
+    "Could not save the information-only setting.",
+    "无法保存仅信息设置。",
+    "無法儲存僅資訊設定。",
+    "정보만 설정을 저장하지 못했습니다."
+  ],
+  "情報のみの指定は真偽値で指定してください。": [
+    "The information-only setting must be true or false.",
+    "仅信息设置必须为真或假。",
+    "僅資訊設定必須為真或假。",
+    "정보만 지정은 true 또는 false로 지정하세요."
+  ],
+  "{0}行目の情報のみ指定が不正です。": [
+    "Line {0} has an invalid information-only setting.",
+    "第 {0} 行的仅信息设置无效。",
+    "第 {0} 行的僅資訊設定無效。",
+    "{0}번째 줄의 정보만 지정이 잘못되었습니다."
+  ],
+  "{0}行目の読み上げ指定が不正です。": [
+    "Line {0} has an invalid reading setting.",
+    "第 {0} 行的朗读设置无效。",
+    "第 {0} 行的朗讀設定無效。",
+    "{0}번째 줄의 읽기 지정이 잘못되었습니다."
+  ],
+  "未保存の本文があるため情報のみに切り替えできません。先に保存するか変更を破棄してください。": [
+    "Save or discard text edits before toggling information-only.",
+    "请先保存或放弃正文更改，再切换仅信息。",
+    "請先儲存或放棄正文更改，再切換僅資訊。",
+    "본문 변경을 저장하거나 버린 뒤 정보만으로 전환하세요."
+  ],
+  "未保存の本文があるため情報のみを解除できません。先に保存するか変更を破棄してください。": [
+    "Save or discard text edits before clearing information-only.",
+    "请先保存或放弃正文更改，再解除仅信息。",
+    "請先儲存或放棄正文更改，再解除僅資訊。",
+    "본문 변경을 저장하거나 버린 뒤 정보만을 해제하세요."
+  ],
+  "再生中は情報のみに切り替えできません。停止してから操作してください。": [
+    "Stop playback before toggling information-only.",
+    "请停止播放后再切换仅信息。",
+    "請停止播放後再切換僅資訊。",
+    "재생을 멈춘 뒤 정보만으로 전환하세요."
+  ],
+  "再生中は情報のみを解除できません。停止してから操作してください。": [
+    "Stop playback before clearing information-only.",
+    "请停止播放后再解除仅信息。",
+    "請停止播放後再解除僅資訊。",
+    "재생을 멈춘 뒤 정보만을 해제하세요."
+  ],
+  "音声の準備中は情報のみに切り替えできません。完了を待ってから操作してください。": [
+    "Wait for audio preparation before toggling information-only.",
+    "请等待音频准备完成再切换仅信息。",
+    "請等待音訊準備完成再切換僅資訊。",
+    "음성 준비가 끝난 뒤 정보만으로 전환하세요."
+  ],
+  "音声の準備中は情報のみを解除できません。完了を待ってから操作してください。": [
+    "Wait for audio preparation before clearing information-only.",
+    "请等待音频准备完成再解除仅信息。",
+    "請等待音訊準備完成再解除僅資訊。",
+    "음성 준비가 끝난 뒤 정보만을 해제하세요."
+  ],
+  "演出編集を閉じてから情報のみに切り替えしてください。": [
+    "Close the cue editor before toggling information-only.",
+    "请关闭演出编辑器后再切换仅信息。",
+    "請關閉演出編輯器後再切換僅資訊。",
+    "연출 편집기를 닫은 뒤 정보만으로 전환하세요."
+  ],
+  "演出編集を閉じてから情報のみを解除してください。": [
+    "Close the cue editor before clearing information-only.",
+    "请关闭演出编辑器后再解除仅信息。",
+    "請關閉演出編輯器後再解除僅資訊。",
+    "연출 편집기를 닫은 뒤 정보만을 해제하세요."
+  ],
+  "作品が切り替わったため情報のみの切り替えを中止しました。": [
+    "Cancelled the information-only toggle because the work switched.",
+    "由于作品已切换，已取消仅信息切换。",
+    "由於作品已切換，已取消僅資訊切換。",
+    "작품이 전환되어 정보만 전환을 중단했습니다."
+  ]
+}

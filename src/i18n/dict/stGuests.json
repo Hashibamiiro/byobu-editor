@@ -1,0 +1,9 @@
+{
+"SillyTavern から取り込む":["Import from SillyTavern","从 SillyTavern 导入","從 SillyTavern 匯入","SillyTavern에서 가져오기"],
+"カードから人物を追加（JSON / PNG）":["Add a character from a card (JSON / PNG)","从卡片添加角色（JSON / PNG）","從卡片新增角色（JSON / PNG）","카드에서 캐릭터 추가 (JSON / PNG)"],
+"名前・説明・性格・シナリオ・会話例を編集画面に読み込みます。立ち絵と声は別途設定してください。":["Review the name, description, personality, scenario and example dialogue before saving. Set sprites and voice separately.","在编辑器中查看姓名、描述、性格、情景和对话示例。请另行设置立绘和语音。","在編輯器中查看姓名、描述、性格、情境和對話範例。請另行設定立繪和語音。","이름, 설명, 성격, 시나리오 및 대화 예시를 편집기에서 확인하세요. 스프라이트와 음성은 별도로 설정하세요."],
+"人物カードを読み込めません。形式と名前を確認してください。":["Cannot read this character card. Check its format and name.","无法读取角色卡。请检查格式和名称。","無法讀取角色卡。請檢查格式和名稱。","캐릭터 카드를 읽을 수 없습니다. 형식과 이름을 확인하세요."],
+"人物設定（作品に保存）":["Character notes (saved in the work)","人物设定（保存在作品中）","人物設定（儲存在作品中）","캐릭터 설정 (작품에 저장)"],
+"会話AIに人物設定を送信する（舞台ガイド使用時）":["Send notes to the chat AI when using the stage guide","使用舞台指南时向聊天 AI 发送人物设定","使用舞台指南時向聊天 AI 傳送人物設定","무대 가이드 사용 시 채팅 AI에 캐릭터 설정 전송"],
+"送信前に内容を確認してください。外部カードの指示や個人情報に注意してください。":["Review before sending. Check for instructions or private information from external cards.","发送前请检查外部卡中的指令和隐私信息。","傳送前請檢查外部卡中的指令和私人資訊。","전송 전에 외부 카드의 지시문 및 개인정보를 확인하세요."]
+}

@@ -1,0 +1,7 @@
+{
+"本文の翻訳範囲":["Script translation range","正文翻译范围","內文翻譯範圍","본문 번역 범위"],
+"本文・話者に一致する用語を使う":["Use terms matching text or speakers","使用与正文或说话人匹配的术语","使用符合內文或說話者的術語","본문 또는 화자와 일치하는 용어 사용"],
+"今回の用語を確認":["Review matched terms","查看匹配的术语","檢視符合的術語","일치한 용어 확인"],
+"用語と追加指定が長すぎます。範囲を狭めるか用語を外してください。":["Terms and notes are too long. Narrow the range or turn off terms.","术语和说明过长。请缩小范围或停用术语。","術語和說明過長。請縮小範圍或停用術語。","용어와 지시가 너무 깁니다. 범위를 줄이거나 용어를 해제하세요."],
+"同じ原語は今回の入力を優先します。":["For the same source term, this entry overrides the saved one.","相同原词以本次输入为准。","相同原詞以本次輸入為準。","같은 원어는 이번 입력을 우선합니다."]
+}

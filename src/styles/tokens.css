@@ -1,0 +1,28 @@
+:root {
+  --fuf-bg: #161310;
+  --fuf-surface: #201C16;
+  --fuf-surface2: #2A241C;
+  --fuf-border: #33291B;
+  --fuf-text: #D9C8AA;
+  --fuf-accent: #BAA27B;
+  --fuf-prose: #A88D68;
+  --fuf-glass-bg: rgba(32, 28, 22, 0.72);
+  --a: #c8a258;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--fuf-bg);
+  color: var(--fuf-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,380 @@
+{
+  "AIへの指示文": [
+    "AI instructions",
+    "给 AI 的指示文",
+    "給 AI 的指示文",
+    "AI용 지시문"
+  ],
+  "{0}件は既存の用語と同じため除外しました。": [
+    "Skipped {0} suggestion(s) that matched existing terms.",
+    "已排除 {0} 条与现有术语相同的候选。",
+    "已排除 {0} 筆與現有術語相同的候選。",
+    "기존 용어와 같은 후보 {0}건은 제외했습니다."
+  ],
+  "この作品では用語を保存できません。": [
+    "Terms cannot be saved for this work.",
+    "无法为这个作品保存术语。",
+    "無法為這部作品儲存術語。",
+    "이 작품에서는 용어를 저장할 수 없습니다."
+  ],
+  "この用語を削除": [
+    "Delete this term",
+    "删除此术语",
+    "刪除此術語",
+    "이 용어 삭제"
+  ],
+  "コピーできませんでした。上の指示文を選択してコピーしてください。": [
+    "Could not copy. Select the instructions above and copy them.",
+    "无法复制。请选择上方的指示文并复制。",
+    "無法複製。請選取上方的指示文並複製。",
+    "복사하지 못했습니다. 위의 지시문을 선택해 복사하세요."
+  ],
+  "ロアのキー": [
+    "Lore keys",
+    "世界设定关键词",
+    "世界設定關鍵詞",
+    "로어 키"
+  ],
+  "ロアの名前": [
+    "Lore names",
+    "世界设定名称",
+    "世界設定名稱",
+    "로어 이름"
+  ],
+  "不足用語を外部AIで提案": [
+    "Suggest missing terms with external AI",
+    "用外部 AI 建议缺失术语",
+    "用外部 AI 建議缺少術語",
+    "외부 AI로 부족한 용어 제안"
+  ],
+  "候補から追加": [
+    "Add from candidates",
+    "从候选中添加",
+    "從候選中新增",
+    "후보에서 추가"
+  ],
+  "候補には source と target を文字列で指定してください。": [
+    "Each suggestion must contain source and target as strings.",
+    "候选中请用字符串指定 source 和 target。",
+    "候選中請用字串指定 source 與 target。",
+    "후보에는 source와 target을 문자열로 지정하세요."
+  ],
+  "候補に使える項目は source・target・reading だけです。": [
+    "Suggestions may use only the keys source, target, and reading.",
+    "候选中只能使用 source、target、reading 字段。",
+    "候選中只能使用 source、target、reading 欄位。",
+    "후보에는 source, target, reading 항목만 사용할 수 있습니다."
+  ],
+  "候補のJSONが大きすぎます。": [
+    "The suggestion JSON is too large.",
+    "候选 JSON 过大。",
+    "候選 JSON 過大。",
+    "후보 JSON이 너무 큽니다."
+  ],
+  "候補のJSONは terms 配列だけを持つオブジェクトにしてください。": [
+    "The suggestion JSON must be an object containing only a terms array.",
+    "候选 JSON 必须是仅包含 terms 数组的对象。",
+    "候選 JSON 必須是僅包含 terms 陣列的物件。",
+    "후보 JSON은 terms 배열만 가진 객체여야 합니다."
+  ],
+  "候補のJSONは空です。": [
+    "The suggestion JSON is empty.",
+    "候选 JSON 为空。",
+    "候選 JSON 為空。",
+    "후보 JSON이 비어 있습니다."
+  ],
+  "候補のJSONを読み取れません。JSONだけを貼り付けてください。": [
+    "Could not read the suggestion JSON. Paste only JSON.",
+    "无法读取候选 JSON。请只粘贴 JSON。",
+    "無法讀取候選 JSON。請只貼上 JSON。",
+    "후보 JSON을 읽을 수 없습니다. JSON만 붙여넣으세요."
+  ],
+  "候補の原語が重複しています。": [
+    "Suggestion sources are duplicated.",
+    "候选原词重复。",
+    "候選原詞重複。",
+    "후보 원어가 중복되었습니다."
+  ],
+  "候補の文字数が上限を超えています。": [
+    "A suggestion exceeds the length limit.",
+    "候选字数超过上限。",
+    "候選字數超過上限。",
+    "후보 글자 수가 상한을 초과했습니다."
+  ],
+  "候補の確認に失敗しました。": [
+    "Could not check the suggestions.",
+    "检查候选失败。",
+    "檢查候選失敗。",
+    "후보를 확인하지 못했습니다."
+  ],
+  "候補は{0}件までです。": [
+    "Up to {0} suggestions are allowed.",
+    "候选最多 {0} 条。",
+    "候選最多 {0} 筆。",
+    "후보는 최대 {0}건까지입니다."
+  ],
+  "候補はありません": [
+    "No candidates",
+    "没有候选",
+    "沒有候選",
+    "후보가 없습니다"
+  ],
+  "候補を{0}件追加しました。保存するまで反映されません。": [
+    "Added {0} suggestion(s). Save to apply them.",
+    "已添加 {0} 条候选。保存前不会生效。",
+    "已新增 {0} 筆候選。儲存前不會生效。",
+    "후보 {0}건을 추가했습니다. 저장하기 전에는 반영되지 않습니다."
+  ],
+  "候補を用語集に追加": [
+    "Add suggestions to glossary",
+    "将候选项添加到术语表",
+    "將候選項加入術語表",
+    "후보를 용어집에 추가"
+  ],
+  "候補を確認": [
+    "Review suggestions",
+    "检查候选",
+    "檢查候選",
+    "후보 확인"
+  ],
+  "候補を選択": [
+    "Choose a candidate",
+    "选择候选",
+    "選擇候選",
+    "후보 선택"
+  ],
+  "原語": [
+    "Source term",
+    "原文术语",
+    "原文術語",
+    "원어"
+  ],
+  "原語と訳語の用語集です。保存するまで翻訳には使われません。": [
+    "Source and translated terms. Saved terms are used for translation.",
+    "原文与译文的术语表。保存前不会用于翻译。",
+    "原文與譯文的術語表。儲存前不會用於翻譯。",
+    "원어와 번역어 용어집입니다. 저장하기 전에는 번역에 사용되지 않습니다."
+  ],
+  "原語を入力してください。": [
+    "Enter a source term.",
+    "请输入原文术语。",
+    "請輸入原文術語。",
+    "원어를 입력하세요."
+  ],
+  "原語・訳語・読みは{0}文字以内で入力してください。": [
+    "Source, translation, and reading must be {0} characters or fewer.",
+    "原文术语、译文和读音请控制在 {0} 个字符以内。",
+    "原文術語、譯文與讀音請控制在 {0} 個字元以內。",
+    "원어, 번역어, 읽기는 {0}자 이내로 입력하세요."
+  ],
+  "同じ原語が重複しています。": [
+    "The same source term appears more than once.",
+    "同一原文术语重复。",
+    "同一原文術語重複。",
+    "같은 원어가 중복되었습니다."
+  ],
+  "変更はまだ保存されていません。": [
+    "Changes are not saved yet.",
+    "更改尚未保存。",
+    "變更尚未儲存。",
+    "변경 사항이 아직 저장되지 않았습니다."
+  ],
+  "外部AIに渡す指示文には、作品の本文・ロア・登場人物・既存の用語が含まれます。送信先で扱ってよい内容か確認してください。": [
+    "The prompt for the external AI includes work text, lore, cast names, and existing terms. Check that the destination may handle this content.",
+    "给外部 AI 的指示文包含作品正文、世界设定、登场人物和现有术语。请确认发送目标可以处理这些内容。",
+    "給外部 AI 的指示文包含作品內文、世界設定、登場人物與現有術語。請確認傳送目標可以處理這些內容。",
+    "외부 AI에 보낼 지시문에는 작품 본문, 로어, 등장인물, 기존 용어가 포함됩니다. 전송 대상이 이 내용을 처리해도 되는지 확인하세요."
+  ],
+  "外部AIに渡す指示文をコピーし、返ったJSONだけを下に貼り付けます。この画面からは送信せず、入力内容は保存されません。": [
+    "Copy the prompt for the external AI, then paste only the returned JSON below. Nothing is sent from this screen, and the reply is not saved.",
+    "复制给外部 AI 的指示文，然后只把返回的 JSON 粘贴到下方。此页面不会发送任何内容，输入也不会保存。",
+    "複製給外部 AI 的指示文，接著只把回傳的 JSON 貼到下方。此畫面不會傳送任何內容，輸入也不會儲存。",
+    "외부 AI에 보낼 지시문을 복사한 뒤, 반환된 JSON만 아래에 붙여넣으세요. 이 화면에서는 전송하지 않으며 입력 내용은 저장되지 않습니다."
+  ],
+  "指示文をコピー": [
+    "Copy prompt",
+    "复制指示文",
+    "複製指示文",
+    "지시문 복사"
+  ],
+  "未保存": [
+    "Unsaved",
+    "未保存",
+    "未儲存",
+    "미저장"
+  ],
+  "未入力または重複した項目を直してください。": [
+    "Fix empty or duplicate fields before saving.",
+    "请修正未填写或重复的项目。",
+    "請修正未填寫或重複的項目。",
+    "비어 있거나 중복된 항목을 고치세요."
+  ],
+  "用語は{0}件まで登録できます。": [
+    "Up to {0} terms can be registered.",
+    "最多可登记 {0} 条术语。",
+    "最多可登錄 {0} 筆術語。",
+    "용어는 최대 {0}건까지 등록할 수 있습니다."
+  ],
+  "用語はまだありません。": [
+    "No terms yet.",
+    "还没有术语。",
+    "還沒有術語。",
+    "아직 용어가 없습니다."
+  ],
+  "用語を保存": [
+    "Save terms",
+    "保存术语",
+    "儲存術語",
+    "용어 저장"
+  ],
+  "用語を保存しました。": [
+    "Terms saved.",
+    "术语已保存。",
+    "術語已儲存。",
+    "용어를 저장했습니다."
+  ],
+  "用語を保存できませんでした。": [
+    "Could not save terms.",
+    "无法保存术语。",
+    "無法儲存術語。",
+    "용어를 저장하지 못했습니다."
+  ],
+  "用語を追加": [
+    "Add term",
+    "添加术语",
+    "新增術語",
+    "용어 추가"
+  ],
+  "用語集": [
+    "Glossary",
+    "术语表",
+    "術語表",
+    "용어집"
+  ],
+  "訳語": [
+    "Translation",
+    "译文术语",
+    "譯文術語",
+    "번역어"
+  ],
+  "訳語を入力してください。": [
+    "Enter a translation.",
+    "请输入译文术语。",
+    "請輸入譯文術語。",
+    "번역어를 입력하세요."
+  ],
+  "読み（任意）": [
+    "Reading (optional)",
+    "读音（可选）",
+    "讀音（選填）",
+    "읽기(선택)"
+  ],
+  "追加する候補": [
+    "Suggestions to add",
+    "要添加的候选",
+    "要新增的候選",
+    "추가할 후보"
+  ],
+  "追加できる候補がありません。": [
+    "There are no suggestions to add.",
+    "没有可添加的候选。",
+    "沒有可新增的候選。",
+    "추가할 수 있는 후보가 없습니다."
+  ],
+  "用語を保存する作品が指定されていません。": [
+    "No work was specified to save glossary terms.",
+    "未指定要保存术语的作品。",
+    "未指定要儲存術語的作品。",
+    "용어를 저장할 작품이 지정되지 않았습니다."
+  ],
+  "用語を保存する作品が見つかりません。": [
+    "The work to save glossary terms was not found.",
+    "未找到要保存术语的作品。",
+    "找不到要儲存術語的作品。",
+    "용어를 저장할 작품을 찾을 수 없습니다."
+  ],
+  "ロア翻訳版の元作品が指定されていません。": [
+    "No source work was specified for the translated lorebook copy.",
+    "未指定设定集译本的原作品。",
+    "未指定設定集譯本的原作品。",
+    "로어 번역본의 원본 작품이 지정되지 않았습니다."
+  ],
+  "ロア翻訳版の元作品が見つかりません。": [
+    "The source work for the translated lorebook copy was not found.",
+    "未找到设定集译本的原作品。",
+    "找不到設定集譯本的原作品。",
+    "로어 번역본의 원본 작품을 찾을 수 없습니다."
+  ],
+  "ロア翻訳版の翻訳先の言語が指定されていません。": [
+    "No target language was specified for the translated lorebook copy.",
+    "未指定设定集译本的目标语言。",
+    "未指定設定集譯本的目標語言。",
+    "로어 번역본의 번역 대상 언어가 지정되지 않았습니다."
+  ],
+  "用語の言語が指定されていません。": [
+    "No glossary language was specified.",
+    "未指定术语语言。",
+    "未指定術語語言。",
+    "용어 언어가 지정되지 않았습니다."
+  ],
+  "用語の指定が不正です。": [
+    "The glossary terms are invalid.",
+    "术语指定无效。",
+    "術語指定無效。",
+    "용어 지정이 올바르지 않습니다."
+  ],
+  "ロア翻訳版の指定が不正です。": [
+    "The translated lorebook copy request is invalid.",
+    "设定集译本请求无效。",
+    "設定集譯本請求無效。",
+    "로어 번역본 요청이 올바르지 않습니다."
+  ],
+  "ロアの内容が現在の作品と一致しません。作品を読み込み直してください。": [
+    "The lorebook content no longer matches the current work. Reload the work.",
+    "设定集内容与当前作品不一致。请重新加载作品。",
+    "設定集內容與目前作品不一致。請重新載入作品。",
+    "로어 내용이 현재 작품과 일치하지 않습니다. 작품을 다시 불러오세요."
+  ],
+  "ロアの行番号が不正です。": [
+    "The lorebook entry index is invalid.",
+    "设定集条目索引无效。",
+    "設定集條目索引無效。",
+    "로어 항목 번호가 올바르지 않습니다."
+  ],
+  "翻訳後のロア本文が空の行があります。": [
+    "A translated lorebook entry is empty.",
+    "有译文的设定集正文为空。",
+    "有譯文的設定集內文為空。",
+    "번역된 로어 본문이 비어 있는 항목이 있습니다."
+  ],
+  "ロアのキーは文字列の配列で指定してください。": [
+    "Lorebook keys must be specified as an array of strings.",
+    "设定集关键词必须指定为字符串数组。",
+    "設定集關鍵字必須指定為字串陣列。",
+    "로어 키는 문자열 배열로 지정하세요."
+  ],
+  "ロア翻訳版のIDを作成できませんでした。": [
+    "Could not create an ID for the translated lorebook copy.",
+    "无法为设定集译本创建 ID。",
+    "無法為設定集譯本建立 ID。",
+    "로어 번역본 ID를 만들 수 없습니다."
+  ],
+  "ロア翻訳版の保存先が重複しています。": [
+    "The translated lorebook copy destination already exists.",
+    "设定集译本的保存位置重复。",
+    "設定集譯本的儲存位置重複。",
+    "로어 번역본 저장 위치가 중복됩니다."
+  ],
+  "ロア翻訳版を作成できませんでした。": [
+    "Could not create the translated lorebook copy.",
+    "无法创建设定集译本。",
+    "無法建立設定集譯本。",
+    "로어 번역본을 만들 수 없습니다."
+  ],
+  "ロア翻訳版「{0}」を作品棚に追加しました。原作は変更していません。": [
+    "Added the translated lorebook copy \"{0}\" to the shelf. The original work is unchanged.",
+    "已将设定集译本“{0}”添加到书架。原作未更改。",
+    "已將設定集譯本「{0}」加入書架。原作未變更。",
+    "로어 번역본 \"{0}\"을(를) 서재에 추가했습니다. 원작은 변경되지 않았습니다."
+  ]
+}

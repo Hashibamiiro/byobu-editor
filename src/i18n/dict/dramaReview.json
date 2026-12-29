@@ -1,0 +1,16 @@
+{
+"台本化の方法":["Script method","剧本转换方式","劇本轉換方式","대본 변환 방식"],
+"手動・ルールベース":["Manual / rules","手动・规则","手動・規則","수동 · 규칙"],
+"外部AI（コピー＆貼り付け）":["External AI (copy and paste)","外部 AI（复制粘贴）","外部 AI（複製貼上）","외부 AI (복사 및 붙여넣기)"],
+"LLM APIで解析":["Analyze via LLM API","使用 LLM API 分析","使用 LLM API 分析","LLM API로 분석"],
+"情報のみの行は除外します。本文と人物名を送る前に内容を確認してください。":["Display-only lines are excluded. Review the text and cast names before sharing.","排除仅显示的行。发送前请确认正文和人物名。","排除僅顯示的行。傳送前請確認內文和人物名稱。","정보 전용 행은 제외됩니다. 전송 전에 본문과 등장인물 이름을 확인하세요."],
+"全行を選択":["Select all lines","选择全部行","選取全部行","모든 행 선택"],
+"行の長さや人物数・名前を確認してください。":["Check line lengths, cast size and names.","请检查行长度、人物数量和名称。","請檢查行長度、人物數量和名稱。","행 길이와 인물 수, 이름을 확인하세요."],
+"指示文の言語":["Prompt language","指令语言","指令語言","지시문 언어"],"対象行数：":["Lines: ","行数：","行數：","대상 행 수: "],"文字数：":["Characters: ","字符数：","字元數：","글자 수: "],
+"本文のある範囲を指定してください（最大50行・16,000文字）。":["Select a non-empty range (up to 50 lines and 16,000 characters).","请选择有正文的范围（最多 50 行、16,000 个字符）。","請選擇有內文的範圍（最多 50 行、16,000 個字元）。","본문이 있는 범위를 선택하세요(최대 50행, 16,000자)."],
+"結果を照合できません。原文・行順・JSON形式を確認してください。":["Verification failed. Check the original text, line order and JSON format.","核对失败。请检查原文、行序和 JSON 格式。","核對失敗。請檢查原文、行序和 JSON 格式。","대조 실패. 원문, 행 순서, JSON 형식을 확인하세요."],
+"AIへの指示と送信内容":["Prompt and data to share","AI 指令与发送内容","AI 指令與傳送內容","AI 지시문 및 전송 내용"],"指示文をコピーしました。":["Prompt copied.","已复制指令。","已複製指令。","지시문을 복사했습니다."],"上の指示文を選択してコピーしてください。":["Select and copy the prompt above.","请选中并复制上面的指令。","請選取並複製上方的指令。","위 지시문을 선택해 복사하세요."],
+"外部AI用にコピー":["Copy for external AI","复制用于外部 AI","複製供外部 AI 使用","외부 AI용으로 복사"],"AIの回答（JSON）":["AI response (JSON)","AI 回答（JSON）","AI 回覆（JSON）","AI 응답(JSON)"],"原文と照合してプレビュー":["Verify against original and preview","核对原文并预览","核對原文並預覽","원문 대조 및 미리보기"],
+"話者を修正できます。変更のない行とチェックを外した行は反映しません。":["Adjust speakers as needed. Unchanged and unchecked lines will be skipped.","可修改说话人。跳过未更改和未勾选的行。","可修改說話者。略過未變更和未勾選的行。","화자를 수정할 수 있습니다. 변경이 없거나 선택을 해제한 행은 건너뜁니다."],
+"変更を台本に反映":["Apply changes to script","将更改应用到剧本","將變更套用至劇本","대본에 변경 사항 적용"]
+}

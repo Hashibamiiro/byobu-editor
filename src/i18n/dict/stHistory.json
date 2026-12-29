@@ -1,0 +1,386 @@
+{
+  "SillyTavern 履歴インポート": [
+    "SillyTavern history import",
+    "SillyTavern 历史导入",
+    "SillyTavern 歷史匯入",
+    "SillyTavern 기록 가져오기"
+  ],
+  "SillyTavern の World Info JSON と過去チャット JSONL を、いま開いている作品へ取り込みます。ファイルはブラウザ内だけで処理し、外部へ送信しません。": [
+    "Import SillyTavern World Info JSON and past chat JSONL into the work you have open. Files are processed only in your browser and are never sent externally.",
+    "将 SillyTavern 的 World Info JSON 和过往聊天 JSONL 导入当前打开的作品。文件仅在浏览器内处理，不会发送到外部。",
+    "將 SillyTavern 的 World Info JSON 和過往聊天 JSONL 匯入目前開啟的作品。檔案僅在瀏覽器內處理，不會傳送到外部。",
+    "SillyTavern의 World Info JSON과 지난 채팅 JSONL을 현재 열려 있는 작품으로 가져옵니다. 파일은 브라우저 안에서만 처리되며 외부로 전송되지 않습니다."
+  ],
+  "SillyTavern のスクリプト・コマンド・拡張機能は実行せず、本文とロアブックの項目だけをデータとして取り込みます。": [
+    "SillyTavern scripts, commands, and extensions are not executed; only story text and lorebook entries are imported as data.",
+    "不会执行 SillyTavern 的脚本、命令或扩展，仅将正文和世界书条目作为数据导入。",
+    "不會執行 SillyTavern 的腳本、命令或擴充功能，僅將正文與世界書項目作為資料匯入。",
+    "SillyTavern의 스크립트, 명령, 확장 기능은 실행하지 않으며 본문과 로어북 항목만 데이터로 가져옵니다."
+  ],
+  "作品を開くと取り込めます。": [
+    "Open a work to enable import.",
+    "打开作品后即可导入。",
+    "開啟作品後即可匯入。",
+    "작품을 열면 가져올 수 있습니다."
+  ],
+  "作品を開いてから取り込んでください。": [
+    "Open a work before importing.",
+    "请先打开作品再导入。",
+    "請先開啟作品再匯入。",
+    "작품을 연 뒤 가져오세요."
+  ],
+  "World Info JSON（ロアブック）": [
+    "World Info JSON (lorebook)",
+    "World Info JSON（世界书）",
+    "World Info JSON（世界書）",
+    "World Info JSON(로어북)"
+  ],
+  "World Info JSON を選ぶ": [
+    "Choose World Info JSON",
+    "选择 World Info JSON",
+    "選擇 World Info JSON",
+    "World Info JSON 선택"
+  ],
+  "SillyTavern の World Info 単体 JSON に対応します。既存のロアブックは保持し、追加または同意のうえ置き換えます。": [
+    "Supports SillyTavern standalone World Info JSON. Existing lorebook entries are kept; you can append, or replace them only with consent.",
+    "支持 SillyTavern 独立的 World Info JSON。已有世界书条目会保留；可以追加，或在同意后替换。",
+    "支援 SillyTavern 獨立的 World Info JSON。既有世界書項目會保留；可以新增，或在同意後替換。",
+    "SillyTavern 단독 World Info JSON을 지원합니다. 기존 로어북 항목은 유지되며, 추가하거나 동의 후 교체할 수 있습니다."
+  ],
+  "既存のロアブック {0} 件": [
+    "Existing lorebook entries: {0}",
+    "已有世界书条目 {0} 条",
+    "既有世界書項目 {0} 筆",
+    "기존 로어북 {0}개"
+  ],
+  "既存 {0} 件 / 取り込み {1} 件 / 結果 {2} 件": [
+    "Existing {0} / Import {1} / Result {2}",
+    "已有 {0} 条 / 导入 {1} 条 / 结果 {2} 条",
+    "既有 {0} 筆 / 匯入 {1} 筆 / 結果 {2} 筆",
+    "기존 {0}개 / 가져오기 {1}개 / 결과 {2}개"
+  ],
+  "スキップ {0} 件": [
+    "Skipped: {0}",
+    "跳过 {0} 条",
+    "略過 {0} 筆",
+    "건너뜀 {0}개"
+  ],
+  "取り込み方法": [
+    "Import method",
+    "导入方式",
+    "匯入方式",
+    "가져오기 방식"
+  ],
+  "既存のロアブックに追加（保持）": [
+    "Append to existing lorebook (keep entries)",
+    "追加到已有世界书（保留）",
+    "新增至既有世界書（保留）",
+    "기존 로어북에 추가(유지)"
+  ],
+  "既存のロアブックを置き換える": [
+    "Replace existing lorebook",
+    "替换已有世界书",
+    "替換既有世界書",
+    "기존 로어북 교체"
+  ],
+  "置き換えると、この作品の既存ロアブック {0} 件は削除されます。元に戻せません。": [
+    "Replacing will delete {0} existing lorebook entries from this work. This cannot be undone.",
+    "替换会删除此作品的 {0} 条已有世界书条目，且无法撤销。",
+    "替換會刪除此作品的 {0} 筆既有世界書項目，且無法復原。",
+    "교체하면 이 작품의 기존 로어북 {0}개가 삭제되며 되돌릴 수 없습니다."
+  ],
+  "既存のロアブックを置き換えることに同意します": [
+    "I consent to replacing the existing lorebook",
+    "我同意替换已有世界书",
+    "我同意替換既有世界書",
+    "기존 로어북을 교체하는 데 동의합니다"
+  ],
+  "キーワード：{0}": [
+    "Keywords: {0}",
+    "关键词：{0}",
+    "關鍵字：{0}",
+    "키워드: {0}"
+  ],
+  "キーワードなし": [
+    "No keywords",
+    "无关键词",
+    "無關鍵字",
+    "키워드 없음"
+  ],
+  "キーワード": [
+    "Keyword",
+    "关键词",
+    "關鍵字",
+    "키워드"
+  ],
+  "ほか {0} 件": [
+    "and {0} more",
+    "还有 {0} 条",
+    "還有 {0} 筆",
+    "외 {0}개"
+  ],
+  "ロアブックに追加": [
+    "Add to lorebook",
+    "添加到世界书",
+    "新增至世界書",
+    "로어북에 추가"
+  ],
+  "ロアブックを置き換える": [
+    "Replace lorebook",
+    "替换世界书",
+    "替換世界書",
+    "로어북 교체"
+  ],
+  "プレビューを消去": [
+    "Clear preview",
+    "清除预览",
+    "清除預覽",
+    "미리보기 지우기"
+  ],
+  "過去チャット JSONL": [
+    "Past chat JSONL",
+    "过往聊天 JSONL",
+    "過往聊天 JSONL",
+    "지난 채팅 JSONL"
+  ],
+  "過去チャット JSONL を選ぶ": [
+    "Choose past chat JSONL",
+    "选择过往聊天 JSONL",
+    "選擇過往聊天 JSONL",
+    "지난 채팅 JSONL 선택"
+  ],
+  "SillyTavern のチャット履歴 JSONL を、既存の発言を変更せず別の新しいチャットとして追加します。": [
+    "Adds a SillyTavern chat history JSONL as a separate new chat without modifying existing messages.",
+    "将 SillyTavern 聊天历史 JSONL 添加为单独的新聊天，不修改已有消息。",
+    "將 SillyTavern 聊天歷史 JSONL 新增為獨立的新聊天，不修改既有訊息。",
+    "SillyTavern 채팅 기록 JSONL을 기존 메시지를 변경하지 않고 별도의 새 채팅으로 추가합니다."
+  ],
+  "既存のチャット {0} 件": [
+    "Existing chats: {0}",
+    "已有聊天 {0} 个",
+    "既有聊天 {0} 個",
+    "기존 채팅 {0}개"
+  ],
+  "メッセージ {0} 件（ユーザー {1} / キャラ {2}）": [
+    "Messages {0} (user {1} / character {2})",
+    "消息 {0} 条（用户 {1} / 角色 {2}）",
+    "訊息 {0} 則（使用者 {1} / 角色 {2}）",
+    "메시지 {0}개(사용자 {1} / 캐릭터 {2})"
+  ],
+  "既存のチャット {0} 件は変更しません。": [
+    "The existing {0} chat(s) will not be changed.",
+    "不会更改已有的 {0} 个聊天。",
+    "不會變更既有的 {0} 個聊天。",
+    "기존 채팅 {0}개는 변경하지 않습니다."
+  ],
+  "キャラ": [
+    "Character",
+    "角色",
+    "角色",
+    "캐릭터"
+  ],
+  "新しいチャットとして取り込む": [
+    "Import as new chat",
+    "作为新聊天导入",
+    "作為新聊天匯入",
+    "새 채팅으로 가져오기"
+  ],
+  "既存のロアブックを置き換えるには同意チェックが必要です。": [
+    "Check the consent box to replace the existing lorebook.",
+    "替换已有世界书需要勾选同意。",
+    "替換既有世界書需要勾選同意。",
+    "기존 로어북을 교체하려면 동의 확인란을 선택해야 합니다."
+  ],
+  "警告 {0} 件": [
+    "Warnings: {0}",
+    "警告 {0} 条",
+    "警告 {0} 筆",
+    "경고 {0}개"
+  ],
+  "SillyTavern履歴：{0}": [
+    "SillyTavern history: {0}",
+    "SillyTavern 历史：{0}",
+    "SillyTavern 歷史：{0}",
+    "SillyTavern 기록: {0}"
+  ],
+  "作品のロアブックへ {0} 件追加しました。既存のロアブックは保持しています。": [
+    "Added {0} entries to the work lorebook. Existing entries were kept.",
+    "已向作品世界书添加 {0} 条，已有条目已保留。",
+    "已向作品世界書新增 {0} 筆，既有項目已保留。",
+    "작품 로어북에 {0}개를 추가했습니다. 기존 항목은 유지되었습니다."
+  ],
+  "作品のロアブックを {0} 件に置き換えました。": [
+    "Replaced the work lorebook with {0} entries.",
+    "已将作品世界书替换为 {0} 条。",
+    "已將作品世界書替換為 {0} 筆。",
+    "작품 로어북을 {0}개로 교체했습니다."
+  ],
+  "「{0}」として {1} 件のメッセージを別の新しいチャットへ取り込みました。既存のチャットは変更していません。": [
+    "Imported {1} messages into a separate new chat named \"{0}\". Existing chats were not changed.",
+    "已将 {1} 条消息导入名为“{0}”的单独新聊天，未更改已有聊天。",
+    "已將 {1} 則訊息匯入名為「{0}」的獨立新聊天，未變更既有聊天。",
+    "“{0}”이라는 별도의 새 채팅으로 메시지 {1}개를 가져왔습니다. 기존 채팅은 변경하지 않았습니다."
+  ],
+  "World Info の {0} 件目は内容が空のためスキップしました。": [
+    "Skipped World Info entry {0} because its content is empty.",
+    "第 {0} 条 World Info 因内容为空已跳过。",
+    "第 {0} 筆 World Info 因內容為空已略過。",
+    "World Info {0}번째 항목은 내용이 비어 있어 건너뛰었습니다."
+  ],
+  "World Info の {0} 件目は形式が不正なためスキップしました。": [
+    "Skipped World Info entry {0} because its format is invalid.",
+    "第 {0} 条 World Info 格式无效，已跳过。",
+    "第 {0} 筆 World Info 格式無效，已略過。",
+    "World Info {0}번째 항목은 형식이 올바르지 않아 건너뛰었습니다."
+  ],
+  "World Info の {0} 件目は長すぎるため一部を切り詰めました。": [
+    "Truncated World Info entry {0} because it was too long.",
+    "第 {0} 条 World Info 过长，已截断一部分。",
+    "第 {0} 筆 World Info 過長，已截斷一部分。",
+    "World Info {0}번째 항목이 너무 길어 일부를 잘랐습니다."
+  ],
+  "JSONL の {0} 行目は解釈できないためスキップしました。": [
+    "Skipped JSONL line {0} because it could not be parsed.",
+    "已跳过无法解析的 JSONL 第 {0} 行。",
+    "已略過無法解析的 JSONL 第 {0} 行。",
+    "JSONL {0}번째 줄을 해석할 수 없어 건너뛰었습니다."
+  ],
+  "JSONL の {0} 行目はシステムメッセージのためスキップしました。": [
+    "Skipped JSONL line {0} because it is a system message.",
+    "已跳过作为系统消息的 JSONL 第 {0} 行。",
+    "已略過作為系統訊息的 JSONL 第 {0} 行。",
+    "JSONL {0}번째 줄은 시스템 메시지여서 건너뛰었습니다."
+  ],
+  "JSONL の {0} 行目は空のメッセージのためスキップしました。": [
+    "Skipped JSONL line {0} because the message is empty.",
+    "已跳过内容为空的 JSONL 第 {0} 行。",
+    "已略過內容為空的 JSONL 第 {0} 行。",
+    "JSONL {0}번째 줄은 빈 메시지여서 건너뛰었습니다."
+  ],
+  "JSONL の {0} 行目は長すぎるため一部を切り詰めました。": [
+    "Truncated JSONL line {0} because it was too long.",
+    "JSONL 第 {0} 行过长，已截断一部分。",
+    "JSONL 第 {0} 行過長，已截斷一部分。",
+    "JSONL {0}번째 줄이 너무 길어 일부를 잘랐습니다."
+  ],
+  "ファイルが大きすぎます（上限 {maxMb}MB）。": [
+    "The file is too large (limit {maxMb} MB).",
+    "文件过大（上限 {maxMb}MB）。",
+    "檔案過大（上限 {maxMb}MB）。",
+    "파일이 너무 큽니다(최대 {maxMb}MB)."
+  ],
+  "ファイルが空です。": [
+    "The file is empty.",
+    "文件为空。",
+    "檔案為空。",
+    "파일이 비어 있습니다."
+  ],
+  "JSON を読み取れませんでした。形式を確認してください。": [
+    "Could not read the JSON. Check the format.",
+    "无法读取 JSON，请检查格式。",
+    "無法讀取 JSON，請檢查格式。",
+    "JSON을 읽을 수 없습니다. 형식을 확인하세요."
+  ],
+  "SillyTavern の World Info JSON として認識できませんでした（entries がありません）。": [
+    "Could not recognize this as SillyTavern World Info JSON (no entries found).",
+    "无法识别为 SillyTavern World Info JSON（没有 entries）。",
+    "無法辨識為 SillyTavern World Info JSON（沒有 entries）。",
+    "SillyTavern World Info JSON으로 인식할 수 없습니다(entries 없음)."
+  ],
+  "取り込める World Info の項目がありません。": [
+    "There are no World Info entries that can be imported.",
+    "没有可导入的 World Info 条目。",
+    "沒有可匯入的 World Info 項目。",
+    "가져올 수 있는 World Info 항목이 없습니다."
+  ],
+  "World Info の項目数が上限（{max} 件）を超えています。": [
+    "The number of World Info entries exceeds the limit ({max}).",
+    "World Info 条目数超过上限（{max} 条）。",
+    "World Info 項目數超過上限（{max} 筆）。",
+    "World Info 항목 수가 상한({max}개)을 초과했습니다."
+  ],
+  "チャットメッセージ数が上限（{max} 件）を超えています。": [
+    "The number of chat messages exceeds the limit ({max}).",
+    "聊天消息数超过上限（{max} 条）。",
+    "聊天訊息數超過上限（{max} 則）。",
+    "채팅 메시지 수가 상한({max}개)을 초과했습니다."
+  ],
+  "取り込めるチャットメッセージがありません。": [
+    "There are no chat messages that can be imported.",
+    "没有可导入的聊天消息。",
+    "沒有可匯入的聊天訊息。",
+    "가져올 수 있는 채팅 메시지가 없습니다."
+  ],
+  "取り込み先の作品が見つかりません。作品を開き直してください。": [
+    "The destination work was not found. Open the work again.",
+    "找不到导入目标作品，请重新打开作品。",
+    "找不到匯入目標作品，請重新開啟作品。",
+    "가져올 대상 작품을 찾을 수 없습니다. 작품을 다시 열어 주세요."
+  ],
+  "既存のロアブックを置き換えるには同意が必要です。": [
+    "Consent is required to replace the existing lorebook.",
+    "替换已有世界书需要同意。",
+    "替換既有世界書需要同意。",
+    "기존 로어북을 교체하려면 동의가 필요합니다."
+  ],
+  "プレビュー後に作品のロアブックが変更されました。ファイルを選び直して確認してください。": [
+    "The work lorebook changed after the preview. Choose the file again and review it.",
+    "预览后作品世界书已发生更改，请重新选择文件并确认。",
+    "預覽後作品世界書已變更，請重新選擇檔案並確認。",
+    "미리보기 후 작품 로어북이 변경되었습니다. 파일을 다시 선택해 확인하세요."
+  ],
+  "端末の保存容量が不足しているため保存できませんでした。": [
+    "Could not save because device storage is full.",
+    "由于设备存储空间不足，无法保存。",
+    "因裝置儲存空間不足，無法儲存。",
+    "기기의 저장 공간이 부족하여 저장할 수 없습니다."
+  ],
+  "処理に失敗しました。ファイルの内容と端末の保存状態を確認してください。": [
+    "The operation failed. Check the file contents and device storage.",
+    "处理失败，请检查文件内容和设备存储状态。",
+    "處理失敗，請檢查檔案內容與裝置儲存狀態。",
+    "처리에 실패했습니다. 파일 내용과 기기 저장 상태를 확인하세요."
+  ],
+  "取り込みプレビュー": [
+    "Import preview",
+    "导入预览",
+    "匯入預覽",
+    "가져오기 미리보기"
+  ],
+  "有効な項目": [
+    "Enabled entry",
+    "已启用的条目",
+    "已啟用的項目",
+    "활성 항목"
+  ],
+  "無効な項目": [
+    "Disabled entry",
+    "已停用的条目",
+    "已停用的項目",
+    "비활성 항목"
+  ],
+  "常時発動": [
+    "Always active",
+    "常驻触发",
+    "常駐觸發",
+    "항상 활성"
+  ],
+  "ユーザー発言": [
+    "User message",
+    "用户消息",
+    "使用者訊息",
+    "사용자 메시지"
+  ],
+  "キャラ発言": [
+    "Character message",
+    "角色消息",
+    "角色訊息",
+    "캐릭터 메시지"
+  ],
+  "取り込み処理中…": [
+    "Importing…",
+    "正在导入…",
+    "正在匯入…",
+    "가져오는 중…"
+  ]
+}

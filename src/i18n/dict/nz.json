@@ -1,0 +1,5990 @@
+{
+  "読み込み中...": [
+    "Loading...",
+    "加载中...",
+    "載入中...",
+    "불러오는 중..."
+  ],
+  "上下ドラッグで高さを変更": [
+    "Drag up or down to resize height",
+    "上下拖动以调整高度",
+    "上下拖曳以調整高度",
+    "위아래로 드래그하여 높이 조절"
+  ],
+  "ドラッグで文章ペインを移動（上縁・右下でサイズ変更可）": [
+    "Drag to move the text pane (resize from the top edge or bottom-right)",
+    "拖动以移动文本窗格（可通过上缘和右下角调整大小）",
+    "拖曳以移動文字窗格（可透過上緣與右下角調整大小）",
+    "드래그하여 텍스트 창 이동(위쪽 가장자리·오른쪽 아래로 크기 조절 가능)"
+  ],
+  "ドラッグで幅・高さを変更": [
+    "Drag to resize width and height",
+    "拖动以调整宽度和高度",
+    "拖曳以調整寬度和高度",
+    "드래그하여 너비·높이 조절"
+  ],
+  "全画面を終了": [
+    "Exit Fullscreen",
+    "退出全屏",
+    "結束全螢幕",
+    "전체 화면 종료"
+  ],
+  "画像の表示比率": [
+    "Image aspect ratio",
+    "图片显示比例",
+    "圖片顯示比例",
+    "이미지 표시 비율"
+  ],
+  "ドラッグで幅・高さを調整、ダブルクリックで初期化": [
+    "Drag to adjust width and height; double-click to reset",
+    "拖动调整宽度和高度，双击重置",
+    "拖曳調整寬度和高度，雙擊重設",
+    "드래그하여 너비·높이 조절, 더블클릭하여 초기화"
+  ],
+  "台本編集を読み込み中…": [
+    "Loading script editor…",
+    "正在加载剧本编辑…",
+    "正在載入劇本編輯…",
+    "대본 편집 불러오는 중…"
+  ],
+  "台本編集を読み込めませんでした。": [
+    "Could not load the script editor.",
+    "无法加载剧本编辑。",
+    "無法載入劇本編輯。",
+    "대본 편집을 불러오지 못했습니다."
+  ],
+  "素材管理を読み込み中…": [
+    "Loading asset manager…",
+    "正在加载素材管理…",
+    "正在載入素材管理…",
+    "소재 관리 불러오는 중…"
+  ],
+  "素材管理を読み込めませんでした。": [
+    "Could not load the asset manager.",
+    "无法加载素材管理。",
+    "無法載入素材管理。",
+    "소재 관리를 불러오지 못했습니다."
+  ],
+  "人物管理を読み込み中…": [
+    "Loading cast manager…",
+    "正在加载人物管理…",
+    "正在載入人物管理…",
+    "인물 관리 불러오는 중…"
+  ],
+  "人物管理を読み込めませんでした。": [
+    "Could not load the cast manager.",
+    "无法加载人物管理。",
+    "無法載入人物管理。",
+    "인물 관리를 불러오지 못했습니다."
+  ],
+  "音響編集を読み込み中…": [
+    "Loading audio editor…",
+    "正在加载音频编辑…",
+    "正在載入音訊編輯…",
+    "음향 편집 불러오는 중…"
+  ],
+  "音響編集を読み込めませんでした。": [
+    "Could not load the audio editor.",
+    "无法加载音频编辑。",
+    "無法載入音訊編輯。",
+    "음향 편집을 불러오지 못했습니다."
+  ],
+  "LLM設定を読み込み中…": [
+    "Loading LLM settings…",
+    "正在加载 LLM 设置…",
+    "正在載入 LLM 設定…",
+    "LLM 설정 불러오는 중…"
+  ],
+  "LLM設定を読み込めませんでした。": [
+    "Could not load LLM settings.",
+    "无法加载 LLM 设置。",
+    "無法載入 LLM 設定。",
+    "LLM 설정을 불러오지 못했습니다."
+  ],
+  "世界編集を読み込み中…": [
+    "Loading world editor…",
+    "正在加载世界编辑…",
+    "正在載入世界編輯…",
+    "세계 편집 불러오는 중…"
+  ],
+  "世界編集を読み込めませんでした。": [
+    "Could not load the world editor.",
+    "无法加载世界编辑。",
+    "無法載入世界編輯。",
+    "세계 편집을 불러오지 못했습니다."
+  ],
+  "画像生成スタジオを読み込み中…": [
+    "Loading image generation studio…",
+    "正在加载图片生成工作室…",
+    "正在載入圖片生成工作室…",
+    "이미지 생성 스튜디오 불러오는 중…"
+  ],
+  "画像生成スタジオを読み込めませんでした。": [
+    "Could not load the image generation studio.",
+    "无法加载图片生成工作室。",
+    "無法載入圖片生成工作室。",
+    "이미지 생성 스튜디오를 불러오지 못했습니다."
+  ],
+  "効果音生成スタジオを読み込み中…": [
+    "Loading SFX generation studio…",
+    "正在加载音效生成工作室…",
+    "正在載入音效生成工作室…",
+    "효과음 생성 스튜디오 불러오는 중…"
+  ],
+  "効果音生成スタジオを読み込めませんでした。": [
+    "Could not load the SFX generation studio.",
+    "无法加载音效生成工作室。",
+    "無法載入音效生成工作室。",
+    "효과음 생성 스튜디오를 불러오지 못했습니다."
+  ],
+  "NAI PNG 読込（{0}）: {1}": [
+    "NAI PNG import ({0}): {1}",
+    "NAI PNG 导入（{0}）：{1}",
+    "NAI PNG 匯入（{0}）：{1}",
+    "NAI PNG 가져오기({0}): {1}"
+  ],
+  "「{0}」のメタデータを読み込みました（キャラ個別枠なし）。": [
+    "Loaded metadata from \"{0}\" (no per-character slots).",
+    "已从“{0}”读取元数据（无单独角色栏）。",
+    "已從「{0}」讀取中繼資料（無個別角色欄）。",
+    "\"{0}\"의 메타데이터를 불러왔습니다(캐릭터 개별 칸 없음)."
+  ],
+  "「{0}」にプロンプトが含まれていませんでした。": [
+    "No prompt was found in \"{0}\".",
+    "“{0}”中没有提示词。",
+    "「{0}」中沒有提示詞。",
+    "\"{0}\"에 프롬프트가 없습니다."
+  ],
+  "「{0}」からメタデータ（キャラ {1} 人）を読み込みました。": [
+    "Loaded metadata from \"{0}\" ({1} characters).",
+    "已从“{0}”读取元数据（{1} 个角色）。",
+    "已從「{0}」讀取中繼資料（{1} 位角色）。",
+    "\"{0}\"에서 메타데이터(캐릭터 {1}명)를 불러왔습니다."
+  ],
+  "PNG ファイルが大きすぎます（上限 128MB）。": [
+    "PNG file is too large (128 MB max).",
+    "PNG 文件过大（上限 128MB）。",
+    "PNG 檔案過大（上限 128MB）。",
+    "PNG 파일이 너무 큽니다(최대 128MB)."
+  ],
+  "ベースプロンプト": [
+    "Base prompt",
+    "基础提示词",
+    "基礎提示詞",
+    "기본 프롬프트"
+  ],
+  "除外要素": [
+    "Exclusions",
+    "排除项",
+    "排除項",
+    "제외 요소"
+  ],
+  "キャラクター({0})": [
+    "Characters ({0})",
+    "角色（{0}）",
+    "角色（{0}）",
+    "캐릭터({0})"
+  ],
+  "置換": [
+    "Replace",
+    "替换",
+    "替換",
+    "치환"
+  ],
+  "追加": [
+    "Add",
+    "添加",
+    "新增",
+    "추가"
+  ],
+  "生成設定": [
+    "Generation settings",
+    "生成设置",
+    "生成設定",
+    "생성 설정"
+  ],
+  "シード値": [
+    "Seed",
+    "种子值",
+    "種子值",
+    "시드 값"
+  ],
+  "読み込む項目を 1 つ以上チェックしてください。": [
+    "Check at least one item to import.",
+    "请至少勾选一项要读取的内容。",
+    "請至少勾選一項要讀取的內容。",
+    "가져올 항목을 하나 이상 선택하세요."
+  ],
+  "「{0}」から {1} を読み込みました。": [
+    "Loaded {1} from \"{0}\".",
+    "已从“{0}”读取 {1}。",
+    "已從「{0}」讀取 {1}。",
+    "\"{0}\"에서 {1}을(를) 불러왔습니다."
+  ],
+  "素材「{0}」を読み込めませんでした。": [
+    "Could not load asset \"{0}\".",
+    "无法读取素材“{0}”。",
+    "無法讀取素材「{0}」。",
+    "소재 \"{0}\"을(를) 불러오지 못했습니다."
+  ],
+  "差し込む外見タグが空です。境界を調整してください。": [
+    "The appearance tags to insert are empty. Adjust the boundary.",
+    "要插入的外貌标签为空，请调整边界。",
+    "要插入的外貌標籤為空，請調整邊界。",
+    "삽입할 외모 태그가 비어 있습니다. 경계를 조정하세요."
+  ],
+  "ベースプロンプトへ外見を差し込みました（{0}）。": [
+    "Inserted appearance into the base prompt ({0}).",
+    "已将外貌插入基础提示词（{0}）。",
+    "已將外貌插入基礎提示詞（{0}）。",
+    "기본 프롬프트에 외모를 삽입했습니다({0})."
+  ],
+  "カーソル前置換": [
+    "Replace before cursor",
+    "替换光标前内容",
+    "替換游標前內容",
+    "커서 앞 치환"
+  ],
+  "外見自動置換": [
+    "Auto-replace appearance",
+    "自动替换外貌",
+    "自動替換外貌",
+    "외모 자동 치환"
+  ],
+  "差し込み先のキャラクターが見つかりません。": [
+    "The target character for insertion was not found.",
+    "找不到要插入的角色。",
+    "找不到要插入的角色。",
+    "삽입 대상 캐릭터를 찾을 수 없습니다."
+  ],
+  "キャラクター{0}へ外見を差し込みました（{1}）。": [
+    "Inserted appearance into character {0} ({1}).",
+    "已将外貌插入角色 {0}（{1}）。",
+    "已將外貌插入角色 {0}（{1}）。",
+    "캐릭터 {0}에 외모를 삽입했습니다({1})."
+  ],
+  "ベース除外要素へネガティブを追記しました。": [
+    "Appended to the base exclusions (negative prompt).",
+    "已向基础排除项追加负面提示词。",
+    "已向基礎排除項附加負面提示詞。",
+    "기본 제외 요소에 네거티브 프롬프트를 추가했습니다."
+  ],
+  "キャラクター{0}の除外要素へ追記しました。": [
+    "Appended to character {0}'s exclusions.",
+    "已向角色 {0} 的排除项追加内容。",
+    "已向角色 {0} 的排除項附加內容。",
+    "캐릭터 {0}의 제외 요소에 추가했습니다."
+  ],
+  "除外したい要素": [
+    "Elements to exclude",
+    "要排除的元素",
+    "要排除的元素",
+    "제외할 요소"
+  ],
+  "NovelAI 画像サイズ": [
+    "NovelAI image size",
+    "NovelAI 图片尺寸",
+    "NovelAI 圖片尺寸",
+    "NovelAI 이미지 크기"
+  ],
+  "カスタム (": [
+    "Custom (",
+    "自定义 (",
+    "自訂 (",
+    "사용자 지정 ("
+  ],
+  "縦長 (832×1216)": [
+    "Portrait (832×1216)",
+    "竖版（832×1216）",
+    "直式（832×1216）",
+    "세로 (832×1216)"
+  ],
+  "横長 (1216×832)": [
+    "Landscape (1216×832)",
+    "横版（1216×832）",
+    "橫式（1216×832）",
+    "가로 (1216×832)"
+  ],
+  "正方形 (1024×1024)": [
+    "Square (1024×1024)",
+    "正方形（1024×1024）",
+    "正方形（1024×1024）",
+    "정사각형 (1024×1024)"
+  ],
+  "超縦長 (768×1344)": [
+    "Tall (768×1344)",
+    "超长竖版（768×1344）",
+    "超長直式（768×1344）",
+    "초세로 (768×1344)"
+  ],
+  "ワイド (1344×768)": [
+    "Wide (1344×768)",
+    "宽屏（1344×768）",
+    "寬螢幕（1344×768）",
+    "와이드 (1344×768)"
+  ],
+  "例: 1girl, masterpiece, best quality, very aesthetic, absurdres, plain white background": [
+    "Example: 1girl, masterpiece, best quality, very aesthetic, absurdres, plain white background",
+    "例：1girl, masterpiece, best quality, very aesthetic, absurdres, plain white background",
+    "例：1girl, masterpiece, best quality, very aesthetic, absurdres, plain white background",
+    "예: 1girl, masterpiece, best quality, very aesthetic, absurdres, plain white background"
+  ],
+  "除外したい要素（ネガティブプロンプト）": [
+    "Elements to exclude (negative prompt)",
+    "要排除的元素（负面提示词）",
+    "要排除的元素（負面提示詞）",
+    "제외할 요소(네거티브 프롬프트)"
+  ],
+  "キャラクタープロンプト（": [
+    "Character prompts (",
+    "角色提示词（",
+    "角色提示詞（",
+    "캐릭터 프롬프트 ("
+  ],
+  "/ 6）": [
+    "/ 6)",
+    "/ 6）",
+    "/ 6）",
+    "/ 6)"
+  ],
+  "キャラクター位置モード": [
+    "Character position mode",
+    "角色位置模式",
+    "角色位置模式",
+    "캐릭터 위치 모드"
+  ],
+  "AIにおまかせ": [
+    "Let AI decide",
+    "交给 AI",
+    "交給 AI",
+    "AI에게 맡기기"
+  ],
+  "カスタム": [
+    "Custom",
+    "自定义",
+    "自訂",
+    "사용자 지정"
+  ],
+  "＋ キャラ追加": [
+    "+ Add character",
+    "＋ 添加角色",
+    "＋ 新增角色",
+    "+ 캐릭터 추가"
+  ],
+  "キャラクター個別プロンプトは未追加です。「＋ キャラ追加」で最大 6 人まで指定できます。": [
+    "No per-character prompts added yet. Use \"+ Add character\" to specify up to 6.",
+    "尚未添加单独角色提示词。通过“＋ 添加角色”最多可指定 6 个角色。",
+    "尚未新增個別角色提示詞。透過「＋ 新增角色」最多可指定 6 位角色。",
+    "캐릭터 개별 프롬프트가 없습니다. '+ 캐릭터 추가'로 최대 6명까지 지정할 수 있습니다."
+  ],
+  "プロンプト": [
+    "Prompt",
+    "提示词",
+    "提示詞",
+    "프롬프트"
+  ],
+  "キャラクターを削除": [
+    "Remove character",
+    "删除角色",
+    "刪除角色",
+    "캐릭터 삭제"
+  ],
+  "例: girl, silver hair, blue eyes, maid headdress, standing（NAI製PNGをここへドロップで外見差し込み可）": [
+    "Example: girl, silver hair, blue eyes, maid headdress, standing (drop a NovelAI PNG here to insert appearance)",
+    "例：girl, silver hair, blue eyes, maid headdress, standing（可将 NAI 生成的 PNG 拖到此处插入外貌）",
+    "例：girl, silver hair, blue eyes, maid headdress, standing（可將 NAI 製 PNG 拖曳至此插入外貌）",
+    "예: girl, silver hair, blue eyes, maid headdress, standing (NAI PNG를 여기에 드롭하여 외모 삽입 가능)"
+  ],
+  "このキャラクターの除外したい要素": [
+    "Elements to exclude for this character",
+    "此角色要排除的元素",
+    "此角色要排除的元素",
+    "이 캐릭터의 제외할 요소"
+  ],
+  "カスタム位置 ({0}, {1})": [
+    "Custom position ({0}, {1})",
+    "自定义位置（{0}, {1}）",
+    "自訂位置（{0}, {1}）",
+    "사용자 지정 위치 ({0}, {1})"
+  ],
+  "キャラクター{0} 位置 {1}": [
+    "Character {0} position {1}",
+    "角色 {0} 位置 {1}",
+    "角色 {0} 位置 {1}",
+    "캐릭터 {0} 위치 {1}"
+  ],
+  "NAI PNG 読込・外見差し込み": [
+    "NAI PNG import / appearance insert",
+    "NAI PNG 导入·外貌插入",
+    "NAI PNG 匯入·外貌插入",
+    "NAI PNG 가져오기·외모 삽입"
+  ],
+  "🧩 NAI PNG 読込 / 外見差し込み": [
+    "🧩 NAI PNG import / appearance insert",
+    "🧩 NAI PNG 导入 / 外貌插入",
+    "🧩 NAI PNG 匯入 / 外貌插入",
+    "🧩 NAI PNG 가져오기 / 외모 삽입"
+  ],
+  "＋": [
+    "+",
+    "＋",
+    "＋",
+    "+"
+  ],
+  "📂 PNG読込 / ドロップ": [
+    "📂 Import / drop PNG",
+    "📂 读取 PNG / 拖放",
+    "📂 讀取 PNG / 拖放",
+    "📂 PNG 가져오기 / 드롭"
+  ],
+  "✂ 外見のみ差し込み": [
+    "✂ Insert appearance only",
+    "✂ 仅插入外貌",
+    "✂ 僅插入外貌",
+    "✂ 외모만 삽입"
+  ],
+  "📥 通常読込（取捨選択）": [
+    "📥 Standard import (choose items)",
+    "📥 普通读取（选择项目）",
+    "📥 一般讀取（選擇項目）",
+    "📥 일반 가져오기(항목 선택)"
+  ],
+  "作品素材（PNG）から選ぶ": [
+    "Choose from work image assets (PNG)",
+    "从作品素材（PNG）中选择",
+    "從作品素材（PNG）中選擇",
+    "작품 소재(PNG)에서 선택"
+  ],
+  "差し込み先": [
+    "Insert target",
+    "插入目标",
+    "插入目標",
+    "삽입 대상"
+  ],
+  "（カーソル位置:": [
+    "(Cursor position:",
+    "（光标位置：",
+    "（游標位置：",
+    "(커서 위치:"
+  ],
+  "文字）": [
+    " chars)",
+    " 字符）",
+    " 字元）",
+    " 자)"
+  ],
+  "ベースプロンプト（カーソル位置:": [
+    "Base prompt (cursor position:",
+    "基础提示词（光标位置：",
+    "基礎提示詞（游標位置：",
+    "기본 프롬프트(커서 위치:"
+  ],
+  "キャラクター（": [
+    "Character (",
+    "角色（",
+    "角色（",
+    "캐릭터 ("
+  ],
+  "キャラクター読込方式": [
+    "Character import mode",
+    "角色读取方式",
+    "角色讀取方式",
+    "캐릭터 가져오기 방식"
+  ],
+  "置き換え": [
+    "Replace",
+    "替换",
+    "替換",
+    "교체"
+  ],
+  "末尾へ追加": [
+    "Append to end",
+    "添加到末尾",
+    "新增至末尾",
+    "끝에 추가"
+  ],
+  "生成設定（サイズ・ステップ・正確度等）": [
+    "Generation settings (size, steps, CFG, etc.)",
+    "生成设置（尺寸、步数、CFG 等）",
+    "生成設定（尺寸、步數、CFG 等）",
+    "생성 설정(크기·스텝·CFG 등)"
+  ],
+  "📥 選択した項目を読み込む": [
+    "📥 Import selected items",
+    "📥 读取所选项目",
+    "📥 讀取所選項目",
+    "📥 선택한 항목 가져오기"
+  ],
+  "NovelAI 製 PNG（または右側の生成履歴）をドロップ／選択すると、プロンプト・キャラ・設定・シードを取捨選択して読み込めます。": [
+    "Drop or select a NovelAI PNG (or an item from the generation history on the right) to choose which prompts, characters, settings, and seed to import.",
+    "拖放或选择 NovelAI 生成的 PNG（或右侧的生成历史），即可选择并读取提示词、角色、设置和种子。",
+    "拖放或選擇 NovelAI 製 PNG（或右側的生成紀錄），即可選擇並讀取提示詞、角色、設定與種子。",
+    "NovelAI PNG(또는 오른쪽 생성 기록)를 드롭/선택하면 프롬프트·캐릭터·설정·시드를 선택해 가져올 수 있습니다."
+  ],
+  "PNG キャラ": [
+    "PNG character",
+    "PNG 角色",
+    "PNG 角色",
+    "PNG 캐릭터"
+  ],
+  "抽出された外見：": [
+    "Extracted appearance: ",
+    "提取出的外貌：",
+    "擷取出的外貌：",
+    "추출된 외모: "
+  ],
+  "除外される状態タグ：": [
+    "Excluded state tags: ",
+    "被排除的状态标签：",
+    "被排除的狀態標籤：",
+    "제외되는 상태 태그: "
+  ],
+  "クリックでここから後ろを状態タグに切替": [
+    "Click to mark everything from here onward as state tags",
+    "点击将此处及之后切换为状态标签",
+    "點擊將此處及之後切換為狀態標籤",
+    "클릭하여 여기부터 뒤를 상태 태그로 전환"
+  ],
+  "状態タグを維持": [
+    "Keep state tags",
+    "保留状态标签",
+    "保留狀態標籤",
+    "상태 태그 유지"
+  ],
+  "末尾カンマを維持": [
+    "Keep trailing comma",
+    "保留末尾逗号",
+    "保留末尾逗號",
+    "끝 쉼표 유지"
+  ],
+  "引用符で囲む": [
+    "Wrap in quotes",
+    "用引号括起",
+    "用引號括起",
+    "따옴표로 감싸기"
+  ],
+  "✂ カーソルより前を置換": [
+    "✂ Replace before cursor",
+    "✂ 替换光标前内容",
+    "✂ 替換游標前內容",
+    "✂ 커서 앞부분 치환"
+  ],
+  "✨ 外見タグのみ自動置換": [
+    "✨ Auto-replace appearance tags only",
+    "✨ 仅自动替换外貌标签",
+    "✨ 僅自動替換外貌標籤",
+    "✨ 외모 태그만 자동 치환"
+  ],
+  "＋ キャラ別ネガティブ追記": [
+    "+ Add per-character negative",
+    "＋ 追加角色单独负面提示词",
+    "＋ 附加角色個別負面提示詞",
+    "+ 캐릭터별 네거티브 추가"
+  ],
+  "NovelAI 製の PNG をドロップまたは選択すると、Comment メタデータからキャラ外見を抽出します。": [
+    "Drop or select a NovelAI PNG to extract character appearances from its Comment metadata.",
+    "拖放或选择 NovelAI 生成的 PNG，即可从 Comment 元数据中提取角色外貌。",
+    "拖放或選擇 NovelAI 製 PNG，即可從 Comment 中繼資料擷取角色外貌。",
+    "NovelAI PNG를 드롭하거나 선택하면 Comment 메타데이터에서 캐릭터 외모를 추출합니다."
+  ],
+  "ステップ": [
+    "Steps",
+    "步数",
+    "步數",
+    "스텝"
+  ],
+  "正確度 (CFG)": [
+    "CFG Scale",
+    "CFG 系数",
+    "CFG 係數",
+    "CFG 스케일"
+  ],
+  "CFGリスケール": [
+    "CFG Rescale",
+    "CFG 重缩放",
+    "CFG 重新縮放",
+    "CFG 리스케일"
+  ],
+  "シード値（空で乱数）": [
+    "Seed (blank for random)",
+    "种子值（留空则随机）",
+    "種子值（留空則隨機）",
+    "시드 값(비워 두면 무작위)"
+  ],
+  "ランダム": [
+    "Random",
+    "随机",
+    "隨機",
+    "무작위"
+  ],
+  "ランダムシードを生成": [
+    "Generate random seed",
+    "生成随机种子",
+    "產生隨機種子",
+    "무작위 시드 생성"
+  ],
+  "サンプラー": [
+    "Sampler",
+    "采样器",
+    "取樣器",
+    "샘플러"
+  ],
+  "{0}（定期 {1} ＋ 購入 {2}）": [
+    "{0} (subscription {1} + purchased {2})",
+    "{0}（定期 {1} ＋ 购买 {2}）",
+    "{0}（定期 {1} ＋ 購買 {2}）",
+    "{0}(정기 {1} + 구매 {2})"
+  ],
+  "取得中…": [
+    "Fetching…",
+    "获取中…",
+    "取得中…",
+    "가져오는 중…"
+  ],
+  "未取得": [
+    "Not fetched",
+    "未获取",
+    "未取得",
+    "미취득"
+  ],
+  "キー未登録": [
+    "No API key",
+    "未登记密钥",
+    "未登錄金鑰",
+    "키 미등록"
+  ],
+  "Opus：": [
+    "Opus: ",
+    "Opus：",
+    "Opus：",
+    "Opus: "
+  ],
+  "無料枠対象目安": [
+    "Free-tier estimate",
+    "预计适用免费额度",
+    "預計適用免費額度",
+    "무료 한도 예상"
+  ],
+  "上限超え（Anlas 消費）": [
+    "Over limit (uses Anlas)",
+    "超出上限（消耗 Anlas）",
+    "超出上限（消耗 Anlas）",
+    "한도 초과(Anlas 소모)"
+  ],
+  "更新中…": [
+    "Refreshing…",
+    "更新中…",
+    "更新中…",
+    "갱신 중…"
+  ],
+  "↻ 残高更新": [
+    "↻ Refresh balance",
+    "↻ 更新余额",
+    "↻ 更新餘額",
+    "↻ 잔액 새로고침"
+  ],
+  "送信寸法": [
+    "Output size",
+    "发送尺寸",
+    "傳送尺寸",
+    "전송 크기"
+  ],
+  "/28 ステップ（": [
+    " / 28 steps (",
+    "/28 步（",
+    "/28 步（",
+    " / 28 스텝 ("
+  ],
+  "1024×1024 以下・無料枠目安内": [
+    "1024×1024 or smaller · within free-tier estimate",
+    "不超过 1024×1024·预计在免费额度内",
+    "不超過 1024×1024·預計在免費額度內",
+    "1024×1024 이하 · 무료 한도 예상 내"
+  ],
+  "無料枠外": [
+    "Outside free tier",
+    "超出免费额度",
+    "超出免費額度",
+    "무료 한도 초과"
+  ],
+  "）": [
+    ")",
+    "）",
+    "）",
+    ")"
+  ],
+  "{0}: PNG / JPEG / WebP / AVIF 形式の画像のみ登録できます。": [
+    "{0}: Only PNG / JPEG / WebP / AVIF images can be registered.",
+    "{0}：只能登记 PNG / JPEG / WebP / AVIF 格式的图片。",
+    "{0}：只能登錄 PNG / JPEG / WebP / AVIF 格式的圖片。",
+    "{0}: PNG / JPEG / WebP / AVIF 형식의 이미지만 등록할 수 있습니다."
+  ],
+  "{0}: 空のファイルは登録できません。": [
+    "{0}: Empty files cannot be registered.",
+    "{0}：无法登记空文件。",
+    "{0}：無法登錄空白檔案。",
+    "{0}: 빈 파일은 등록할 수 없습니다."
+  ],
+  "{0}: ファイルサイズが上限（128MB）を超えています。": [
+    "{0}: File size exceeds the 128 MB limit.",
+    "{0}：文件大小超过上限（128MB）。",
+    "{0}：檔案大小超過上限（128MB）。",
+    "{0}: 파일 크기가 상한(128MB)을 초과했습니다."
+  ],
+  "立ち絵画像は PNG / JPEG / WebP / AVIF 形式に対応しています。": [
+    "Sprite images support PNG / JPEG / WebP / AVIF.",
+    "立绘图片支持 PNG / JPEG / WebP / AVIF 格式。",
+    "立繪圖片支援 PNG / JPEG / WebP / AVIF 格式。",
+    "스프라이트 이미지는 PNG / JPEG / WebP / AVIF 형식을 지원합니다."
+  ],
+  "最初の人物を登録する場合は、人物名を入力してください（地の文のみにする場合はチェックを外してください）。": [
+    "To register the first character, enter a character name (uncheck this if the work is narration only).",
+    "若要登记第一位人物，请输入人物名（若仅为旁白，请取消勾选）。",
+    "若要登錄第一位人物，請輸入人物名稱（若僅為旁白，請取消勾選）。",
+    "첫 인물을 등록하려면 인물 이름을 입력하세요(내레이션만 사용하려면 체크를 해제하세요)."
+  ],
+  "表情名「{0}」が重複しています。別の名前にしてください。": [
+    "Expression name \"{0}\" is duplicated. Use a different name.",
+    "表情名“{0}”重复，请使用其他名称。",
+    "表情名稱「{0}」重複，請使用其他名稱。",
+    "표정 이름 \"{0}\"이(가) 중복됩니다. 다른 이름을 사용하세요."
+  ],
+  "作品の作成に失敗しました。": [
+    "Failed to create the work.",
+    "创建作品失败。",
+    "建立作品失敗。",
+    "작품 생성에 실패했습니다."
+  ],
+  "作品タイトル": [
+    "Work title",
+    "作品标题",
+    "作品標題",
+    "작품 제목"
+  ],
+  "*必須": [
+    "*Required",
+    "*必填",
+    "*必填",
+    "*필수"
+  ],
+  "例：朝の時計塔": [
+    "Example: Morning Clock Tower",
+    "例：清晨的钟楼",
+    "例：清晨的鐘樓",
+    "예: 아침의 시계탑"
+  ],
+  "背景画像（任意）": [
+    "Background image (optional)",
+    "背景图片（可选）",
+    "背景圖片（選填）",
+    "배경 이미지(선택)"
+  ],
+  "背景プレビュー": [
+    "Background preview",
+    "背景预览",
+    "背景預覽",
+    "배경 미리보기"
+  ],
+  "画像を変更": [
+    "Change image",
+    "更换图片",
+    "更換圖片",
+    "이미지 변경"
+  ],
+  "背景画像を選択またはドロップ": [
+    "Select or drop a background image",
+    "选择或拖放背景图片",
+    "選擇或拖放背景圖片",
+    "배경 이미지 선택 또는 드롭"
+  ],
+  "PNG / JPEG / WebP / AVIF をドロップ、またはタップして選択": [
+    "Drop PNG / JPEG / WebP / AVIF, or tap to select",
+    "拖放 PNG / JPEG / WebP / AVIF，或点击选择",
+    "拖放 PNG / JPEG / WebP / AVIF，或點擊選擇",
+    "PNG / JPEG / WebP / AVIF를 드롭하거나 탭하여 선택"
+  ],
+  "最初の人物を登録する": [
+    "Register the first character",
+    "登记第一位人物",
+    "登錄第一位人物",
+    "첫 인물 등록"
+  ],
+  "OFF にすると、地の文のみ（または背景画像のみ）の作品として作成します。人物はあとから追加できます。": [
+    "Turn this off to create a narration-only work (or a background-only work). Characters can be added later.",
+    "关闭后将创建仅有旁白（或仅有背景图片）的作品。人物可稍后添加。",
+    "關閉後將建立僅有旁白（或僅有背景圖片）的作品。人物可稍後新增。",
+    "끄면 내레이션만(또는 배경 이미지만) 있는 작품으로 생성합니다. 인물은 나중에 추가할 수 있습니다."
+  ],
+  "人物名": [
+    "Character name",
+    "人物名",
+    "人物名稱",
+    "인물 이름"
+  ],
+  "例：ヤンタリ": [
+    "Example: Yantari",
+    "例：Yantari",
+    "例：Yantari",
+    "예: Yantari"
+  ],
+  "ファイル名用の英字名（任意）": [
+    "English name for filenames (optional)",
+    "用于文件名的英文名（可选）",
+    "用於檔名的英文名（選填）",
+    "파일명용 영문 이름(선택)"
+  ],
+  "例：yantar, robbia（未入力時: {0}）": [
+    "Example: yantar, robbia (if blank: {0})",
+    "例：yantar, robbia（未填写时：{0}）",
+    "例：yantar, robbia（未填寫時：{0}）",
+    "예: yantar, robbia(미입력 시: {0})"
+  ],
+  "立ち絵画像の保存名（例: yantar_standing_normal.png）に使われます。空欄でも自動生成されます。": [
+    "Used for saved sprite image names (e.g. yantar_standing_normal.png). Generated automatically if left blank.",
+    "用于立绘图片的保存名称（例：yantar_standing_normal.png）。留空也会自动生成。",
+    "用於立繪圖片的儲存名稱（例：yantar_standing_normal.png）。留空也會自動產生。",
+    "스프라이트 이미지 저장 이름(예: yantar_standing_normal.png)에 사용됩니다. 비워 두어도 자동 생성됩니다."
+  ],
+  "声（TTS voice ID）": [
+    "Voice (TTS voice ID)",
+    "声音（TTS voice ID）",
+    "聲音（TTS voice ID）",
+    "음성(TTS voice ID)"
+  ],
+  "利用可能な声から選択": [
+    "Select from available voices",
+    "从可用声音中选择",
+    "從可用聲音中選擇",
+    "사용 가능한 음성에서 선택"
+  ],
+  "声の一覧を取得中…": [
+    "Fetching voice list…",
+    "正在获取声音列表…",
+    "正在取得聲音列表…",
+    "음성 목록 가져오는 중…"
+  ],
+  "一覧から選ぶ（または下で直接入力）": [
+    "Choose from list (or enter below)",
+    "从列表选择（或在下方直接输入）",
+    "從列表選擇（或在下方直接輸入）",
+    "목록에서 선택(또는 아래에 직접 입력)"
+  ],
+  "サーバーの声一覧を取得できません（下で直接入力可）": [
+    "Could not fetch the server's voice list (you can enter one below)",
+    "无法获取服务器声音列表（可在下方直接输入）",
+    "無法取得伺服器聲音列表（可在下方直接輸入）",
+    "서버 음성 목록을 가져올 수 없습니다(아래에 직접 입력 가능)"
+  ],
+  "「声一覧を取得」で候補を読み込み（直接入力可）": [
+    "Use \"Fetch voice list\" to load options (direct input also works)",
+    "点击“获取声音列表”读取候选项（也可直接输入）",
+    "點擊「取得聲音列表」讀取候選項（也可直接輸入）",
+    "'음성 목록 가져오기'로 후보를 불러오세요(직접 입력 가능)"
+  ],
+  "再取得": [
+    "Fetch again",
+    "重新获取",
+    "重新取得",
+    "다시 가져오기"
+  ],
+  "声一覧を取得": [
+    "Fetch voice list",
+    "获取声音列表",
+    "取得聲音列表",
+    "음성 목록 가져오기"
+  ],
+  "例：yantar（未設定のままでも作成可）": [
+    "Example: yantar (you can create without setting this)",
+    "例：yantar（不设置也可创建）",
+    "例：yantar（不設定也可建立）",
+    "예: yantar(설정하지 않아도 생성 가능)"
+  ],
+  "立ち絵（任意・複数可）": [
+    "Sprites (optional, multiple)",
+    "立绘（可选·可多张）",
+    "立繪（選填·可多張）",
+    "스프라이트(선택·여러 개 가능)"
+  ],
+  "立ち絵画像を選択またはドロップ": [
+    "Select or drop sprite images",
+    "选择或拖放立绘图片",
+    "選擇或拖放立繪圖片",
+    "스프라이트 이미지 선택 또는 드롭"
+  ],
+  "立ち絵（PNG / JPEG / WebP / AVIF）を1枚以上ドロップ、またはタップして追加": [
+    "Drop one or more sprites (PNG / JPEG / WebP / AVIF), or tap to add",
+    "拖放一张或多张立绘（PNG / JPEG / WebP / AVIF），或点击添加",
+    "拖放一張或多張立繪（PNG / JPEG / WebP / AVIF），或點擊新增",
+    "스프라이트(PNG / JPEG / WebP / AVIF)를 1장 이상 드롭하거나 탭하여 추가"
+  ],
+  "「normal」が基本立ち絵になります。画像名に normal がなくても、最初の1枚が自動で normal になります。": [
+    "\"normal\" is the base sprite. Even if the filename doesn't contain normal, the first image automatically becomes normal.",
+    "“normal”是基础立绘。即使图片名不含 normal，第一张也会自动作为 normal。",
+    "「normal」是基礎立繪。即使圖片名稱不含 normal，第一張也會自動成為 normal。",
+    "'normal'이 기본 스프라이트가 됩니다. 파일 이름에 normal이 없어도 첫 번째 이미지가 자동으로 normal이 됩니다."
+  ],
+  "{0} を削除": [
+    "Delete {0}",
+    "删除 {0}",
+    "刪除 {0}",
+    "{0} 삭제"
+  ],
+  "表情名": [
+    "Expression name",
+    "表情名",
+    "表情名稱",
+    "표정 이름"
+  ],
+  "最初の1行（本文）": [
+    "First line (body text)",
+    "第一行（正文）",
+    "第一行（內文）",
+    "첫 번째 줄(본문)"
+  ],
+  "例：時計塔の針が、六時の一分前で止まっていた。": [
+    "Example: The hand of the clock tower had stopped one minute before six.",
+    "例：钟楼的指针停在了五点五十九分。",
+    "例：鐘樓的指針停在五點五十九分。",
+    "예: 시계탑의 바늘은 여섯 시 1분 전에 멈춰 있었다."
+  ],
+  "作成中…": [
+    "Creating…",
+    "创建中…",
+    "建立中…",
+    "생성 중…"
+  ],
+  "作品を作成して開く": [
+    "Create work and open",
+    "创建并打开作品",
+    "建立並開啟作品",
+    "작품 생성 후 열기"
+  ],
+  "このブラウザで配色を保存できません。": [
+    "Could not save the color scheme in this browser.",
+    "无法在此浏览器中保存配色。",
+    "無法在此瀏覽器中儲存配色。",
+    "이 브라우저에서 배색을 저장할 수 없습니다."
+  ],
+  "背景": [
+    "Background",
+    "背景",
+    "背景",
+    "배경"
+  ],
+  "選択行": [
+    "Selected row",
+    "选中行",
+    "選取列",
+    "선택 행"
+  ],
+  "境界線": [
+    "Border",
+    "边框",
+    "邊框",
+    "테두리"
+  ],
+  "アクセント": [
+    "Accent",
+    "强调色",
+    "強調色",
+    "강조색"
+  ],
+  "UI設定": [
+    "UI Settings",
+    "UI 设置",
+    "UI 設定",
+    "UI 설정"
+  ],
+  "⚙ UI設定": [
+    "⚙ UI Settings",
+    "⚙ UI 设置",
+    "⚙ UI 設定",
+    "⚙ UI 설정"
+  ],
+  "カラーテーマ": [
+    "Color theme",
+    "颜色主题",
+    "顏色主題",
+    "색 테마"
+  ],
+  "配色のコピー元": [
+    "Copy colors from",
+    "复制配色来源",
+    "複製配色來源",
+    "배색 복사 원본"
+  ],
+  "テーマを選択": [
+    "Select theme",
+    "选择主题",
+    "選擇主題",
+    "테마 선택"
+  ],
+  "の色": [
+    " color",
+    "颜色",
+    "顏色",
+    " 색상"
+  ],
+  "直前の配色と交換": [
+    "Swap with previous colors",
+    "与上一次配色交换",
+    "與上一次配色交換",
+    "이전 배색과 교체"
+  ],
+  "Byobuに戻す": [
+    "Reset to Byobu",
+    "恢复为 Byobu",
+    "還原為 Byobu",
+    "Byobu으로 되돌리기"
+  ],
+  "変更はこのブラウザに自動保存。作品には含まれません。": [
+    "Changes are saved automatically in this browser and are not included in the work.",
+    "更改会自动保存在此浏览器中，不会包含在作品内。",
+    "變更會自動儲存在此瀏覽器中，不會包含在作品內。",
+    "변경 사항은 이 브라우저에 자동 저장되며 작품에는 포함되지 않습니다."
+  ],
+  "立ち絵カットイン横位置 (--fx)": [
+    "Sprite cut-in horizontal position (--fx)",
+    "立绘切入横向位置 (--fx)",
+    "立繪切入橫向位置 (--fx)",
+    "스프라이트 컷인 가로 위치 (--fx)"
+  ],
+  "すべてリセット": [
+    "Reset all",
+    "全部重置",
+    "全部重設",
+    "모두 초기화"
+  ],
+  "導入CG表示中は立ち絵枠がありません。": [
+    "Sprite slots are not available while the intro CG is displayed.",
+    "显示导入 CG 时没有立绘栏位。",
+    "顯示導入 CG 時沒有立繪欄位。",
+    "도입 CG 표시 중에는 스프라이트 칸이 없습니다."
+  ],
+  "枠 {0}": [
+    "Slot {0}",
+    "栏位 {0}",
+    "欄位 {0}",
+    "슬롯 {0}"
+  ],
+  "戻す": [
+    "Reset",
+    "恢复",
+    "還原",
+    "되돌리기"
+  ],
+  "導入状態での設定プレビュー中です。": [
+    "Previewing settings in the intro state.",
+    "正在预览导入状态下的设置。",
+    "正在預覽導入狀態下的設定。",
+    "도입 상태의 설정을 미리보는 중입니다."
+  ],
+  "鑑賞レイアウト": [
+    "Viewing layout",
+    "观赏布局",
+    "觀賞版面",
+    "감상 레이아웃"
+  ],
+  "ペイン配置": [
+    "Pane layout",
+    "窗格布局",
+    "窗格版面",
+    "창 배치"
+  ],
+  "自動": [
+    "Auto",
+    "自动",
+    "自動",
+    "자동"
+  ],
+  "左右": [
+    "Left / right",
+    "左右",
+    "左右",
+    "좌우"
+  ],
+  "上下": [
+    "Top / bottom",
+    "上下",
+    "上下",
+    "상하"
+  ],
+  "画像を先に": [
+    "Image first",
+    "图片优先",
+    "圖片優先",
+    "이미지 먼저"
+  ],
+  "画像": [
+    "Image",
+    "图片",
+    "圖片",
+    "이미지"
+  ],
+  "音声操作": [
+    "Audio controls",
+    "音频操作",
+    "音訊操作",
+    "음성 조작"
+  ],
+  "個別絵の比率に合わせる": [
+    "Match individual illustration aspect ratio",
+    "匹配单张图片的比例",
+    "符合個別圖片比例",
+    "개별 그림 비율에 맞추기"
+  ],
+  "端末に自動保存。幅700px未満では上下に配置します。境界を動かすと手動比率に戻ります。": [
+    "Saved automatically on this device. Arranged vertically below 700 px wide. Moving the divider switches to a manual ratio.",
+    "自动保存在本机。宽度不足 700px 时上下排列。移动边界会切换为手动比例。",
+    "自動儲存在本機。寬度不足 700px 時上下排列。移動邊界會切換為手動比例。",
+    "기기에 자동 저장됩니다. 너비 700px 미만에서는 위아래로 배치합니다. 경계를 움직이면 수동 비율로 돌아갑니다."
+  ],
+  "比率を初期化": [
+    "Reset ratio",
+    "重置比例",
+    "重設比例",
+    "비율 초기화"
+  ],
+  "画像を全画面で鑑賞": [
+    "View image fullscreen",
+    "全屏欣赏图片",
+    "全螢幕觀賞圖片",
+    "이미지 전체 화면으로 감상"
+  ],
+  "立ち絵の名前": [
+    "Sprite names",
+    "立绘名称",
+    "立繪名稱",
+    "스프라이트 이름"
+  ],
+  "自動（狭い枠は縦書き）": [
+    "Auto (vertical in narrow slots)",
+    "自动（窄栏位竖排）",
+    "自動（窄欄位直排）",
+    "자동(좁은 칸은 세로쓰기)"
+  ],
+  "横書き": [
+    "Horizontal",
+    "横排",
+    "橫排",
+    "가로쓰기"
+  ],
+  "縦書き": [
+    "Vertical",
+    "竖排",
+    "直排",
+    "세로쓰기"
+  ],
+  "非表示": [
+    "Hidden",
+    "隐藏",
+    "隱藏",
+    "숨기기"
+  ],
+  "台本：Space 再生・一時停止 ／ J 前 ／ K 次 ／ R 再生し直す ／ Home 先頭 ／ Esc 停止": [
+    "Script: Space play/pause / J previous / K next / R restart / Home start / Esc stop",
+    "剧本：Space 播放·暂停 ／ J 上一个 ／ K 下一个 ／ R 重新播放 ／ Home 开头 ／ Esc 停止",
+    "劇本：Space 播放·暫停 ／ J 上一個 ／ K 下一個 ／ R 重新播放 ／ Home 開頭 ／ Esc 停止",
+    "대본: Space 재생·일시정지 / J 이전 / K 다음 / R 처음부터 재생 / Home 처음 / Esc 정지"
+  ],
+  "場面タブを1つに束ねる": [
+    "Group scene tabs into one",
+    "将场次标签合并为一个",
+    "將場次分頁合併為一個",
+    "장면 탭을 하나로 묶기"
+  ],
+  "再クリックでドロップダウン展開": [
+    "Click again to open the dropdown",
+    "再次点击展开下拉菜单",
+    "再次點擊展開下拉選單",
+    "다시 클릭하면 드롭다운 펼침"
+  ],
+  "LLMチャット・プロンプト・表示フォント": [
+    "LLM chat, prompts, and display font",
+    "LLM 聊天·提示词·显示字体",
+    "LLM 聊天·提示詞·顯示字型",
+    "LLM 채팅·프롬프트·표시 글꼴"
+  ],
+  "接続プリセット、APIキー安全管理、システム／自由挿入／PHIプロンプト、本文フォントや文字サイズを設定します。": [
+    "Configure connection presets, secure API key management, system / free-insert / PHI prompts, body font, and text size.",
+    "设置连接预设、API 密钥安全管理、系统／自由插入／PHI 提示词、正文字体和字号。",
+    "設定連線預設、API 金鑰安全管理、系統／自由插入／PHI 提示詞、內文字型與字體大小。",
+    "연결 프리셋, API 키 안전 관리, 시스템/자유 삽입/PHI 프롬프트, 본문 글꼴과 글자 크기를 설정합니다."
+  ],
+  "LLMチャット・プロンプト・フォント設定を開く": [
+    "Open LLM chat, prompts, and font settings",
+    "打开 LLM 聊天·提示词·字体设置",
+    "開啟 LLM 聊天·提示詞·字型設定",
+    "LLM 채팅·프롬프트·글꼴 설정 열기"
+  ],
+  "ローカルTTS接続": [
+    "Local TTS connection",
+    "本地 TTS 连接",
+    "本機 TTS 連線",
+    "로컬 TTS 연결"
+  ],
+  "同梱音声が無い台詞・場面で使います。接続先へ読み上げ文が送られます。ローカルネットワーク権限:": [
+    "Used for lines and scenes without bundled audio. The text to read aloud is sent to the endpoint. Local network permission:",
+    "用于没有内置语音的台词和场次。朗读文本会发送到连接地址。本地网络权限：",
+    "用於沒有內建語音的角色台詞與場次。朗讀文字會傳送至連線位址。本機網路權限：",
+    "번들 음성이 없는 대사·장면에 사용합니다. 연결 대상으로 읽을 문장이 전송됩니다. 로컬 네트워크 권한:"
+  ],
+  "接続先URL": [
+    "Endpoint URL",
+    "连接地址 URL",
+    "連線位址 URL",
+    "연결 대상 URL"
+  ],
+  "モデル": [
+    "Model",
+    "模型",
+    "模型",
+    "모델"
+  ],
+  "接続確認中…": [
+    "Testing connection…",
+    "正在确认连接…",
+    "正在確認連線…",
+    "연결 확인 중…"
+  ],
+  "接続できました": [
+    "Connected",
+    "连接成功",
+    "連線成功",
+    "연결되었습니다"
+  ],
+  "接続できません: {0}": [
+    "Could not connect: {0}",
+    "无法连接：{0}",
+    "無法連線：{0}",
+    "연결할 수 없습니다: {0}"
+  ],
+  "ローカルネットワーク接続が拒否されています。ブラウザのサイト設定でローカルネットワーク／ループバック接続を許可してから、もう一度接続テストしてください。同梱音声はこの権限なしで再生できます。": [
+    "Local network access is denied. Allow local network / loopback connections in your browser's site settings, then test the connection again. Bundled audio can play without this permission.",
+    "本地网络连接被拒绝。请在浏览器的网站设置中允许本地网络／回环连接，然后重新测试连接。内置语音无需此权限即可播放。",
+    "本機網路連線遭到拒絕。請在瀏覽器的網站設定中允許本機網路／迴環連線，然後再次測試連線。內建語音無需此權限即可播放。",
+    "로컬 네트워크 연결이 거부되었습니다. 브라우저 사이트 설정에서 로컬 네트워크/루프백 연결을 허용한 뒤 연결 테스트를 다시 실행하세요. 번들 음성은 이 권한 없이 재생할 수 있습니다."
+  ],
+  "このブラウザでは権限状態を確認できません。接続テストで実際に届くか確認してください。": [
+    "This browser cannot report the permission state. Use Test connection to verify that requests reach the endpoint.",
+    "此浏览器无法确认权限状态。请通过连接测试确认是否实际可达。",
+    "此瀏覽器無法確認權限狀態。請透過連線測試確認是否實際可達。",
+    "이 브라우저에서는 권한 상태를 확인할 수 없습니다. 연결 테스트로 실제 도달 여부를 확인하세요."
+  ],
+  "データ": [
+    "Data",
+    "数据",
+    "資料",
+    "데이터"
+  ],
+  "ストレージ保護:": [
+    "Storage protection:",
+    "存储保护：",
+    "儲存空間保護：",
+    "저장소 보호:"
+  ],
+  "確認中": [
+    "Checking…",
+    "确认中",
+    "確認中",
+    "확인 중"
+  ],
+  "永続化済み": [
+    "Persisted",
+    "已持久化",
+    "已持久化",
+    "영구 저장됨"
+  ],
+  "未保護（定期的なバックアップ推奨）": [
+    "Not protected (regular backups recommended)",
+    "未受保护（建议定期备份）",
+    "未受保護（建議定期備份）",
+    "보호되지 않음(정기 백업 권장)"
+  ],
+  "。ここでは全作品を一括保存し、復元時はファイル内の全作品を別作品として追加します。素材の表示名・メモやごみ箱、削除した台詞の保管分、読み上げ下書きを含める場合、選択・分割保存、全置換は作品棚から行ってください。この画面の軽量バックアップ・制作バックアップZIP・制作保存（.byobu）には削除した台詞の保管分は入りません（この画面のバックアップには読み上げ下書きも入りません）。端末に削除した台詞の保管分があると全置換はできません。軽量版は元の素材がこの端末に必要です。制作ZIPには保存済み音声・テイク・採用・メモが入ります。バックアップは暗号化されず、接続先や読み上げ文を含む場合があります。": [
+    ". Here you can back up all works at once; when restored, every work in the file is added as a separate work. To include asset display names, notes, the trash, archived deleted lines, or TTS drafts, use selective/split backups, Replace All, or the Work Shelf. Lightweight Backup, Production Backup ZIP, and Production Save (.byobu) on this screen do not include archived deleted lines (backups on this screen also exclude TTS drafts). Replace All is unavailable while this device has archived deleted lines. The lightweight version requires the original assets on this device. Production ZIP includes saved audio, takes, adopted takes, and notes. Backups are not encrypted and may contain endpoint URLs or read-aloud text.",
+    "。可在此批量保存所有作品；恢复时，文件中的所有作品会作为单独作品添加。如需包含素材显示名、备注、回收站、已删除台词的存档或朗读草稿，请使用选择／分开保存或全部替换，并在作品架中操作。此界面的轻量备份、制作备份 ZIP 和制作保存（.byobu）不包含已删除台词的存档（此界面的备份也不包含朗读草稿）。本机存有已删除台词的存档时无法全部替换。轻量版需要本机保留原始素材。制作 ZIP 包含已保存语音、录音片段、采用项和备注。备份未加密，可能包含连接地址或朗读文本。",
+    "。可在此批次儲存所有作品；還原時，檔案中的所有作品會作為個別作品新增。如需包含素材顯示名稱、備註、資源回收桶、已刪除台詞的保存內容或朗讀草稿，請使用選擇／分開儲存、全部取代，並在作品架中操作。此畫面的輕量備份、製作備份 ZIP 與製作儲存（.byobu）不包含已刪除台詞的保存內容（此畫面的備份也不包含朗讀草稿）。本機存有已刪除台詞的保存內容時無法全部取代。輕量版需要本機保留原始素材。製作 ZIP 包含已儲存語音、錄音片段、採用項目與備註。備份未加密，可能包含連線位址或朗讀文字。",
+    ". 여기에서 모든 작품을 한꺼번에 저장할 수 있으며, 복원 시 파일 안의 모든 작품이 별도 작품으로 추가됩니다. 소재 표시 이름·메모, 휴지통, 삭제한 대사의 보관분, 읽어주기 초안을 포함하려면 선택/분할 저장과 전체 치환을 작품 선반에서 실행하세요. 이 화면의 경량 백업·제작 백업 ZIP·제작 저장(.byobu)에는 삭제한 대사의 보관분이 포함되지 않습니다(이 화면의 백업에는 읽어주기 초안도 포함되지 않습니다). 기기에 삭제한 대사의 보관분이 있으면 전체 치환을 할 수 없습니다. 경량 버전은 원본 소재가 이 기기에 있어야 합니다. 제작 ZIP에는 저장된 음성·테이크·채택분·메모가 포함됩니다. 백업은 암호화되지 않으며 연결 대상이나 읽어줄 문장이 포함될 수 있습니다."
+  ],
+  "軽量バックアップ": [
+    "Lightweight Backup",
+    "轻量备份",
+    "輕量備份",
+    "경량 백업"
+  ],
+  "制作バックアップZIP（注記・ごみ箱・削除した台詞なし）": [
+    "Production Backup ZIP (no notes, trash, or deleted lines)",
+    "制作备份 ZIP（不含备注、回收站、已删除台词）",
+    "製作備份 ZIP（不含備註、資源回收桶、已刪除台詞）",
+    "제작 백업 ZIP(메모·휴지통·삭제한 대사 없음)"
+  ],
+  "バックアップから追加": [
+    "Add from backup",
+    "从备份添加",
+    "從備份新增",
+    "백업에서 추가"
+  ],
+  "ファイル内の全作品（含まれる場合は削除した台詞の保管分も）を別作品として追加します。現在の作品や設定は置き換えません。続けますか？": [
+    "All works in the file (including archived deleted lines, if present) will be added as separate works. Current works and settings will not be replaced. Continue?",
+    "文件中的所有作品（如包含已删除台词的存档也一并）将作为单独作品添加。不会替换当前作品或设置。是否继续？",
+    "檔案中的所有作品（若包含已刪除台詞的保存內容也一併）將作為個別作品新增。不會取代目前作品或設定。是否繼續？",
+    "파일 안의 모든 작품(삭제한 대사 보관분이 있으면 함께)을 별도 작품으로 추가합니다. 현재 작품과 설정은 대체하지 않습니다. 계속하시겠습니까?"
+  ],
+  "ショートカット:": [
+    "Shortcuts:",
+    "快捷键：",
+    "快速鍵：",
+    "단축키:"
+  ],
+  "キャラ切替 /": [
+    "Switch character /",
+    "切换角色 /",
+    "切換角色 /",
+    "캐릭터 전환 /"
+  ],
+  "立ち絵に戻る /": [
+    "Return to sprite /",
+    "返回立绘 /",
+    "返回立繪 /",
+    "스프라이트로 돌아가기 /"
+  ],
+  "場面切替 /": [
+    "Switch scene /",
+    "切换场次 /",
+    "切換場次 /",
+    "장면 전환 /"
+  ],
+  "地図・所持品・アプリ・外見 /": [
+    "Map · items · apps · appearance /",
+    "地图·物品·应用·外貌 /",
+    "地圖·物品·應用程式·外貌 /",
+    "지도·소지품·앱·외모 /"
+  ],
+  "パネル開閉 /": [
+    "Toggle panels /",
+    "开关面板 /",
+    "開關面板 /",
+    "패널 열기/닫기 /"
+  ],
+  "導入切替": [
+    "Toggle intro",
+    "切换导入",
+    "切換導入",
+    "도입 전환"
+  ],
+  "効果音の説明（プロンプト）を入力するか、下の定番チップを選んでください。": [
+    "Enter a sound effect description (prompt), or choose a preset chip below.",
+    "请输入音效说明（提示词），或选择下方的常用标签。",
+    "請輸入音效說明（提示詞），或選擇下方的常用標籤。",
+    "효과음 설명(프롬프트)을 입력하거나 아래의 기본 칩을 선택하세요."
+  ],
+  "効果音を生成しました（{0}秒・{1}）。試聴して保存できます。": [
+    "Sound effect generated ({0} s · {1}). Preview it and save.",
+    "已生成音效（{0} 秒·{1}）。可试听并保存。",
+    "已產生音效（{0} 秒·{1}）。可試聽並儲存。",
+    "효과음을 생성했습니다({0}초·{1}). 들어보고 저장할 수 있습니다."
+  ],
+  "効果音生成に失敗しました。": [
+    "Failed to generate the sound effect.",
+    "音效生成失败。",
+    "音效產生失敗。",
+    "효과음 생성에 실패했습니다."
+  ],
+  "外部音声「{0}」を試聴プレビューへ読み込みました（{1}）。": [
+    "Loaded external audio \"{0}\" into the preview ({1}).",
+    "已将外部音频“{0}”载入试听预览（{1}）。",
+    "已將外部音訊「{0}」載入試聽預覽（{1}）。",
+    "외부 음성 \"{0}\"을(를) 미리보기에 불러왔습니다({1})."
+  ],
+  "音声ファイルの読み込みに失敗しました。": [
+    "Failed to load the audio file.",
+    "加载音频文件失败。",
+    "載入音訊檔案失敗。",
+    "음성 파일을 불러오지 못했습니다."
+  ],
+  "作品素材（音響）「{0}」として保存しました。音響編集から任意の行へ配置できます。": [
+    "Saved as work asset (audio) \"{0}\". You can place it on any line from the Audio Editor.",
+    "已保存为作品素材（音频）“{0}”。可在音频编辑中放置到任意行。",
+    "已儲存為作品素材（音訊）「{0}」。可在音訊編輯中放置到任一列。",
+    "작품 소재(음향) \"{0}\"으로 저장했습니다. 음향 편집에서 원하는 행에 배치할 수 있습니다."
+  ],
+  "音声素材の保存に失敗しました。": [
+    "Failed to save the audio asset.",
+    "音频素材保存失败。",
+    "音訊素材儲存失敗。",
+    "음성 소재 저장에 실패했습니다."
+  ],
+  "音声「{0}.{1}」をダウンロード保存しました。": [
+    "Downloaded and saved audio as \"{0}.{1}\".",
+    "已下载保存音频“{0}.{1}”。",
+    "已下載儲存音訊「{0}.{1}」。",
+    "음성 \"{0}.{1}\"을(를) 다운로드하여 저장했습니다."
+  ],
+  "コピーするプロンプトを入力してください。": [
+    "Enter a prompt to copy.",
+    "请输入要复制的提示词。",
+    "請輸入要複製的提示詞。",
+    "복사할 프롬프트를 입력하세요."
+  ],
+  "効果音プロンプトをクリップボードへコピーしました。": [
+    "Copied the SFX prompt to the clipboard.",
+    "已将音效提示词复制到剪贴板。",
+    "已將音效提示詞複製到剪貼簿。",
+    "효과음 프롬프트를 클립보드에 복사했습니다."
+  ],
+  "クリップボードへのコピーに失敗しました。手動で選択してコピーしてください。": [
+    "Failed to copy to the clipboard. Select and copy it manually.",
+    "复制到剪贴板失败，请手动选择并复制。",
+    "複製到剪貼簿失敗，請手動選取並複製。",
+    "클립보드에 복사하지 못했습니다. 직접 선택하여 복사하세요."
+  ],
+  "生成スタジオ：効果音（{0}）": [
+    "Generation Studio: SFX ({0})",
+    "生成工作室：音效（{0}）",
+    "生成工作室：音效（{0}）",
+    "생성 스튜디오: 효과음({0})"
+  ],
+  "効果音生成スタジオ": [
+    "SFX Generation Studio",
+    "音效生成工作室",
+    "音效生成工作室",
+    "효과음 생성 스튜디오"
+  ],
+  "効果音生成プリセット": [
+    "SFX generation presets",
+    "音效生成预设",
+    "音效生成預設",
+    "효과음 생성 프리셋"
+  ],
+  "🔊 効果音を生成": [
+    "🔊 Generate sound effect",
+    "🔊 生成音效",
+    "🔊 產生音效",
+    "🔊 효과음 생성"
+  ],
+  "効果音プロンプト（英語の方が高精度ですが日本語も可）": [
+    "SFX prompt (English works best, but Japanese is also supported)",
+    "音效提示词（英文更准确，也可使用日文）",
+    "音效提示詞（英文更精確，也可使用日文）",
+    "효과음 프롬프트(영어가 더 정확하지만 일본어도 가능)"
+  ],
+  "例: wooden room door opening slowly with soft creak, clear foley": [
+    "Example: wooden room door opening slowly with soft creak, clear foley",
+    "例：wooden room door opening slowly with soft creak, clear foley",
+    "例：wooden room door opening slowly with soft creak, clear foley",
+    "예: wooden room door opening slowly with soft creak, clear foley"
+  ],
+  "長さの目安（": [
+    "Duration estimate (",
+    "时长参考（",
+    "長度參考（",
+    "길이 기준 ("
+  ],
+  "プロンプト忠実度（": [
+    "Prompt adherence (",
+    "提示词忠实度（",
+    "提示詞忠實度（",
+    "프롬프트 충실도 ("
+  ],
+  "📂 生成音声ファイルを取り込む": [
+    "📂 Import generated audio file",
+    "📂 导入生成的音频文件",
+    "📂 匯入產生的音訊檔案",
+    "📂 생성 음성 파일 가져오기"
+  ],
+  "」の形式が無効です（http:// または https:// から入力してください）。": [
+    "\" is invalid (enter a URL starting with http:// or https://).",
+    "”格式无效（请以 http:// 或 https:// 开头输入）。",
+    "」格式無效（請以 http:// 或 https:// 開頭輸入）。",
+    "\" 형식이 올바르지 않습니다(http:// 또는 https://로 입력하세요)."
+  ],
+  "試聴＆採用（前回の生成結果）": [
+    "Preview & adopt (previous result)",
+    "试听并采用（上一次生成结果）",
+    "試聽並採用（上一次產生結果）",
+    "들어보기 및 채택(이전 생성 결과)"
+  ],
+  "試聴＆採用": [
+    "Preview & adopt",
+    "试听并采用",
+    "試聽並採用",
+    "들어보기 및 채택"
+  ],
+  "※ 直近の生成に失敗または中止したため、前回の音声をそのまま表示しています。": [
+    "* The most recent generation failed or was stopped, so the previous audio is still shown.",
+    "※ 最近一次生成失败或已中止，因此仍显示上一次的音频。",
+    "※ 最近一次產生失敗或已中止，因此仍顯示上一次的音訊。",
+    "※ 최근 생성이 실패하거나 중지되어 이전 음성을 그대로 표시하고 있습니다."
+  ],
+  "✔ 作品素材（音響）へ保存": [
+    "✔ Save to work assets (audio)",
+    "✔ 保存到作品素材（音频）",
+    "✔ 儲存至作品素材（音訊）",
+    "✔ 작품 소재(음향)로 저장"
+  ],
+  "⬇ 音声をダウンロード保存": [
+    "⬇ Download audio",
+    "⬇ 下载保存音频",
+    "⬇ 下載儲存音訊",
+    "⬇ 음성 다운로드 저장"
+  ],
+  "ローカル ComfyUI Audio (/comfy プロキシ)": [
+    "Local ComfyUI Audio (/comfy proxy)",
+    "本地 ComfyUI Audio（/comfy 代理）",
+    "本機 ComfyUI Audio（/comfy 代理）",
+    "로컬 ComfyUI Audio(/comfy 프록시)"
+  ],
+  "ローカル HTTP SE 生成 (AudioCraft / Stable Audio 等)": [
+    "Local HTTP SE generation (AudioCraft / Stable Audio, etc.)",
+    "本地 HTTP 音效生成（AudioCraft / Stable Audio 等）",
+    "本機 HTTP 音效生成（AudioCraft / Stable Audio 等）",
+    "로컬 HTTP 효과음 생성(AudioCraft / Stable Audio 등)"
+  ],
+  "外部生成アシスタント (Web版・手持ち素材取込)": [
+    "External generation assistant (web version / import local audio)",
+    "外部生成助手（网页版·导入本地素材）",
+    "外部產生助理（網頁版·匯入本機素材）",
+    "외부 생성 어시스턴트(웹 버전·보유 소재 가져오기)"
+  ],
+  "URL「": [
+    "URL \"",
+    "URL“",
+    "URL「",
+    "URL \""
+  ],
+  "ComfyUI Audio API形式ワークフロー (JSON)": [
+    "ComfyUI Audio API workflow (JSON)",
+    "ComfyUI Audio API 格式工作流（JSON）",
+    "ComfyUI Audio API 格式工作流程（JSON）",
+    "ComfyUI Audio API 형식 워크플로 (JSON)"
+  ],
+  "を自動置換します。 dev 環境では": [
+    "are replaced automatically. In the dev environment,",
+    "。在开发环境中，可通过",
+    "。在開發環境中，可透過",
+    "이(가) 자동 치환됩니다. 개발 환경에서는"
+  ],
+  "で ComfyUI（": [
+    "connects to ComfyUI (",
+    "连接 ComfyUI（",
+    "連線至 ComfyUI（",
+    "로 ComfyUI("
+  ],
+  "）へ CORS 回避接続できます。": [
+    ") with CORS bypassed.",
+    "），绕过 CORS。",
+    "），繞過 CORS。",
+    ")에 CORS를 우회해 연결할 수 있습니다."
+  ],
+  "🔒 暗号化保管庫がロック中です。LLM 設定からロック解除すると、保存済みの効果音生成 API キーも復元されます。": [
+    "🔒 The encrypted vault is locked. Unlock it in LLM settings to restore the saved SFX API key.",
+    "🔒 加密保管库已锁定。在 LLM 设置中解锁后，已保存的音效 API 密钥也会恢复。",
+    "🔒 加密保管庫已鎖定。在 LLM 設定中解鎖後，已儲存的音效 API 金鑰也會還原。",
+    "🔒 암호화 보관함이 잠겨 있습니다. LLM 설정에서 잠금을 해제하면 저장된 효과음 API 키도 복원됩니다."
+  ],
+  "API キーを入力（ローカル不要時は空欄可）": [
+    "Enter API key (leave blank if not needed locally)",
+    "输入 API 密钥（本地无需时可留空）",
+    "輸入 API 金鑰（本機不需要時可留空）",
+    "API 키 입력(로컬에서 필요 없으면 비워 둠)"
+  ],
+  "外部生成アシスタントモードでは API キー不要です。Web 版 ElevenLabs や手元の効果音ツールで生成した音声（MP3 / WAV / OGG / M4A / FLAC）をそのまま取り込めます。": [
+    "No API key is needed in external generation assistant mode. Import audio generated in web ElevenLabs or your own SFX tools (MP3 / WAV / OGG / M4A / FLAC) as-is.",
+    "外部生成助手模式无需 API 密钥。可直接导入在网页版 ElevenLabs 或本地音效工具中生成的音频（MP3 / WAV / OGG / M4A / FLAC）。",
+    "外部產生助理模式無需 API 金鑰。可直接匯入在網頁版 ElevenLabs 或本機音效工具中產生的音訊（MP3 / WAV / OGG / M4A / FLAC）。",
+    "외부 생성 어시스턴트 모드에서는 API 키가 필요 없습니다. 웹 버전 ElevenLabs나 로컬 효과음 도구에서 생성한 음성(MP3 / WAV / OGG / M4A / FLAC)을 그대로 가져올 수 있습니다."
+  ],
+  "背景画像「{0}」を素材へ追加し設定しました。": [
+    "Added background image \"{0}\" to assets and applied it.",
+    "已将背景图片“{0}”添加到素材并设为背景。",
+    "已將背景圖片「{0}」新增至素材並設為背景。",
+    "배경 이미지 \"{0}\"을(를) 소재에 추가하고 설정했습니다."
+  ],
+  "プレビュー画像「{0}」を素材へ追加し設定しました。": [
+    "Added preview image \"{0}\" to assets and applied it.",
+    "已将预览图片“{0}”添加到素材并设为预览图。",
+    "已將預覽圖片「{0}」新增至素材並設為預覽圖。",
+    "미리보기 이미지 \"{0}\"을(를) 소재에 추가하고 설정했습니다."
+  ],
+  "画像の読み込みに失敗しました。": [
+    "Failed to load the image.",
+    "图片加载失败。",
+    "圖片載入失敗。",
+    "이미지를 불러오지 못했습니다."
+  ],
+  "ボードは最大 12 件まで作成できます。": [
+    "You can create up to 12 boards.",
+    "最多可创建 12 个看板。",
+    "最多可建立 12 個看板。",
+    "보드는 최대 12개까지 만들 수 있습니다."
+  ],
+  "ボード {0}": [
+    "Board {0}",
+    "看板 {0}",
+    "看板 {0}",
+    "보드 {0}"
+  ],
+  "朝": [
+    "Morning",
+    "早晨",
+    "早晨",
+    "아침"
+  ],
+  "昼": [
+    "Daytime",
+    "白天",
+    "白天",
+    "낮"
+  ],
+  "夕方": [
+    "Evening",
+    "傍晚",
+    "傍晚",
+    "저녁"
+  ],
+  "夜": [
+    "Night",
+    "夜晚",
+    "夜晚",
+    "밤"
+  ],
+  "移動する": [
+    "Move",
+    "移动",
+    "移動",
+    "이동하기"
+  ],
+  "会いに行く": [
+    "Visit",
+    "拜访",
+    "拜訪",
+    "만나러 가기"
+  ],
+  "調べる": [
+    "Investigate",
+    "调查",
+    "調查",
+    "조사하기"
+  ],
+  "ピンは 1 ボードあたり最大 64 件まで配置できます。": [
+    "You can place up to 64 pins per board.",
+    "每个看板最多可放置 64 个图钉。",
+    "每個看板最多可放置 64 個圖釘。",
+    "핀은 보드당 최대 64개까지 배치할 수 있습니다."
+  ],
+  "場所 {0}": [
+    "Location {0}",
+    "地点 {0}",
+    "地點 {0}",
+    "장소 {0}"
+  ],
+  "カスタム軸は最大 24 件まで作成できます。": [
+    "You can create up to 24 custom axes.",
+    "最多可创建 24 个自定义轴。",
+    "最多可建立 24 個自訂軸。",
+    "사용자 지정 축은 최대 24개까지 만들 수 있습니다."
+  ],
+  "軸 {0}": [
+    "Axis {0}",
+    "轴 {0}",
+    "軸 {0}",
+    "축 {0}"
+  ],
+  "通常": [
+    "Normal",
+    "通常",
+    "通常",
+    "보통"
+  ],
+  "差分A": [
+    "Variant A",
+    "变体 A",
+    "變體 A",
+    "변형 A"
+  ],
+  "ステータス項目は最大 16 件まで作成できます。": [
+    "You can create up to 16 status items.",
+    "最多可创建 16 个状态项目。",
+    "最多可建立 16 個狀態項目。",
+    "상태 항목은 최대 16개까지 만들 수 있습니다."
+  ],
+  "日時": [
+    "Date & time",
+    "日期时间",
+    "日期時間",
+    "날짜·시간"
+  ],
+  "1日目 10:00": [
+    "Day 1 10:00",
+    "第 1 天 10:00",
+    "第 1 天 10:00",
+    "1일차 10:00"
+  ],
+  "Lua スクリプトが空か上限（512KB）を超えているため保存できませんでした。": [
+    "Could not save because the Lua script is empty or exceeds the 512 KB limit.",
+    "Lua 脚本为空或超过上限（512KB），无法保存。",
+    "Lua 指令碼為空或超過上限（512KB），無法儲存。",
+    "Lua 스크립트가 비어 있거나 상한(512KB)을 초과하여 저장하지 못했습니다."
+  ],
+  "世界設定（ボード・軸・ステータス・名簿・エンジン）を保存しました。": [
+    "Saved world settings (boards, axes, status, roster, engine).",
+    "已保存世界设置（看板·轴·状态·名册·引擎）。",
+    "已儲存世界設定（看板·軸·狀態·名冊·引擎）。",
+    "세계 설정(보드·축·상태·명부·엔진)을 저장했습니다."
+  ],
+  "世界・ボード編集（{0}）": [
+    "World & Board Editor ({0})",
+    "世界·看板编辑（{0}）",
+    "世界·看板編輯（{0}）",
+    "세계·보드 편집({0})"
+  ],
+  "世界・ボード編集": [
+    "World & Board Editor",
+    "世界·看板编辑",
+    "世界·看板編輯",
+    "세계·보드 편집"
+  ],
+  "マップ・ボード（": [
+    "Maps & boards (",
+    "地图·看板（",
+    "地圖·看板（",
+    "지도·보드 ("
+  ],
+  "軸・切替バー（": [
+    "Axes & toggle bar (",
+    "轴·切换栏（",
+    "軸·切換列（",
+    "축·전환 바 ("
+  ],
+  "ステータスバー（": [
+    "Status bar (",
+    "状态栏（",
+    "狀態列（",
+    "상태 바 ("
+  ],
+  "名簿プロフィール": [
+    "Roster profiles",
+    "名册档案",
+    "名冊檔案",
+    "명부 프로필"
+  ],
+  "エンジン（Lua）": [
+    "Engine (Lua)",
+    "引擎（Lua）",
+    "引擎（Lua）",
+    "엔진(Lua)"
+  ],
+  "インタラクティブ・ボード一覧": [
+    "Interactive boards",
+    "交互式看板列表",
+    "互動式看板清單",
+    "인터랙티브 보드 목록"
+  ],
+  "＋ ボードを追加": [
+    "+ Add board",
+    "＋ 添加看板",
+    "＋ 新增看板",
+    "+ 보드 추가"
+  ],
+  "地図・見取り図・スポット一覧などのボードを追加できます。追加後、画像上をクリックでピン配置、ピンのドラッグで位置調整できます。": [
+    "Add boards such as maps, floor plans, or spot lists. After adding, click the image to place pins and drag pins to reposition them.",
+    "可添加地图、平面图、地点列表等看板。添加后，点击图片即可放置图钉，拖动图钉可调整位置。",
+    "可新增地圖、平面圖、地點清單等看板。新增後，點擊圖片即可放置圖釘，拖曳圖釘可調整位置。",
+    "지도·평면도·스팟 목록 등의 보드를 추가할 수 있습니다. 추가 후 이미지를 클릭해 핀을 배치하고, 핀을 드래그해 위치를 조정할 수 있습니다."
+  ],
+  "（": [
+    " (",
+    "（",
+    "（",
+    " ("
+  ],
+  "カード {0}": [
+    "Card {0}",
+    "卡片 {0}",
+    "卡片 {0}",
+    "카드 {0}"
+  ],
+  "ピン {0}": [
+    "Pin {0}",
+    "图钉 {0}",
+    "圖釘 {0}",
+    "핀 {0}"
+  ],
+  "ボード設定：": [
+    "Board settings: ",
+    "看板设置：",
+    "看板設定：",
+    "보드 설정: "
+  ],
+  "このボードを削除": [
+    "Delete this board",
+    "删除此看板",
+    "刪除此看板",
+    "이 보드 삭제"
+  ],
+  "ボード名（タブ表示名）": [
+    "Board name (tab label)",
+    "看板名称（标签显示名）",
+    "看板名稱（分頁顯示名稱）",
+    "보드 이름(탭 표시 이름)"
+  ],
+  "ボード種別": [
+    "Board type",
+    "看板类型",
+    "看板類型",
+    "보드 유형"
+  ],
+  "ピン配置（地図・見取り図）": [
+    "Pin layout (map / floor plan)",
+    "图钉布局（地图·平面图）",
+    "圖釘版面（地圖·平面圖）",
+    "핀 배치(지도·평면도)"
+  ],
+  "カード一覧（持ち物・行動・アプリ）": [
+    "Card list (items / actions / apps)",
+    "卡片列表（物品·行动·应用）",
+    "卡片清單（物品·行動·應用程式）",
+    "카드 목록(소지품·행동·앱)"
+  ],
+  "既定の表示形式": [
+    "Default view",
+    "默认显示形式",
+    "預設顯示格式",
+    "기본 표시 형식"
+  ],
+  "カード表示": [
+    "Card view",
+    "卡片显示",
+    "卡片顯示",
+    "카드 보기"
+  ],
+  "リスト表示": [
+    "List view",
+    "列表显示",
+    "清單顯示",
+    "목록 보기"
+  ],
+  "カード項目（": [
+    "Card items (",
+    "卡片项目（",
+    "卡片項目（",
+    "카드 항목 ("
+  ],
+  "/ 64）": [
+    "/ 64)",
+    "/ 64）",
+    "/ 64）",
+    "/ 64)"
+  ],
+  "カードは 1 ボードあたり最大 64 件まで作成できます。": [
+    "You can create up to 64 cards per board.",
+    "每个看板最多可创建 64 张卡片。",
+    "每個看板最多可建立 64 張卡片。",
+    "카드는 보드당 최대 64개까지 만들 수 있습니다."
+  ],
+  "項目 {0}": [
+    "Item {0}",
+    "项目 {0}",
+    "項目 {0}",
+    "항목 {0}"
+  ],
+  "実行": [
+    "Run",
+    "执行",
+    "執行",
+    "실행"
+  ],
+  "＋ カードを追加": [
+    "+ Add card",
+    "＋ 添加卡片",
+    "＋ 新增卡片",
+    "+ 카드 추가"
+  ],
+  "持ち物・依頼・予約・行動メニューなどをカード形式で並べられます。表示条件（フラグ）を設定すると進行に応じた解放もできます。": [
+    "Arrange items, requests, reservations, action menus, and more as cards. Set a visibility condition (flag) to unlock them as the story progresses.",
+    "可将物品、委托、预约、行动菜单等以卡片形式排列。设置显示条件（旗标）后，还能随进度解锁。",
+    "可將物品·委託·預約·行動選單等以卡片形式排列。設定顯示條件（旗標）後，還能隨進度解鎖。",
+    "소지품·의뢰·예약·행동 메뉴 등을 카드 형식으로 나열할 수 있습니다. 표시 조건(플래그)을 설정하면 진행에 따라 해금할 수도 있습니다."
+  ],
+  "カード名": [
+    "Card name",
+    "卡片名称",
+    "卡片名稱",
+    "카드 이름"
+  ],
+  "バッジ": [
+    "Badge",
+    "徽章",
+    "徽章",
+    "배지"
+  ],
+  "サブタイトル／分類": [
+    "Subtitle / category",
+    "副标题／分类",
+    "副標題／分類",
+    "부제／분류"
+  ],
+  "例：消耗品 / 予約枠": [
+    "Example: Consumables / Reservation slot",
+    "例：消耗品 / 预约栏位",
+    "例：消耗品 / 預約欄位",
+    "예: 소모품 / 예약 칸"
+  ],
+  "画像（作品素材）": [
+    "Image (work asset)",
+    "图片（作品素材）",
+    "圖片（作品素材）",
+    "이미지(작품 소재)"
+  ],
+  "説明": [
+    "Description",
+    "说明",
+    "說明",
+    "설명"
+  ],
+  "カードの説明文": [
+    "Card description",
+    "卡片说明文字",
+    "卡片說明文字",
+    "카드 설명문"
+  ],
+  "行動文（確定時に挿入）": [
+    "Action text (inserted on confirm)",
+    "行动文本（确定时插入）",
+    "行動文字（確定時插入）",
+    "행동문(확정 시 삽입)"
+  ],
+  "例：「{title}」を使う。": [
+    "Example: Use \"{title}\".",
+    "例：使用“{title}”。",
+    "例：使用「{title}」。",
+    "예: \"{title}\"을(를) 사용한다."
+  ],
+  "表示条件フラグ（任意・[[byobu:flag=名前:on]]）": [
+    "Visibility flag (optional · [[byobu:flag=name:on]])",
+    "显示条件旗标（可选·[[byobu:flag=名称:on]]）",
+    "顯示條件旗標（選填·[[byobu:flag=名稱:on]]）",
+    "표시 조건 플래그(선택·[[byobu:flag=이름:on]])"
+  ],
+  "例：unlocked_vip": [
+    "Example: unlocked_vip",
+    "例：unlocked_vip",
+    "例：unlocked_vip",
+    "예: unlocked_vip"
+  ],
+  "背景画像（作品素材）": [
+    "Background image (work asset)",
+    "背景图片（作品素材）",
+    "背景圖片（作品素材）",
+    "배경 이미지(작품 소재)"
+  ],
+  "（未選択）": [
+    "(Not selected)",
+    "（未选择）",
+    "（未選擇）",
+    "(선택 안 함)"
+  ],
+  "＋ 画像読込": [
+    "+ Load image",
+    "＋ 读取图片",
+    "＋ 讀取圖片",
+    "+ 이미지 불러오기"
+  ],
+  "画像上をクリックでピン配置・ドラッグで移動できます。拡大して細かい配置も可能です。": [
+    "Click the image to place a pin, or drag to move it. Zoom in for precise placement.",
+    "点击图片放置图钉，拖动可移动。放大后可精细调整位置。",
+    "點擊圖片放置圖釘，拖曳可移動。放大後可精細調整位置。",
+    "이미지를 클릭해 핀을 배치하고 드래그해 이동할 수 있습니다. 확대하여 세밀하게 배치할 수도 있습니다."
+  ],
+  "表示倍率": [
+    "Zoom",
+    "显示倍率",
+    "顯示倍率",
+    "표시 배율"
+  ],
+  "－": [
+    "-",
+    "－",
+    "－",
+    "-"
+  ],
+  "100%（幅フィット）に戻す": [
+    "Reset to 100% (fit width)",
+    "恢复为 100%（适应宽度）",
+    "還原為 100%（符合寬度）",
+    "100%(너비 맞춤)로 되돌리기"
+  ],
+  "ドラッグで位置を移動": [
+    "Drag to move",
+    "拖动移动位置",
+    "拖曳移動位置",
+    "드래그하여 위치 이동"
+  ],
+  "ピン編集：": [
+    "Pin editor: ",
+    "图钉编辑：",
+    "圖釘編輯：",
+    "핀 편집: "
+  ],
+  "%）": [
+    "%)",
+    "%）",
+    "%）",
+    "%)"
+  ],
+  "ピン削除": [
+    "Delete pin",
+    "删除图钉",
+    "刪除圖釘",
+    "핀 삭제"
+  ],
+  "場所名": [
+    "Location name",
+    "地点名称",
+    "地點名稱",
+    "장소 이름"
+  ],
+  "プレビュー画像（任意）": [
+    "Preview image (optional)",
+    "预览图片（可选）",
+    "預覽圖片（選填）",
+    "미리보기 이미지(선택)"
+  ],
+  "（ボード背景を使用）": [
+    "(Use board background)",
+    "（使用看板背景）",
+    "（使用看板背景）",
+    "(보드 배경 사용)"
+  ],
+  "場所の説明": [
+    "Location description",
+    "地点说明",
+    "地點說明",
+    "장소 설명"
+  ],
+  "例：静かに過ごせる場所。": [
+    "Example: A quiet place to rest.",
+    "例：可以安静度过的地方。",
+    "例：可以安靜度過的地方。",
+    "예: 조용히 쉴 수 있는 장소."
+  ],
+  "時刻候補（カンマ区切り）": [
+    "Time options (comma-separated)",
+    "时间选项（逗号分隔）",
+    "時間選項（逗號分隔）",
+    "시간 후보(쉼표로 구분)"
+  ],
+  "行動候補（カンマ区切り）": [
+    "Action options (comma-separated)",
+    "行动选项（逗号分隔）",
+    "行動選項（逗號分隔）",
+    "행동 후보(쉼표로 구분)"
+  ],
+  "カスタム軸（表示場所・配置・ホバー切替）": [
+    "Custom axes (placement / layout / hover toggle)",
+    "自定义轴（显示位置·布局·悬停切换）",
+    "自訂軸（顯示位置·版面·懸停切換）",
+    "사용자 지정 축(표시 위치·배치·호버 전환)"
+  ],
+  "＋ 軸を追加": [
+    "+ Add axis",
+    "＋ 添加轴",
+    "＋ 新增軸",
+    "+ 축 추가"
+  ],
+  "プレビュー→確定": [
+    "Preview → Confirm",
+    "预览→确定",
+    "預覽→確定",
+    "미리보기 → 확정"
+  ],
+  "即時反映": [
+    "Live update",
+    "即时生效",
+    "即時生效",
+    "즉시 반영"
+  ],
+  "表示位置": [
+    "Position",
+    "显示位置",
+    "顯示位置",
+    "표시 위치"
+  ],
+  "下部バー": [
+    "Bottom bar",
+    "底部栏",
+    "底部列",
+    "하단 바"
+  ],
+  "左サイド": [
+    "Left side",
+    "左侧",
+    "左側",
+    "왼쪽 사이드"
+  ],
+  "右サイド": [
+    "Right side",
+    "右侧",
+    "右側",
+    "오른쪽 사이드"
+  ],
+  "表示タイミング": [
+    "When to show",
+    "显示时机",
+    "顯示時機",
+    "표시 타이밍"
+  ],
+  "常時表示": [
+    "Always visible",
+    "始终显示",
+    "始終顯示",
+    "항상 표시"
+  ],
+  "マウスホバー時": [
+    "On mouse hover",
+    "鼠标悬停时",
+    "滑鼠懸停時",
+    "마우스 호버 시"
+  ],
+  "表示場所": [
+    "Show on",
+    "显示于",
+    "顯示於",
+    "표시 대상"
+  ],
+  "舞台": [
+    "Stage",
+    "舞台",
+    "舞台",
+    "무대"
+  ],
+  "カットイン": [
+    "Cut-in",
+    "切入",
+    "切入",
+    "컷인"
+  ],
+  "個別絵・名簿": [
+    "Individual art / roster",
+    "单张图片·名册",
+    "個別圖片·名冊",
+    "개별 그림·명부"
+  ],
+  "全ボード": [
+    "All boards",
+    "所有看板",
+    "所有看板",
+    "전체 보드"
+  ],
+  "ボード:{0}": [
+    "Board:{0}",
+    "看板：{0}",
+    "看板：{0}",
+    "보드:{0}"
+  ],
+  "選択肢（": [
+    "Options (",
+    "选项（",
+    "選項（",
+    "선택지 ("
+  ],
+  "/ 48）": [
+    "/ 48)",
+    "/ 48）",
+    "/ 48）",
+    "/ 48)"
+  ],
+  "選択肢は 1 軸あたり最大 48 件までです。": [
+    "Up to 48 options per axis.",
+    "每个轴最多可设置 48 个选项。",
+    "每個軸最多可設定 48 個選項。",
+    "선택지는 축당 최대 48개까지입니다."
+  ],
+  "選択肢 {0}": [
+    "Option {0}",
+    "选项 {0}",
+    "選項 {0}",
+    "선택지 {0}"
+  ],
+  "＋ 選択肢を追加": [
+    "+ Add option",
+    "＋ 添加选项",
+    "＋ 新增選項",
+    "+ 선택지 추가"
+  ],
+  "選択肢名": [
+    "Option name",
+    "选项名称",
+    "選項名稱",
+    "선택지 이름"
+  ],
+  "ロック中": [
+    "Locked",
+    "已锁定",
+    "已鎖定",
+    "잠김"
+  ],
+  "この選択肢を削除": [
+    "Delete this option",
+    "删除此选项",
+    "刪除此選項",
+    "이 선택지 삭제"
+  ],
+  "汎用アクションボタン（": [
+    "Generic action buttons (",
+    "通用动作按钮（",
+    "通用動作按鈕（",
+    "범용 액션 버튼 ("
+  ],
+  "汎用ボタンは最大 32 件まで作成できます。": [
+    "You can create up to 32 generic buttons.",
+    "最多可创建 32 个通用按钮。",
+    "最多可建立 32 個通用按鈕。",
+    "범용 버튼은 최대 32개까지 만들 수 있습니다."
+  ],
+  "ボタン {0}": [
+    "Button {0}",
+    "按钮 {0}",
+    "按鈕 {0}",
+    "버튼 {0}"
+  ],
+  "＋ ボタンを追加": [
+    "+ Add button",
+    "＋ 添加按钮",
+    "＋ 新增按鈕",
+    "+ 버튼 추가"
+  ],
+  "軸バーに並べて押せる汎用ボタンを追加できます。行動文には": [
+    "Add generic buttons that appear on the axis bar. Action text supports",
+    "可添加排列在轴栏上、可直接点击的通用按钮。行动文本支持",
+    "可新增排列在軸列上、可直接點擊的通用按鈕。行動文字支援",
+    "축 바에 배치해 누를 수 있는 범용 버튼을 추가할 수 있습니다. 행동문에서는"
+  ],
+  "を使えます。": [
+    "expressions.",
+    "等变量。",
+    "等變數。",
+    "변수를 사용할 수 있습니다."
+  ],
+  "ボタン名": [
+    "Button name",
+    "按钮名称",
+    "按鈕名稱",
+    "버튼 이름"
+  ],
+  "下部": [
+    "Bottom",
+    "底部",
+    "底部",
+    "하단"
+  ],
+  "押下時の行動文（例：{location}で休息する）": [
+    "Action text when pressed (e.g. Rest at {location})",
+    "点击时的行动文本（例：在{location}休息）",
+    "點擊時的行動文字（例：在{location}休息）",
+    "누를 때의 행동문(예: {location}에서 휴식)"
+  ],
+  "ミニステータスバー項目": [
+    "Mini status bar items",
+    "迷你状态栏项目",
+    "迷你狀態列項目",
+    "미니 상태 바 항목"
+  ],
+  "ラベル": [
+    "Label",
+    "标签",
+    "標籤",
+    "라벨"
+  ],
+  "表示値": [
+    "Display value",
+    "显示值",
+    "顯示值",
+    "표시 값"
+  ],
+  "人物名簿プロフィール": [
+    "Character roster profiles",
+    "人物名册档案",
+    "人物名冊檔案",
+    "인물 명부 프로필"
+  ],
+  "先に「人物管理」から登場人物を登録してください。": [
+    "First register characters in Cast Manager.",
+    "请先通过“人物管理”登记登场人物。",
+    "請先透過「人物管理」登錄登場人物。",
+    "먼저 '인물 관리'에서 등장인물을 등록하세요."
+  ],
+  "肩書き・役割（例：時計塔の番人）": [
+    "Title / role (e.g. Clock Tower Keeper)",
+    "头衔·角色（例：钟楼守卫）",
+    "頭銜·角色（例：鐘樓守衛）",
+    "칭호·역할(예: 시계탑 파수꾼)"
+  ],
+  "プロフィール紹介文": [
+    "Profile bio",
+    "个人简介",
+    "個人簡介",
+    "프로필 소개문"
+  ],
+  "テスト発話": [
+    "Test utterance",
+    "测试台词",
+    "測試台詞",
+    "테스트 발화"
+  ],
+  "Lua ファイルが大きすぎます（上限 {0} KB）。": [
+    "Lua file is too large ({0} KB max).",
+    "Lua 文件过大（上限 {0} KB）。",
+    "Lua 檔案過大（上限 {0} KB）。",
+    "Lua 파일이 너무 큽니다(최대 {0} KB)."
+  ],
+  "Lua コードが上限（{0} KB）を超えています。": [
+    "Lua code exceeds the {0} KB limit.",
+    "Lua 代码超过上限（{0} KB）。",
+    "Lua 程式碼超過上限（{0} KB）。",
+    "Lua 코드가 상한({0} KB)을 초과했습니다."
+  ],
+  "Lua ファイル「{0}」を読み込みました（上部の「保存」で作品へ反映されます）。": [
+    "Loaded Lua file \"{0}\" (use Save above to apply it to the work).",
+    "已读取 Lua 文件“{0}”（点击上方“保存”即可应用到作品）。",
+    "已讀取 Lua 檔案「{0}」（點擊上方「儲存」即可套用至作品）。",
+    "Lua 파일 \"{0}\"을(를) 불러왔습니다(위쪽의 '저장'으로 작품에 반영됩니다)."
+  ],
+  "Lua ファイルの読み込みに失敗しました。": [
+    "Failed to load the Lua file.",
+    "读取 Lua 文件失败。",
+    "讀取 Lua 檔案失敗。",
+    "Lua 파일을 불러오지 못했습니다."
+  ],
+  "Lua コード内から作品素材と一致するファイル名が見つかりませんでした。": [
+    "No filenames matching work assets were found in the Lua code.",
+    "在 Lua 代码中未找到与作品素材匹配的文件名。",
+    "在 Lua 程式碼中未找到與作品素材相符的檔案名稱。",
+    "Lua 코드에서 작품 소재와 일치하는 파일 이름을 찾지 못했습니다."
+  ],
+  "{0} 件の参照素材候補を保護・同梱リストへ追加しました。": [
+    "Added {0} referenced asset candidates to the protected/bundled list.",
+    "已将 {0} 个引用素材候选项添加到保护·同捆列表。",
+    "已將 {0} 個參照素材候選項新增至保護·同梱清單。",
+    "참조 소재 후보 {0}건을 보호·동봉 목록에 추가했습니다."
+  ],
+  "パターン「{0}」に一致する作品素材はありませんでした。": [
+    "No work assets matched pattern \"{0}\".",
+    "没有与模式“{0}”匹配的作品素材。",
+    "沒有與模式「{0}」相符的作品素材。",
+    "패턴 \"{0}\"과(와) 일치하는 작품 소재가 없습니다."
+  ],
+  "パターン一致で {0} 件の素材を保護・同梱リストへ追加しました。": [
+    "Added {0} assets matching the pattern to the protected/bundled list.",
+    "已将 {0} 个匹配模式的素材添加到保护·同捆列表。",
+    "已將 {0} 個符合模式的素材新增至保護·同梱清單。",
+    "패턴 일치로 소재 {0}건을 보호·동봉 목록에 추가했습니다."
+  ],
+  "テスト実行する Lua コードを入力してください。": [
+    "Enter Lua code to test.",
+    "请输入要测试运行的 Lua 代码。",
+    "請輸入要測試執行的 Lua 程式碼。",
+    "테스트 실행할 Lua 코드를 입력하세요."
+  ],
+  "テスト実行に失敗しました。": [
+    "Test run failed.",
+    "测试运行失败。",
+    "測試執行失敗。",
+    "테스트 실행에 실패했습니다."
+  ],
+  "Lua 5.4 カスタムエンジン（byobuEngine v1）": [
+    "Lua 5.4 custom engine (byobuEngine v1)",
+    "Lua 5.4 自定义引擎（byobuEngine v1）",
+    "Lua 5.4 自訂引擎（byobuEngine v1）",
+    "Lua 5.4 사용자 지정 엔진(byobuEngine v1)"
+  ],
+  "この作品から Lua エンジン設定を外しますか？（「保存」で確定します）": [
+    "Remove the Lua engine configuration from this work? (Click Save to confirm.)",
+    "要从此作品移除 Lua 引擎设置吗？（点击“保存”后生效）",
+    "要從此作品移除 Lua 引擎設定嗎？（點擊「儲存」後生效）",
+    "이 작품에서 Lua 엔진 설정을 제거하시겠습니까? ('저장'을 누르면 확정됩니다)"
+  ],
+  "エンジンを無効化": [
+    "Disable engine",
+    "禁用引擎",
+    "停用引擎",
+    "엔진 비활성화"
+  ],
+  "＋ エンジンを有効化": [
+    "+ Enable engine",
+    "＋ 启用引擎",
+    "＋ 啟用引擎",
+    "+ 엔진 활성화"
+  ],
+  "隔離された Web Worker（": [
+    "Isolated Web Worker (",
+    "隔离的 Web Worker（",
+    "隔離的 Web Worker（",
+    "격리된 Web Worker ("
+  ],
+  "Lua 5.4・ネットワーク不可・os/io/debug 除去・50ms/20万命令上限）で動作します。 この端末での実行許可は作品ごとにローカル保存され、書き出しには含まれません。": [
+    "Runs in an isolated Web Worker (Lua 5.4, no network, os/io/debug removed, 50 ms / 200,000 instruction limit). Execution permission on this device is stored locally per work and is not included in exports.",
+    "在隔离的 Web Worker 中运行（Lua 5.4·无网络·移除 os/io/debug·上限 50ms／20 万条指令）。本机上的执行许可按作品保存在本地，不会包含在导出文件中。",
+    "在隔離的 Web Worker 中執行（Lua 5.4·無網路·移除 os/io/debug·上限 50ms／20 萬條指令）。本機上的執行許可依作品儲存在本機，不會包含在匯出檔案中。",
+    "격리된 Web Worker(Lua 5.4·네트워크 불가·os/io/debug 제거·50ms/20만 명령 상한)에서 실행됩니다. 이 기기의 실행 허가는 작품별로 로컬 저장되며 내보내기에는 포함되지 않습니다."
+  ],
+  "この端末での実行許可：": [
+    "Execution permission on this device: ",
+    "本机执行许可：",
+    "本機執行許可：",
+    "이 기기의 실행 허가: "
+  ],
+  "許可済み": [
+    "Allowed",
+    "已允许",
+    "已允許",
+    "허용됨"
+  ],
+  "無効化中": [
+    "Disabled",
+    "已禁用",
+    "已停用",
+    "비활성화됨"
+  ],
+  "未確認（既定OFF）": [
+    "Not reviewed (off by default)",
+    "未确认（默认关闭）",
+    "未確認（預設關閉）",
+    "미확인(기본 OFF)"
+  ],
+  "エンジン未登録": [
+    "No engine registered",
+    "引擎未登记",
+    "引擎未登錄",
+    "엔진 미등록"
+  ],
+  "（上部の「保存」でエンジンを保存した後に許可できます）": [
+    "(Save the engine above before granting permission.)",
+    "（请先点击上方“保存”保存引擎，然后才能允许执行）",
+    "（請先點擊上方「儲存」儲存引擎，然後才能允許執行）",
+    "(위쪽의 '저장'으로 엔진을 저장한 뒤 허용할 수 있습니다)"
+  ],
+  "✔ この端末で許可する": [
+    "✔ Allow on this device",
+    "✔ 允许在此设备运行",
+    "✔ 允許在此裝置執行",
+    "✔ 이 기기에서 허용"
+  ],
+  "✕ 許可を取り消す": [
+    "✕ Revoke permission",
+    "✕ 取消许可",
+    "✕ 取消許可",
+    "✕ 허가 취소"
+  ],
+  "Lua スクリプト": [
+    "Lua script",
+    "Lua 脚本",
+    "Lua 指令碼",
+    "Lua 스크립트"
+  ],
+  "現在の Lua コードをテンプレート「{0}」で置き換えますか？": [
+    "Replace the current Lua code with template \"{0}\"?",
+    "要用模板“{0}”替换当前的 Lua 代码吗？",
+    "要用範本「{0}」取代目前的 Lua 程式碼嗎？",
+    "현재 Lua 코드를 템플릿 \"{0}\"(으)로 바꾸시겠습니까?"
+  ],
+  "テンプレート「{0}」を挿入しました。": [
+    "Inserted template \"{0}\".",
+    "已插入模板“{0}”。",
+    "已插入範本「{0}」。",
+    "템플릿 \"{0}\"을(를) 삽입했습니다."
+  ],
+  "行為シーン・コンポーザ": [
+    "Action Scene Composer",
+    "行为场景编排器",
+    "行為場景編排器",
+    "행위 장면 컴포저"
+  ],
+  "FUF互換スターター": [
+    "FUF-compatible starter",
+    "FUF 兼容入门模板",
+    "FUF 相容入門範本",
+    "FUF 호환 스타터"
+  ],
+  "📁 .lua 読込": [
+    "📁 Load .lua",
+    "📁 读取 .lua",
+    "📁 讀取 .lua",
+    "📁 .lua 불러오기"
+  ],
+  "公開 API：": [
+    "Public API: ",
+    "公开 API：",
+    "公開 API：",
+    "공개 API: "
+  ],
+  "＋ FUF 9関数": [
+    "+ FUF 9 functions",
+    "＋ FUF 9 个函数",
+    "＋ FUF 9 個函式",
+    "+ FUF 9개 함수"
+  ],
+  "参照素材（ゴミ箱保護・鑑賞版同梱：": [
+    "Referenced assets (trash protection / bundled in Viewing Build: ",
+    "引用素材（回收站保护·观赏版同捆：",
+    "參照素材（資源回收桶保護·觀賞版同梱：",
+    "참조 소재(휴지통 보호·감상판 동봉: "
+  ],
+  "🔍 Lua から自動検出": [
+    "🔍 Auto-detect from Lua",
+    "🔍 从 Lua 自动检测",
+    "🔍 從 Lua 自動偵測",
+    "🔍 Lua에서 자동 감지"
+  ],
+  "（作品素材から選んで追加）": [
+    "(Choose from work assets to add)",
+    "（从作品素材中选择添加）",
+    "（從作品素材中選擇新增）",
+    "(작품 소재에서 선택하여 추가)"
+  ],
+  "ワイルドカード一括追加（例：yantar_*_act_*）": [
+    "Add wildcard batch (e.g. yantar_*_act_*)",
+    "通配符批量添加（例：yantar_*_act_*）",
+    "萬用字元批次新增（例：yantar_*_act_*）",
+    "와일드카드 일괄 추가(예: yantar_*_act_*)"
+  ],
+  "＋ パターン追加": [
+    "+ Add pattern",
+    "＋ 添加模式",
+    "＋ 新增模式",
+    "+ 패턴 추가"
+  ],
+  "サンドボックス・テスト実行": [
+    "Sandbox test run",
+    "沙盒测试运行",
+    "沙盒測試執行",
+    "샌드박스 테스트 실행"
+  ],
+  "軸ID:選択肢ID（例：weather:sun）": [
+    "axisID:optionID (e.g. weather:sun)",
+    "轴ID:选项ID（例：weather:sun）",
+    "軸ID:選項ID（例：weather:sun）",
+    "축ID:선택지ID(예: weather:sun)"
+  ],
+  "テスト入力テキスト / ボタンID": [
+    "Test input text / button ID",
+    "测试输入文本 / 按钮 ID",
+    "測試輸入文字 / 按鈕 ID",
+    "테스트 입력 텍스트 / 버튼 ID"
+  ],
+  "第3引数 draft（任意）": [
+    "3rd argument draft (optional)",
+    "第 3 个参数 draft（可选）",
+    "第 3 個參數 draft（選填）",
+    "세 번째 인자 draft(선택)"
+  ],
+  "実行中…": [
+    "Running…",
+    "运行中…",
+    "執行中…",
+    "실행 중…"
+  ],
+  "▶ テスト実行": [
+    "▶ Run test",
+    "▶ 测试运行",
+    "▶ 測試執行",
+    "▶ 테스트 실행"
+  ],
+  "直近の実行エラー：": [
+    "Latest run error: ",
+    "最近一次运行错误：",
+    "最近一次執行錯誤：",
+    "최근 실행 오류: "
+  ],
+  "セッション実行ログ（": [
+    "Session run log (",
+    "会话运行日志（",
+    "工作階段執行日誌（",
+    "세션 실행 로그 ("
+  ],
+  "{0} バイト": [
+    "{0} bytes",
+    "{0} 字节",
+    "{0} 位元組",
+    "{0} 바이트"
+  ],
+  "使用開始 {0}ms": [
+    "Start {0} ms",
+    "使用开始 {0}ms",
+    "使用開始 {0}ms",
+    "사용 시작 {0}ms"
+  ],
+  "{0}〜{1}ms": [
+    "{0}–{1} ms",
+    "{0}〜{1}ms",
+    "{0}〜{1}ms",
+    "{0}~{1}ms"
+  ],
+  "素材を確認できませんでした。": [
+    "Could not inspect the asset.",
+    "无法检查素材。",
+    "無法檢查素材。",
+    "소재를 확인하지 못했습니다."
+  ],
+  "この音声を試聴できません。": [
+    "Could not preview this audio.",
+    "无法试听此音频。",
+    "無法試聽此音訊。",
+    "이 음성을 미리 들을 수 없습니다."
+  ],
+  "使用範囲を確認してください。": [
+    "Check the usage range.",
+    "请确认使用范围。",
+    "請確認使用範圍。",
+    "사용 범위를 확인하세요."
+  ],
+  "置き換えできませんでした。": [
+    "Could not replace the asset.",
+    "替换失败。",
+    "替換失敗。",
+    "교체하지 못했습니다."
+  ],
+  "素材を置き換える：": [
+    "Replace asset: ",
+    "替换素材：",
+    "替換素材：",
+    "소재 교체: "
+  ],
+  "同じ素材名「": [
+    "Keep the same asset name \"",
+    "保持素材名“",
+    "保持素材名稱「",
+    "같은 소재 이름 \""
+  ],
+  "」のまま内容だけを差し替えます。台本の参照と配置は変わりません。元の素材はごみ箱へ保存されます。": [
+    "\" and replace only its contents. Script references and placement stay unchanged. The original asset is saved to the trash.",
+    "”不变，仅替换内容。剧本中的引用和位置不会改变。原素材会保存到回收站。",
+    "」不變，僅替換內容。劇本中的參照與位置不會改變。原素材會儲存至資源回收桶。",
+    "\"은(는) 그대로 두고 내용만 교체합니다. 대본의 참조와 배치는 바뀌지 않습니다. 원본 소재는 휴지통에 저장됩니다."
+  ],
+  "この素材を使う既存の音響の使用範囲：": [
+    "Usage range of existing audio using this asset: ",
+    "使用此素材的现有音频使用范围：",
+    "使用此素材的既有音訊使用範圍：",
+    "이 소재를 사용하는 기존 음향의 사용 범위: "
+  ],
+  "。これを満たす長さが必要です。": [
+    ". The replacement must be at least this long.",
+    "。长度必须满足此范围。",
+    "。長度必須滿足此範圍。",
+    ". 이 범위를 충족하는 길이가 필요합니다."
+  ],
+  "置き換えファイル：{0}": [
+    "Replacement file: {0}",
+    "替换文件：{0}",
+    "替換檔案：{0}",
+    "교체 파일: {0}"
+  ],
+  "ファイルを確認中…": [
+    "Checking file…",
+    "正在检查文件…",
+    "正在檢查檔案…",
+    "파일 확인 중…"
+  ],
+  "置き換えプレビュー": [
+    "Replacement preview",
+    "替换预览",
+    "替換預覽",
+    "교체 미리보기"
+  ],
+  "px・": [
+    " px · ",
+    "px·",
+    "px·",
+    " px · "
+  ],
+  "画像は再圧縮せず、そのまま保存します。": [
+    "Images are saved as-is without recompression.",
+    "图片不会重新压缩，按原样保存。",
+    "圖片不會重新壓縮，依原樣儲存。",
+    "이미지는 재압축하지 않고 그대로 저장합니다."
+  ],
+  "長さ": [
+    "Duration",
+    "时长",
+    "長度",
+    "길이"
+  ],
+  "置き換え音声を範囲試聴：{0}": [
+    "Preview replacement audio range: {0}",
+    "试听替换音频片段：{0}",
+    "試聽替換音訊片段：{0}",
+    "교체 음성 범위 미리듣기: {0}"
+  ],
+  "試聴停止": [
+    "Stop preview",
+    "停止试听",
+    "停止試聽",
+    "미리듣기 중지"
+  ],
+  "範囲を試聴": [
+    "Preview range",
+    "试听片段",
+    "試聽片段",
+    "범위 미리듣기"
+  ],
+  "使用開始": [
+    "Start",
+    "使用开始",
+    "使用開始",
+    "사용 시작"
+  ],
+  "置き換え音源の使用開始ms": [
+    "Replacement audio start (ms)",
+    "替换音源的使用开始 ms",
+    "替換音源的使用開始 ms",
+    "교체 음원 사용 시작 ms"
+  ],
+  "使用終了": [
+    "End",
+    "使用结束",
+    "使用結束",
+    "사용 종료"
+  ],
+  "置き換え音源の使用終了ms": [
+    "Replacement audio end (ms)",
+    "替换音源的使用结束 ms",
+    "替換音源的使用結束 ms",
+    "교체 음원 사용 종료 ms"
+  ],
+  "全範囲のため元の音声形式のまま保存します。": [
+    "Full range selected; saved in the original audio format.",
+    "因为使用完整范围，将按原音频格式保存。",
+    "因為使用完整範圍，將依原音訊格式儲存。",
+    "전체 범위이므로 원본 음성 형식 그대로 저장합니다."
+  ],
+  "切り出した範囲はWAV（48kHz・16bit）として保存されます。": [
+    "The trimmed range is saved as WAV (48 kHz · 16-bit).",
+    "剪裁的范围将保存为 WAV（48kHz·16bit）。",
+    "剪裁的範圍將儲存為 WAV（48kHz·16bit）。",
+    "잘라낸 범위는 WAV(48kHz·16bit)로 저장됩니다."
+  ],
+  "置き換えを実行：{0}": [
+    "Confirm replacement: {0}",
+    "执行替换：{0}",
+    "執行替換：{0}",
+    "교체 실행: {0}"
+  ],
+  "置き換える": [
+    "Replace",
+    "替换",
+    "替換",
+    "교체"
+  ],
+  "置き換えをキャンセル：{0}": [
+    "Cancel replacement: {0}",
+    "取消替换：{0}",
+    "取消替換：{0}",
+    "교체 취소: {0}"
+  ],
+  "置き換え前": [
+    "Before replacement",
+    "替换前",
+    "替換前",
+    "교체 전"
+  ],
+  "「{0}」を元に戻し、現在の素材をごみ箱へ入れ替えました。": [
+    "Restored \"{0}\" and moved the current asset to the trash.",
+    "已恢复“{0}”，并将当前素材移入回收站。",
+    "已還原「{0}」，並將目前素材移入資源回收桶。",
+    "\"{0}\"을(를) 복원하고 현재 소재를 휴지통으로 옮겼습니다."
+  ],
+  "「{0}」をごみ箱から元に戻しました。": [
+    "Restored \"{0}\" from the trash.",
+    "已从回收站恢复“{0}”。",
+    "已從資源回收桶還原「{0}」。",
+    "휴지통에서 \"{0}\"을(를) 복원했습니다."
+  ],
+  "元に戻せませんでした。": [
+    "Could not restore it.",
+    "恢复失败。",
+    "還原失敗。",
+    "복원하지 못했습니다."
+  ],
+  "一括差し替え前の素材 {0}件をまとめて元に戻し、現在の素材をごみ箱へ入れ替えました。": [
+    "Restored all {0} assets from before the batch replace and moved the current assets to the trash.",
+    "已批量恢复 {0} 个批量替换前的素材，并将当前素材移入回收站。",
+    "已批次還原 {0} 個批次替換前的素材，並將目前素材移入資源回收桶。",
+    "일괄 교체 전 소재 {0}건을 한꺼번에 복원하고 현재 소재를 휴지통으로 옮겼습니다."
+  ],
+  "一括差し替え前の素材 {0}件をまとめて元に戻しました。": [
+    "Restored all {0} assets from before the batch replace.",
+    "已批量恢复 {0} 个批量替换前的素材。",
+    "已批次還原 {0} 個批次替換前的素材。",
+    "일괄 교체 전 소재 {0}건을 한꺼번에 복원했습니다."
+  ],
+  "まとめて元に戻せませんでした。": [
+    "Could not restore the batch.",
+    "批量恢复失败。",
+    "批次還原失敗。",
+    "한꺼번에 복원하지 못했습니다."
+  ],
+  "ごみ箱の「{0}」を完全に削除しますか？ この操作は取り消せません。": [
+    "Permanently delete \"{0}\" from the trash? This cannot be undone.",
+    "要永久删除回收站中的“{0}”吗？此操作无法撤销。",
+    "要永久刪除資源回收桶中的「{0}」嗎？此操作無法復原。",
+    "휴지통의 \"{0}\"을(를) 영구 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다."
+  ],
+  "「{0}」を完全に削除しました。": [
+    "Permanently deleted \"{0}\".",
+    "已永久删除“{0}”。",
+    "已永久刪除「{0}」。",
+    "\"{0}\"을(를) 영구 삭제했습니다."
+  ],
+  "完全に削除できませんでした。": [
+    "Could not permanently delete it.",
+    "永久删除失败。",
+    "永久刪除失敗。",
+    "영구 삭제하지 못했습니다."
+  ],
+  "一括{0}": [
+    "Batch {0}",
+    "批量 {0}",
+    "批次 {0}",
+    "일괄 {0}"
+  ],
+  "完全に削除：{0}": [
+    "Delete permanently: {0}",
+    "永久删除：{0}",
+    "永久刪除：{0}",
+    "영구 삭제: {0}"
+  ],
+  "完全に削除（取り消せません）": [
+    "Delete permanently (cannot be undone)",
+    "永久删除（无法撤销）",
+    "永久刪除（無法復原）",
+    "영구 삭제(되돌릴 수 없음)"
+  ],
+  "完全削除": [
+    "Delete permanently",
+    "永久删除",
+    "永久刪除",
+    "영구 삭제"
+  ],
+  "元に戻す：{0}": [
+    "Restore: {0}",
+    "恢复：{0}",
+    "還原：{0}",
+    "복원: {0}"
+  ],
+  "現在の素材がある場合は、ごみ箱と入れ替えます": [
+    "If a current asset exists, it is swapped with the trash",
+    "若当前存在素材，将与回收站中的素材交换",
+    "若目前存在素材，將與資源回收桶中的素材交換",
+    "현재 소재가 있으면 휴지통과 맞바꿉니다"
+  ],
+  "{0}：ごみ箱 {1}": [
+    "{0}: trash {1}",
+    "{0}：回收站 {1}",
+    "{0}：資源回收桶 {1}",
+    "{0}: 휴지통 {1}"
+  ],
+  "音声": [
+    "Audio",
+    "音频",
+    "音訊",
+    "음성"
+  ],
+  "ごみ箱": [
+    "Trash",
+    "回收站",
+    "資源回收桶",
+    "휴지통"
+  ],
+  "ごみ箱（": [
+    "Trash (",
+    "回收站（",
+    "資源回收桶（",
+    "휴지통 ("
+  ],
+  "件・": [
+    " items · ",
+    "件·",
+    "件·",
+    "건 · "
+  ],
+  "置き換え前・削除した素材を保管します。作品棚の制作バックアップZIPでのみ選択して収録できます。鑑賞版・制作保存・軽量版には入りません。": [
+    "Stores assets from before replacement and deleted assets. They can be included selectively only in a Production Backup ZIP from the Work Shelf. They are not included in Viewing Builds, Production Saves, or lightweight backups.",
+    "保管替换前和已删除的素材。仅可在作品架的“制作备份 ZIP”中选择收录。不会包含在观赏版、制作保存或轻量版中。",
+    "保管替換前與已刪除的素材。僅可在作品架的「製作備份 ZIP」中選擇收錄。不會包含在觀賞版、製作儲存或輕量版中。",
+    "교체 전·삭제한 소재를 보관합니다. 작품 선반의 제작 백업 ZIP에서만 선택해 포함할 수 있습니다. 감상판·제작 저장·경량 백업에는 포함되지 않습니다."
+  ],
+  "一括差し替えで保存された素材は、まとめて元に戻せます。元に戻すと現在の素材と入れ替わり、ごみ箱の素材が復元されます（現在の素材はごみ箱に残ります）。": [
+    "Assets saved by a batch replace can be restored together. Restoring swaps them with the current assets and brings the trashed assets back (the current assets remain in the trash).",
+    "批量替换保存的素材可以一次性恢复。恢复时会与当前素材交换，回收站中的素材将恢复（当前素材会留在回收站）。",
+    "批次替換儲存的素材可以一次還原。還原時會與目前素材交換，資源回收桶中的素材將還原（目前素材會留在資源回收桶）。",
+    "일괄 교체로 저장된 소재는 한꺼번에 복원할 수 있습니다. 복원하면 현재 소재와 맞바뀌며 휴지통의 소재가 복원됩니다(현재 소재는 휴지통에 남습니다)."
+  ],
+  "ごみ箱は空です。": [
+    "Trash is empty.",
+    "回收站为空。",
+    "資源回收桶是空的。",
+    "휴지통이 비어 있습니다."
+  ],
+  "、": [
+    ", ",
+    "、",
+    "、",
+    ", "
+  ],
+  "{0}/{1}件": [
+    "{0}/{1} items",
+    "{0}/{1} 件",
+    "{0}/{1} 件",
+    "{0}/{1}건"
+  ],
+  "一括差し替え（": [
+    "Batch Replace (",
+    "批量替换（",
+    "批次替換（",
+    "일괄 교체 ("
+  ],
+  "まとめて元に戻す：{0}": [
+    "Restore batch: {0}",
+    "批量恢复：{0}",
+    "批次還原：{0}",
+    "한꺼번에 복원: {0}"
+  ],
+  "この一括差し替え前の素材をまとめて元に戻します（現在の素材はごみ箱へ入れ替えます）": [
+    "Restore all assets from before this batch replace (current assets move to the trash)",
+    "批量恢复此次替换前的素材（当前素材将移入回收站）",
+    "批次還原此次替換前的素材（目前素材將移入資源回收桶）",
+    "이 일괄 교체 전 소재를 한꺼번에 복원합니다(현재 소재는 휴지통으로 이동)"
+  ],
+  "戻しています…": [
+    "Restoring…",
+    "正在恢复…",
+    "正在還原…",
+    "복원 중…"
+  ],
+  "まとめて元に戻す": [
+    "Restore batch",
+    "批量恢复",
+    "批次還原",
+    "한꺼번에 복원"
+  ],
+  "不明": [
+    "Unknown",
+    "未知",
+    "未知",
+    "알 수 없음"
+  ],
+  "比較：{0}": [
+    "Compare: {0}",
+    "比较：{0}",
+    "比較：{0}",
+    "비교: {0}"
+  ],
+  "比較：": [
+    "Compare: ",
+    "比较：",
+    "比較：",
+    "비교: "
+  ],
+  "置き換え前：": [
+    "Before: ",
+    "替换前：",
+    "替換前：",
+    "교체 전: "
+  ],
+  "置き換え前の音声：{0}": [
+    "Audio before replacement: {0}",
+    "替换前的音频：{0}",
+    "替換前的音訊：{0}",
+    "교체 전 음성: {0}"
+  ],
+  "置き換え前：{0}": [
+    "Before replacement: {0}",
+    "替换前：{0}",
+    "替換前：{0}",
+    "교체 전: {0}"
+  ],
+  "読み込み中…": [
+    "Loading…",
+    "加载中…",
+    "載入中…",
+    "불러오는 중…"
+  ],
+  "置き換え後：": [
+    "After: ",
+    "替换后：",
+    "替換後：",
+    "교체 후: "
+  ],
+  "置き換え後の音声：{0}": [
+    "Audio after replacement: {0}",
+    "替换后的音频：{0}",
+    "替換後的音訊：{0}",
+    "교체 후 음성: {0}"
+  ],
+  "置き換え後：{0}": [
+    "After replacement: {0}",
+    "替换后：{0}",
+    "替換後：{0}",
+    "교체 후: {0}"
+  ],
+  "{0}×{1}px・{2}・{3}": [
+    "{0}×{1} px · {2} · {3}",
+    "{0}×{1}px·{2}·{3}",
+    "{0}×{1}px·{2}·{3}",
+    "{0}×{1}px · {2} · {3}"
+  ],
+  "置き換え先の素材が見つかりません。": [
+    "The target asset for replacement was not found.",
+    "找不到要替换的素材。",
+    "找不到要替換的素材。",
+    "교체 대상 소재를 찾을 수 없습니다."
+  ],
+  "フォルダにファイルが見つかりませんでした。": [
+    "No files were found in the folder.",
+    "文件夹中没有找到文件。",
+    "資料夾中沒有找到檔案。",
+    "폴더에서 파일을 찾지 못했습니다."
+  ],
+  "フォルダ内の隠しファイル{0}件・対象外{1}件を無視しました。": [
+    "Ignored {0} hidden files and {1} unsupported files in the folder.",
+    "已忽略文件夹中的 {0} 个隐藏文件和 {1} 个不支持的文件。",
+    "已忽略資料夾中的 {0} 個隱藏檔案和 {1} 個不支援的檔案。",
+    "폴더의 숨김 파일 {0}건·대상 외 {1}건을 무시했습니다."
+  ],
+  "差し替え対象の画像・音声ファイルが見つかりませんでした。": [
+    "No image or audio files eligible for replacement were found.",
+    "未找到可替换的图片或音频文件。",
+    "未找到可替換的圖片或音訊檔案。",
+    "교체 대상 이미지·음성 파일을 찾지 못했습니다."
+  ],
+  "素材の種類が一致しません。": [
+    "Asset types do not match.",
+    "素材类型不一致。",
+    "素材類型不一致。",
+    "소재 종류가 일치하지 않습니다."
+  ],
+  "ファイルの確認が完了していません。": [
+    "File checking is not complete.",
+    "文件检查尚未完成。",
+    "檔案檢查尚未完成。",
+    "파일 확인이 끝나지 않았습니다."
+  ],
+  "一括で置き換えできませんでした。": [
+    "Could not replace in batch.",
+    "批量替换失败。",
+    "批次替換失敗。",
+    "일괄 교체하지 못했습니다."
+  ],
+  "一括差し替え": [
+    "Batch Replace",
+    "批量替换",
+    "批次替換",
+    "일괄 교체"
+  ],
+  "一括差し替えパネルを閉じる": [
+    "Close batch replace panel",
+    "关闭批量替换面板",
+    "關閉批次替換面板",
+    "일괄 교체 패널 닫기"
+  ],
+  "確認：": [
+    "Confirm: ",
+    "确认：",
+    "確認：",
+    "확인: "
+  ],
+  "件を一括で置き換えます": [
+    " items will be replaced in batch",
+    " 件将批量替换",
+    " 件將批次替換",
+    "건을 일괄 교체합니다"
+  ],
+  "（同名ファイル {0}/{1}）": [
+    "(same-name file {0}/{1})",
+    "（同名文件 {0}/{1}）",
+    "（同名檔案 {0}/{1}）",
+    "(같은 이름 파일 {0}/{1})"
+  ],
+  "元の素材はごみ箱へまとめて保存されます。台本の参照と配置は変わりません。ごみ箱からまとめて元に戻せます（元に戻すと現在の素材と入れ替わります）。": [
+    "Original assets are saved to the trash together. Script references and placement stay unchanged. You can restore them all from the trash (restoring swaps them with the current assets).",
+    "原素材会一并保存到回收站。剧本中的引用和位置不会改变。可从回收站批量恢复（恢复时会与当前素材交换）。",
+    "原素材會一併儲存至資源回收桶。劇本中的參照與位置不會改變。可從資源回收桶批次還原（還原時會與目前素材交換）。",
+    "원본 소재는 휴지통에 한꺼번에 저장됩니다. 대본의 참조와 배치는 바뀌지 않습니다. 휴지통에서 한꺼번에 복원할 수 있습니다(복원하면 현재 소재와 맞바뀝니다)."
+  ],
+  "削除した行が参照している素材": [
+    "Assets referenced by deleted lines:",
+    "已删除台词引用的素材共",
+    "已刪除台詞參照的素材共",
+    "삭제한 대사가 참조하는 소재"
+  ],
+  "件（削除した行 合計": [
+    " items (deleted lines total",
+    " 件（已删除台词合计",
+    " 件（已刪除台詞合計",
+    "건(삭제한 대사 합계"
+  ],
+  "件）を置き換えます": [
+    " items) will be replaced",
+    " 件）将被替换",
+    " 件）將被替換",
+    "건)을 교체합니다"
+  ],
+  "：削除した行": [
+    ": deleted lines",
+    "：已删除台词",
+    "：已刪除台詞",
+    ": 삭제한 대사"
+  ],
+  "件（": [
+    " items (",
+    " 件（",
+    " 件（",
+    "건("
+  ],
+  "・使用中の参照 {0}件と共有": [
+    " · shared with {0} live references",
+    "· 与 {0} 处使用中引用共享",
+    "· 與 {0} 處使用中參照共享",
+    "· 사용 중인 참조 {0}건과 공유"
+  ],
+  "置き換えても素材名は変わらないため、削除した行を復元した場合も新しい素材が使われます。": [
+    "Replacing does not change the asset name, so restored deleted lines also use the new asset.",
+    "替换不会改变素材名，因此恢复已删除的台词时也会使用新素材。",
+    "替換不會改變素材名稱，因此還原已刪除的台詞時也會使用新素材。",
+    "교체해도 소재 이름은 바뀌지 않으므로 삭제한 대사를 복원해도 새 소재가 사용됩니다."
+  ],
+  "元の素材": [
+    "Original assets",
+    "原素材",
+    "原素材",
+    "원본 소재"
+  ],
+  "件はごみ箱にまとめて保存されます。「まとめて元に戻す」を選ぶと、現在の素材と入れ替わって元の素材が復元されます。": [
+    " items are saved to the trash together. Choosing Restore batch swaps them with the current assets and restores the originals.",
+    " 件会一并保存到回收站。选择“批量恢复”后，将与当前素材交换并恢复原素材。",
+    " 件會一併儲存至資源回收桶。選擇「批次還原」後，將與目前素材交換並還原原素材。",
+    "건은 휴지통에 한꺼번에 저장됩니다. '한꺼번에 복원'을 선택하면 현재 소재와 맞바뀌어 원본 소재가 복원됩니다."
+  ],
+  "一括差し替えを実行": [
+    "Run batch replace",
+    "执行批量替换",
+    "執行批次替換",
+    "일괄 교체 실행"
+  ],
+  "置き換え中…": [
+    "Replacing…",
+    "替换中…",
+    "替換中…",
+    "교체 중…"
+  ],
+  "一括差し替えの確認を戻る": [
+    "Back to batch replace review",
+    "返回批量替换确认",
+    "返回批次替換確認",
+    "일괄 교체 확인으로 돌아가기"
+  ],
+  "一括差し替えをキャンセル": [
+    "Cancel batch replace",
+    "取消批量替换",
+    "取消批次替換",
+    "일괄 교체 취소"
+  ],
+  "複数ファイルを選ぶと、拡張子を除いた名前が完全に一致し、種類が同じ素材だけを自動で割り当てます。似た名前は候補として表示され、自動では選ばれません。": [
+    "When you select multiple files, only assets with exactly matching names (without extensions) and the same type are assigned automatically. Similar names appear as candidates but are not selected automatically.",
+    "选择多个文件时，只会自动分配去除扩展名后名称完全一致且类型相同的素材。相似名称会作为候选项显示，但不会自动选中。",
+    "選取多個檔案時，只會自動分配去除副檔名後名稱完全相同且類型相同的素材。相似名稱會作為候選項顯示，但不會自動選取。",
+    "여러 파일을 선택하면 확장자를 뺀 이름이 완전히 같고 종류가 같은 소재만 자동으로 할당합니다. 비슷한 이름은 후보로 표시되지만 자동으로 선택되지 않습니다."
+  ],
+  "差し替えるファイルを選択（複数可）": [
+    "Select files to replace with (multiple)",
+    "选择要替换的文件（可多选）",
+    "選擇要替換的檔案（可多選）",
+    "교체할 파일 선택(여러 개 가능)"
+  ],
+  "一括差し替えファイル": [
+    "Batch replacement files",
+    "批量替换文件",
+    "批次替換檔案",
+    "일괄 교체 파일"
+  ],
+  "次に選ぶフォルダの照合方法": [
+    "Matching method for the next folder",
+    "下次选择文件夹的匹配方式",
+    "下次選擇資料夾的比對方式",
+    "다음에 선택할 폴더의 대조 방식"
+  ],
+  "自動（両方から一意に一致）": [
+    "Auto (unique match in both directions)",
+    "自动（双向唯一匹配）",
+    "自動（雙向唯一比對）",
+    "자동(양쪽에서 유일하게 일치)"
+  ],
+  "ファイル名のみ": [
+    "Filename only",
+    "仅文件名",
+    "僅檔案名稱",
+    "파일 이름만"
+  ],
+  "親フォルダ名＋ファイル名": [
+    "Parent folder name + filename",
+    "父文件夹名＋文件名",
+    "父資料夾名稱＋檔案名稱",
+    "상위 폴더 이름 + 파일 이름"
+  ],
+  "手動で指定": [
+    "Specify manually",
+    "手动指定",
+    "手動指定",
+    "직접 지정"
+  ],
+  "フォルダを選択（中の画像・音声をまとめて確認）": [
+    "Select folder (check images and audio inside together)",
+    "选择文件夹（一并检查其中的图片和音频）",
+    "選擇資料夾（一併檢查其中的圖片與音訊）",
+    "폴더 선택(안의 이미지·음성을 함께 확인)"
+  ],
+  "一括差し替えフォルダ": [
+    "Batch replacement folder",
+    "批量替换文件夹",
+    "批次替換資料夾",
+    "일괄 교체 폴더"
+  ],
+  "フォルダでは、ファイル名、または直前のフォルダ名＋「_」＋ファイル名が素材名と一致する場合だけ自動で割り当てます。候補が複数ある場合と似た名前は自動で選ばず、手動で選べます。隠しファイルと画像・音声以外のファイルは無視します。": [
+    "For folders, files are assigned automatically only when the filename, or the immediate folder name + \"_\" + filename, matches an asset name. Multiple matches and similar names are not selected automatically and can be chosen manually. Hidden files and files other than images or audio are ignored.",
+    "对文件夹，仅当文件名，或上一级文件夹名＋“_”＋文件名与素材名一致时才会自动分配。存在多个候选项或名称相似时不会自动选择，可手动选择。隐藏文件以及图片、音频以外的文件会被忽略。",
+    "對資料夾，僅當檔案名稱，或上一層資料夾名稱＋「_」＋檔案名稱與素材名稱一致時才會自動分配。存在多個候選項或名稱相似時不會自動選取，可手動選擇。隱藏檔案以及圖片、音訊以外的檔案會被忽略。",
+    "폴더에서는 파일 이름, 또는 바로 위 폴더 이름 + \"_\" + 파일 이름이 소재 이름과 일치할 때만 자동으로 할당합니다. 후보가 여러 개이거나 비슷한 이름은 자동으로 선택하지 않으며 직접 선택할 수 있습니다. 숨김 파일과 이미지·음성 외의 파일은 무시합니다."
+  ],
+  "この環境ではフォルダ選択を利用できません。上のファイル選択（複数可）をご利用ください。": [
+    "Folder selection is unavailable in this environment. Use the file selection above (multiple files allowed).",
+    "此环境无法使用文件夹选择，请使用上方的文件选择（可多选）。",
+    "此環境無法使用資料夾選擇，請使用上方的檔案選擇（可多選）。",
+    "이 환경에서는 폴더 선택을 사용할 수 없습니다. 위의 파일 선택(여러 개 가능)을 이용하세요."
+  ],
+  "一度に最大": [
+    "Up to ",
+    "一次最多 ",
+    "一次最多 ",
+    "한 번에 최대 "
+  ],
+  "件・合計": [
+    " files · ",
+    " 件·合计 ",
+    " 件·合計 ",
+    "건·합계 "
+  ],
+  "MBまで。": [
+    " MB total. ",
+    "MB。",
+    "MB。",
+    "MB까지. "
+  ],
+  "{0}件を選択中。": [
+    "{0} items selected.",
+    "已选择 {0} 件。",
+    "已選取 {0} 件。",
+    "{0}건 선택 중."
+  ],
+  "ファイルはまだ選択されていません。": [
+    "No files selected yet.",
+    "尚未选择文件。",
+    "尚未選取檔案。",
+    "아직 선택한 파일이 없습니다."
+  ],
+  "同じ名前のファイルは、フォルダ名やパスを表示せず「同名ファイル 1/2」のような番号で区別します。": [
+    "Files with the same name are distinguished by numbers like \"same-name file 1/2\" without showing folder names or paths.",
+    "同名文件不显示文件夹名或路径，而是以“同名文件 1/2”这样的编号区分。",
+    "同名檔案不顯示資料夾名稱或路徑，而是以「同名檔案 1/2」這樣的編號區分。",
+    "같은 이름의 파일은 폴더 이름이나 경로를 표시하지 않고 '같은 이름 파일 1/2' 같은 번호로 구분합니다."
+  ],
+  "差し替えファイル：{0}{1}": [
+    "Replacement file: {0}{1}",
+    "替换文件：{0}{1}",
+    "替換檔案：{0}{1}",
+    "교체 파일: {0}{1}"
+  ],
+  "同名ファイル": [
+    "Same-name file",
+    "同名文件",
+    "同名檔案",
+    "같은 이름 파일"
+  ],
+  "置き換え先の素材": [
+    "Target asset",
+    "要替换的素材",
+    "要替換的素材",
+    "교체 대상 소재"
+  ],
+  "置き換え先：{0}": [
+    "Target: {0}",
+    "替换目标：{0}",
+    "替換目標：{0}",
+    "교체 대상: {0}"
+  ],
+  "未選択": [
+    "Not selected",
+    "未选择",
+    "未選擇",
+    "선택 안 함"
+  ],
+  "フォルダ名＋ファイル名で自動割り当て": [
+    "Auto-assign by folder name + filename",
+    "按文件夹名＋文件名自动分配",
+    "依資料夾名稱＋檔案名稱自動分配",
+    "폴더 이름 + 파일 이름으로 자동 할당"
+  ],
+  "ファイル名で自動割り当て": [
+    "Auto-assign by filename",
+    "按文件名自动分配",
+    "依檔案名稱自動分配",
+    "파일 이름으로 자동 할당"
+  ],
+  "完全一致で自動割り当て": [
+    "Auto-assign by exact match",
+    "按完全一致自动分配",
+    "依完全相符自動分配",
+    "완전 일치로 자동 할당"
+  ],
+  "手動で選択": [
+    "Select manually",
+    "手动选择",
+    "手動選擇",
+    "직접 선택"
+  ],
+  "）が参照": [
+    ") are referenced",
+    "）被引用",
+    "）被參照",
+    ")이(가) 참조"
+  ],
+  "（使用中と共有）": [
+    " (shared with live references)",
+    "（与使用中引用共享）",
+    "（與使用中參照共享）",
+    "(사용 중인 참조와 공유)"
+  ],
+  "一致する候補が複数または重複するため、自動では選びません。候補から手動で選んでください。": [
+    "There are multiple matching candidates or duplicates, so none is selected automatically. Choose one manually from the candidates.",
+    "存在多个匹配候选或重复项，因此不会自动选择。请从候选中手动选择。",
+    "存在多個相符候選或重複項目，因此不會自動選取。請從候選中手動選擇。",
+    "일치하는 후보가 여러 개이거나 중복되어 자동으로 선택하지 않습니다. 후보에서 직접 선택하세요."
+  ],
+  "一致した候補（自動では選びません）：": [
+    "Matching candidates (not selected automatically):",
+    "匹配的候选（不会自动选择）：",
+    "相符的候選（不會自動選取）：",
+    "일치한 후보(자동으로 선택하지 않음):"
+  ],
+  "候補として選ぶ：{0} → {1}": [
+    "Choose as candidate: {0} → {1}",
+    "选为候选：{0} → {1}",
+    "選為候選：{0} → {1}",
+    "후보로 선택: {0} → {1}"
+  ],
+  "似た名前の候補（自動では選びません）：": [
+    "Similar-name candidates (not selected automatically):",
+    "相似名称的候选（不会自动选择）：",
+    "相似名稱的候選（不會自動選取）：",
+    "비슷한 이름 후보(자동으로 선택하지 않음):"
+  ],
+  "同じ素材「": [
+    "Duplicate asset \"",
+    "素材“",
+    "素材「",
+    "같은 소재 \""
+  ],
+  "」が重複しています。": [
+    "\".",
+    "”重复。",
+    "」重複。",
+    "\"이(가) 중복됩니다."
+  ],
+  "比較を閉じる": [
+    "Close comparison",
+    "关闭比较",
+    "關閉比較",
+    "비교 닫기"
+  ],
+  "比較": [
+    "Compare",
+    "比较",
+    "比較",
+    "비교"
+  ],
+  "一括から外す：{0}": [
+    "Remove from batch: {0}",
+    "从批量中移除：{0}",
+    "從批次中移除：{0}",
+    "일괄에서 제외: {0}"
+  ],
+  "外す": [
+    "Remove",
+    "移除",
+    "移除",
+    "제외"
+  ],
+  "一括差し替えの確認へ": [
+    "Go to batch replace confirmation",
+    "前往批量替换确认",
+    "前往批次替換確認",
+    "일괄 교체 확인으로"
+  ],
+  "確認へ": [
+    "Review",
+    "去确认",
+    "去確認",
+    "확인으로"
+  ],
+  "この素材をプレビューできません。": [
+    "Could not preview this asset.",
+    "无法预览此素材。",
+    "無法預覽此素材。",
+    "이 소재를 미리 볼 수 없습니다."
+  ],
+  "ドラッグで移動・ホイール／ピンチで拡大縮小・ダブルタップで全景": [
+    "Drag to move · wheel/pinch to zoom · double-tap for full view",
+    "拖动移动·滚轮／双指缩放·双击查看全景",
+    "拖曳移動·滾輪／雙指縮放·雙擊查看全景",
+    "드래그로 이동·휠/핀치로 확대·축소·두 번 탭하여 전체 보기"
+  ],
+  "{0}: PNG・JPEG・WebP・AVIF 形式の画像のみ登録できます。": [
+    "{0}: Only PNG, JPEG, WebP, or AVIF images can be registered.",
+    "{0}：只能登记 PNG、JPEG、WebP、AVIF 格式的图片。",
+    "{0}：只能登錄 PNG、JPEG、WebP、AVIF 格式的圖片。",
+    "{0}: PNG·JPEG·WebP·AVIF 형식의 이미지만 등록할 수 있습니다."
+  ],
+  "画像を選択（複数可）": [
+    "Select images (multiple)",
+    "选择图片（可多选）",
+    "選擇圖片（可多選）",
+    "이미지 선택(여러 개 가능)"
+  ],
+  "画像を選択": [
+    "Select image",
+    "选择图片",
+    "選擇圖片",
+    "이미지 선택"
+  ],
+  "フォルダから一括選択": [
+    "Select multiple from folder",
+    "从文件夹批量选择",
+    "從資料夾批次選擇",
+    "폴더에서 일괄 선택"
+  ],
+  "{0}（ファイル選択）": [
+    "{0} (file selection)",
+    "{0}（文件选择）",
+    "{0}（檔案選擇）",
+    "{0}(파일 선택)"
+  ],
+  "{0}（フォルダ選択）": [
+    "{0} (folder selection)",
+    "{0}（文件夹选择）",
+    "{0}（資料夾選擇）",
+    "{0}(폴더 선택)"
+  ],
+  "舞台外・声のみ": [
+    "Offstage · voice only",
+    "舞台外·仅声音",
+    "舞台外·僅聲音",
+    "무대 밖·음성만"
+  ],
+  "枠{0}": [
+    "Slot {0}",
+    "栏位 {0}",
+    "欄位 {0}",
+    "슬롯 {0}"
+  ],
+  "枠{0}（交代）": [
+    "Slot {0} (standby)",
+    "栏位 {0}（替补）",
+    "欄位 {0}（替補）",
+    "슬롯 {0}(교대)"
+  ],
+  "人物の名前を入力してください。": [
+    "Enter a character name.",
+    "请输入人物名称。",
+    "請輸入人物名稱。",
+    "인물 이름을 입력하세요."
+  ],
+  "表情名が空の項目があります。表情名を入力するか削除してください。": [
+    "Some expression names are empty. Enter a name or delete the item.",
+    "有表情名为空的项目。请输入表情名或将其删除。",
+    "有表情名稱為空的項目。請輸入表情名稱或將其刪除。",
+    "표정 이름이 비어 있는 항목이 있습니다. 표정 이름을 입력하거나 삭제하세요."
+  ],
+  "通常衣装の表情名「{0}」が重複しています。別の名前にしてください。": [
+    "Expression name \"{0}\" is duplicated in the default outfit. Use a different name.",
+    "通常服装中的表情名“{0}”重复，请使用其他名称。",
+    "一般服裝中的表情名稱「{0}」重複，請使用其他名稱。",
+    "기본 의상의 표정 이름 \"{0}\"이(가) 중복됩니다. 다른 이름을 사용하세요."
+  ],
+  "衣装名が空の項目があります。衣装名を入力してください。": [
+    "Some outfit names are empty. Enter an outfit name.",
+    "有服装名为空的项目。请输入服装名。",
+    "有服裝名稱為空的項目。請輸入服裝名稱。",
+    "의상 이름이 비어 있는 항목이 있습니다. 의상 이름을 입력하세요."
+  ],
+  "衣装名「{0}」が重複しています。": [
+    "Outfit name \"{0}\" is duplicated.",
+    "服装名“{0}”重复。",
+    "服裝名稱「{0}」重複。",
+    "의상 이름 \"{0}\"이(가) 중복됩니다."
+  ],
+  "衣装「{0}」の画像を選択してください。": [
+    "Select an image for outfit \"{0}\".",
+    "请选择服装“{0}”的图片。",
+    "請選擇服裝「{0}」的圖片。",
+    "의상 \"{0}\"의 이미지를 선택하세요."
+  ],
+  "人物の保存機能を利用できません。画面を読み込み直してください。": [
+    "Character saving is unavailable. Reload the screen.",
+    "无法使用人物保存功能。请重新加载页面。",
+    "無法使用人物儲存功能。請重新載入畫面。",
+    "인물 저장 기능을 사용할 수 없습니다. 화면을 다시 불러오세요."
+  ],
+  "「{0}」を更新しました。": [
+    "Updated \"{0}\".",
+    "已更新“{0}”。",
+    "已更新「{0}」。",
+    "\"{0}\"을(를) 업데이트했습니다."
+  ],
+  "「{0}」を追加しました。": [
+    "Added \"{0}\".",
+    "已添加“{0}”。",
+    "已新增「{0}」。",
+    "\"{0}\"을(를) 추가했습니다."
+  ],
+  "人物の削除機能を利用できません。画面を読み込み直してください。": [
+    "Character deletion is unavailable. Reload the screen.",
+    "无法使用人物删除功能。请重新加载页面。",
+    "無法使用人物刪除功能。請重新載入畫面。",
+    "인물 삭제 기능을 사용할 수 없습니다. 화면을 다시 불러오세요."
+  ],
+  "「{0}」を削除しました。": [
+    "Deleted \"{0}\".",
+    "已删除“{0}”。",
+    "已刪除「{0}」。",
+    "\"{0}\"을(를) 삭제했습니다."
+  ],
+  "背景画像の設定機能を利用できません。画面を読み込み直してください。": [
+    "Background image settings are unavailable. Reload the screen.",
+    "无法使用背景图片设置功能。请重新加载页面。",
+    "無法使用背景圖片設定功能。請重新載入畫面。",
+    "배경 이미지 설정 기능을 사용할 수 없습니다. 화면을 다시 불러오세요."
+  ],
+  "舞台の背景画像を設定できませんでした。": [
+    "Could not set the stage background image.",
+    "舞台背景图片设置失败。",
+    "舞台背景圖片設定失敗。",
+    "무대 배경 이미지를 설정하지 못했습니다."
+  ],
+  "舞台の背景画像を外しました。": [
+    "Removed the stage background image.",
+    "已移除舞台背景图片。",
+    "已移除舞台背景圖片。",
+    "무대 배경 이미지를 제거했습니다."
+  ],
+  "舞台の背景画像を外せませんでした。": [
+    "Could not remove the stage background image.",
+    "舞台背景图片移除失败。",
+    "舞台背景圖片移除失敗。",
+    "무대 배경 이미지를 제거하지 못했습니다."
+  ],
+  "地の文の声の保存機能を利用できません。画面を読み込み直してください。": [
+    "Saving the narration voice is unavailable. Reload the screen.",
+    "无法使用旁白声音保存功能。请重新加载页面。",
+    "無法使用旁白聲音儲存功能。請重新載入畫面。",
+    "내레이션 음성 저장 기능을 사용할 수 없습니다. 화면을 다시 불러오세요."
+  ],
+  "地の文の声を保存しました。": [
+    "Saved the narration voice.",
+    "已保存旁白声音。",
+    "已儲存旁白聲音。",
+    "내레이션 음성을 저장했습니다."
+  ],
+  "{0}人": [
+    "{0} characters",
+    "{0} 人",
+    "{0} 人",
+    "{0}명"
+  ],
+  "新規人物を追加": [
+    "Add new character",
+    "添加新人物",
+    "新增新人物",
+    "새 인물 추가"
+  ],
+  "編集中: {0}": [
+    "Editing: {0}",
+    "编辑中：{0}",
+    "編輯中：{0}",
+    "편집 중: {0}"
+  ],
+  "＋ 人物を追加": [
+    "+ Add character",
+    "＋ 添加人物",
+    "＋ 新增人物",
+    "+ 인물 추가"
+  ],
+  "一覧へ戻る": [
+    "Back to list",
+    "返回列表",
+    "返回清單",
+    "목록으로 돌아가기"
+  ],
+  "人物管理を閉じる": [
+    "Close Cast Manager",
+    "关闭人物管理",
+    "關閉人物管理",
+    "인물 관리 닫기"
+  ],
+  "台本が読み込まれていません。": [
+    "The script is not loaded.",
+    "剧本尚未加载。",
+    "劇本尚未載入。",
+    "대본이 불러와지지 않았습니다."
+  ],
+  "舞台の背景画像": [
+    "Stage background image",
+    "舞台背景图片",
+    "舞台背景圖片",
+    "무대 배경 이미지"
+  ],
+  "背景画像を設定／変更": [
+    "Set / change background image",
+    "设置／更换背景图片",
+    "設定／更換背景圖片",
+    "배경 이미지 설정／변경"
+  ],
+  "背景を外す": [
+    "Remove background",
+    "移除背景",
+    "移除背景",
+    "배경 제거"
+  ],
+  "舞台の背景画像を選択": [
+    "Select stage background image",
+    "选择舞台背景图片",
+    "選擇舞台背景圖片",
+    "무대 배경 이미지 선택"
+  ],
+  "まだ人物が登録されていません。「＋ 人物を追加」から登録してください。": [
+    "No characters registered yet. Use \"+ Add character\" to register one.",
+    "尚未登记人物。请通过“＋ 添加人物”登记。",
+    "尚未登錄人物。請透過「＋ 新增人物」登錄。",
+    "아직 등록된 인물이 없습니다. '+ 인물 추가'에서 등록하세요."
+  ],
+  "声:": [
+    "Voice:",
+    "声音：",
+    "聲音：",
+    "음성:"
+  ],
+  "{0}の削除確認": [
+    "Confirm deletion of {0}",
+    "{0} 的删除确认",
+    "{0} 的刪除確認",
+    "{0} 삭제 확인"
+  ],
+  "「": [
+    "Delete \"",
+    "要删除“",
+    "要刪除「",
+    "\""
+  ],
+  "」を削除しますか？": [
+    "\"?",
+    "”吗？",
+    "」嗎？",
+    "\"을(를) 삭제하시겠습니까?"
+  ],
+  "地の文（narrator）— システム固定（削除対象外）": [
+    "Narration (narrator) — system-fixed (cannot be deleted)",
+    "旁白（narrator）— 系统固定（不可删除）",
+    "旁白（narrator）— 系統固定（無法刪除）",
+    "내레이션(narrator) — 시스템 고정(삭제 대상 아님)"
+  ],
+  "地の文の声候補から選択": [
+    "Choose narration voice from options",
+    "从旁白声音候选中选择",
+    "從旁白聲音候選中選擇",
+    "내레이션 음성 후보에서 선택"
+  ],
+  "地の文の声を候補から選ぶ…": [
+    "Choose narration voice from options…",
+    "从候选中选择旁白声音…",
+    "從候選中選擇旁白聲音…",
+    "후보에서 내레이션 음성 선택…"
+  ],
+  "地の文の voice ID（例: narrator）": [
+    "Narration voice ID (e.g. narrator)",
+    "旁白的 voice ID（例：narrator）",
+    "旁白的 voice ID（例：narrator）",
+    "내레이션 voice ID(예: narrator)"
+  ],
+  "地の文の声（TTS voice ID）": [
+    "Narration voice (TTS voice ID)",
+    "旁白声音（TTS voice ID）",
+    "旁白聲音（TTS voice ID）",
+    "내레이션 음성(TTS voice ID)"
+  ],
+  "未保存の変更の破棄確認": [
+    "Discard unsaved changes?",
+    "确认放弃未保存的更改",
+    "確認捨棄未儲存的變更",
+    "저장하지 않은 변경 사항 폐기 확인"
+  ],
+  "未保存の変更があります。破棄して一覧に戻りますか？": [
+    "You have unsaved changes. Discard them and return to the list?",
+    "有未保存的更改。要放弃并返回列表吗？",
+    "有未儲存的變更。要捨棄並返回清單嗎？",
+    "저장하지 않은 변경 사항이 있습니다. 버리고 목록으로 돌아가시겠습니까?"
+  ],
+  "破棄して戻る": [
+    "Discard and go back",
+    "放弃并返回",
+    "捨棄並返回",
+    "버리고 돌아가기"
+  ],
+  "編集を続ける": [
+    "Continue editing",
+    "继续编辑",
+    "繼續編輯",
+    "계속 편집"
+  ],
+  "基本情報": [
+    "Basic info",
+    "基本信息",
+    "基本資訊",
+    "기본 정보"
+  ],
+  "名前（表示名）": [
+    "Name (display name)",
+    "名字（显示名）",
+    "名稱（顯示名稱）",
+    "이름(표시 이름)"
+  ],
+  "必須": [
+    "Required",
+    "必填",
+    "必填",
+    "필수"
+  ],
+  "例: アトラメント": [
+    "Example: Atrament",
+    "例：Atrament",
+    "例：Atrament",
+    "예: Atrament"
+  ],
+  "例: yantar, robbia（未入力時: {0}）": [
+    "Example: yantar, robbia (if blank: {0})",
+    "例：yantar, robbia（未填写时：{0}）",
+    "例：yantar, robbia（未填寫時：{0}）",
+    "예: yantar, robbia(미입력 시: {0})"
+  ],
+  "声（TTS voice ID / キャプション指定）": [
+    "Voice (TTS voice ID / caption)",
+    "声音（TTS voice ID / 指定音色描述）",
+    "聲音（TTS voice ID / 指定音色描述）",
+    "음성(TTS voice ID / 캡션 지정)"
+  ],
+  "参照音声なし・声質キャプション指定中": [
+    "No reference audio · voice caption mode",
+    "无参考音频·正在指定声质描述",
+    "無參考音訊·正在指定聲質描述",
+    "참조 음성 없음·음질 캡션 지정 중"
+  ],
+  "候補を取得中…": [
+    "Fetching options…",
+    "正在获取候选项…",
+    "正在取得候選項…",
+    "후보 가져오는 중…"
+  ],
+  "候補 {0} 件（選択・手入力可）": [
+    "{0} options (choose or type)",
+    "{0} 个候选（可选择或手动输入）",
+    "{0} 個候選（可選擇或手動輸入）",
+    "후보 {0}건(선택·직접 입력 가능)"
+  ],
+  "手入力可（TTS未接続または候補なし）": [
+    "Manual entry available (TTS not connected or no options)",
+    "可手动输入（TTS 未连接或无候选项）",
+    "可手動輸入（TTS 未連線或無候選項）",
+    "직접 입력 가능(TTS 미연결 또는 후보 없음)"
+  ],
+  "手入力可": [
+    "Manual entry available",
+    "可手动输入",
+    "可手動輸入",
+    "직접 입력 가능"
+  ],
+  "声の指定方式": [
+    "Voice input mode",
+    "声音指定方式",
+    "聲音指定方式",
+    "음성 지정 방식"
+  ],
+  "声ID（参照音声）": [
+    "Voice ID (reference audio)",
+    "声音 ID（参考音频）",
+    "聲音 ID（參考音訊）",
+    "음성 ID(참조 음성)"
+  ],
+  "声キャプション（参照音声なし）": [
+    "Voice caption (no reference audio)",
+    "声音描述（无参考音频）",
+    "聲音描述（無參考音訊）",
+    "음성 캡션(참조 음성 없음)"
+  ],
+  "例: 落ち着いた低い女性の声、ゆっくり丁寧に": [
+    "Example: calm low female voice, slow and polite",
+    "例：沉静低沉的女声，缓慢而礼貌",
+    "例：沉穩低沉的女生，緩慢而禮貌",
+    "예: 차분한 낮은 여성 목소리, 천천히 정중하게"
+  ],
+  "参照音声ファイルがなくても、声質の説明（": [
+    "Even without a reference audio file, use a voice description (",
+    "即使没有参考音频文件，也可通过声质说明（",
+    "即使沒有參考音訊檔案，也可透過聲質說明（",
+    "참조 음성 파일이 없어도 음질 설명("
+  ],
+  "）で TTS（OpenAI instructions / Qwen3-TTS / Irodori-TTS 等）へ読み上げ依頼できます。": [
+    ") to request speech from TTS (OpenAI instructions / Qwen3-TTS / Irodori-TTS, etc.).",
+    "）向 TTS（OpenAI instructions / Qwen3-TTS / Irodori-TTS 等）请求朗读。",
+    "）向 TTS（OpenAI instructions / Qwen3-TTS / Irodori-TTS 等）請求朗讀。",
+    ")으로 TTS(OpenAI instructions / Qwen3-TTS / Irodori-TTS 등)에 읽어주기를 요청할 수 있습니다."
+  ],
+  "voice ID を入力または候補から選択（caption:〜 も可）": [
+    "Enter a voice ID or choose from options (caption:… also supported)",
+    "输入 voice ID 或从候选中选择（也可用 caption:〜）",
+    "輸入 voice ID 或從候選中選擇（也可用 caption:〜）",
+    "voice ID를 입력하거나 후보에서 선택(caption:〜 가능)"
+  ],
+  "声の候補から選択": [
+    "Choose from voice options",
+    "从声音候选中选择",
+    "從聲音候選中選擇",
+    "음성 후보에서 선택"
+  ],
+  "候補から選ぶ…": [
+    "Choose from options…",
+    "从候选中选择…",
+    "從候選中選擇…",
+    "후보에서 선택…"
+  ],
+  "立ち位置（枠）": [
+    "Stage position (slot)",
+    "站立位置（栏位）",
+    "站立位置（欄位）",
+    "서는 위치(슬롯)"
+  ],
+  "満員時の立ち位置選択": [
+    "Position when all slots are full",
+    "满员时的站立位置选择",
+    "滿員時的站立位置選擇",
+    "만원일 때 서는 위치 선택"
+  ],
+  "現在 枠1〜枠5 がすべて使用中です。交代要員として登録するか、舞台外（声のみ）として登録するか選んでください。": [
+    "Slots 1–5 are all in use. Choose whether to register this character as a standby or offstage (voice only).",
+    "目前栏位 1〜5 均已被使用。请选择登记为替补人员，或登记为舞台外（仅声音）。",
+    "目前欄位 1〜5 均已被使用。請選擇登錄為替補人員，或登錄為舞台外（僅聲音）。",
+    "현재 슬롯 1~5가 모두 사용 중입니다. 교대 요원으로 등록할지, 무대 밖(음성만)으로 등록할지 선택하세요."
+  ],
+  "既存の誰かと同じ枠（交代要員）": [
+    "Same slot as an existing character (standby)",
+    "与现有角色使用相同栏位（替补人员）",
+    "與既有角色使用相同欄位（替補人員）",
+    "기존 인물과 같은 슬롯(교대 요원)"
+  ],
+  "交代する枠を選択": [
+    "Select slot to swap into",
+    "选择要接替的栏位",
+    "選擇要接替的欄位",
+    "교대할 슬롯 선택"
+  ],
+  "枠{0}（{1}と交代）": [
+    "Slot {0} (swap with {1})",
+    "栏位 {0}（与 {1} 轮换）",
+    "欄位 {0}（與 {1} 輪替）",
+    "슬롯 {0}({1}와 교대)"
+  ],
+  "立ち位置の枠": [
+    "Stage slot",
+    "站立位置栏位",
+    "站立位置欄位",
+    "서는 위치 슬롯"
+  ],
+  "（{0}と交代）": [
+    " (swap with {0})",
+    "（与 {0} 轮换）",
+    "（與 {0} 輪替）",
+    "({0}와 교대)"
+  ],
+  "（空き）": [
+    "(Open)",
+    "（空位）",
+    "（空位）",
+    "(빈 자리)"
+  ],
+  "枠": [
+    "Slot",
+    "栏位",
+    "欄位",
+    "슬롯"
+  ],
+  "最初から舞台に立たせる": [
+    "Start on stage from the beginning",
+    "从一开始就站在舞台上",
+    "從一開始就站在舞台上",
+    "처음부터 무대에 서게 하기"
+  ],
+  "には初期登場の人物（": [
+    " includes initially present characters (",
+    " 的初始登场人物（",
+    " 的初始登場人物（",
+    "에는 초기 등장 인물("
+  ],
+  "）がいるため、交代要員として待機します。": [
+    "), so this character waits as a standby.",
+    "）在场，因此将作为替补待命。",
+    "）在場，因此將作為替補待命。",
+    ")이 있어 교대 요원으로 대기합니다."
+  ],
+  "立ち絵・表情の登録（通常衣装）": [
+    "Sprites & expressions (default outfit)",
+    "立绘·表情登记（通常服装）",
+    "立繪·表情登錄（一般服裝）",
+    "스프라이트·표정 등록(기본 의상)"
+  ],
+  "PNG / JPEG / WebP / AVIF 画像をドラッグ＆ドロップ、または選択（複数可・最大128MB）": [
+    "Drag and drop PNG / JPEG / WebP / AVIF images, or select them (multiple, up to 128 MB)",
+    "拖放或选择 PNG / JPEG / WebP / AVIF 图片（可多选·最大 128MB）",
+    "拖放或選擇 PNG / JPEG / WebP / AVIF 圖片（可多選·最大 128MB）",
+    "PNG / JPEG / WebP / AVIF 이미지를 드래그 앤 드롭하거나 선택(여러 개·최대 128MB)"
+  ],
+  "素材管理から読み込む": [
+    "Load from Asset Manager",
+    "从素材管理读取",
+    "從素材管理讀取",
+    "소재 관리에서 불러오기"
+  ],
+  "作品内の画像素材から選択（クリックで表情へ追加）": [
+    "Choose from the work's image assets (click to add as an expression)",
+    "从作品内的图片素材中选择（点击添加到表情）",
+    "從作品內的圖片素材中選擇（點擊新增至表情）",
+    "작품 내 이미지 소재에서 선택(클릭하여 표정에 추가)"
+  ],
+  "この作品にまだ画像素材がありません。": [
+    "This work has no image assets yet.",
+    "此作品还没有图片素材。",
+    "此作品還沒有圖片素材。",
+    "이 작품에는 아직 이미지 소재가 없습니다."
+  ],
+  "{0} を表情として追加": [
+    "Add {0} as expression",
+    "将 {0} 添加为表情",
+    "將 {0} 新增為表情",
+    "{0}을(를) 표정으로 추가"
+  ],
+  "まだ表情画像がありません。後から追加することもできます。": [
+    "No expression images yet. You can add them later.",
+    "还没有表情图片，也可以稍后添加。",
+    "還沒有表情圖片，也可以稍後新增。",
+    "아직 표정 이미지가 없습니다. 나중에 추가할 수도 있습니다."
+  ],
+  "例: normal, happy": [
+    "Example: normal, happy",
+    "例：normal, happy",
+    "例：normal, happy",
+    "예: normal, happy"
+  ],
+  "（未保存）": [
+    "(Unsaved)",
+    "（未保存）",
+    "（未儲存）",
+    "(저장 안 됨)"
+  ],
+  "表情「{0}」を削除": [
+    "Delete expression \"{0}\"",
+    "删除表情“{0}”",
+    "刪除表情「{0}」",
+    "표정 \"{0}\" 삭제"
+  ],
+  "衣装（差分バリエーション）": [
+    "Outfits (variations)",
+    "服装（差分变体）",
+    "服裝（差分變體）",
+    "의상(차분 배리에이션)"
+  ],
+  "衣装名": [
+    "Outfit name",
+    "服装名称",
+    "服裝名稱",
+    "의상 이름"
+  ],
+  "例: 戦闘服、私服": [
+    "Example: Battle outfit, Casual outfit",
+    "例：战斗服、便服",
+    "例：戰鬥服、便服",
+    "예: 전투복, 사복"
+  ],
+  "衣装を削除": [
+    "Delete outfit",
+    "删除服装",
+    "刪除服裝",
+    "의상 삭제"
+  ],
+  "衣装「{0}」の立ち絵画像（1枚）をドロップまたは選択": [
+    "Drop or select one sprite image for outfit \"{0}\"",
+    "拖放或选择服装“{0}”的立绘图片（1 张）",
+    "拖放或選擇服裝「{0}」的立繪圖片（1 張）",
+    "의상 \"{0}\"의 스프라이트 이미지(1장)를 드롭하거나 선택"
+  ],
+  "未命名": [
+    "Unnamed",
+    "未命名",
+    "未命名",
+    "이름 없음"
+  ],
+  "＋ 衣装を追加": [
+    "+ Add outfit",
+    "＋ 添加服装",
+    "＋ 新增服裝",
+    "+ 의상 추가"
+  ],
+  "画像生成用キャラプロンプト（NAI / 場面絵）": [
+    "Character prompt for image generation (NAI / scene art)",
+    "图片生成用角色提示词（NAI / 场景图）",
+    "圖片生成用角色提示詞（NAI / 場景圖）",
+    "이미지 생성용 캐릭터 프롬프트(NAI / 장면 그림)"
+  ],
+  "🪄 NAI PNG から外見プロンプトを読込": [
+    "🪄 Load appearance prompt from NAI PNG",
+    "🪄 从 NAI PNG 读取外貌提示词",
+    "🪄 從 NAI PNG 讀取外貌提示詞",
+    "🪄 NAI PNG에서 외모 프롬프트 불러오기"
+  ],
+  "この PNG からキャラクタープロンプトを抽出できませんでした。": [
+    "Could not extract a character prompt from this PNG.",
+    "无法从此 PNG 提取角色提示词。",
+    "無法從此 PNG 擷取角色提示詞。",
+    "이 PNG에서 캐릭터 프롬프트를 추출하지 못했습니다."
+  ],
+  "場面絵生成時にこの人物の外見として自動反映されます。": [
+    "Automatically applied as this character's appearance when generating scene art.",
+    "生成场景图时会自动作为此人物的外貌应用。",
+    "產生場景圖時會自動作為此人物的外貌套用。",
+    "장면 그림 생성 시 이 인물의 외모로 자동 반영됩니다."
+  ],
+  "キャラクター外見プロンプト": [
+    "Character appearance prompt",
+    "角色外貌提示词",
+    "角色外貌提示詞",
+    "캐릭터 외모 프롬프트"
+  ],
+  "例：girl, silver long hair, blue eyes, maid headdress, black and white maid dress": [
+    "Example: girl, silver long hair, blue eyes, maid headdress, black and white maid dress",
+    "例：girl, silver long hair, blue eyes, maid headdress, black and white maid dress",
+    "例：girl, silver long hair, blue eyes, maid headdress, black and white maid dress",
+    "예: girl, silver long hair, blue eyes, maid headdress, black and white maid dress"
+  ],
+  "キャラクター除外プロンプト（任意・NAI 向け）": [
+    "Character exclusion prompt (optional, for NAI)",
+    "角色排除提示词（可选·面向 NAI）",
+    "角色排除提示詞（選填·適用於 NAI）",
+    "캐릭터 제외 프롬프트(선택·NAI용)"
+  ],
+  "例：hat, glasses": [
+    "Example: hat, glasses",
+    "例：hat, glasses",
+    "例：hat, glasses",
+    "예: hat, glasses"
+  ],
+  "この作品では【確定】時に確認なしでチャットへ直接送信する（既定OFF）": [
+    "In this work, send directly to chat on Confirm without asking (off by default)",
+    "此作品在【确定】时不经确认直接发送到聊天（默认关闭）",
+    "此作品在【確定】時不經確認直接傳送至聊天（預設關閉）",
+    "이 작품에서는 [확정] 시 확인 없이 채팅으로 바로 전송합니다(기본 OFF)"
+  ],
+  "※ 外部から入手した .charx には意図しない行動文やプロンプトが含まれる可能性があります。信頼できる配布元か、AIモデル等で中身を点検した上で、自己責任で有効化してください。": [
+    "* .charx files from external sources may contain unintended action text or prompts. Verify the source is trustworthy or inspect the contents with an AI model before enabling this at your own risk.",
+    "※ 从外部获取的 .charx 可能包含意外行动文本或提示词。请确认来源可靠，或用 AI 模型等检查内容后再自行承担风险启用。",
+    "※ 從外部取得的 .charx 可能包含非預期的行動文字或提示詞。請確認來源可靠，或以 AI 模型等檢查內容後再自行承擔風險啟用。",
+    "※ 외부에서 구한 .charx에는 의도하지 않은 행동문이나 프롬프트가 포함될 수 있습니다. 신뢰할 수 있는 배포처인지 확인하거나 AI 모델 등으로 내용을 점검한 뒤 책임 하에 활성화하세요."
+  ],
+  "✕ 舞台へ戻る": [
+    "✕ Back to stage",
+    "✕ 返回舞台",
+    "✕ 返回舞台",
+    "✕ 무대로 돌아가기"
+  ],
+  "カテゴリ絞り込み": [
+    "Filter by category",
+    "按分类筛选",
+    "依分類篩選",
+    "카테고리 필터"
+  ],
+  "すべて（": [
+    "All (",
+    "全部（",
+    "全部（",
+    "전체 ("
+  ],
+  "表示形式": [
+    "View",
+    "显示形式",
+    "顯示格式",
+    "표시 형식"
+  ],
+  "▦ カード": [
+    "▦ Cards",
+    "▦ 卡片",
+    "▦ 卡片",
+    "▦ 카드"
+  ],
+  "☰ リスト": [
+    "☰ List",
+    "☰ 列表",
+    "☰ 清單",
+    "☰ 목록"
+  ],
+  "表示できるカードがありません（「世界編集」からカードを追加できます）。": [
+    "No cards to show (add cards in the World Editor).",
+    "没有可显示的卡片（可在“世界编辑”中添加卡片）。",
+    "沒有可顯示的卡片（可在「世界編輯」中新增卡片）。",
+    "표시할 카드가 없습니다('세계 편집'에서 카드를 추가할 수 있습니다)."
+  ],
+  "（直接送信）": [
+    "(Direct send)",
+    "（直接发送）",
+    "（直接傳送）",
+    "(직접 전송)"
+  ],
+  "（下書きへ）": [
+    "(To draft)",
+    "（存入草稿）",
+    "（存入草稿）",
+    "(초안으로)"
+  ],
+  "選択中": [
+    "Selected",
+    "已选择",
+    "已選取",
+    "선택됨"
+  ],
+  "マップを縮小": [
+    "Zoom map out",
+    "缩小地图",
+    "縮小地圖",
+    "지도 축소"
+  ],
+  "縮小": [
+    "Zoom out",
+    "缩小",
+    "縮小",
+    "축소"
+  ],
+  "マップ倍率を標準に戻す": [
+    "Reset map zoom",
+    "将地图倍率恢复为标准",
+    "將地圖倍率還原為標準",
+    "지도 배율을 표준으로 되돌리기"
+  ],
+  "標準倍率に戻す": [
+    "Reset zoom",
+    "恢复标准倍率",
+    "還原標準倍率",
+    "표준 배율로 되돌리기"
+  ],
+  "マップを拡大": [
+    "Zoom map in",
+    "放大地图",
+    "放大地圖",
+    "지도 확대"
+  ],
+  "拡大": [
+    "Zoom in",
+    "放大",
+    "放大",
+    "확대"
+  ],
+  "背景画像が未設定です（「世界編集」から設定できます）": [
+    "No background image is set (set one in the World Editor)",
+    "未设置背景图片（可在“世界编辑”中设置）",
+    "未設定背景圖片（可在「世界編輯」中設定）",
+    "배경 이미지가 설정되지 않았습니다('세계 편집'에서 설정할 수 있습니다)"
+  ],
+  "時刻": [
+    "Time",
+    "时间",
+    "時間",
+    "시각"
+  ],
+  "行動": [
+    "Action",
+    "行动",
+    "行動",
+    "행동"
+  ],
+  "（指定なし）": [
+    "(None specified)",
+    "（未指定）",
+    "（未指定）",
+    "(지정 없음)"
+  ],
+  "確定（直接送信）": [
+    "Confirm (send directly)",
+    "确定（直接发送）",
+    "確定（直接傳送）",
+    "확정(직접 전송)"
+  ],
+  "確定（下書きへ）": [
+    "Confirm (to draft)",
+    "确定（存入草稿）",
+    "確定（存入草稿）",
+    "확정(초안으로)"
+  ],
+  "音響の設定を確認してください。": [
+    "Check the audio settings.",
+    "请检查音频设置。",
+    "請檢查音訊設定。",
+    "음향 설정을 확인하세요."
+  ],
+  "試聴を開始できません。": [
+    "Could not start preview.",
+    "无法开始试听。",
+    "無法開始試聽。",
+    "미리듣기를 시작할 수 없습니다."
+  ],
+  "{0}行目の音声は確認待ちのため試聴できません。": [
+    "Audio for line {0} is awaiting confirmation and cannot be previewed.",
+    "第 {0} 行的语音正在等待确认，无法试听。",
+    "第 {0} 行的語音正在等待確認，無法試聽。",
+    "{0}행의 음성은 확인 대기 중이어서 미리 들을 수 없습니다."
+  ],
+  "{0}行目の音声を読み込めません。台詞を準備してください。": [
+    "Could not load audio for line {0}. Prepare the line's audio first.",
+    "无法加载第 {0} 行的语音。请先准备台词语音。",
+    "無法載入第 {0} 行的語音。請先準備台詞語音。",
+    "{0}행의 음성을 불러올 수 없습니다. 대사를 준비하세요."
+  ],
+  "音響素材を読み込めません：{0}": [
+    "Could not load audio asset: {0}",
+    "无法加载音频素材：{0}",
+    "無法載入音訊素材：{0}",
+    "음향 소재를 불러올 수 없습니다: {0}"
+  ],
+  "試聴できません。": [
+    "Could not preview.",
+    "无法试听。",
+    "無法試聽。",
+    "미리 들을 수 없습니다."
+  ],
+  "先行 {0}ms → 前の行に合わせて {1}ms": [
+    "Lead {0} ms → {1} ms to match previous line",
+    "提前 {0}ms → 配合上一行调整为 {1}ms",
+    "提前 {0}ms → 配合上一行調整為 {1}ms",
+    "선행 {0}ms → 이전 행에 맞춰 {1}ms"
+  ],
+  "／": [
+    " / ",
+    "／",
+    "／",
+    " / "
+  ],
+  "表示名": [
+    "Display name",
+    "显示名",
+    "顯示名稱",
+    "표시 이름"
+  ],
+  "メモ": [
+    "Note",
+    "备注",
+    "備註",
+    "메모"
+  ],
+  "保存できませんでした。ブラウザの空き容量と保存設定を確認してください。": [
+    "Could not save. Check available browser storage and your save settings.",
+    "保存失败。请检查浏览器可用空间和保存设置。",
+    "儲存失敗。請檢查瀏覽器可用空間與儲存設定。",
+    "저장하지 못했습니다. 브라우저 저장 공간과 저장 설정을 확인하세요."
+  ],
+  "音響・台詞の指定なし": [
+    "No audio or line assignment",
+    "未指定音频或台词",
+    "未指定音訊或台詞",
+    "음향·대사 지정 없음"
+  ],
+  "本文の直接指定なし": [
+    "Not directly referenced in body text",
+    "正文未直接指定",
+    "內文未直接指定",
+    "본문 직접 지정 없음"
+  ],
+  "・未保存": [
+    " · unsaved",
+    "·未保存",
+    "·未儲存",
+    " · 저장 안 됨"
+  ],
+  "「{0}」を置き換えました。元の素材はごみ箱にあります。": [
+    "Replaced \"{0}\". The original asset is in the trash.",
+    "已替换“{0}”。原素材在回收站中。",
+    "已替換「{0}」。原素材在資源回收桶中。",
+    "\"{0}\"을(를) 교체했습니다. 원본 소재는 휴지통에 있습니다."
+  ],
+  "「{0}」を削除してごみ箱へ移動しますか？ 参照のない素材だけ削除できます。あとから元に戻せます。": [
+    "Delete \"{0}\" and move it to the trash? Only unreferenced assets can be deleted. You can restore it later.",
+    "要删除“{0}”并移入回收站吗？只能删除未被引用的素材，之后可以恢复。",
+    "要刪除「{0}」並移入資源回收桶嗎？只能刪除未被參照的素材，之後可以還原。",
+    "\"{0}\"을(를) 삭제하고 휴지통으로 옮기시겠습니까? 참조가 없는 소재만 삭제할 수 있습니다. 나중에 복원할 수 있습니다."
+  ],
+  "「{0}」をごみ箱へ移動しました。": [
+    "Moved \"{0}\" to the trash.",
+    "已将“{0}”移入回收站。",
+    "已將「{0}」移入資源回收桶。",
+    "\"{0}\"을(를) 휴지통으로 옮겼습니다."
+  ],
+  "削除できませんでした。": [
+    "Could not delete it.",
+    "删除失败。",
+    "刪除失敗。",
+    "삭제하지 못했습니다."
+  ],
+  "{0}件を一括で置き換えました。元の素材はごみ箱にまとめてあります。": [
+    "Replaced {0} items in a batch. The original assets are in the trash.",
+    "已批量替换 {0} 个素材。原素材已集中保存在回收站。",
+    "已批次替換 {0} 個素材。原素材已集中儲存在資源回收桶。",
+    "{0}건을 일괄 교체했습니다. 원본 소재는 휴지통에 모아 두었습니다."
+  ],
+  "素材を読み込めませんでした。": [
+    "Could not load assets.",
+    "素材加载失败。",
+    "素材載入失敗。",
+    "소재를 불러오지 못했습니다."
+  ],
+  "素材を読み込み中…": [
+    "Loading assets…",
+    "正在加载素材…",
+    "正在載入素材…",
+    "소재 불러오는 중…"
+  ],
+  "素材検索": [
+    "Search assets",
+    "搜索素材",
+    "搜尋素材",
+    "소재 검색"
+  ],
+  "表示名・素材名・用途・話者を検索": [
+    "Search display names, asset names, usage, or speakers",
+    "搜索显示名、素材名、用途、话者",
+    "搜尋顯示名稱、素材名稱、用途、說話者",
+    "표시 이름·소재 이름·용도·화자를 검색"
+  ],
+  "素材の種類": [
+    "Asset type",
+    "素材类型",
+    "素材類型",
+    "소재 종류"
+  ],
+  "すべて": [
+    "All",
+    "全部",
+    "全部",
+    "전체"
+  ],
+  "PNG / JPEG / WebP / AVIF 画像を作品素材へ追加": [
+    "Add PNG / JPEG / WebP / AVIF images to work assets",
+    "将 PNG / JPEG / WebP / AVIF 图片添加到作品素材",
+    "將 PNG / JPEG / WebP / AVIF 圖片新增至作品素材",
+    "PNG / JPEG / WebP / AVIF 이미지를 작품 소재에 추가"
+  ],
+  "＋ 画像を追加": [
+    "+ Add images",
+    "＋ 添加图片",
+    "＋ 新增圖片",
+    "+ 이미지 추가"
+  ],
+  "画像素材 {0}件を追加しました（{1}）。": [
+    "Added {0} image assets ({1}).",
+    "已添加 {0} 个图片素材（{1}）。",
+    "已新增 {0} 個圖片素材（{1}）。",
+    "이미지 소재 {0}건을 추가했습니다({1})."
+  ],
+  "画像素材の追加に失敗しました。": [
+    "Failed to add image assets.",
+    "添加图片素材失败。",
+    "新增圖片素材失敗。",
+    "이미지 소재 추가에 실패했습니다."
+  ],
+  "一括差し替えを閉じる": [
+    "Close batch replace",
+    "关闭批量替换",
+    "關閉批次替換",
+    "일괄 교체 닫기"
+  ],
+  "一括差し替えを開く": [
+    "Open batch replace",
+    "打开批量替换",
+    "開啟批次替換",
+    "일괄 교체 열기"
+  ],
+  "複数の素材をまとめて置き換える": [
+    "Replace multiple assets at once",
+    "批量替换多个素材",
+    "批次替換多個素材",
+    "여러 소재를 한꺼번에 교체"
+  ],
+  "制作保存では素材の表示名（初期設定はオン）とメモ（初期設定はオフ）を選んで含められます。作品棚の制作バックアップでも表示名とメモを保存できます。鑑賞版の書き出しで［表示名を継承］を選ぶと、切り出した音声のクリップ名に表示名が使われますが、メモは含まれません。": [
+    "Production Save lets you choose whether to include asset display names (on by default) and notes (off by default). Production backups from the Work Shelf also save display names and notes. If you choose \"Inherit display names\" when exporting a Viewing Build, the display name is used for trimmed audio clip names, but notes are not included.",
+    "制作保存时可选择是否包含素材显示名（默认开启）和备注（默认关闭）。作品架中的制作备份也会保存显示名和备注。导出观赏版时若选择“继承显示名”，剪出的音频片段名称将使用显示名，但不包含备注。",
+    "製作儲存時可選擇是否包含素材顯示名稱（預設開啟）與備註（預設關閉）。作品架中的製作備份也會儲存顯示名稱與備註。匯出觀賞版時若選擇「繼承顯示名稱」，剪出的音訊片段名稱將使用顯示名稱，但不包含備註。",
+    "제작 저장에서는 소재 표시 이름(기본 켜짐)과 메모(기본 꺼짐)를 선택해 포함할 수 있습니다. 작품 선반의 제작 백업에서도 표시 이름과 메모를 저장할 수 있습니다. 감상판 내보내기에서 '표시 이름 상속'을 선택하면 잘라낸 음성 클립 이름에 표시 이름이 사용되지만 메모는 포함되지 않습니다."
+  ],
+  "件・表示分": [
+    "items · showing",
+    "件·显示部分",
+    "件·顯示部分",
+    "건 · 표시분"
+  ],
+  "該当する素材がありません。": [
+    "No matching assets.",
+    "没有符合条件的素材。",
+    "沒有符合條件的素材。",
+    "해당하는 소재가 없습니다."
+  ],
+  "削除（ごみ箱へ移動）": [
+    "Delete (move to trash)",
+    "删除（移入回收站）",
+    "刪除（移入資源回收桶）",
+    "삭제(휴지통으로 이동)"
+  ],
+  "使用中のため削除できません": [
+    "Cannot delete while in use",
+    "使用中，无法删除",
+    "使用中，無法刪除",
+    "사용 중이어서 삭제할 수 없습니다"
+  ],
+  "表示名・メモを編集：{0}": [
+    "Edit display name & note: {0}",
+    "编辑显示名·备注：{0}",
+    "編輯顯示名稱·備註：{0}",
+    "표시 이름·메모 편집: {0}"
+  ],
+  "置き換え：{0}": [
+    "Replace: {0}",
+    "替换：{0}",
+    "替換：{0}",
+    "교체: {0}"
+  ],
+  "素材を置き換える（元の素材はごみ箱へ）": [
+    "Replace asset (original moves to trash)",
+    "替换素材（原素材移入回收站）",
+    "替換素材（原素材移入資源回收桶）",
+    "소재 교체(원본은 휴지통으로)"
+  ],
+  "削除：{0}": [
+    "Delete: {0}",
+    "删除：{0}",
+    "刪除：{0}",
+    "삭제: {0}"
+  ],
+  "使用中": [
+    "In use",
+    "使用中",
+    "使用中",
+    "사용 중"
+  ],
+  "件（台本": [
+    " items (script",
+    " 件（剧本",
+    " 件（劇本",
+    "건(대본"
+  ],
+  "行）・削除した行": [
+    "lines) · deleted lines",
+    "行）·已删除台词",
+    "行）·已刪除台詞",
+    "행) · 삭제한 대사"
+  ],
+  "・共有参照": [
+    " · shared references",
+    "·共享引用",
+    "·共用參照",
+    " · 공유 참조"
+  ],
+  "ループを解除すると再生タイミングを設定できます。": [
+    "Turn off looping to set playback timing.",
+    "取消循环后即可设置播放时机。",
+    "取消循環後即可設定播放時機。",
+    "루프를 해제하면 재생 타이밍을 설정할 수 있습니다."
+  ],
+  "再生タイミング・終了時の動作": [
+    "Playback timing & end behavior",
+    "播放时机·结束时的动作",
+    "播放時機·結束時的動作",
+    "재생 타이밍·종료 시 동작"
+  ],
+  "開始行の音声": [
+    "Audio on the start line",
+    "起始行的语音",
+    "起始行的語音",
+    "시작 행의 음성"
+  ],
+  "開始より前": [
+    "Before start",
+    "开始之前",
+    "開始之前",
+    "시작 전"
+  ],
+  "開始から": [
+    "From start",
+    "从开始",
+    "從開始",
+    "시작부터"
+  ],
+  "終了から": [
+    "From end",
+    "从结束",
+    "從結束",
+    "종료부터"
+  ],
+  "先行時間": [
+    "Lead time",
+    "提前时间",
+    "提前時間",
+    "선행 시간"
+  ],
+  "遅延時間": [
+    "Delay",
+    "延迟时间",
+    "延遲時間",
+    "지연 시간"
+  ],
+  "前の台詞に重ねる（通し再生時）": [
+    "Overlap previous line (continuous playback)",
+    "与上一句台词重叠（连续播放时）",
+    "與上一句台詞重疊（連續播放時）",
+    "이전 대사에 겹치기(연속 재생 시)"
+  ],
+  "先行範囲": [
+    "Lead range",
+    "提前范围",
+    "提前範圍",
+    "선행 범위"
+  ],
+  "直前の台詞まで": [
+    "Up to previous line",
+    "到上一句台词为止",
+    "到上一句台詞為止",
+    "직전 대사까지"
+  ],
+  "指定時間まで遡る": [
+    "Go back a specified time",
+    "回溯指定时间",
+    "回溯指定時間",
+    "지정 시간까지 거슬러 올라가기"
+  ],
+  "終了行で": [
+    "At end line",
+    "结束行时",
+    "結束行時",
+    "종료 행에서"
+  ],
+  "効果音を止める": [
+    "Stop SFX",
+    "停止音效",
+    "停止音效",
+    "효과음 정지"
+  ],
+  "鳴り終わるまで待つ": [
+    "Wait until playback ends",
+    "等待播放完毕",
+    "等待播放完畢",
+    "재생이 끝날 때까지 대기"
+  ],
+  "フェード・発話中の音量": [
+    "Fade & volume during dialogue",
+    "淡入淡出·台词播放时的音量",
+    "淡入淡出·台詞播放時的的音量",
+    "페이드·발화 중 음량"
+  ],
+  "フェードイン": [
+    "Fade in",
+    "淡入",
+    "淡入",
+    "페이드 인"
+  ],
+  "フェードアウト": [
+    "Fade out",
+    "淡出",
+    "淡出",
+    "페이드 아웃"
+  ],
+  "発話中だけ音量を変更": [
+    "Change volume only during dialogue",
+    "仅在台词播放时改变音量",
+    "僅在台詞播放時改變音量",
+    "발화 중에만 음량 변경"
+  ],
+  "発話中の音量": [
+    "Volume during dialogue",
+    "台词播放时音量",
+    "台詞播放時音量",
+    "발화 중 음량"
+  ],
+  "素材一覧を取得できません。": [
+    "Could not fetch the asset list.",
+    "无法获取素材列表。",
+    "無法取得素材清單。",
+    "소재 목록을 가져올 수 없습니다."
+  ],
+  "未保存の音響変更を破棄しますか？": [
+    "Discard unsaved audio changes?",
+    "要放弃未保存的音频更改吗？",
+    "要捨棄未儲存的音訊變更嗎？",
+    "저장하지 않은 음향 변경을 버리시겠습니까?"
+  ],
+  "ミュート中のため素材は試聴しません。": [
+    "Preview is muted, so assets are not played.",
+    "当前处于静音状态，不会试听素材。",
+    "目前處於靜音狀態，不會試聽素材。",
+    "음소거 중이므로 소재를 미리 듣지 않습니다."
+  ],
+  "素材がありません。": [
+    "No assets.",
+    "没有素材。",
+    "沒有素材。",
+    "소재가 없습니다."
+  ],
+  "この音声を再生できません。": [
+    "Could not play this audio.",
+    "无法播放此音频。",
+    "無法播放此音訊。",
+    "이 음성을 재생할 수 없습니다."
+  ],
+  "空のファイルまたは容量超過です。": [
+    "The file is empty or exceeds the size limit.",
+    "文件为空或超出容量限制。",
+    "檔案為空或超出容量限制。",
+    "빈 파일이거나 용량을 초과했습니다."
+  ],
+  "音声ファイルを選択してください。": [
+    "Select an audio file.",
+    "请选择音频文件。",
+    "請選擇音訊檔案。",
+    "음성 파일을 선택하세요."
+  ],
+  "音声を読み込めません。": [
+    "Could not load audio.",
+    "无法加载音频。",
+    "無法載入音訊。",
+    "음성을 불러올 수 없습니다."
+  ],
+  "開始行・終了行と音量を確認してください。": [
+    "Check the start/end lines and volume.",
+    "请检查开始行、结束行和音量。",
+    "請檢查開始行、結束行與音量。",
+    "시작 행·종료 행과 음량을 확인하세요."
+  ],
+  "作品が変更されました。開き直してください。": [
+    "The work changed. Reopen it.",
+    "作品已变更，请重新打开。",
+    "作品已變更，請重新開啟。",
+    "작품이 변경되었습니다. 다시 여세요."
+  ],
+  "音響素材が不足しているか、台詞に使用されています。": [
+    "Audio assets are missing or used by dialogue.",
+    "音频素材不足或已被台词使用。",
+    "音訊素材不足或已被台詞使用。",
+    "음향 소재가 부족하거나 대사에 사용되고 있습니다."
+  ],
+  "素材数または容量が上限を超えます。": [
+    "The number of assets or total size exceeds the limit.",
+    "素材数量或容量超出上限。",
+    "素材數量或容量超出上限。",
+    "소재 수 또는 용량이 상한을 초과합니다."
+  ],
+  "保存できませんでした。空き容量を確認してください。": [
+    "Could not save. Check available storage.",
+    "保存失败，请检查可用空间。",
+    "儲存失敗，請檢查可用空間。",
+    "저장하지 못했습니다. 남은 공간을 확인하세요."
+  ],
+  "現在": [
+    "Current",
+    "当前",
+    "目前",
+    "현재"
+  ],
+  "行": [
+    "line",
+    "行",
+    "行",
+    "행"
+  ],
+  "開始行順": [
+    "By start line",
+    "按开始行排序",
+    "依開始行排序",
+    "시작 행순"
+  ],
+  "＋追加": [
+    "+ Add",
+    "＋添加",
+    "＋新增",
+    "+ 추가"
+  ],
+  "素材なし": [
+    "No asset",
+    "无素材",
+    "無素材",
+    "소재 없음"
+  ],
+  "未検出：": [
+    "Not detected: ",
+    "未检测到：",
+    "未偵測到：",
+    "미검출: "
+  ],
+  "音声を追加": [
+    "Add audio",
+    "添加音频",
+    "新增音訊",
+    "음성 추가"
+  ],
+  "素材試聴": [
+    "Preview asset",
+    "试听素材",
+    "試聽素材",
+    "소재 미리듣기"
+  ],
+  "音量": [
+    "Volume",
+    "音量",
+    "音量",
+    "음량"
+  ],
+  "作品に保存され、鑑賞版・書き出しにも含まれます": [
+    "Saved to the work and included in Viewing Builds and exports",
+    "保存到作品，并包含在观赏版和导出中",
+    "儲存至作品，並包含在觀賞版與匯出中",
+    "작품에 저장되며 감상판·내보내기에도 포함됩니다"
+  ],
+  "作品で有効": [
+    "Enabled in work",
+    "在作品中启用",
+    "在作品中啟用",
+    "작품에서 유효"
+  ],
+  "この画面の試聴だけを一時的に消音します（保存されません）": [
+    "Temporarily mute previews on this screen only (not saved)",
+    "仅暂时静音此画面的试听（不会保存）",
+    "僅暫時靜音此畫面的試聽（不會儲存）",
+    "이 화면의 미리듣기만 일시적으로 음소거합니다(저장되지 않음)"
+  ],
+  "試聴ミュート": [
+    "Preview mute",
+    "试听静音",
+    "試聽靜音",
+    "미리듣기 음소거"
+  ],
+  "「作品で有効」は保存・書き出しに含まれ、「試聴ミュート」はこの画面の試聴だけに効きます（保存されません）。": [
+    "\"Enabled in work\" is included in saves and exports; \"Preview mute\" only affects previews on this screen (not saved).",
+    "“在作品中启用”会包含在保存和导出中；“试听静音”仅对此画面的试听生效（不会保存）。",
+    "「在作品中啟用」會包含在儲存與匯出中；「試聽靜音」僅對此畫面的試聽生效（不會儲存）。",
+    "'작품에서 유효'는 저장·내보내기에 포함되며, '미리듣기 음소거'는 이 화면의 미리듣기에만 적용됩니다(저장되지 않음)."
+  ],
+  "ループ": [
+    "Loop",
+    "循环",
+    "循環",
+    "루프"
+  ],
+  "開始行": [
+    "Start line",
+    "开始行",
+    "開始行",
+    "시작 행"
+  ],
+  "終了行": [
+    "End line",
+    "结束行",
+    "結束行",
+    "종료 행"
+  ],
+  "■ 試聴停止": [
+    "■ Stop preview",
+    "■ 停止试听",
+    "■ 停止試聽",
+    "■ 미리듣기 중지"
+  ],
+  "該当行を試聴": [
+    "Preview this line",
+    "试听该行",
+    "試聽該行",
+    "해당 행 미리듣기"
+  ],
+  "素材を選んだ枠のみ保存します。": [
+    "Only rows with a selected asset are saved.",
+    "仅保存已选择素材的槽位。",
+    "僅儲存已選擇素材的欄位。",
+    "소재를 선택한 칸만 저장합니다."
+  ],
+  "音響を保存": [
+    "Save audio",
+    "保存音频",
+    "儲存音訊",
+    "음향 저장"
+  ],
+  "台本で確認・台詞と試聴（": [
+    "Check in script · dialogue & preview (line ",
+    "在剧本中确认·台词与试听（第 ",
+    "在劇本中確認·台詞與試聽（第 ",
+    "대본에서 확인·대사와 미리듣기("
+  ],
+  "試聴する行": [
+    "Line to preview",
+    "试听的行",
+    "試聽的列",
+    "미리들을 행"
+  ],
+  "：": [
+    ": ",
+    "：",
+    "：",
+    ": "
+  ],
+  "確認する音響": [
+    "Audio to check",
+    "要确认的音频",
+    "要確認的音訊",
+    "확인할 음향"
+  ],
+  "ミックス：台詞＋有効な音響すべて": [
+    "Mix: dialogue + all enabled audio",
+    "混音：台词＋所有有效音频",
+    "混音：台詞＋所有有效音訊",
+    "믹스: 대사 + 활성화된 모든 음향"
+  ],
+  "単独：": [
+    "Solo: ",
+    "单独：",
+    "單獨：",
+    "단독: "
+  ],
+  "〜": [
+    "–",
+    "〜",
+    "〜",
+    "~"
+  ],
+  "行 ·": [
+    " line ·",
+    "行 ·",
+    "行 ·",
+    "행 ·"
+  ],
+  "（無効）": [
+    "(Disabled)",
+    "（无效）",
+    "（無效）",
+    "(비활성)"
+  ],
+  "保存前の設定で試聴します。音声の生成は行いません。": [
+    "Previews use the settings before saving. No audio is generated.",
+    "按保存前的设置试听，不会生成语音。",
+    "依儲存前的設定試聽，不會產生語音。",
+    "저장 전 설정으로 미리 듣습니다. 음성 생성은 하지 않습니다."
+  ],
+  "▶ 再開": [
+    "▶ Resume",
+    "▶ 继续",
+    "▶ 繼續",
+    "▶ 재개"
+  ],
+  "Ⅱ 一時停止": [
+    "Ⅱ Pause",
+    "Ⅱ 暂停",
+    "Ⅱ 暫停",
+    "Ⅱ 일시정지"
+  ],
+  "この行を試聴": [
+    "Preview this line",
+    "试听此行",
+    "試聽此列",
+    "이 행 미리듣기"
+  ],
+  "ここから最後まで試聴": [
+    "Preview from here to the end",
+    "从这里试听到最后",
+    "從這裡試聽到最後",
+    "여기부터 끝까지 미리듣기"
+  ],
+  "前の行から試聴": [
+    "Preview from previous line",
+    "从上一行开始试听",
+    "從上一行開始試聽",
+    "이전 행부터 미리듣기"
+  ],
+  "音源を読み込めません。": [
+    "Could not load audio source.",
+    "无法加载音源。",
+    "無法載入音源。",
+    "음원을 불러올 수 없습니다."
+  ],
+  "波形で調整": [
+    "Adjust on waveform",
+    "在波形上调整",
+    "在波形上調整",
+    "파형에서 조정"
+  ],
+  "波形を準備中…": [
+    "Preparing waveform…",
+    "正在准备波形…",
+    "正在準備波形…",
+    "파형 준비 중…"
+  ],
+  "上：台詞": [
+    "Top: dialogue",
+    "上：台词",
+    "上：台詞",
+    "위: 대사"
+  ],
+  "{0}秒": [
+    "{0} s",
+    "{0} 秒",
+    "{0} 秒",
+    "{0}초"
+  ],
+  "未準備": [
+    "Not ready",
+    "未准备",
+    "未準備",
+    "준비 안 됨"
+  ],
+  "／ 下：効果音（左右にドラッグ）": [
+    "/ Bottom: SFX (drag left/right)",
+    "／ 下：音效（左右拖动）",
+    "／ 下：音效（左右拖曳）",
+    "/ 아래: 효과음(좌우로 드래그)"
+  ],
+  "効果音の位置調整": [
+    "Adjust SFX position",
+    "调整音效位置",
+    "調整音效位置",
+    "효과음 위치 조정"
+  ],
+  "終了後": [
+    "After end",
+    "结束后",
+    "結束後",
+    "종료 후"
+  ],
+  "開始前": [
+    "Before start",
+    "开始前",
+    "開始前",
+    "시작 전"
+  ],
+  "開始後": [
+    "After start",
+    "开始后",
+    "開始後",
+    "시작 후"
+  ],
+  "波形の時間差": [
+    "Waveform time offset",
+    "波形时间差",
+    "波形時間差",
+    "파형 시간차"
+  ],
+  "＋50ms": [
+    "+50 ms",
+    "＋50ms",
+    "＋50ms",
+    "+50ms"
+  ],
+  "位置を初期化": [
+    "Reset position",
+    "重置位置",
+    "重設位置",
+    "위치 초기화"
+  ],
+  "▶ 波形で試聴": [
+    "▶ Preview on waveform",
+    "▶ 在波形上试听",
+    "▶ 在波形上試聽",
+    "▶ 파형에서 미리듣기"
+  ],
+  "使用範囲（元音源を保持）": [
+    "Usage range (keeps original audio)",
+    "使用范围（保留原音源）",
+    "使用範圍（保留原音源）",
+    "사용 범위(원본 음원 유지)"
+  ],
+  "開始": [
+    "Start",
+    "开始",
+    "開始",
+    "시작"
+  ],
+  "終了": [
+    "End",
+    "结束",
+    "結束",
+    "종료"
+  ],
+  "使用{0}": [
+    "Use {0}",
+    "使用{0}",
+    "使用{0}",
+    "사용 {0}"
+  ],
+  "使用{0}ms": [
+    "Use {0} ms",
+    "使用{0}ms",
+    "使用{0}ms",
+    "사용 {0}ms"
+  ],
+  "全範囲に戻す": [
+    "Reset to full range",
+    "恢复完整范围",
+    "還原完整範圍",
+    "전체 범위로 되돌리기"
+  ],
+  "暗い部分は再生しません。鑑賞版は既定で使用範囲を切り出します。別の用途でも使う場合や全体収録を選ぶ場合は元音源全体も含まれます。": [
+    "Darkened sections are not played. Viewing Builds trim to the usage range by default. If another use also needs the audio, or you choose full recording, the entire original audio is included as well.",
+    "深色部分不会播放。观赏版默认只剪出使用范围。如需用于其他用途或选择完整收录，也会包含原始音源的全部内容。",
+    "深色部分不會播放。觀賞版預設只剪出使用範圍。如需用於其他用途或選擇完整收錄，也會包含原始音源的全部內容。",
+    "어두운 부분은 재생하지 않습니다. 감상판은 기본적으로 사용 범위만 잘라냅니다. 다른 용도로도 사용하거나 전체 수록을 선택하면 원본 음원 전체도 포함됩니다."
+  ],
+  "実線：台詞開始 ／ 点線：終了。波形は音源ごとに拡大表示。": [
+    "Solid line: dialogue start / dotted line: end. Each audio source is shown enlarged.",
+    "实线：台词开始／虚线：结束。波形按音源分别放大显示。",
+    "實線：台詞開始／虛線：結束。波形依音源分別放大顯示。",
+    "실선: 대사 시작 / 점선: 종료. 파형은 음원별로 확대 표시."
+  ],
+  "重ね再生では前の台詞の最終パートが上限です。": [
+    "For overlapping playback, the end of the previous line's final part is the upper limit.",
+    "重叠播放时，以上一句台词的最后一段为上限。",
+    "重疊播放時，以上一句台詞的最後一段為上限。",
+    "겹쳐 재생할 때는 이전 대사의 마지막 파트가 상한입니다."
+  ],
+  "数値": [
+    " value",
+    " 数值",
+    " 數值",
+    " 값"
+  ],
+  "画像は128MB以内で選択してください。": [
+    "Select an image within 128 MB.",
+    "请选择 128MB 以内的图片。",
+    "請選擇 128MB 以內的圖片。",
+    "이미지는 128MB 이내로 선택하세요."
+  ],
+  "PNG・JPEG・WebP・AVIF画像を選択してください。": [
+    "Select a PNG, JPEG, WebP, or AVIF image.",
+    "请选择 PNG、JPEG、WebP 或 AVIF 图片。",
+    "請選擇 PNG、JPEG、WebP 或 AVIF 圖片。",
+    "PNG·JPEG·WebP·AVIF 이미지를 선택하세요."
+  ],
+  "画像を読み取れません。": [
+    "Could not read the image.",
+    "无法读取图片。",
+    "無法讀取圖片。",
+    "이미지를 읽을 수 없습니다."
+  ],
+  "画像を4800万画素以下に縮小してください。": [
+    "Reduce the image to 48 megapixels or less.",
+    "请将图片缩小到 4800 万像素以内。",
+    "請將圖片縮小至 4800 萬像素以內。",
+    "이미지를 4800만 화소 이하로 줄이세요."
+  ],
+  "元作品の素材が不足しています。": [
+    "Assets from the original work are missing.",
+    "原作品的素材不足。",
+    "原作品的素材不足。",
+    "원본 작품의 소재가 부족합니다."
+  ],
+  "作品の素材数または合計容量が上限を超えます。": [
+    "The work's asset count or total size exceeds the limit.",
+    "作品的素材数量或总容量超出上限。",
+    "作品的素材數量或總容量超出上限。",
+    "작품의 소재 수 또는 총용량이 상한을 초과합니다."
+  ],
+  "画像一覧を読み込めません。": [
+    "Could not load the image list.",
+    "无法加载图片列表。",
+    "無法載入圖片清單。",
+    "이미지 목록을 불러올 수 없습니다."
+  ],
+  "未保存のCG・配置・プリセット変更を破棄して閉じますか？": [
+    "Discard unsaved CG, placement, and preset changes and close?",
+    "要放弃未保存的 CG、配置和预设更改并关闭吗？",
+    "要捨棄未儲存的 CG、配置與預設變更並關閉嗎？",
+    "저장하지 않은 CG·배치·프리셋 변경을 버리고 닫으시겠습니까?"
+  ],
+  "構図の名前（表情と背景調整を含む）": [
+    "Framing name (includes expression and background adjustments)",
+    "构图名称（包含表情和背景调整）",
+    "構圖名稱（包含表情與背景調整）",
+    "구도 이름(표정과 배경 조정 포함)"
+  ],
+  "{0}行目の構図 {1}": [
+    "Line {0} framing {1}",
+    "第 {0} 行构图 {1}",
+    "第 {0} 行構圖 {1}",
+    "{0}행 구도 {1}"
+  ],
+  "同じ名前があります。別の名前を指定してください。": [
+    "A framing with that name already exists. Use a different name.",
+    "已存在相同名称，请指定其他名称。",
+    "已存在相同名稱，請指定其他名稱。",
+    "같은 이름이 있습니다. 다른 이름을 지정하세요."
+  ],
+  "明るさ": [
+    "Brightness",
+    "亮度",
+    "亮度",
+    "밝기"
+  ],
+  "倍率": [
+    "Zoom",
+    "倍率",
+    "倍率",
+    "배율"
+  ],
+  "表示方式": [
+    "Display mode",
+    "显示方式",
+    "顯示方式",
+    "표시 방식"
+  ],
+  "横位置%": [
+    "X position %",
+    "横向位置%",
+    "橫向位置%",
+    "가로 위치%"
+  ],
+  "沈み%": [
+    "Sink %",
+    "下沉%",
+    "下沉%",
+    "가라앉힘%"
+  ],
+  "大きさ": [
+    "Size",
+    "大小",
+    "大小",
+    "크기"
+  ],
+  "前後": [
+    "Depth",
+    "前后",
+    "前後",
+    "전후"
+  ],
+  "自動配置": [
+    "Auto placement",
+    "自动配置",
+    "自動配置",
+    "자동 배치"
+  ],
+  "左右反転": [
+    "Flip horizontally",
+    "左右翻转",
+    "左右翻轉",
+    "좌우 반전"
+  ],
+  "全編の基本": [
+    "Work default",
+    "全篇基础",
+    "全篇基礎",
+    "전체 기본"
+  ],
+  "{0}行のみ": [
+    "Line {0} only",
+    "仅第 {0} 行",
+    "僅第 {0} 行",
+    "{0}행만"
+  ],
+  "継続 {0}〜{1}行": [
+    "Continuous lines {0}–{1}",
+    "连续第 {0}〜{1} 行",
+    "連續第 {0}〜{1} 行",
+    "연속 {0}~{1}행"
+  ],
+  "基本": [
+    "Base",
+    "基础",
+    "基礎",
+    "기본"
+  ],
+  "イベントCG": [
+    "Event CG",
+    "事件 CG",
+    "事件 CG",
+    "이벤트 CG"
+  ],
+  "この行はCGなし": [
+    "No CG on this line",
+    "此行无 CG",
+    "此列無 CG",
+    "이 행은 CG 없음"
+  ],
+  "{0} ｜ {1}{2}": [
+    "{0} | {1}{2}",
+    "{0} ｜ {1}{2}",
+    "{0} ｜ {1}{2}",
+    "{0} | {1}{2}"
+  ],
+  "＋ 1行指定": [
+    " + 1-line override",
+    " ＋ 1 行指定",
+    " ＋ 1 行指定",
+    " + 1행 지정"
+  ],
+  "編集中の作品または行が変わったため保存を停止しました。": [
+    "Save stopped because the work or line being edited changed.",
+    "编辑中的作品或行已发生变化，已停止保存。",
+    "編輯中的作品或行已發生變化，已停止儲存。",
+    "편집 중인 작품 또는 행이 변경되어 저장을 중단했습니다."
+  ],
+  "イベントCGを作品に保存しました。": [
+    "Saved the event CG to the work.",
+    "已将事件 CG 保存到作品。",
+    "已將事件 CG 儲存至作品。",
+    "이벤트 CG를 작품에 저장했습니다."
+  ],
+  "イベントCGを保存できませんでした。": [
+    "Could not save the event CG.",
+    "事件 CG 保存失败。",
+    "事件 CG 儲存失敗。",
+    "이벤트 CG를 저장하지 못했습니다."
+  ],
+  "この行では行指定が優先されます。行指定を残して場面を保存しますか？": [
+    "Line overrides take priority on this line. Save the scene while keeping the line override?",
+    "此行以行指定为优先。要保留行指定并保存场次吗？",
+    "此列以行指定為優先。要保留行指定並儲存場次嗎？",
+    "이 행에서는 행 지정이 우선입니다. 행 지정을 남기고 장면을 저장하시겠습니까?"
+  ],
+  "全編の基本配置を変更します。既存の行・場面指定や固定構図は優先されます。続けますか？": [
+    "You are changing the work's base placement. Existing line/scene overrides and fixed framings take priority. Continue?",
+    "将更改全篇基础配置。现有的行·场次指定或固定构图会优先。是否继续？",
+    "將變更全篇基礎配置。現有的行·場次指定或固定構圖會優先。是否繼續？",
+    "전체 기본 배치를 변경합니다. 기존 행·장면 지정이나 고정 구도가 우선됩니다. 계속하시겠습니까?"
+  ],
+  "配置とプリセットを作品に保存しました。": [
+    "Saved placement and presets to the work.",
+    "已将配置和预设保存到作品。",
+    "已將配置與預設儲存至作品。",
+    "배치와 프리셋을 작품에 저장했습니다."
+  ],
+  "追加画像のプレビュー": [
+    "Added image preview",
+    "追加图片预览",
+    "新增圖片預覽",
+    "추가 이미지 미리보기"
+  ],
+  "CGプレビュー": [
+    "CG preview",
+    "CG 预览",
+    "CG 預覽",
+    "CG 미리보기"
+  ],
+  "行目へ移動しますか？": [
+    " — move here?",
+    " 行，要移动到这里吗？",
+    " 行，要移動到這裡嗎？",
+    "행으로 이동하시겠습니까?"
+  ],
+  "保存して移動": [
+    "Save and move",
+    "保存并移动",
+    "儲存並移動",
+    "저장 후 이동"
+  ],
+  "破棄して移動": [
+    "Discard and move",
+    "放弃并移动",
+    "捨棄並移動",
+    "버리고 이동"
+  ],
+  "移動しない": [
+    "Stay here",
+    "不移动",
+    "不移動",
+    "이동 안 함"
+  ],
+  "行目 · イベントCG": [
+    " — event CG",
+    " 行 · 事件 CG",
+    " 行 · 事件 CG",
+    "행 · 이벤트 CG"
+  ],
+  "CGの変更を破棄して舞台に戻りますか？": [
+    "Discard CG changes and return to the stage?",
+    "要放弃 CG 更改并返回舞台吗？",
+    "要捨棄 CG 變更並返回舞台嗎？",
+    "CG 변경을 버리고 무대로 돌아가시겠습니까?"
+  ],
+  "幕の裏へ": [
+    "To backstage",
+    "去后台",
+    "去後台",
+    "무대 뒤로"
+  ],
+  "追加画像ファイル": [
+    "Additional image file",
+    "追加图片文件",
+    "新增圖片檔案",
+    "추가 이미지 파일"
+  ],
+  "＋画像を追加": [
+    "+ Add image",
+    "＋添加图片",
+    "＋新增圖片",
+    "+ 이미지 추가"
+  ],
+  "CG画像": [
+    "CG image",
+    "CG 图片",
+    "CG 圖片",
+    "CG 이미지"
+  ],
+  "作品から選択": [
+    "Select from work",
+    "从作品中选择",
+    "從作品中選擇",
+    "작품에서 선택"
+  ],
+  "行目から": [
+    " — from this line",
+    " 行起",
+    " 行起",
+    "행부터"
+  ],
+  "CG終了行": [
+    "CG end line",
+    "CG 结束行",
+    "CG 結束行",
+    "CG 종료 행"
+  ],
+  "{0}行目まで": [
+    "Through line {0}",
+    "到第 {0} 行",
+    "到第 {0} 行",
+    "{0}행까지"
+  ],
+  "フェード": [
+    "Fade",
+    "淡入淡出",
+    "淡入淡出",
+    "페이드"
+  ],
+  "左": [
+    "Left",
+    "左",
+    "左",
+    "왼쪽"
+  ],
+  "右": [
+    "Right",
+    "右",
+    "右",
+    "오른쪽"
+  ],
+  "上": [
+    "Up",
+    "上",
+    "上",
+    "위"
+  ],
+  "下": [
+    "Down",
+    "下",
+    "下",
+    "아래"
+  ],
+  "カメラ移動": [
+    "Camera move",
+    "镜头移动",
+    "鏡頭移動",
+    "카메라 이동"
+  ],
+  "始終を交換": [
+    "Swap start/end",
+    "交换起止",
+    "交換起訖",
+    "시작/끝 교환"
+  ],
+  "拡大%": [
+    "Zoom %",
+    "放大%",
+    "放大%",
+    "확대%"
+  ],
+  "横%": [
+    "X %",
+    "横%",
+    "橫%",
+    "가로%"
+  ],
+  "縦%": [
+    "Y %",
+    "纵%",
+    "縱%",
+    "세로%"
+  ],
+  "音声に同期": [
+    "Sync with audio",
+    "与音频同步",
+    "與音訊同步",
+    "음성에 동기화"
+  ],
+  "音声を確認中…": [
+    "Checking audio…",
+    "正在确认语音…",
+    "正在確認語音…",
+    "음성 확인 중…"
+  ],
+  "全{0}ms": [
+    "Total {0} ms",
+    "共 {0}ms",
+    "共 {0}ms",
+    "전체 {0}ms"
+  ],
+  "音声不足：指定時間で再生": [
+    "Not enough audio: using specified duration",
+    "语音不足：按指定时间播放",
+    "語音不足：依指定時間播放",
+    "음성 부족: 지정 시간으로 재생"
+  ],
+  "全体": [
+    "Total",
+    "全部",
+    "全部",
+    "전체"
+  ],
+  "移動ms": [
+    "Move ms",
+    "移动ms",
+    "移動ms",
+    "이동ms"
+  ],
+  "{0}:{1}:{2}:移動ms": [
+    "{0}:{1}:{2}:move ms",
+    "{0}:{1}:{2}:移动ms",
+    "{0}:{1}:{2}:移動ms",
+    "{0}:{1}:{2}:이동ms"
+  ],
+  "前の間": [
+    "Before gap",
+    "前间隔",
+    "前間隔",
+    "앞 간격"
+  ],
+  "{0}:{1}:前の間": [
+    "{0}:{1}:before gap",
+    "{0}:{1}:前间隔",
+    "{0}:{1}:前間隔",
+    "{0}:{1}:앞 간격"
+  ],
+  "後の間": [
+    "After gap",
+    "后间隔",
+    "後間隔",
+    "뒤 간격"
+  ],
+  "{0}:{1}:後の間": [
+    "{0}:{1}:after gap",
+    "{0}:{1}:后间隔",
+    "{0}:{1}:後間隔",
+    "{0}:{1}:뒤 간격"
+  ],
+  "（間が長すぎます）": [
+    "(Gaps are too long)",
+    "（间隔过长）",
+    "（間隔過長）",
+    "(간격이 너무 깁니다)"
+  ],
+  "カメラ速度": [
+    "Camera speed",
+    "镜头速度",
+    "鏡頭速度",
+    "카메라 속도"
+  ],
+  "ゆっくり加速・減速": [
+    "Slow ease in/out",
+    "缓慢加速·减速",
+    "緩慢加速·減速",
+    "천천히 가속·감속"
+  ],
+  "一定速度": [
+    "Constant speed",
+    "匀速",
+    "等速",
+    "일정 속도"
+  ],
+  "■ 確認を停止": [
+    "■ Stop preview",
+    "■ 停止确认",
+    "■ 停止確認",
+    "■ 확인 중지"
+  ],
+  "▶ 動きを確認": [
+    "▶ Preview motion",
+    "▶ 确认动作",
+    "▶ 確認動作",
+    "▶ 움직임 확인"
+  ],
+  "開始／終了で構図の調整へ": [
+    "Select Start/End to adjust framing",
+    "选择开始／结束以调整构图",
+    "選擇開始／結束以調整構圖",
+    "시작/끝을 선택해 구도 조정"
+  ],
+  "ドラッグ・ピンチ／ホイール・ダブルタップで全景": [
+    "Drag · pinch / wheel · double-tap for full view",
+    "拖动·双指缩放／滚轮·双击查看全景",
+    "拖曳·雙指縮放／滾輪·雙擊查看全景",
+    "드래그·핀치 / 휠·두 번 탭하여 전체 보기"
+  ],
+  "{0}〜{1}行のCG指定を外しますか？画像素材は残ります。": [
+    "Remove CG assignment for lines {0}–{1}? Image assets will remain.",
+    "要移除第 {0}〜{1} 行的 CG 指定吗？图片素材会保留。",
+    "要移除第 {0}〜{1} 行的 CG 指定嗎？圖片素材會保留。",
+    "{0}~{1}행의 CG 지정을 해제하시겠습니까? 이미지 소재는 남습니다."
+  ],
+  "CGを外す": [
+    "Remove CG",
+    "移除 CG",
+    "移除 CG",
+    "CG 해제"
+  ],
+  "CGを保存": [
+    "Save CG",
+    "保存 CG",
+    "儲存 CG",
+    "CG 저장"
+  ],
+  "変更を戻す": [
+    "Revert changes",
+    "还原更改",
+    "還原變更",
+    "변경 되돌리기"
+  ],
+  "先に配置を保存してください。": [
+    "Save the placement first.",
+    "请先保存配置。",
+    "請先儲存配置。",
+    "먼저 배치를 저장하세요."
+  ],
+  "CG編集": [
+    "CG editor",
+    "CG 编辑",
+    "CG 編輯",
+    "CG 편집"
+  ],
+  "· CGの裏の舞台": [
+    "· stage behind the CG",
+    "· CG 背后的舞台",
+    "· CG 背後的舞台",
+    "· CG 뒤의 무대"
+  ],
+  "保存範囲": [
+    "Save scope",
+    "保存范围",
+    "儲存範圍",
+    "저장 범위"
+  ],
+  "全編の基本配置": [
+    "Work base placement",
+    "全篇基础配置",
+    "全篇基礎配置",
+    "전체 기본 배치"
+  ],
+  "ここから次の場面まで": [
+    "From here to next scene",
+    "从这里到下一场次",
+    "從這裡到下一場次",
+    "여기부터 다음 장면까지"
+  ],
+  "保存方式": [
+    "Save mode",
+    "保存方式",
+    "儲存方式",
+    "저장 방식"
+  ],
+  "変更した項目のみ": [
+    "Changed fields only",
+    "仅更改的项目",
+    "僅變更的項目",
+    "변경한 항목만"
+  ],
+  "構図全体を固定": [
+    "Lock entire framing",
+    "固定整个构图",
+    "固定整個構圖",
+    "구도 전체 고정"
+  ],
+  "この行の●が場面より優先されます": [
+    "The ● on this line overrides the scene setting",
+    "此行的●优先于场次设置",
+    "此列的●優先於場次設定",
+    "이 행의 ●가 장면보다 우선됩니다"
+  ],
+  "固定構図です。項目保存で親と同じ値は継承に変わります。": [
+    "This is a fixed framing. Saving fields changes values equal to the parent back to inherited.",
+    "这是固定构图。按项目保存后，与父级相同的值会变为继承。",
+    "這是固定構圖。依項目儲存後，與父層相同的值會變為繼承。",
+    "고정 구도입니다. 항목 저장 시 부모와 같은 값은 상속으로 바뀝니다."
+  ],
+  "この指定を解除して保存しますか？編集中の配置は破棄されます。": [
+    "Remove this override and save? The placement being edited will be discarded.",
+    "要解除此指定并保存吗？正在编辑的配置将被丢弃。",
+    "要解除此指定並儲存嗎？正在編輯的配置將被捨棄。",
+    "이 지정을 해제하고 저장하시겠습니까? 편집 중인 배치는 버려집니다."
+  ],
+  "この指定を解除": [
+    "Remove this override",
+    "解除此指定",
+    "解除此指定",
+    "이 지정 해제"
+  ],
+  "構図": [
+    "Framing",
+    "构图",
+    "構圖",
+    "구도"
+  ],
+  "プリセット": [
+    "Preset",
+    "预设",
+    "預設",
+    "프리셋"
+  ],
+  "＋構図を登録": [
+    "+ Save framing",
+    "＋登记构图",
+    "＋登錄構圖",
+    "+ 구도 등록"
+  ],
+  "選択したプリセットを削除しますか？": [
+    "Delete the selected preset?",
+    "要删除所选预设吗？",
+    "要刪除所選預設嗎？",
+    "선택한 프리셋을 삭제하시겠습니까?"
+  ],
+  "基本配置を呼出": [
+    "Load base placement",
+    "调用基础配置",
+    "呼叫基礎配置",
+    "기본 배치 불러오기"
+  ],
+  "配置対象": [
+    "Placement target",
+    "配置对象",
+    "配置對象",
+    "배치 대상"
+  ],
+  "（現在は非表示）": [
+    "(Currently hidden)",
+    "（当前隐藏）",
+    "（目前隱藏）",
+    "(현재 숨김)"
+  ],
+  "本文の印": [
+    "Script marker",
+    "正文标记",
+    "內文標記",
+    "본문 표시"
+  ],
+  "対象全体": [
+    "Entire target",
+    "整个对象",
+    "整個對象",
+    "대상 전체"
+  ],
+  "この人物が登場する行で調整できます。": [
+    "Adjust this on a line where the character appears.",
+    "可在该人物登场的行中调整。",
+    "可在該人物登場的列中調整。",
+    "이 인물이 등장하는 행에서 조정할 수 있습니다."
+  ],
+  "領域を埋める": [
+    "Fill area",
+    "填充区域",
+    "填滿區域",
+    "영역 채우기"
+  ],
+  "全体表示": [
+    "Fit whole image",
+    "显示完整图片",
+    "顯示完整圖片",
+    "전체 표시"
+  ],
+  "台本の表情": [
+    "Script expression",
+    "剧本表情",
+    "劇本表情",
+    "대본 표정"
+  ],
+  "他の人物の中心と近いときだけ左右に調整": [
+    "Adjust horizontally only when close to another character's center",
+    "仅在与其他人物的中心接近时左右调整",
+    "僅在與其他人物中心接近時左右調整",
+    "다른 인물의 중심과 가까울 때만 좌우 조정"
+  ],
+  "自動調整後": [
+    "After auto-adjust:",
+    "自动调整后",
+    "自動調整後",
+    "자동 조정 후"
+  ],
+  "この人物を初期化": [
+    "Reset this character",
+    "重置此人物",
+    "重設此人物",
+    "이 인물 초기화"
+  ],
+  "優先される行・場面指定を選択してください": [
+    "Select the line/scene override that takes priority",
+    "请选择优先的行·场次指定",
+    "請選擇優先的行·場次指定",
+    "우선되는 행·장면 지정을 선택하세요"
+  ],
+  "項目の継承には「変更した項目のみ」を選んでください": [
+    "Choose \"Changed fields only\" to inherit fields",
+    "要继承项目，请选择“仅更改的项目”",
+    "要繼承項目，請選擇「僅變更的項目」",
+    "항목 상속을 사용하려면 '변경한 항목만'을 선택하세요"
+  ],
+  "保存するまでは元に戻せます": [
+    "You can undo until you save",
+    "保存前均可还原",
+    "儲存前均可還原",
+    "저장하기 전까지 되돌릴 수 있습니다"
+  ],
+  "を": [
+    " → ",
+    " → ",
+    " → ",
+    " → "
+  ],
+  "既定に": [
+    "Default",
+    "默认",
+    "預設",
+    "기본값"
+  ],
+  "場面に": [
+    "Scene",
+    "场景",
+    "場景",
+    "장면"
+  ],
+  "基本に": [
+    "Base",
+    "基础",
+    "基礎",
+    "기본"
+  ],
+  "背景と全員の配置を既定値に戻しますか？ 保存前なら↺で戻せます。": [
+    "Reset the background and all character placements to defaults? Before saving, you can undo with ↺.",
+    "要将背景和所有人的配置恢复为默认值吗？保存前可用↺还原。",
+    "要將背景與所有人的配置還原為預設值嗎？儲存前可用↺還原。",
+    "배경과 모든 인물의 배치를 기본값으로 되돌리시겠습니까? 저장 전에는 ↺로 되돌릴 수 있습니다."
+  ],
+  "舞台全体を初期化": [
+    "Reset entire stage",
+    "重置整个舞台",
+    "重設整個舞台",
+    "무대 전체 초기화"
+  ],
+  "配置を保存": [
+    "Save placement",
+    "保存配置",
+    "儲存配置",
+    "배치 저장"
+  ],
+  "構図の登録・削除も保存時に確定します。行指定 ＞ 場面 ＞ 基本": [
+    "Framing additions and deletions are also applied on save. Line override > Scene > Base",
+    "构图的登记和删除也会在保存时生效。行指定 ＞ 场次 ＞ 基础",
+    "構圖的登錄與刪除也會在儲存時生效。行指定 ＞ 場次 ＞ 基礎",
+    "구도 등록·삭제도 저장 시 확정됩니다. 행 지정 > 장면 > 기본"
+  ],
+  "編集パネルを表示": [
+    "Show edit panel",
+    "显示编辑面板",
+    "顯示編輯面板",
+    "편집 패널 표시"
+  ],
+  "編集パネルを隠す": [
+    "Hide edit panel",
+    "隐藏编辑面板",
+    "隱藏編輯面板",
+    "편집 패널 숨기기"
+  ],
+  "演出編集を閉じる": [
+    "Close direction editor",
+    "关闭演出编辑",
+    "關閉演出編輯",
+    "연출 편집 닫기"
+  ],
+  "演出編集を読み込み中…": [
+    "Loading direction editor…",
+    "正在加载演出编辑…",
+    "正在載入演出編輯…",
+    "연출 편집 불러오는 중…"
+  ],
+  "演出編集を読み込めませんでした。": [
+    "Could not load the direction editor.",
+    "无法加载演出编辑。",
+    "無法載入演出編輯。",
+    "연출 편집을 불러오지 못했습니다."
+  ],
+  "場面絵": [
+    "Scene art",
+    "场景图",
+    "場景圖",
+    "장면 그림"
+  ],
+  "進行度": [
+    "Progress",
+    "进度",
+    "進度",
+    "진행도"
+  ],
+  "立ち絵": [
+    "Sprite",
+    "立绘",
+    "立繪",
+    "스프라이트"
+  ],
+  "舞台表示": [
+    "Stage display",
+    "舞台显示",
+    "舞台顯示",
+    "무대 표시"
+  ],
+  "背景のみ": [
+    "Background only",
+    "仅背景",
+    "僅背景",
+    "배경만"
+  ],
+  "一枚絵・": [
+    "Illustration · ",
+    "单张图·",
+    "單張圖·",
+    "일러스트 · "
+  ],
+  "{0}・場面": [
+    "{0} · scene",
+    "{0}·场景",
+    "{0}·場景",
+    "{0} · 장면"
+  ],
+  "拡大 ▴": [
+    "Expand ▴",
+    "展开 ▴",
+    "展開 ▴",
+    "펼치기 ▴"
+  ],
+  "畳む ▾": [
+    "Collapse ▾",
+    "收起 ▾",
+    "收合 ▾",
+    "접기 ▾"
+  ],
+  "タブを表示": [
+    "Show tabs",
+    "显示标签",
+    "顯示分頁",
+    "탭 표시"
+  ],
+  "タブを隠す": [
+    "Hide tabs",
+    "隐藏标签",
+    "隱藏分頁",
+    "탭 숨기기"
+  ],
+  "編集中は軸バーを隠す（誤爆防止）": [
+    "Hide axis bar while editing (prevents misclicks)",
+    "编辑时隐藏轴栏（防止误触）",
+    "編輯時隱藏軸列（防止誤觸）",
+    "편집 중 축 바 숨기기(오클릭 방지)"
+  ],
+  "編集中も軸バーを表示する": [
+    "Show axis bar while editing",
+    "编辑时也显示轴栏",
+    "編輯時也顯示軸列",
+    "편집 중에도 축 바 표시"
+  ],
+  "軸バーを隠す": [
+    "Hide axis bar",
+    "隐藏轴栏",
+    "隱藏軸列",
+    "축 바 숨기기"
+  ],
+  "軸バーを表示": [
+    "Show axis bar",
+    "显示轴栏",
+    "顯示軸列",
+    "축 바 표시"
+  ],
+  "軸・切替バー（{0}）": [
+    "Axes & toggle bar ({0})",
+    "轴·切换栏（{0}）",
+    "軸·切換列（{0}）",
+    "축·전환 바 ({0})"
+  ],
+  "差分": [
+    "Variant",
+    "变体",
+    "變體",
+    "차분"
+  ],
+  "条件未達成（プレビューのみ）": [
+    "Conditions not met (preview only)",
+    "条件未达成（仅预览）",
+    "條件未達成（僅預覽）",
+    "조건 미충족(미리보기 전용)"
+  ],
+  "未確定の変更:": [
+    "Unconfirmed changes:",
+    "未确定的更改：",
+    "未確定的變更：",
+    "미확정 변경:"
+  ],
+  "(ロック中)": [
+    "(Locked)",
+    "（已锁定）",
+    "（已鎖定）",
+    "(잠김)"
+  ],
+  "✔ 確定（直接送信）": [
+    "✔ Confirm (send directly)",
+    "✔ 确定（直接发送）",
+    "✔ 確定（直接傳送）",
+    "✔ 확정(직접 전송)"
+  ],
+  "✔ 確定": [
+    "✔ Confirm",
+    "✔ 确定",
+    "✔ 確定",
+    "✔ 확정"
+  ],
+  "✕ 取消": [
+    "✕ Cancel",
+    "✕ 取消",
+    "✕ 取消",
+    "✕ 취소"
+  ]
+}

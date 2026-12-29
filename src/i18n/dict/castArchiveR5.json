@@ -1,0 +1,218 @@
+{
+  "退避した人物・名簿メモ": [
+    "Archived characters & roster notes",
+    "已退避的人物与名册备注",
+    "已退避的人物與名冊備註",
+    "보관된 인물 및 명부 메모"
+  ],
+  "退避した人物・名簿メモ（{0}件）": [
+    "Archived characters & roster notes ({0})",
+    "已退避的人物与名册备注（{0} 件）",
+    "已退避的人物與名冊備註（{0} 件）",
+    "보관된 인물 및 명부 메모({0}건)"
+  ],
+  "制作データ内（extensions.byobuCastArchive）に退避しています。鑑賞版には含まれません。": [
+    "Stored in the production data (extensions.byobuCastArchive). Not included in audience exports.",
+    "保存在制作数据内（extensions.byobuCastArchive）。不会包含在鉴赏版中。",
+    "儲存在製作資料內（extensions.byobuCastArchive）。不會包含在鑑賞版中。",
+    "제작 데이터(extensions.byobuCastArchive)에 보관됩니다. 감상판에는 포함되지 않습니다."
+  ],
+  "名簿メモのみ": [
+    "Roster note only",
+    "仅名册备注",
+    "僅名冊備註",
+    "명부 메모만"
+  ],
+  "名簿メモあり": [
+    "Has roster note",
+    "有名册备注",
+    "有名冊備註",
+    "명부 메모 있음"
+  ],
+  "初期登場": [
+    "Starts on stage",
+    "初始登场",
+    "初始登場",
+    "초기 등장"
+  ],
+  "役職: {0}": [
+    "Role: {0}",
+    "职务：{0}",
+    "職務：{0}",
+    "역할: {0}"
+  ],
+  "タグ: {0}": [
+    "Tags: {0}",
+    "标签：{0}",
+    "標籤：{0}",
+    "태그: {0}"
+  ],
+  "名簿メモを復元": [
+    "Restore roster note",
+    "恢复名册备注",
+    "恢復名冊備註",
+    "명부 메모 복원"
+  ],
+  "{0}を退避データから復元": [
+    "Restore {0} from the archive",
+    "从退避数据恢复 {0}",
+    "從退避資料恢復 {0}",
+    "보관 데이터에서 {0} 복원"
+  ],
+  "{0}の名簿メモを対応する人物へ復元（人物がなければ舞台外の人物として復元）": [
+    "Restore {0}'s roster note to the matching character (or as an offstage character if missing)",
+    "将 {0} 的名册备注恢复到对应人物（若人物不存在则作为舞台外人物恢复）",
+    "將 {0} 的名冊備註恢復到對應人物（若人物不存在則作為舞台外人物恢復）",
+    "{0}의 명부 메모를 해당 인물로 복원(인물이 없으면 무대 밖 인물로 복원)"
+  ],
+  "「{0}」を削除し、人物と名簿メモを退避しました。下の「退避した人物・名簿メモ」から復元できます。": [
+    "Deleted \"{0}\" and archived the character and roster note. Restore them from \"Archived characters & roster notes\" below.",
+    "已删除“{0}”，并退避了人物与名册备注。可从下方的“已退避的人物与名册备注”恢复。",
+    "已刪除「{0}」，並退避了人物與名冊備註。可從下方的「已退避的人物與名冊備註」恢復。",
+    "\"{0}\"을(를) 삭제하고 인물과 명부 메모를 보관했습니다. 아래 \"보관된 인물 및 명부 메모\"에서 복원할 수 있습니다."
+  ],
+  "「{0}」を退避データから復元しました。": [
+    "Restored \"{0}\" from the archive.",
+    "已从退避数据恢复“{0}”。",
+    "已從退避資料恢復「{0}」。",
+    "\"{0}\"을(를) 보관 데이터에서 복원했습니다."
+  ],
+  "退避データの復元機能を利用できません。画面を読み込み直してください。": [
+    "The archive restore feature is unavailable. Reload the screen.",
+    "无法使用退避数据恢复功能。请重新加载画面。",
+    "無法使用退避資料恢復功能。請重新載入畫面。",
+    "보관 데이터 복원 기능을 사용할 수 없습니다. 화면을 새로고침해 주세요."
+  ],
+  "退避データを復元できませんでした。": [
+    "Could not restore the archived data.",
+    "无法恢复退避数据。",
+    "無法恢復退避資料。",
+    "보관 데이터를 복원하지 못했습니다."
+  ],
+  "人物「{0}」を削除し、人物と名簿メモを退避しました（人物管理の「退避した人物・名簿メモ」から復元できます）。": [
+    "Deleted \"{0}\" and archived the character and roster note (restore from \"Archived characters & roster notes\" in Character Manager).",
+    "已删除人物“{0}”，并退避了人物与名册备注（可从人物管理的“已退避的人物与名册备注”恢复）。",
+    "已刪除人物「{0}」，並退避了人物與名冊備註（可從人物管理的「已退避的人物與名冊備註」恢復）。",
+    "인물 \"{0}\"을(를) 삭제하고 인물과 명부 메모를 보관했습니다(인물 관리의 \"보관된 인물 및 명부 메모\"에서 복원 가능)."
+  ],
+  "退避した名簿メモを人物「{0}」（舞台外）として復元しました。名前や設定は人物管理から編集できます。": [
+    "Restored the archived roster note as offstage character \"{0}\". Edit its name and settings in Character Manager.",
+    "已将退避的名册备注恢复为人物“{0}”（舞台外）。可在人物管理中编辑名称和设置。",
+    "已將退避的名冊備註恢復為人物「{0}」（舞台外）。可在人物管理中編輯名稱與設定。",
+    "보관된 명부 메모를 무대 밖 인물 \"{0}\"(으)로 복원했습니다. 이름과 설정은 인물 관리에서 편집할 수 있습니다."
+  ],
+  "人物「{0}」と名簿メモを復元しました。": [
+    "Restored character \"{0}\" and the roster note.",
+    "已恢复人物“{0}”与名册备注。",
+    "已恢復人物「{0}」與名冊備註。",
+    "인물 \"{0}\"과(와) 명부 메모를 복원했습니다."
+  ],
+  "人物「{0}」を復元しました。": [
+    "Restored character \"{0}\".",
+    "已恢复人物“{0}”。",
+    "已恢復人物「{0}」。",
+    "인물 \"{0}\"을(를) 복원했습니다."
+  ],
+  "名簿メモを人物「{0}」に復元しました。": [
+    "Restored the roster note to character \"{0}\".",
+    "已将名册备注恢复到人物“{0}”。",
+    "已將名冊備註恢復到人物「{0}」。",
+    "명부 메모를 인물 \"{0}\"에 복원했습니다."
+  ],
+  "退避データが上限（64件）に達しているため、これ以上退避できません。人物管理の退避一覧から復元して空きを作ってください。": [
+    "The archive is at its 64-entry limit and cannot hold more. Restore entries from the Character Manager archive list to free space.",
+    "退避数据已达到上限（64 件），无法继续退避。请从人物管理的退避列表恢复以腾出空间。",
+    "退避資料已達上限（64 件），無法繼續退避。請從人物管理的退避清單恢復以騰出空間。",
+    "보관 데이터가 상한(64건)에 도달하여 더 이상 보관할 수 없습니다. 인물 관리의 보관 목록에서 복원하여 공간을 확보해 주세요."
+  ],
+  "退避する人物データが不正です。": [
+    "The character data to archive is invalid.",
+    "要退避的人物数据无效。",
+    "要退避的人物資料無效。",
+    "보관할 인물 데이터가 올바르지 않습니다."
+  ],
+  "退避データに同じ人物ID「{0}」の異なる人物が重複しているため保存できません。": [
+    "Cannot save: the archive contains duplicate different characters with the same actor ID \"{0}\".",
+    "无法保存：退避数据中存在相同人物 ID“{0}”的重复不同人物。",
+    "無法儲存：退避資料中存在相同人物 ID「{0}」的重複不同人物。",
+    "저장할 수 없습니다: 보관 데이터에 같은 인물 ID \"{0}\"의 서로 다른 인물이 중복되어 있습니다."
+  ],
+  "退避データに同じ人物ID「{0}」の異なる名簿メモが重複しているため保存できません。": [
+    "Cannot save: the archive contains duplicate different roster notes for the same actor ID \"{0}\".",
+    "无法保存：退避数据中存在相同人物 ID“{0}”的重复不同名册备注。",
+    "無法儲存：退避資料中存在相同人物 ID「{0}」的重複不同名冊備註。",
+    "저장할 수 없습니다: 보관 데이터에 같은 인물 ID \"{0}\"의 서로 다른 명부 메모가 중복되어 있습니다."
+  ],
+  "名簿メモは64人までです（空のメモは数えません）。不要なメモを整理してから保存してください。": [
+    "Roster notes are limited to 64 people (empty notes are not counted). Clear unused notes before saving.",
+    "名册备注最多 64 人（空备注不计入）。请整理不需要的备注后再保存。",
+    "名冊備註最多 64 人（空備註不計入）。請整理不需要的備註後再儲存。",
+    "명부 메모는 최대 64명까지입니다(빈 메모는 제외). 불필요한 메모를 정리한 뒤 저장해 주세요."
+  ],
+  "作品データがありません。": [
+    "Work data is missing.",
+    "没有作品数据。",
+    "沒有作品資料。",
+    "작품 데이터가 없습니다."
+  ],
+  "人物データを退避できませんでした。": [
+    "Could not archive the character data.",
+    "无法退避人物数据。",
+    "無法退避人物資料。",
+    "인물 데이터를 보관하지 못했습니다."
+  ],
+  "この人物IDは復元できません。": [
+    "This actor ID cannot be restored.",
+    "无法恢复此人物 ID。",
+    "無法恢復此人物 ID。",
+    "이 인물 ID는 복원할 수 없습니다."
+  ],
+  "退避データに人物ID「{0}」が見つかりません（すでに復元された可能性があります）。": [
+    "Actor ID \"{0}\" was not found in the archive (it may already have been restored).",
+    "退避数据中找不到人物 ID“{0}”（可能已经恢复）。",
+    "退避資料中找不到人物 ID「{0}」（可能已經恢復）。",
+    "보관 데이터에서 인물 ID \"{0}\"을(를) 찾을 수 없습니다(이미 복원되었을 수 있습니다)."
+  ],
+  "人物ID「{0}」はすでに使われています。別人と取り違えないため復元できません。": [
+    "Actor ID \"{0}\" is already in use. It cannot be restored to avoid confusing different characters.",
+    "人物 ID“{0}”已被使用。为避免误认作其他人物，无法恢复。",
+    "人物 ID「{0}」已被使用。為避免誤認作其他人物，無法恢復。",
+    "인물 ID \"{0}\"은(는) 이미 사용 중입니다. 다른 인물과 혼동하지 않도록 복원할 수 없습니다."
+  ],
+  "退避された人物データが不正なため復元できません。": [
+    "The archived character data is invalid and cannot be restored.",
+    "退避的人物数据无效，无法恢复。",
+    "退避的人物資料無效，無法恢復。",
+    "보관된 인물 데이터가 올바르지 않아 복원할 수 없습니다."
+  ],
+  "対応する人物データが不正です。": [
+    "The matching character data is invalid.",
+    "对应的人物数据无效。",
+    "對應的人物資料無效。",
+    "대응하는 인물 데이터가 올바르지 않습니다."
+  ],
+  "人物ID「{0}」の名簿メモがすでに保存されているため、上書きせず復元を中止しました。": [
+    "Roster note for actor ID \"{0}\" is already saved; restore was stopped to avoid overwriting it.",
+    "人物 ID“{0}”的名册备注已保存，为避免覆盖已中止恢复。",
+    "人物 ID「{0}」的名冊備註已儲存，為避免覆蓋已中止恢復。",
+    "인물 ID \"{0}\"의 명부 메모가 이미 저장되어 있어 덮어쓰지 않고 복원을 중단했습니다."
+  ],
+  "名簿メモは64人までです。不要なメモを整理してから復元してください。": [
+    "Roster notes are limited to 64 people. Clear unused notes before restoring.",
+    "名册备注最多 64 人。请整理不需要的备注后再恢复。",
+    "名冊備註最多 64 人。請整理不需要的備註後再恢復。",
+    "명부 메모는 최대 64명까지입니다. 불필요한 메모를 정리한 뒤 복원해 주세요."
+  ],
+  "復元すると舞台の構成が矛盾するため復元できません。{0}": [
+    "Cannot restore because it would make the stage composition inconsistent. {0}",
+    "恢复后会导致舞台构成矛盾，因此无法恢复。{0}",
+    "恢復後會導致舞台構成矛盾，因此無法恢復。{0}",
+    "복원하면 무대 구성이 모순되므로 복원할 수 없습니다. {0}"
+  ],
+  "人物ID「{0}」は退避データまたは名簿メモで使用中のため使えません。別のIDを指定するか、先に退避した人物・名簿を復元してください。": [
+    "Actor ID \"{0}\" is in use by archived data or a roster note. Choose another ID or restore the archived character/note first.",
+    "人物 ID“{0}”正被退避数据或名册备注使用。请指定其他 ID，或先恢复退避的人物与名册。",
+    "人物 ID「{0}」正被退避資料或名冊備註使用。請指定其他 ID，或先恢復退避的人物與名冊。",
+    "인물 ID \"{0}\"은(는) 보관 데이터 또는 명부 메모에서 사용 중입니다. 다른 ID를 지정하거나 먼저 보관된 인물과 명부를 복원해 주세요."
+  ]
+}

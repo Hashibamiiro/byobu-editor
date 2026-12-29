@@ -1,0 +1,182 @@
+{
+  "無効": [
+    "Inactive",
+    "无效",
+    "無效",
+    "비활성"
+  ],
+  "取得失敗": [
+    "Failed to load",
+    "获取失败",
+    "取得失敗",
+    "불러오기 실패"
+  ],
+  "プラン: Tier {0}（{1}）・{2}": [
+    "Plan: Tier {0} ({1}) · {2}",
+    "方案：Tier {0}（{1}）· {2}",
+    "方案：Tier {0}（{1}）· {2}",
+    "플랜: Tier {0} ({1}) · {2}"
+  ],
+  "プラン: Tier 不明・{0}": [
+    "Plan: Tier unknown · {0}",
+    "方案：Tier 未知 · {0}",
+    "方案：Tier 未知 · {0}",
+    "플랜: Tier 알 수 없음 · {0}"
+  ],
+  "（猶予期間）": [
+    " (grace period)",
+    "（宽限期）",
+    "（寬限期）",
+    " (유예 기간)"
+  ],
+  "期限: {0}": [
+    "Expires: {0}",
+    "到期：{0}",
+    "到期：{0}",
+    "만료: {0}"
+  ],
+  "期限: 不明": [
+    "Expires: unknown",
+    "到期：未知",
+    "到期：未知",
+    "만료: 알 수 없음"
+  ],
+  "最終更新: {0}": [
+    "Last updated: {0}",
+    "最后更新：{0}",
+    "最後更新：{0}",
+    "마지막 갱신: {0}"
+  ],
+  "（更新中…）": [
+    " (refreshing…)",
+    "（更新中…）",
+    "（更新中…）",
+    " (갱신 중…)"
+  ],
+  "取得に失敗しました: {0}": [
+    "Failed to load account info: {0}",
+    "获取失败：{0}",
+    "取得失敗：{0}",
+    "불러오기 실패: {0}"
+  ],
+  "更新に失敗しました（前回取得値 {0}）: {1}": [
+    "Refresh failed (showing last value from {0}): {1}",
+    "更新失败（显示上次获取值 {0}）：{1}",
+    "更新失敗（顯示上次取得值 {0}）：{1}",
+    "갱신 실패(마지막 값 {0} 표시): {1}"
+  ],
+  "V5 Opus 利用上限": [
+    "V5 Opus usage limit",
+    "V5 Opus 使用上限",
+    "V5 Opus 使用上限",
+    "V5 Opus 사용 한도"
+  ],
+  "不明（アカウント情報未取得）": [
+    "Unknown (account info not loaded)",
+    "未知（未获取账户信息）",
+    "未知（未取得帳戶資訊）",
+    "알 수 없음(계정 정보 미조회)"
+  ],
+  "不明（API 応答に usage がありません）": [
+    "Unknown (no usage in API response)",
+    "未知（API 响应中没有 usage）",
+    "未知（API 回應中沒有 usage）",
+    "알 수 없음(API 응답에 usage 없음)"
+  ],
+  "不明（プラン状態を確認できません）": [
+    "Unknown (plan status unavailable)",
+    "未知（无法确认方案状态）",
+    "未知（無法確認方案狀態）",
+    "알 수 없음(플랜 상태 확인 불가)"
+  ],
+  "対象外（Opus 有効時のみ）": [
+    "Not applicable (active Opus only)",
+    "不适用（仅限有效 Opus）",
+    "不適用（僅限有效 Opus）",
+    "해당 없음(활성 Opus만)"
+  ],
+  "残量: {0}%": [
+    "Remaining: {0}%",
+    "剩余：{0}%",
+    "剩餘：{0}%",
+    "잔량: {0}%"
+  ],
+  "（購入ブースト +{0}%）": [
+    " (purchased boost +{0}%)",
+    "（购买加成 +{0}%）",
+    "（購買加成 +{0}%）",
+    " (구매 부스트 +{0}%)"
+  ],
+  "（購入ブースト: 不明）": [
+    " (purchased boost: unknown)",
+    "（购买加成：未知）",
+    "（購買加成：未知）",
+    " (구매 부스트: 알 수 없음)"
+  ],
+  "利用不可（上限到達・Anlas 消費）": [
+    "Unavailable (limit reached; Anlas will be used)",
+    "不可用（已达上限，将消耗 Anlas）",
+    "不可用（已達上限，將消耗 Anlas）",
+    "사용 불가(한도 도달, Anlas 소모)"
+  ],
+  "利用可否: 不明": [
+    "Availability: unknown",
+    "是否可用：未知",
+    "是否可用：未知",
+    "사용 가능 여부: 알 수 없음"
+  ],
+  "次の +1% まで: 不明": [
+    "Time to next +1%: unknown",
+    "距下一次 +1%：未知",
+    "距下一次 +1%：未知",
+    "다음 +1%까지: 알 수 없음"
+  ],
+  "回復停止中（上限付近）": [
+    "Refill paused (above cap)",
+    "恢复暂停（接近上限）",
+    "恢復暫停（接近上限）",
+    "회복 일시정지(상한 근처)"
+  ],
+  "次の +1% まで約 {0}": [
+    "About {0} until next +1%",
+    "距下一次 +1% 约 {0}",
+    "距下一次 +1% 約 {0}",
+    "다음 +1%까지 약 {0}"
+  ],
+  "{0}分": [
+    "{0} min",
+    "{0} 分钟",
+    "{0} 分鐘",
+    "{0}분"
+  ],
+  "V5 以外のモデルは Opus 利用上限の対象外です（公式）。": [
+    "Models other than V5 are not subject to the Opus usage limit (official).",
+    "V5 以外的模型不适用 Opus 使用上限（官方）。",
+    "V5 以外的模型不適用 Opus 使用上限（官方）。",
+    "V5 이외 모델은 Opus 사용 한도 대상이 아닙니다(공식)."
+  ],
+  "送信寸法 {0}×{1}・{2}/28 ステップ": [
+    "Request size {0}×{1} · {2}/28 steps",
+    "发送尺寸 {0}×{1} · {2}/28 步",
+    "傳送尺寸 {0}×{1} · {2}/28 步",
+    "전송 크기 {0}×{1} · {2}/28 스텝"
+  ],
+  "公式の Opus 無料条件（目安）内: 1枚・参照なし・通常サイズ（最大 1024×1024 目安）・28ステップ以下。ただし無料保証ではなく、V5 は利用上限を消費し、上限超過時は Anlas を消費します。": [
+    "Within the official Opus free-tier conditions (guideline): 1 image, no reference image, normal size (up to ~1024×1024), 28 steps or fewer. This is not a guarantee of free generation; V5 consumes the usage limit and Anlas after the limit is exceeded.",
+    "在官方 Opus 免费条件（参考）内：1 张、无参考图、普通尺寸（约不超过 1024×1024）、28 步以内。但不保证免费；V5 会消耗使用上限，超过上限后消耗 Anlas。",
+    "在官方 Opus 免費條件（參考）內：1 張、無參考圖、普通尺寸（約不超過 1024×1024）、28 步以內。但不保證免費；V5 會消耗使用上限，超過上限後消耗 Anlas。",
+    "공식 Opus 무료 조건(참고) 범위: 1장, 참조 이미지 없음, 일반 크기(최대 1024×1024 기준), 28스텝 이하. 무료를 보장하지 않으며 V5는 사용 한도를 소모하고 초과 시 Anlas를 소모합니다."
+  ],
+  "公式の Opus 無料条件（目安）外: 通常サイズ（最大 1024×1024 目安）・28ステップ以下・1枚・参照なしを超えると Anlas 消費（V5 は利用上限の対象外）。": [
+    "Outside the official Opus free-tier conditions (guideline): exceeding normal size (up to ~1024×1024), 28 steps, 1 image, or no reference image consumes Anlas (V5 usage limit does not apply).",
+    "超出官方 Opus 免费条件（参考）：超过普通尺寸（约 1024×1024）、28 步、1 张或无参考图时将消耗 Anlas（不适用 V5 使用上限）。",
+    "超出官方 Opus 免費條件（參考）：超過普通尺寸（約 1024×1024）、28 步、1 張或無參考圖時將消耗 Anlas（不適用 V5 使用上限）。",
+    "공식 Opus 무료 조건(참고) 범위 밖: 일반 크기(최대 1024×1024 기준), 28스텝, 1장, 참조 없음 조건을 넘으면 Anlas를 소모합니다(V5 사용 한도는 적용되지 않음)."
+  ],
+  "公式FAQ: 23ステップ・通常解像度で月約7,000枚目安（28ステップでは減少）。通常サイズの厳密な画素数は公式FAQに明記なし。": [
+    "Official FAQ: about 7,000 images/month at 23 steps and normal resolution (fewer at 28 steps). The official FAQ does not specify an exact pixel count for normal size.",
+    "官方 FAQ：23 步、普通分辨率约每月 7,000 张（28 步时更少）。官方 FAQ 未明确普通尺寸的确切像素数。",
+    "官方 FAQ：23 步、普通解析度約每月 7,000 張（28 步時更少）。官方 FAQ 未明確普通尺寸的確切像素數。",
+    "공식 FAQ: 23스텝·일반 해상도 기준 월 약 7,000장(28스텝에서는 감소). 일반 크기의 정확한 픽셀 수는 공식 FAQ에 명시 없음."
+  ]
+}

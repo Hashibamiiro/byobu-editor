@@ -1,0 +1,105 @@
+{
+  "SillyTavern カードの導入文": [
+    "SillyTavern card opening",
+    "SillyTavern 角色卡开场白",
+    "SillyTavern 角色卡開場白",
+    "SillyTavern 카드 도입문"
+  ],
+  "SillyTavern カードの導入文の話者": [
+    "Speaker for the SillyTavern card opening",
+    "SillyTavern 角色卡开场白的说话人",
+    "SillyTavern 角色卡開場白的說話人",
+    "SillyTavern 카드 도입문 화자"
+  ],
+  "シナリオ（地の文・カード名なし）": [
+    "Scenario (narration, no card name)",
+    "场景（旁白，不带角色名）",
+    "場景（旁白，不帶角色名）",
+    "시나리오(지문, 카드 이름 없음)"
+  ],
+  "キャラクター（カード名で発言）": [
+    "Character (speaks as the card name)",
+    "角色（以角色名发言）",
+    "角色（以角色名發言）",
+    "캐릭터(카드 이름으로 발언)"
+  ],
+  "長い導入文は段落ごとに分割します。既定はシナリオ（地の文）です。first_mes は書き出し時もそのまま保持します。": [
+    "Long openings are split into paragraphs. The default is Scenario (narration). first_mes is kept unchanged when exporting.",
+    "较长的开场白会按段落分割。默认为场景（旁白）。导出时 first_mes 保持原样。",
+    "較長的開場白會按段落分割。預設為場景（旁白）。匯出時 first_mes 保持原樣。",
+    "긴 도입문은 문단별로 나눕니다. 기본값은 시나리오(지문)입니다. first_mes는 내보낼 때도 그대로 유지합니다."
+  ],
+  "導入文 を段落ごとに{0}行へ分割して取り込みました。": ["Imported the selected opening as {0} paragraphs.","已将选定的开场白按段落拆分为 {0} 行。","已將選定的開場白按段落拆分為 {0} 行。","선택한 도입부를 문단별로 {0}행으로 나눠 가져왔습니다."],
+  "first_mes を段落ごとに{0}行へ分割して取り込みました。": [
+    "Split first_mes into {0} paragraph lines on import.",
+    "导入时已将 first_mes 按段落拆分为 {0} 行。",
+    "匯入時已將 first_mes 按段落拆分為 {0} 行。",
+    "가져올 때 first_mes를 문단 기준 {0}행으로 나눴습니다."
+  ],
+  "導入文を地の文（ナレーター）として取り込みました。": [
+    "Imported the opening as narration (narrator).",
+    "已将开场白作为旁白（narrator）导入。",
+    "已將開場白作為旁白（narrator）匯入。",
+    "도입문을 지문(내레이터)으로 가져왔습니다."
+  ],
+  "導入文をキャラクター「{0}」の発言として取り込みました。": [
+    "Imported the opening as dialogue by “{0}”.",
+    "已将开场白作为角色“{0}”的发言导入。",
+    "已將開場白作為角色「{0}」的發言匯入。",
+    "도입문을 캐릭터 ‘{0}’의 발언으로 가져왔습니다."
+  ],
+  "alternate_greetings の{0}番目を導入文として取り込みました。": [
+    "Imported alternate_greetings entry {0} as the opening.",
+    "已将 alternate_greetings 的第 {0} 条作为开场白导入。",
+    "已將 alternate_greetings 的第 {0} 筆作為開場白匯入。",
+    "alternate_greetings의 {0}번째 항목을 도입문으로 가져왔습니다."
+  ],
+  "取り込み前の導入文プレビュー": [
+    "Opening preview before import",
+    "导入前的开场白预览",
+    "匯入前的開場白預覽",
+    "가져오기 전 도입문 미리보기"
+  ],
+  "取り込み前の確認：": [
+    "Check before import: ",
+    "导入前确认：",
+    "匯入前確認：",
+    "가져오기 전 확인: "
+  ],
+  "取り込む導入文を選ぶ": [
+    "Choose the opening to import",
+    "选择要导入的开场白",
+    "選擇要匯入的開場白",
+    "가져올 도입문 선택"
+  ],
+  "first_mes（最初の導入文）": [
+    "first_mes (main opening)",
+    "first_mes（主开场白）",
+    "first_mes（主開場白）",
+    "first_mes(기본 도입문)"
+  ],
+  "代替導入 {0}（alternate_greetings）": [
+    "Alternate opening {0} (alternate_greetings)",
+    "备选开场白 {0}（alternate_greetings）",
+    "備選開場白 {0}（alternate_greetings）",
+    "대체 도입문 {0}(alternate_greetings)"
+  ],
+  "この導入文で取り込む": [
+    "Import with this opening",
+    "用此开场白导入",
+    "用此開場白匯入",
+    "이 도입문으로 가져오기"
+  ],
+  "取り込み中…": [
+    "Importing…",
+    "正在导入…",
+    "正在匯入…",
+    "가져오는 중…"
+  ],
+  "選んだ導入文を段落ごとに分けて台本にします。元の first_mes と alternate_greetings は変更せず、JSON書き出しもそのままです。キャンセルすると何も保存しません。": [
+    "The chosen opening is split into script lines by paragraph. The original first_mes and alternate_greetings stay unchanged, and JSON export keeps them intact. Cancel saves nothing.",
+    "将所选开场白按段落拆分为台本行。原始 first_mes 与 alternate_greetings 保持不变，JSON 导出也保持原样。取消不会保存任何内容。",
+    "將所選開場白按段落拆分為台本行。原始 first_mes 與 alternate_greetings 維持不變，JSON 匯出也保持原樣。取消不會儲存任何內容。",
+    "선택한 도입문을 문단별로 나누어 대본에 넣습니다. 원래 first_mes와 alternate_greetings는 변경하지 않으며 JSON 내보내기도 그대로입니다. 취소하면 아무것도 저장하지 않습니다."
+  ]
+}

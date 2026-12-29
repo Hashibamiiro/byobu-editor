@@ -1,0 +1,129 @@
+.byobu-shell {
+  display: flex;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--fuf-bg);
+}
+
+.byobu-left {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.byobu-right {
+  flex: 0 0 auto;
+  width: min(720px, calc((100dvh - 24px) * 0.6842));
+  height: 100%;
+  padding: 10px 8px 10px 4px;
+  display: flex;
+  flex-direction: column;
+}
+
+.byobu-chat-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px 24px 120px;
+  scroll-behavior: smooth;
+}
+
+.byobu-panel-dock {
+  position: sticky;
+  bottom: 54px;
+  z-index: 15;
+  display: flex;
+  justify-content: center;
+  padding: 0 16px;
+  pointer-events: none;
+}
+
+.byobu-viewer-bar {
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 14px;
+  background: var(--fuf-surface);
+  border-bottom: 1px solid var(--fuf-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+/* モバイル (<= 820px) */
+:where(html[data-split=stack]) {
+  .byobu-shell {
+    flex-direction: column;
+  }
+
+  .byobu-left {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .byobu-chat-scroll {
+    padding: 10px 10px 24px;
+  }
+
+  .byobu-right {
+    width: 100%;
+    flex: 0 0 auto;
+    height: var(--mob-pane-h, 72dvh);
+    padding: 6px;
+    background: rgba(12, 11, 16, 0.97);
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    transition: height 220ms ease;
+    position: relative;
+  }
+
+  .byobu-panel-dock {
+    display: none;
+  }
+}
+.work-header{position:relative;flex:none;z-index:16}
+.work-header>[role=status]{position:absolute;inset:100% 0 auto;max-height:25dvh;overflow:auto;overflow-wrap:anywhere;box-shadow:0 4px 12px #0005}
+.byobu-viewer-bar button{flex-shrink:0;white-space:nowrap}
+@media(max-width:480px){.byobu-viewer-bar{padding:0 6px;gap:4px;font-size:11px}.byobu-viewer-bar button{padding-inline:5px!important}}
+@media (orientation:portrait) and (820px < width <= 1200px){:where(html[data-split=stack]){.byobu-left .byobu-chat-scroll{padding:14px 24px}.byobu-viewer-bar{height:50px}.byobu-viewer-bar button{min-height:36px}}}
+.work-header{container-type:inline-size;z-index:5010}
+.work-name,.work-actions{display:flex;align-items:center;gap:5px;min-width:0}
+.work-actions{flex:none}
+.work-actions .byobu-header-language{max-width:118px;padding:2px 4px!important}
+.work-header .byobu-viewer-bar button{padding:4px 8px;border:1px solid var(--fuf-border);border-radius:6px;background:var(--fuf-surface2);color:var(--fuf-text);font-size:12px;min-height:32px;cursor:pointer}
+.work-header button[aria-expanded=true]{background:var(--fuf-accent);color:var(--fuf-bg)}
+.work-header button:disabled{opacity:.5;cursor:default}
+@container (max-width:540px){
+ .work-name button span{display:none}
+ .work-header .byobu-viewer-bar{padding-inline:6px;gap:4px}
+ .work-actions{gap:3px}
+ .work-header .byobu-viewer-bar button{padding-inline:5px;min-height:38px}
+}
+@container (max-width:480px){
+ .work-header .byobu-viewer-bar{height:auto;flex-wrap:wrap;padding-block:3px}
+ /* One row at any phone width: a button left alone on a second row would fill it. */
+ .work-actions{flex:1 0 100%}
+ .work-header .byobu-viewer-bar .work-actions .byobu-icon-button{flex:1 1 30px;width:auto;min-width:0;max-width:60px}
+ /* The shared select sets its own size inline. */
+ .work-actions .byobu-header-language{flex:4 1 66px;min-width:0;min-height:38px!important;max-width:110px;font-size:11px!important}
+ .work-header .work-name button{min-height:24px}.work-name button span{display:inline}
+}
+@container (max-width:350px){.work-actions .byobu-header-language{flex-basis:50px;appearance:none;padding-inline:1px!important;text-align:center;text-align-last:center}}
+/* Panels start below the measured tools, so the button that opened one can close it. */
+html .byobu-shell[data-panel=true]>.settings-shade{padding-top:max(56px,calc(var(--byobu-main-header-h,44px) + 6px))!important}
+html .byobu-shell[data-panel=true]>.settings-shade>div{max-height:100%!important}
+@media(max-height:560px){html .byobu-shell[data-panel=true]>.settings-shade{padding-bottom:6px!important}}
+/* In reversed stacks the title normally sits halfway down the screen. */
+html[data-split=stack] .byobu-shell[data-reverse=true][data-panel=true] .work-header{position:fixed;inset:0 0 auto}
+
+/* Phase 3.0 user typography preferences scoped to script/chat reading areas */
+.byobu-prose-area,
+.chat-stream-prose {
+  font-family: var(--byobu-font-family, inherit);
+  font-size: var(--byobu-font-size, 15px);
+  line-height: var(--byobu-line-height, 1.75);
+}

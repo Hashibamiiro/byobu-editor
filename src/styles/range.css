@@ -1,0 +1,55 @@
+/* App-wide theme-token styling for native range inputs. Keeps native input
+   behavior (touch, keyboard, min/max, form/React events) while replacing the
+   browser-default gray unfilled track with the active palette. */
+input[type="range"]{
+  -webkit-appearance:none;
+  appearance:none;
+  height:18px;
+  margin:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  cursor:pointer;
+  --range-progress:50%;
+}
+input[type="range"]::-webkit-slider-runnable-track{
+  width:100%;
+  height:7px;
+  border-radius:8px;
+  background:linear-gradient(to right,var(--fuf-accent) 0 var(--range-progress),var(--fuf-border) var(--range-progress) 100%);
+}
+input[type="range"]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:15px;
+  height:15px;
+  margin-top:-4px;
+  border:0;
+  border-radius:50%;
+  background:var(--fuf-accent);
+}
+input[type="range"]::-moz-range-track{
+  height:7px;
+  border-radius:8px;
+  background:var(--fuf-border);
+}
+input[type="range"]::-moz-range-progress{
+  height:7px;
+  border-radius:8px;
+  background:var(--fuf-accent);
+}
+input[type="range"]::-moz-range-thumb{
+  width:15px;
+  height:15px;
+  border:0;
+  border-radius:50%;
+  background:var(--fuf-accent);
+}
+input[type="range"]:focus-visible{
+  outline:2px solid var(--fuf-accent);
+  outline-offset:2px;
+}
+input[type="range"]:disabled{
+  opacity:.45;
+  cursor:default;
+}

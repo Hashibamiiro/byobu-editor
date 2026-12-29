@@ -1,0 +1,14 @@
+{
+  "{0}が件数の上限を超えるため保存できません。": [
+    "{0} cannot be saved because it exceeds the item limit.",
+    "{0}超出数量上限，无法保存。",
+    "{0}超出數量上限，無法儲存。",
+    "{0}이(가) 항목 수 상한을 초과하여 저장할 수 없습니다."
+  ],
+  "統合すると世界設定の上限や整合性条件を満たせないため保存を停止しました。": [
+    "Saving stopped because merging would exceed the world settings limits or consistency rules.",
+    "合并后将超出世界设置的上限或一致性条件，因此已停止保存。",
+    "合併後將超出世界設定的上限或一致性條件，因此已停止儲存。",
+    "통합하면 세계 설정의 상한이나 정합성 조건을 충족할 수 없어 저장을 중지했습니다."
+  ]
+}

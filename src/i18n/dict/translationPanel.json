@@ -1,0 +1,15 @@
+{
+"本文翻訳アシスタント":["Script translation","正文翻译助手","內文翻譯助手","본문 번역 도우미"],
+"翻訳先":["Target language","目标语言","目標語言","번역 언어"],
+"翻訳方法":["Translation method","翻译方式","翻譯方式","번역 방식"],
+"LLM APIで翻訳":["Translate via LLM API","使用 LLM API 翻译","使用 LLM API 翻譯","LLM API로 번역"],
+"翻訳結果の行番号・形式・変数を確認してください。":["Check line numbers, format and variables in the translation.","请检查译文的行号、格式和变量。","請檢查譯文的行號、格式和變數。","번역문의 행 번호, 형식, 변수를 확인하세요."],
+"原作を残して別作品を作成します。範囲外の本文・人物名・ロアは原語のままです。":["Creates a separate copy. Other lines, character names and lore stay in the original language.","保留原作并创建副本。范围外的正文、人物名和世界设定保持原文。","保留原作並建立副本。範圍外的內文、人物名和世界設定維持原文。","원작은 보존하고 사본을 만듭니다. 범위 밖의 본문, 인물 이름, 설정은 원어로 유지됩니다."],
+"情報のみの行も翻訳":["Include display-only lines","翻译仅显示的行","翻譯僅顯示的行","정보 전용 행도 번역"],
+"訳語・口調の指定（任意）":["Terminology and voice (optional)","术语和语气（可选）","用詞與語氣（選填）","용어와 말투 지정(선택)"],
+"対象を確認してください（最大30行・12,000文字）。":["Check the range (up to 30 lines and 12,000 characters).","请检查范围（最多 30 行、12,000 字符）。","請檢查範圍（最多 30 行、12,000 字元）。","범위를 확인하세요(최대 30행, 12,000자)."],
+"対訳を確認":["Review translation","核对译文","核對譯文","번역 대조"],
+"変更した行の音声は引き継ぎません。範囲や翻訳先を変えると対訳はリセットされます。":["Changed lines do not retain audio. Changing the range or language resets this review.","修改的行不保留语音。更改范围或目标语言会重置对照。","修改的行不保留語音。變更範圍或目標語言會重設對照。","변경한 행의 음성은 승계되지 않습니다. 범위나 언어를 바꾸면 대조가 초기화됩니다."],
+"翻訳版を作品棚に追加":["Add translated copy to shelf","将译本添加到书架","將譯本加入書架","번역본을 서재에 추가"],
+"翻訳版を作品棚に追加しました。原作は変更していません。":["Translated copy added to the shelf. The original is unchanged.","译本已添加到书架。原作未更改。","譯本已加入書架。原作未變更。","번역본을 서재에 추가했습니다. 원작은 변경되지 않았습니다."]
+}

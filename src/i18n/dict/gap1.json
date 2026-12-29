@@ -1,0 +1,770 @@
+{
+  "ZIPのファイル参照が重複しています。": [
+    "Duplicate file references in the ZIP.",
+    "ZIP 中的文件引用重复。",
+    "ZIP 中的檔案參照重複。",
+    "ZIP의 파일 참조가 중복되었습니다."
+  ],
+  "ZIPのファイル数が一致しません。": [
+    "The number of files in the ZIP does not match.",
+    "ZIP 中的文件数量不一致。",
+    "ZIP 中的檔案數量不一致。",
+    "ZIP의 파일 수가 일치하지 않습니다."
+  ],
+  "ZIP内に同じ名前のファイルが重複しています。": [
+    "The ZIP contains duplicate files with the same name.",
+    "ZIP 内有同名的重复文件。",
+    "ZIP 內有同名的重複檔案。",
+    "ZIP 안에 같은 이름의 파일이 중복되어 있습니다."
+  ],
+  "{0}単一ファイルにはまとめられません。{1}": [
+    "{0} cannot be combined into a single file. {1}",
+    "{0}无法合并为单一文件。{1}",
+    "{0}無法合併為單一檔案。{1}",
+    "{0}단일 파일로 합칠 수 없습니다. {1}"
+  ],
+  "ごみ箱「{0}」が見つかりません。": [
+    "Trash item \"{0}\" was not found.",
+    "找不到回收站中的“{0}”。",
+    "找不到資源回收桶中的「{0}」。",
+    "휴지통 ‘{0}’을(를) 찾을 수 없습니다."
+  ],
+  "ごみ箱はバックアップの内容{0}で置き換えます。現在のごみ箱（{1}件）は失われます。": [
+    "The trash will be replaced with the backup contents{0}. The current trash ({1} items) will be lost.",
+    "回收站将替换为备份内容{0}。当前回收站（{1} 件）将丢失。",
+    "資源回收桶將替換為備份內容{0}。目前的資源回收桶（{1} 件）將會遺失。",
+    "휴지통은 백업 내용{0}(으)로 바뀝니다. 현재 휴지통({1}개)은 사라집니다."
+  ],
+  "バックアップZIPに manifest.json がありません。": [
+    "The backup ZIP does not contain manifest.json.",
+    "备份 ZIP 中没有 manifest.json。",
+    "備份 ZIP 中沒有 manifest.json。",
+    "백업 ZIP에 manifest.json이(가) 없습니다."
+  ],
+  "バックアップファイルが大きすぎます（上限1GB）。": [
+    "The backup file is too large (limit 1 GB).",
+    "备份文件过大（上限 1GB）。",
+    "備份檔案過大（上限 1GB）。",
+    "백업 파일이 너무 큽니다(최대 1GB)."
+  ],
+  "バックアップ内のごみ箱素材「{0}」が見つかりません。": [
+    "Trash asset \"{0}\" was not found in the backup.",
+    "备份中找不到回收站素材“{0}”。",
+    "備份中找不到資源回收桶素材「{0}」。",
+    "백업에서 휴지통 소재 ‘{0}’을(를) 찾을 수 없습니다."
+  ],
+  "バックアップ内のアセット「{0}」が見つかりません。": [
+    "Asset \"{0}\" was not found in the backup.",
+    "备份中找不到素材“{0}”。",
+    "備份中找不到素材「{0}」。",
+    "백업에서 소재 ‘{0}’을(를) 찾을 수 없습니다."
+  ],
+  "上限": [
+    "Limit",
+    "上限",
+    "上限",
+    "최대"
+  ],
+  "分割バックアップの一部です（{0}/{1}）。すべて置き換えはできません。": [
+    "This is one part of a split backup ({0}/{1}). Replace everything is unavailable.",
+    "这是分割备份的一部分（{0}/{1}），无法执行全部替换。",
+    "這是分割備份的一部分（{0}/{1}），無法執行全部取代。",
+    "분할 백업의 일부입니다({0}/{1}). 모두 바꾸기는 사용할 수 없습니다."
+  ],
+  "制作ZIPではありません。": [
+    "This is not a production ZIP.",
+    "这不是制作 ZIP。",
+    "這不是製作 ZIP。",
+    "제작 ZIP이 아닙니다."
+  ],
+  "制作音声の参照またはサイズが不正です。": [
+    "Invalid reference or size for production audio.",
+    "制作音频的引用或大小无效。",
+    "製作音訊的參照或大小無效。",
+    "제작 음성의 참조 또는 크기가 잘못되었습니다."
+  ],
+  "削除した行の保管（{0}件）はバックアップの内容で復元します。": [
+    "Retained deleted lines ({0}) will be restored from the backup contents.",
+    "已删除台词的保管内容（{0} 件）将按备份内容还原。",
+    "已刪除臺詞的保管內容（{0} 件）將依備份內容還原。",
+    "삭제한 대사 보관분({0}개)은 백업 내용으로 복원합니다."
+  ],
+  "削除した行の情報が不正です。": [
+    "Invalid deleted-line information.",
+    "已删除台词的信息无效。",
+    "已刪除臺詞的資訊無效。",
+    "삭제한 대사 정보가 잘못되었습니다."
+  ],
+  "削除した行の音声「{0}」が見つかりません。": [
+    "Audio \"{0}\" for a deleted line was not found.",
+    "找不到已删除台词的音频“{0}”。",
+    "找不到已刪除臺詞的音訊「{0}」。",
+    "삭제한 대사의 음성 ‘{0}’을(를) 찾을 수 없습니다."
+  ],
+  "削除した行の音声の参照またはサイズが不正です。": [
+    "Invalid reference or size for deleted-line audio.",
+    "已删除台词的音频引用或大小无效。",
+    "已刪除臺詞的音訊參照或大小無效。",
+    "삭제한 대사 음성의 참조 또는 크기가 잘못되었습니다."
+  ],
+  "削除した行の音声情報が不正です。": [
+    "Invalid deleted-line audio information.",
+    "已删除台词的音频信息无效。",
+    "已刪除臺詞的音訊資訊無效。",
+    "삭제한 대사 음성 정보가 잘못되었습니다."
+  ],
+  "復元する作品の指定が不正です。": [
+    "Invalid selection of works to restore.",
+    "要还原的作品指定无效。",
+    "要還原的作品指定無效。",
+    "복원할 작품 지정이 잘못되었습니다."
+  ],
+  "復元する作品の指定が重複しています。": [
+    "Duplicate works specified for restore.",
+    "要还原的作品指定重复。",
+    "要還原的作品指定重複。",
+    "복원할 작품 지정이 중복되었습니다."
+  ],
+  "復元先の作品IDが重複しています。": [
+    "Destination work IDs for restore are duplicated.",
+    "还原后的作品 ID 重复。",
+    "還原後的成品 ID 重複。",
+    "복원 대상 작품 ID가 중복되었습니다."
+  ],
+  "復元前の確認（追加ではなく置換） 現在 → 復元後": [
+    "Pre-restore review (replace, not add) Current → After restore",
+    "还原前确认（替换而非添加）当前 → 还原后",
+    "還原前確認（取代而非新增）目前 → 還原後",
+    "복원 전 확인(추가가 아닌 교체) 현재 → 복원 후"
+  ],
+  "復元方法の指定が不正です。": [
+    "Invalid restore method specified.",
+    "还原方式的指定无效。",
+    "還原方式的指定無效。",
+    "복원 방법 지정이 잘못되었습니다."
+  ],
+  "旧形式のバックアップです。作品は新しいIDで追加するか、完全な単一バックアップのときだけすべて置き換えられます。": [
+    "This is a legacy-format backup. Works can be added with new IDs, and Replace everything is available only with a complete single backup.",
+    "这是旧格式备份。作品可以用新 ID 添加，仅完整的单一备份才能执行全部替换。",
+    "這是舊格式備份。作品可以用新 ID 新增，僅完整的單一備份才能執行全部取代。",
+    "이전 형식의 백업입니다. 작품은 새 ID로 추가하거나, 완전한 단일 백업일 때만 모두 바꿀 수 있습니다."
+  ],
+  "書き出しオプションの指定が不正です。": [
+    "Invalid export options specified.",
+    "导出选项的指定无效。",
+    "匯出選項的指定無效。",
+    "내보내기 옵션 지정이 잘못되었습니다."
+  ],
+  "書き出し形式の指定が不正です。": [
+    "Invalid export format specified.",
+    "导出格式的指定无效。",
+    "匯出格式的指定無效。",
+    "내보내기 형식 지정이 잘못되었습니다."
+  ],
+  "書き出し方法の指定が不正です。": [
+    "Invalid export method specified.",
+    "导出方式的指定无效。",
+    "匯出方式的指定無效。",
+    "내보내기 방법 지정이 잘못되었습니다."
+  ],
+  "確認中にデータが変化した場合は中止します。復元しますか？": [
+    "The restore will be canceled if the data changes during review. Restore?",
+    "确认期间数据发生变化时将中止。要还原吗？",
+    "確認期間資料發生變化時將中止。要還原嗎？",
+    "확인 중 데이터가 변경되면 중단합니다. 복원할까요?"
+  ],
+  "確認中にデータが変化しました。再度お試しください。": [
+    "The data changed during review. Please try again.",
+    "确认期间数据发生了变化。请重试。",
+    "確認期間資料發生了變化。請重試。",
+    "확인 중 데이터가 변경되었습니다. 다시 시도하세요."
+  ],
+  "空のごみ箱素材は保存できません。": [
+    "Empty trash assets cannot be saved.",
+    "无法保存空的回收站素材。",
+    "無法儲存空的資源回收桶素材。",
+    "비어 있는 휴지통 소재는 저장할 수 없습니다."
+  ],
+  "素材 {0} → {1}": [
+    "Assets: {0} → {1}",
+    "素材：{0} → {1}",
+    "素材：{0} → {1}",
+    "소재: {0} → {1}"
+  ],
+  "素材「{0}」が見つかりません。": [
+    "Asset \"{0}\" was not found.",
+    "找不到素材“{0}”。",
+    "找不到素材「{0}」。",
+    "소재 ‘{0}’을(를) 찾을 수 없습니다."
+  ],
+  "設定も置換します。": [
+    "Settings will also be replaced.",
+    "设置也会被替换。",
+    "設定也會被取代。",
+    "설정도 바뀝니다."
+  ],
+  "軽量版JSONではありません。": [
+    "This is not a lightweight JSON backup.",
+    "这不是轻量版 JSON。",
+    "這不是輕量版 JSON。",
+    "경량판 JSON이 아닙니다."
+  ],
+  "選択した作品が見つかりません。": [
+    "The selected works were not found.",
+    "找不到选中的作品。",
+    "找不到選中的作品。",
+    "선택한 작품을 찾을 수 없습니다."
+  ],
+  "選択した作品が重複しています。": [
+    "The selected works are duplicated.",
+    "选中的作品重复。",
+    "選中的作品重複。",
+    "선택한 작품이 중복되었습니다."
+  ],
+  "選択した作品だけのバックアップです。設定は含まれず、すべて置き換えはできません。": [
+    "This backup contains only the selected works. It does not include settings and cannot use Replace everything.",
+    "这是仅包含所选作品的备份。不包含设置，无法执行全部替换。",
+    "這是僅包含所選作品的備份。不包含設定，無法執行全部取代。",
+    "선택한 작품만 담긴 백업입니다. 설정은 포함되지 않으며 모두 바꾸기는 사용할 수 없습니다."
+  ],
+  "重複": [
+    "Duplicate",
+    "重复",
+    "重複",
+    "중복"
+  ],
+  "ComfyUI /history エラー ({0}): {1}": [
+    "ComfyUI /history error ({0}): {1}",
+    "ComfyUI /history 错误（{0}）：{1}",
+    "ComfyUI /history 錯誤（{0}）：{1}",
+    "ComfyUI /history 오류({0}): {1}"
+  ],
+  "ComfyUI /prompt エラー ({0}): {1}": [
+    "ComfyUI /prompt error ({0}): {1}",
+    "ComfyUI /prompt 错误（{0}）：{1}",
+    "ComfyUI /prompt 錯誤（{0}）：{1}",
+    "ComfyUI /prompt 오류({0}): {1}"
+  ],
+  "ComfyUI /view 取得エラー ({0}): {1}": [
+    "ComfyUI /view fetch error ({0}): {1}",
+    "ComfyUI /view 获取错误（{0}）：{1}",
+    "ComfyUI /view 取得錯誤（{0}）：{1}",
+    "ComfyUI /view 가져오기 오류({0}): {1}"
+  ],
+  "ComfyUI のワークフロー実行がエラーで終了しました。": [
+    "The ComfyUI workflow ended with an error.",
+    "ComfyUI 工作流执行出错并已结束。",
+    "ComfyUI 工作流程執行出錯並已結束。",
+    "ComfyUI 워크플로 실행이 오류로 종료되었습니다."
+  ],
+  "ComfyUI の生成がタイムアウトしました。": [
+    "ComfyUI generation timed out.",
+    "ComfyUI 生成超时。",
+    "ComfyUI 生成逾時。",
+    "ComfyUI 생성 시간이 초과되었습니다."
+  ],
+  "ComfyUI ワークフロー JSON の解析に失敗しました: {0}": [
+    "Failed to parse ComfyUI workflow JSON: {0}",
+    "解析 ComfyUI 工作流 JSON 失败：{0}",
+    "解析 ComfyUI 工作流程 JSON 失敗：{0}",
+    "ComfyUI 워크플로 JSON 구문 분석에 실패했습니다: {0}"
+  ],
+  "ComfyUI ワークフロー JSON はオブジェクト形式（API形式）である必要があります。": [
+    "ComfyUI workflow JSON must be an object (API format).",
+    "ComfyUI 工作流 JSON 必须是对象格式（API 格式）。",
+    "ComfyUI 工作流程 JSON 必須是物件格式（API 格式）。",
+    "ComfyUI 워크플로 JSON은 객체 형식(API 형식)이어야 합니다."
+  ],
+  "ComfyUI 参照画像アップロードエラー ({0}): {1}": [
+    "ComfyUI reference image upload error ({0}): {1}",
+    "ComfyUI 参考图片上传错误（{0}）：{1}",
+    "ComfyUI 參照圖片上傳錯誤（{0}）：{1}",
+    "ComfyUI 참조 이미지 업로드 오류({0}): {1}"
+  ],
+  "Gemini 画像生成エラー ({0}): {1}": [
+    "Gemini image generation error ({0}): {1}",
+    "Gemini 图片生成错误（{0}）：{1}",
+    "Gemini 圖片生成錯誤（{0}）：{1}",
+    "Gemini 이미지 생성 오류({0}): {1}"
+  ],
+  "NovelAI API エンドポイントが不正です。": [
+    "Invalid NovelAI API endpoint.",
+    "NovelAI API 端点无效。",
+    "NovelAI API 端點無效。",
+    "NovelAI API 엔드포인트가 잘못되었습니다."
+  ],
+  "NovelAI Persistent API Token が未登録です。": [
+    "NovelAI Persistent API Token is not registered.",
+    "NovelAI Persistent API Token 未注册。",
+    "NovelAI Persistent API Token 未註冊。",
+    "NovelAI Persistent API Token이(가) 등록되지 않았습니다."
+  ],
+  "NovelAI サブスクリプション情報の取得に失敗しました ({0})。": [
+    "Failed to retrieve NovelAI subscription information ({0}).",
+    "获取 NovelAI 订阅信息失败（{0}）。",
+    "取得 NovelAI 訂閱資訊失敗（{0}）。",
+    "NovelAI 구독 정보를 가져오지 못했습니다({0})."
+  ],
+  "NovelAI 応答サイズが大きすぎます（上限 64MB）。": [
+    "NovelAI response is too large (limit 64 MB).",
+    "NovelAI 响应过大（上限 64MB）。",
+    "NovelAI 回應過大（上限 64MB）。",
+    "NovelAI 응답이 너무 큽니다(최대 64MB)."
+  ],
+  "NovelAI 画像生成エラー ({0}): {1}": [
+    "NovelAI image generation error ({0}): {1}",
+    "NovelAI 图片生成错误（{0}）：{1}",
+    "NovelAI 圖片生成錯誤（{0}）：{1}",
+    "NovelAI 이미지 생성 오류({0}): {1}"
+  ],
+  "OpenAI 互換画像生成エラー ({0}): {1}": [
+    "OpenAI-compatible image generation error ({0}): {1}",
+    "OpenAI 兼容图片生成错误（{0}）：{1}",
+    "OpenAI 相容圖片生成錯誤（{0}）：{1}",
+    "OpenAI 호환 이미지 생성 오류({0}): {1}"
+  ],
+  "ローカル WebUI から画像データが返されませんでした。": [
+    "The local WebUI did not return image data.",
+    "本地 WebUI 未返回图片数据。",
+    "本機 WebUI 未傳回圖片資料。",
+    "로컬 WebUI가 이미지 데이터를 반환하지 않았습니다."
+  ],
+  "ローカル WebUI 生成エラー ({0}): {1}": [
+    "Local WebUI generation error ({0}): {1}",
+    "本地 WebUI 生成错误（{0}）：{1}",
+    "本機 WebUI 生成錯誤（{0}）：{1}",
+    "로컬 WebUI 생성 오류({0}): {1}"
+  ],
+  "困り顔": [
+    "Troubled look",
+    "困扰的表情",
+    "困擾的表情",
+    "곤란한 표정"
+  ],
+  "微笑み": [
+    "Gentle smile",
+    "微笑",
+    "微笑",
+    "미소"
+  ],
+  "未対応のプロバイダです: {0}": [
+    "Unsupported provider: {0}",
+    "不支持的提供商：{0}",
+    "不支援的提供者：{0}",
+    "지원되지 않는 제공자: {0}"
+  ],
+  "生成されたデータが有効な画像形式（PNG/JPEG/WebP/AVIF）ではありませんでした。": [
+    "The generated data is not in a valid image format (PNG/JPEG/WebP/AVIF).",
+    "生成的数据不是有效的图片格式（PNG/JPEG/WebP/AVIF）。",
+    "生成的資料不是有效的圖片格式（PNG/JPEG/WebP/AVIF）。",
+    "생성된 데이터가 유효한 이미지 형식(PNG/JPEG/WebP/AVIF)이 아닙니다."
+  ],
+  "生成画像の取得に失敗しました ({0})。": [
+    "Failed to retrieve the generated image ({0}).",
+    "获取生成图片失败（{0}）。",
+    "取得生成圖片失敗（{0}）。",
+    "생성된 이미지를 가져오지 못했습니다({0})."
+  ],
+  "画像生成 API から画像データが返されませんでした。": [
+    "The image generation API did not return image data.",
+    "图片生成 API 未返回图片数据。",
+    "圖片生成 API 未傳回圖片資料。",
+    "이미지 생성 API가 이미지 데이터를 반환하지 않았습니다."
+  ],
+  "真剣": [
+    "Serious",
+    "认真",
+    "認真",
+    "진지"
+  ],
+  "笑顔": [
+    "Smiling",
+    "笑容",
+    "笑容",
+    "웃는 얼굴"
+  ],
+  "透過画像の書き出しに失敗しました。": [
+    "Failed to export the transparent image.",
+    "透明图片导出失败。",
+    "透明圖片匯出失敗。",
+    "투명 이미지 내보내기에 실패했습니다."
+  ],
+  "コンビニ": [
+    "Convenience store",
+    "便利店",
+    "便利商店",
+    "편의점"
+  ],
+  "ベルベットVIP": [
+    "Velvet VIP",
+    "Velvet VIP",
+    "Velvet VIP",
+    "벨벳 VIP"
+  ],
+  "ラウンジVIP": [
+    "VIP lounge",
+    "VIP 休息室",
+    "VIP 休息室",
+    "VIP 라운지"
+  ],
+  "全裸": [
+    "Nude",
+    "全裸",
+    "全裸",
+    "전라"
+  ],
+  "制服": [
+    "School uniform",
+    "制服",
+    "制服",
+    "교복"
+  ],
+  "娼婦": [
+    "Prostitute",
+    "娼妇",
+    "娼婦",
+    "매춘부"
+  ],
+  "弘大": [
+    "Hongdae",
+    "弘大",
+    "弘大",
+    "홍대"
+  ],
+  "本山": [
+    "Bonsan",
+    "本山",
+    "本山",
+    "본산"
+  ],
+  "本山 3階": [
+    "Bonsan 3F",
+    "本山 3 楼",
+    "本山 3 樓",
+    "본산 3층"
+  ],
+  "本山 6階": [
+    "Bonsan 6F",
+    "本山 6 楼",
+    "本山 6 樓",
+    "본산 6층"
+  ],
+  "極小": [
+    "Micro",
+    "极小",
+    "極小",
+    "마이크로"
+  ],
+  "水着": [
+    "Swimsuit",
+    "泳装",
+    "泳裝",
+    "수영복"
+  ],
+  "江南": [
+    "Gangnam",
+    "江南",
+    "江南",
+    "강남"
+  ],
+  "法衣": [
+    "Robe",
+    "法衣",
+    "法衣",
+    "법의"
+  ],
+  "白濁": [
+    "Milky white",
+    "白浊",
+    "白濁",
+    "백탁"
+  ],
+  "私服": [
+    "Casual clothes",
+    "便服",
+    "便服",
+    "사복"
+  ],
+  "花嫁": [
+    "Bride",
+    "新娘",
+    "新娘",
+    "신부"
+  ],
+  "薄衣": [
+    "Babydoll",
+    "薄纱衣",
+    "薄紗衣",
+    "베이비돌"
+  ],
+  "貸切ナイトプール": [
+    "Private night pool",
+    "包场夜间泳池",
+    "包場夜間泳池",
+    "대관 야간 수영장"
+  ],
+  "集合住宅": [
+    "Apartment complex",
+    "公寓小区",
+    "公寓社區",
+    "공동주택"
+  ],
+  "首輪": [
+    "Collar",
+    "项圈",
+    "項圈",
+    "목줄"
+  ],
+  "麻浦": [
+    "Mapo",
+    "麻浦",
+    "麻浦",
+    "마포"
+  ],
+  "「{0}」の{1}が画像素材ではありません。": [
+    "The {1} of \"{0}\" is not an image asset.",
+    "“{0}”的{1}不是图片素材。",
+    "「{0}」的{1}不是圖片素材。",
+    "\"{0}\"의 {1}이(가) 이미지 소재가 아닙니다."
+  ],
+  "「{0}」の{1}が素材一覧にありません。": [
+    "The {1} of \"{0}\" is not in the asset list.",
+    "“{0}”的{1}不在素材列表中。",
+    "「{0}」的{1}不在素材清單中。",
+    "\"{0}\"의 {1}이(가) 소재 목록에 없습니다."
+  ],
+  "「{0}」の{1}が音声素材ではありません。": [
+    "The {1} of \"{0}\" is not an audio asset.",
+    "“{0}”的{1}不是音频素材。",
+    "「{0}」的{1}不是音訊素材。",
+    "\"{0}\"의 {1}이(가) 음성 소재가 아닙니다."
+  ],
+  "「{0}」の同梱音声が素材一覧にありません。": [
+    "Bundled audio for \"{0}\" is not in the asset list.",
+    "“{0}”的内置音频不在素材列表中。",
+    "「{0}」的內建音訊不在素材清單中。",
+    "\"{0}\"의 내장 음성이 소재 목록에 없습니다."
+  ],
+  "「{0}」の同梱音声（切り離し分）が素材一覧にありません。": [
+    "Bundled audio (detached part) for \"{0}\" is not in the asset list.",
+    "“{0}”的内置音频（分离部分）不在素材列表中。",
+    "「{0}」的內建音訊（已解除關聯部分）不在素材清單中。",
+    "\"{0}\"의 내장 음성(분리된 부분)이 소재 목록에 없습니다."
+  ],
+  "「{0}」の素材数が一致しません（登録 {1}／確認 {2}）。": [
+    "Asset count for \"{0}\" does not match (registered {1} / verified {2}).",
+    "“{0}”的素材数量不一致（已登记 {1}／核对 {2}）。",
+    "「{0}」的素材數量不一致（已登錄 {1}／核對 {2}）。",
+    "\"{0}\"의 소재 수가 일치하지 않습니다(등록 {1}／확인 {2})."
+  ],
+  "テイク情報が不正です": [
+    "Invalid take information",
+    "Take 信息无效",
+    "Take 資訊無效",
+    "테이크 정보가 잘못되었습니다"
+  ],
+  "メモの対象が見つかりません": [
+    "Note target not found",
+    "找不到备注对象",
+    "找不到備註對象",
+    "메모 대상이 없습니다"
+  ],
+  "ログ情報が不正です。": [
+    "Invalid log information.",
+    "日志信息无效。",
+    "日誌資訊無效。",
+    "로그 정보가 잘못되었습니다."
+  ],
+  "作品情報が不足または重複しています。": [
+    "Work information is missing or duplicated.",
+    "作品信息不足或重复。",
+    "作品資訊不足或重複。",
+    "작품 정보가 부족하거나 중복되었습니다."
+  ],
+  "制作レコードが重複または不正です": [
+    "Production records are duplicated or invalid",
+    "制作记录重复或无效",
+    "製作紀錄重複或無效",
+    "제작 레코드가 중복되었거나 잘못되었습니다"
+  ],
+  "台本と配役が一致しません。": [
+    "Script and cast do not match.",
+    "剧本与演员表不一致。",
+    "劇本與演員表不一致。",
+    "대본과 배역이 일치하지 않습니다."
+  ],
+  "場面情報の形式が不正です。": [
+    "Invalid scene information format.",
+    "场景信息格式无效。",
+    "場景資訊格式無效。",
+    "장면 정보 형식이 잘못되었습니다."
+  ],
+  "場面画像": [
+    "Scene image",
+    "场景图片",
+    "場景圖片",
+    "장면 이미지"
+  ],
+  "場面音声": [
+    "Scene audio",
+    "场景音频",
+    "場景音訊",
+    "장면 음성"
+  ],
+  "採用テイクが見つかりません": [
+    "Adopted take not found",
+    "找不到采用的 Take",
+    "找不到採用的 Take",
+    "채택한 테이크를 찾을 수 없습니다"
+  ],
+  "採用行番号が不正です": [
+    "Invalid adopted line number",
+    "采用行号无效",
+    "採用行號無效",
+    "채택한 줄 번호가 잘못되었습니다"
+  ],
+  "設定情報が不正です。": [
+    "Invalid settings information.",
+    "设置信息无效。",
+    "設定資訊無效。",
+    "설정 정보가 잘못되었습니다."
+  ],
+  "配役（{0}）の画像": [
+    "Image for cast ({0})",
+    "演员表（{0}）的图片",
+    "演員表（{0}）的圖片",
+    "배역({0})의 이미지"
+  ],
+  "音響の指定または参照先が不正です。": [
+    "Invalid sound specification or reference.",
+    "音响的指定或引用目标无效。",
+    "音響的指定或參照目標無效。",
+    "음향 지정 또는 참조 대상이 잘못되었습니다."
+  ],
+  "initialCast に未登録の人物「{0}」がいます。": [
+    "initialCast contains an unregistered character \"{0}\".",
+    "initialCast 中有未登记的登场人物“{0}”。",
+    "initialCast 中有未登錄的登場人物「{0}」。",
+    "initialCast에 등록되지 않은 인물 \"{0}\"이(가) 있습니다."
+  ],
+  "initialCast は登場人物IDの配列で指定してください。": [
+    "Specify initialCast as an array of character IDs.",
+    "initialCast 请指定为登场人物 ID 的数组。",
+    "initialCast 請指定為登場人物 ID 的陣列。",
+    "initialCast는 등장인물 ID 배열로 지정하세요."
+  ],
+  "{0}{1}指定が不正です。": [
+    "{0}{1} specification is invalid.",
+    "{0}{1}指定无效。",
+    "{0}{1}指定無效。",
+    "{0}{1} 지정이 잘못되었습니다."
+  ],
+  "{0}{1}指定が重複しています。": [
+    "{0}{1} specification is duplicated.",
+    "{0}{1}指定重复。",
+    "{0}{1}指定重複。",
+    "{0}{1} 지정이 중복되었습니다."
+  ],
+  "{0}「{1}」が重複して舞台にいます。": [
+    "{0}\"{1}\" is duplicated on stage.",
+    "{0}“{1}”在舞台上重复出现。",
+    "{0}「{1}」在舞台上重複出現。",
+    "{0}\"{1}\"이(가) 무대에 중복으로 있습니다."
+  ],
+  "{0}「{1}」は既に舞台にいるため登場できません。": [
+    "{0}\"{1}\" cannot enter because they are already on stage.",
+    "{0}“{1}”已在舞台上，无法登场。",
+    "{0}「{1}」已在舞台上，無法登場。",
+    "{0}\"{1}\"은(는) 이미 무대에 있어 등장할 수 없습니다."
+  ],
+  "{0}「{1}」は舞台にいないため退場できません。": [
+    "{0}\"{1}\" cannot exit because they are not on stage.",
+    "{0}“{1}”不在舞台上，无法退场。",
+    "{0}「{1}」不在舞台上，無法退場。",
+    "{0}\"{1}\"은(는) 무대에 없어 퇴장할 수 없습니다."
+  ],
+  "{0}交代元「{1}」は舞台にいません。": [
+    "{0}Swap source \"{1}\" is not on stage.",
+    "{0}替换来源“{1}”不在舞台上。",
+    "{0}替換來源「{1}」不在舞台上。",
+    "{0}교체 원본 \"{1}\"이(가) 무대에 없습니다."
+  ],
+  "{0}交代先「{1}」は既に舞台にいます。": [
+    "{0}Swap target \"{1}\" is already on stage.",
+    "{0}替换目标“{1}”已在舞台上。",
+    "{0}替換目標「{1}」已在舞台上。",
+    "{0}교체 대상 \"{1}\"이(가) 이미 무대에 있습니다."
+  ],
+  "{0}交代指定が不正です。": [
+    "{0}Invalid swap specification.",
+    "{0}替换指定无效。",
+    "{0}替換指定無效。",
+    "{0}교체 지정이 잘못되었습니다."
+  ],
+  "{0}枠{1}には既に「{2}」がいます（最大5人）。": [
+    "{0}Slot {1} already has \"{2}\" (maximum 5 characters).",
+    "{0}栏位 {1} 已有“{2}”（最多 5 人）。",
+    "{0}欄位 {1} 已有「{2}」（最多 5 人）。",
+    "{0}{1}번 슬롯에는 이미 \"{2}\"이(가) 있습니다(최대 5명)."
+  ],
+  "{0}枠番号は5までです。": [
+    "{0}Slot numbers go up to 5.",
+    "{0}栏位编号最多为 5。",
+    "{0}欄位編號最多為 5。",
+    "{0}슬롯 번호는 5까지입니다."
+  ],
+  "{0}終了時の": [
+    "{0}end-of-line ",
+    "{0}结束时",
+    "{0}結束時",
+    "{0}종료 시 "
+  ],
+  "{0}配役「{1}」が不正です。": [
+    "{0}Cast \"{1}\" is invalid.",
+    "{0}演员表中的“{1}”无效。",
+    "{0}演員表中的「{1}」無效。",
+    "{0}배역 \"{1}\"이(가) 잘못되었습니다."
+  ],
+  "初期配置:": [
+    "Initial placement: ",
+    "初始配置：",
+    "初始配置：",
+    "초기 배치: "
+  ],
+  "終了時の": [
+    "End-of-line ",
+    "结束时",
+    "結束時",
+    "종료 시 "
+  ],
+  "舞台位置が不正です。": [
+    "Invalid stage position.",
+    "舞台位置无效。",
+    "舞台位置無效。",
+    "무대 위치가 잘못되었습니다."
+  ],
+  "ComfyUI Audio /history エラー ({0}): {1}": [
+    "ComfyUI Audio /history error ({0}): {1}",
+    "ComfyUI Audio /history 错误（{0}）：{1}",
+    "ComfyUI Audio /history 錯誤（{0}）：{1}",
+    "ComfyUI Audio /history 오류({0}): {1}"
+  ],
+  "ComfyUI Audio /prompt エラー ({0}): {1}": [
+    "ComfyUI Audio /prompt error ({0}): {1}",
+    "ComfyUI Audio /prompt 错误（{0}）：{1}",
+    "ComfyUI Audio /prompt 錯誤（{0}）：{1}",
+    "ComfyUI Audio /prompt 오류({0}): {1}"
+  ],
+  "ComfyUI Audio /view 取得エラー ({0}): {1}": [
+    "ComfyUI Audio /view fetch error ({0}): {1}",
+    "ComfyUI Audio /view 获取错误（{0}）：{1}",
+    "ComfyUI Audio /view 取得錯誤（{0}）：{1}",
+    "ComfyUI Audio /view 가져오기 오류({0}): {1}"
+  ],
+  "ComfyUI Audio の生成がタイムアウトしました。": [
+    "ComfyUI Audio generation timed out.",
+    "ComfyUI Audio 生成超时。",
+    "ComfyUI Audio 生成逾時。",
+    "ComfyUI Audio 생성 시간이 초과되었습니다."
+  ]
+}

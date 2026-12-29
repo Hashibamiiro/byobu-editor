@@ -1,0 +1,311 @@
+/* 台本「表情・衣装」compact preview editor (scoped to .look-editor). */
+dialog.look-editor {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  width: min(392px, calc(100vw - 16px));
+  max-height: min(80dvh, 700px);
+  z-index: 5012;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--fuf-border);
+  border-radius: 12px;
+  background: var(--fuf-surface);
+  color: var(--fuf-text);
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+/* Non-modal panel: never dim the stage behind it. */
+dialog.look-editor::backdrop { background: transparent; }
+.look-editor *,
+.look-editor *::before,
+.look-editor *::after { box-sizing: border-box; }
+
+.look-editor > header.look-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 8px 6px 12px;
+  background: var(--fuf-surface2);
+  border-bottom: 1px solid var(--fuf-border);
+}
+.look-editor .look-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.look-editor .look-title strong { flex: none; font-size: 14px; }
+.look-editor .look-title small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--fuf-prose);
+  font-size: 11px;
+}
+.look-editor .byobu-icon-button {
+  flex: none;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  gap: 0;
+  border-radius: 6px;
+  border: 1px solid var(--fuf-border);
+  background: var(--fuf-bg);
+  color: inherit;
+}
+.look-editor .byobu-icon-button:hover:not(:disabled) { border-color: var(--fuf-accent); }
+.look-editor .byobu-icon-button:disabled { opacity: .55; }
+.look-editor .byobu-icon-button.look-reset { display: none; }
+
+.look-editor button {
+  padding: 5px 9px;
+  background: var(--fuf-bg);
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  color: var(--fuf-text);
+  font: inherit;
+  cursor: pointer;
+  min-height: 32px;
+}
+/* Hover never borrows the pressed foreground: it keeps theme text on a light accent tint. */
+.look-editor button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fuf-accent) 14%, var(--fuf-bg));
+  border-color: var(--fuf-accent);
+  color: var(--fuf-text);
+}
+.look-editor button:disabled { opacity: .5; cursor: default; }
+.look-editor button[aria-pressed="true"],
+.look-editor button[aria-pressed="true"]:hover:not(:disabled),
+.look-editor button[aria-pressed="true"]:focus,
+.look-editor button[aria-pressed="true"]:focus-visible {
+  background: var(--fuf-accent);
+  color: var(--fuf-on-accent);
+  border-color: var(--fuf-accent);
+}
+.look-editor button.primary,
+.look-editor button.primary:hover:not(:disabled),
+.look-editor button.primary:focus-visible {
+  background: var(--fuf-accent);
+  color: var(--fuf-on-accent);
+  border-color: var(--fuf-accent);
+  font-weight: 700;
+}
+.look-editor button:focus-visible,
+.look-editor input:focus-visible { outline: 2px solid var(--fuf-accent); outline-offset: 1px; }
+.look-editor [role="alert"] { color: color-mix(in srgb, #d64545 60%, var(--fuf-text)); }
+
+.look-editor .look-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px;
+  display: grid;
+  gap: 9px;
+  scrollbar-color: var(--fuf-accent) var(--fuf-bg);
+  scrollbar-width: thin;
+}
+.look-editor .look-current {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 8px;
+  background: var(--fuf-surface2);
+  font-size: 12px;
+}
+.look-editor .look-current b { color: var(--fuf-text); font-weight: 700; }
+.look-editor .look-current small { color: var(--fuf-prose); font-size: 11px; line-height: 1.4; }
+
+.look-editor .look-section { display: grid; gap: 5px; min-width: 0; }
+.look-editor .look-label { font-size: 11px; color: var(--fuf-prose); font-weight: 700; }
+.look-editor .look-note { margin: 0; color: var(--fuf-prose); font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.look-editor .look-note[data-look-outfit-absent],
+.look-editor .look-note[data-look-outfit-missing] { color: var(--fuf-text); }
+.look-editor .look-note[data-look-outfit-missing] { color: color-mix(in srgb, #d99b2b 75%, var(--fuf-text)); }
+
+.look-editor .look-actors { display: flex; flex-wrap: wrap; gap: 6px; }
+.look-editor .look-actors button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 12px;
+}
+.look-editor .look-actors button small {
+  font-size: 10px;
+  opacity: .8;
+  padding: 0 4px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+.look-editor .look-view-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.look-editor .look-view-toggle { display: inline-flex; gap: 4px; }
+.look-editor .look-view-toggle button { min-height: 28px; padding: 3px 10px; font-size: 12px; }
+
+.look-editor .look-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.look-editor .look-card {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  padding: 4px !important;
+  min-height: 0;
+  text-align: center;
+  align-content: start;
+}
+.look-editor .look-card .look-card-thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 5px;
+  border: 1px solid var(--fuf-border);
+  background: var(--fuf-surface2);
+  position: relative;
+}
+.look-editor .look-card .look-card-thumb-empty { background: repeating-linear-gradient(45deg, var(--fuf-surface2), var(--fuf-surface2) 6px, var(--fuf-bg) 6px, var(--fuf-bg) 12px); }
+.look-editor .look-card .look-thumb {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Real thumbnails: upper-body crop (default), 顔 crop (local canvas alignment) or full-body contain. */
+.look-editor[data-view="upper"] .look-card .look-thumb {
+  object-fit: cover;
+  object-position: 50% 0%;
+  transform: scale(1.12);
+  transform-origin: 50% 0%;
+}
+.look-editor[data-view="face"] .look-card .look-thumb {
+  object-fit: cover;
+  object-position: 50% 0%;
+  transform-origin: 0 0;
+  transform: translate(var(--look-face-tx, -37.5%), var(--look-face-ty, 0%)) scale(var(--look-face-k, 1.75));
+}
+.look-editor[data-view="full"] .look-card .look-thumb {
+  object-fit: contain;
+  object-position: 50% 100%;
+}
+.look-editor .look-card .look-card-label {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.look-editor .look-card[aria-pressed="true"] .look-card-thumb { border-color: var(--fuf-accent); box-shadow: 0 0 0 1px var(--fuf-accent); }
+.look-editor .look-grid-outfit { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.look-editor .look-scopes { display: flex; flex-wrap: wrap; gap: 4px; }
+.look-editor .look-scopes label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-bg);
+  font-size: 12px;
+  cursor: pointer;
+  min-height: 32px;
+}
+.look-editor .look-scopes label:has(input:checked) {
+  border-color: var(--fuf-accent);
+  background: color-mix(in srgb, var(--fuf-accent) 16%, var(--fuf-bg));
+}
+.look-editor .look-scopes input { width: 16px; height: 16px; margin: 0; accent-color: var(--fuf-accent); }
+
+.look-editor .look-pending {
+  margin: 0;
+  display: grid;
+  gap: 1px;
+  padding: 6px 9px;
+  border: 1px solid var(--fuf-accent);
+  border-left-width: 3px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--fuf-accent) 12%, var(--fuf-bg));
+  font-size: 12px;
+  line-height: 1.4;
+}
+.look-editor .look-pending b { font-weight: 700; }
+.look-editor .look-pending small { color: var(--fuf-prose); font-size: 11px; line-height: 1.35; }
+.look-editor .look-error { font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; }
+
+.look-editor > footer.look-actions {
+  flex: none;
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--fuf-surface2);
+  border-top: 1px solid var(--fuf-border);
+}
+.look-editor .look-action-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.look-editor .look-action-row button { flex: 1 1 auto; white-space: nowrap; }
+.look-editor .look-action-row [data-look-cancel] { margin-left: auto; }
+
+/* Minimized: header only so the stage stays visible. */
+.look-editor.minimized { max-height: none; }
+.look-editor.minimized > :not(header) { display: none !important; }
+
+@media (min-width: 700px) {
+  .look-editor .look-head {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .look-editor .look-head:active { cursor: grabbing; }
+  .look-editor .byobu-icon-button.look-reset { display: inline-flex; }
+}
+
+@media (max-width: 699px) {
+  /* Dock flush under the measured work-header (incl. wrapped rows) and keep safe areas. */
+  dialog.look-editor {
+    position: fixed;
+    left: calc(6px + env(safe-area-inset-left, 0px));
+    right: calc(6px + env(safe-area-inset-right, 0px));
+    top: calc(var(--byobu-main-header-h, 44px) + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    width: auto;
+    max-width: none;
+    max-height: min(56dvh, 470px);
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
+  }
+  .look-editor > header.look-head { padding-left: 10px; padding-right: 6px; }
+  .look-editor .byobu-icon-button { width: 38px; min-width: 38px; height: 38px; }
+  .look-editor .look-body { padding: 8px 10px; }
+  .look-editor .look-actors button { min-height: 38px; }
+  .look-editor .look-view-toggle button { min-height: 36px; }
+  .look-editor .look-card .look-card-label { font-size: 11px; }
+  .look-editor .look-scopes label { min-height: 40px; flex: 1 1 auto; justify-content: center; }
+  .look-editor > footer.look-actions { padding: 7px 10px; }
+  .look-editor .look-action-row button { min-height: 40px; }
+}

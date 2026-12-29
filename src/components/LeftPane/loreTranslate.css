@@ -1,0 +1,424 @@
+/* Two-pane lore translation window + shared LoreTranslate content.
+   All colors, borders and scrollbars come from the active --fuf-* theme. */
+
+/* ---- Floating window shell (wraps the shared FloatingPane chrome) ---- */
+.byobu-floating-pane.lore-translate-window:not(.byobu-floating-pane--min) {
+  width: min(1120px, calc(100vw - 28px));
+  height: min(840px, calc(100dvh - 28px));
+}
+
+html[data-split='stack'] .byobu-floating-pane.lore-translate-window:not(.byobu-floating-pane--min) {
+  height: min(840px, calc(100dvh - var(--byobu-pane-top, 58px) - 10px));
+}
+
+.lore-translate-window .byobu-floating-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.lore-translate-window-body {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* ---- Root: two independently scrolling panes ---- */
+.lore-translate {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(260px, 36%) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border: 1px solid var(--fuf-border);
+  border-radius: 10px;
+  background: var(--fuf-surface);
+  color: var(--fuf-text);
+  overflow: hidden;
+}
+
+.lore-translate-window .lore-translate {
+  height: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.lore-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px 14px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--fuf-accent) var(--fuf-bg);
+}
+
+.lore-pane--source {
+  border-right: 1px solid var(--fuf-border);
+  background: color-mix(in srgb, var(--fuf-surface2) 55%, var(--fuf-surface));
+}
+
+.lore-pane--work {
+  background: var(--fuf-surface);
+}
+
+.lore-pane::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.lore-pane::-webkit-scrollbar-track {
+  background: var(--fuf-bg);
+  border-radius: 8px;
+}
+
+.lore-pane::-webkit-scrollbar-thumb {
+  border: 2px solid var(--fuf-bg);
+  border-radius: 8px;
+  background: var(--fuf-accent);
+}
+
+.lore-pane::-webkit-scrollbar-thumb:hover {
+  background: var(--fuf-accent);
+}
+
+.lore-pane::-webkit-scrollbar-corner {
+  background: var(--fuf-bg);
+}
+
+.lore-pane-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+/* ---- Headings & text ---- */
+.lore-translate h3,
+.lore-translate h4 {
+  margin: 0;
+  color: var(--fuf-text);
+}
+
+.lore-translate h3 {
+  font-size: 1rem;
+}
+
+.lore-translate h4 {
+  font-size: 0.9rem;
+  color: var(--fuf-accent);
+}
+
+.lore-translate small,
+.lore-translate .lore-hint {
+  color: var(--fuf-prose);
+  line-height: 1.5;
+}
+
+.lore-translate p {
+  margin: 0;
+  color: var(--fuf-prose);
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* ---- Fieldsets & labels ---- */
+.lore-translate fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 8px;
+  background: var(--fuf-surface2);
+}
+
+.lore-translate legend {
+  padding: 0 4px;
+  color: var(--fuf-accent);
+  font-size: 0.85rem;
+}
+
+.lore-translate label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--fuf-text);
+  font-size: 0.85rem;
+}
+
+.lore-translate label.lore-inline,
+.lore-translate label.lore-suggestion {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ---- All text inputs, selects and textareas use the theme ---- */
+.lore-translate input:not([type='checkbox']),
+.lore-translate select,
+.lore-translate textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: 8px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-bg);
+  color: var(--fuf-text);
+  caret-color: var(--fuf-accent);
+  font: inherit;
+  line-height: 1.6;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--fuf-accent) 55%, var(--fuf-border)) var(--fuf-bg);
+}
+
+.lore-translate select option {
+  background: var(--fuf-surface);
+  color: var(--fuf-text);
+}
+
+.lore-translate textarea {
+  min-height: 4em;
+  max-height: 44vh;
+  resize: vertical;
+}
+
+.lore-translate input:not([type='checkbox']):focus-visible,
+.lore-translate select:focus-visible,
+.lore-translate textarea:focus-visible,
+.lore-translate button:focus-visible {
+  border-color: var(--fuf-accent);
+  outline: 2px solid color-mix(in srgb, var(--fuf-accent) 65%, transparent);
+  outline-offset: 1px;
+}
+
+.lore-translate input::placeholder,
+.lore-translate textarea::placeholder {
+  color: var(--fuf-prose);
+}
+
+.lore-translate input:disabled,
+.lore-translate select:disabled,
+.lore-translate textarea:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.lore-translate textarea[aria-invalid='true'] {
+  border-color: var(--fuf-accent);
+  outline: 1px solid var(--fuf-accent);
+}
+
+.lore-translate input[type='checkbox'] {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  accent-color: var(--fuf-accent);
+  flex-shrink: 0;
+}
+
+.lore-translate .lore-entry input[type='checkbox'] {
+  margin-top: 3px;
+}
+
+/* ---- Buttons ---- */
+.lore-translate button {
+  padding: 6px 10px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-surface2);
+  color: var(--fuf-text);
+  font: inherit;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.lore-translate button:hover:not(:disabled) {
+  border-color: var(--fuf-accent);
+  background: color-mix(in srgb, var(--fuf-accent) 14%, var(--fuf-surface2));
+}
+
+.lore-translate button:active:not(:disabled) {
+  border-color: var(--fuf-accent);
+}
+
+.lore-translate button.primary {
+  border-color: var(--fuf-accent);
+  color: var(--fuf-accent);
+}
+
+.lore-translate button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---- Layout helpers ---- */
+.lore-translate .lore-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lore-translate .lore-selection-actions {
+  flex-shrink: 0;
+}
+
+.lore-translate .lore-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.lore-translate .lore-entry {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-bg);
+}
+
+.lore-translate .lore-entry--selected {
+  border-color: color-mix(in srgb, var(--fuf-accent) 55%, var(--fuf-border));
+}
+
+.lore-translate .lore-entry-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.lore-translate .lore-request {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* ---- Review / results ---- */
+.lore-translate .lore-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.lore-translate .lore-draft {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 8px;
+  background: var(--fuf-bg);
+}
+
+.lore-translate .lore-suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lore-translate .lore-suggestion {
+  padding: 2px 6px;
+  border: 1px dashed var(--fuf-border);
+  border-radius: 999px;
+  background: var(--fuf-surface);
+}
+
+/* ---- Status / alert blocks ---- */
+.lore-translate [role='status'],
+.lore-translate [role='alert'] {
+  padding: 8px;
+  border-inline-start: 3px solid var(--fuf-accent);
+  border-radius: 4px;
+  background: var(--fuf-bg);
+  color: var(--fuf-text);
+}
+
+.lore-translate .lore-save-row {
+  margin-top: 2px;
+}
+
+.lore-translate .lore-footnote {
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+/* ---- Confirmation overlays (selection changes / closing with drafts) ---- */
+.lore-translate .lore-confirm {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: color-mix(in srgb, var(--fuf-bg) 88%, transparent);
+  text-align: center;
+}
+
+.lore-translate .lore-confirm p {
+  max-width: 44ch;
+  color: var(--fuf-text);
+}
+
+.lore-translate .lore-confirm .lore-inline {
+  justify-content: center;
+}
+
+/* ---- Narrow fallback: stack panes vertically, each keeps its own scroll ---- */
+@media (max-width: 720px) {
+  .byobu-floating-pane.lore-translate-window:not(.byobu-floating-pane--min) {
+    width: min(1120px, calc(100vw - 16px));
+    height: min(860px, calc(100dvh - 36px));
+  }
+
+  html[data-split='stack'] .byobu-floating-pane.lore-translate-window:not(.byobu-floating-pane--min) {
+    height: min(860px, calc(100dvh - var(--byobu-pane-top, 58px) - 10px));
+  }
+
+  .lore-translate {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(130px, 40%) minmax(0, 1fr);
+  }
+
+  .lore-pane {
+    padding: 10px 12px 12px;
+  }
+
+  .lore-pane--source {
+    border-right: 0;
+    border-bottom: 1px solid var(--fuf-border);
+  }
+}

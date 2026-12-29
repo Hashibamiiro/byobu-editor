@@ -1,0 +1,518 @@
+/* 台本「登退場」compact cue editor (scoped to .cast-editor). */
+dialog.cast-editor {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 0;
+  width: min(400px, calc(100vw - 16px));
+  max-height: min(84dvh, 720px);
+  z-index: 5013;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--fuf-border);
+  border-radius: 12px;
+  background: var(--fuf-surface);
+  color: var(--fuf-text);
+  font-size: 13px;
+  line-height: 1.5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .5);
+}
+/* Non-modal panel: never dim the stage behind it. */
+dialog.cast-editor::backdrop { background: transparent; }
+.cast-editor *,
+.cast-editor *::before,
+.cast-editor *::after { box-sizing: border-box; }
+
+.cast-editor > header.cast-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 8px 6px 12px;
+  background: var(--fuf-surface2);
+  border-bottom: 1px solid var(--fuf-border);
+}
+.cast-editor .cast-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.cast-editor .cast-title strong { flex: none; font-size: 14px; }
+.cast-editor .cast-title small {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--fuf-prose);
+  font-size: 11px;
+}
+.cast-editor .byobu-icon-button {
+  flex: none;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 !important;
+  gap: 0;
+  border-radius: 6px;
+  border: 1px solid var(--fuf-border);
+  background: var(--fuf-bg);
+  color: inherit;
+}
+.cast-editor .byobu-icon-button:hover:not(:disabled) { border-color: var(--fuf-accent); }
+.cast-editor .byobu-icon-button:disabled { opacity: .55; }
+.cast-editor .byobu-icon-button.cast-reset { display: none; }
+
+.cast-editor button {
+  padding: 5px 9px;
+  background: var(--fuf-bg);
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  min-height: 32px;
+}
+.cast-editor button:hover:not(:disabled) { background: var(--fuf-surface); border-color: var(--fuf-accent); }
+.cast-editor button:disabled { opacity: .5; cursor: default; }
+.cast-editor button[aria-pressed="true"] {
+  background: var(--fuf-accent);
+  color: var(--fuf-bg);
+  border-color: var(--fuf-accent);
+}
+.cast-editor button.primary,
+.cast-editor button.primary:hover:not(:disabled) {
+  background: var(--fuf-accent);
+  color: var(--fuf-bg);
+  border-color: var(--fuf-accent);
+  font-weight: 700;
+}
+.cast-editor button.danger,
+.cast-editor button.danger:hover:not(:disabled) {
+  background: color-mix(in srgb, #d64545 82%, var(--fuf-bg));
+  color: var(--fuf-bg);
+  border-color: color-mix(in srgb, #d64545 82%, var(--fuf-bg));
+  font-weight: 700;
+}
+.cast-editor button:focus-visible,
+.cast-editor input:focus-visible,
+.cast-editor select:focus-visible { outline: 2px solid var(--fuf-accent); outline-offset: 1px; }
+.cast-editor [role="alert"] { color: color-mix(in srgb, #d64545 60%, var(--fuf-text)); }
+
+.cast-editor .cast-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px;
+  display: grid;
+  gap: 9px;
+  scrollbar-color: var(--fuf-accent) var(--fuf-bg);
+  scrollbar-width: thin;
+}
+.cast-editor .cast-current {
+  margin: 0;
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 8px;
+  background: var(--fuf-surface2);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.cast-editor .cast-current b { color: var(--fuf-text); font-weight: 700; }
+.cast-editor .cast-current small { color: var(--fuf-prose); font-size: 11px; line-height: 1.4; }
+
+.cast-editor .cast-section { display: grid; gap: 5px; min-width: 0; }
+.cast-editor .cast-label { font-size: 11px; color: var(--fuf-prose); font-weight: 700; }
+.cast-editor .cast-note {
+  margin: 0;
+  color: var(--fuf-prose);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.cast-editor .cast-timings { display: flex; flex-wrap: wrap; gap: 4px; }
+.cast-editor .cast-timings label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-bg);
+  font-size: 12px;
+  cursor: pointer;
+  min-height: 32px;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+.cast-editor .cast-timings label:has(input:checked) {
+  border-color: var(--fuf-accent);
+  background: color-mix(in srgb, var(--fuf-accent) 16%, var(--fuf-bg));
+}
+.cast-editor .cast-timings input { width: 16px; height: 16px; margin: 0; accent-color: var(--fuf-accent); }
+.cast-editor .cast-timings label:has(input:disabled) { opacity: .6; cursor: default; }
+
+.cast-editor .cast-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cast-editor .cast-chips button {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 12px;
+  min-height: 32px;
+  padding: 4px 10px;
+}
+.cast-editor .cast-chips button[aria-pressed="true"]::after {
+  content: "✓";
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.cast-editor .cast-replace-list { display: grid; gap: 5px; }
+.cast-editor .cast-replace-group { display: grid; gap: 4px; min-width: 0; }
+.cast-editor .cast-replace-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 12px;
+}
+.cast-editor .cast-replace-from { flex: 1 1 120px; min-width: 0; overflow-wrap: anywhere; }
+.cast-editor .cast-replace-row select {
+  flex: 1 1 140px;
+  min-width: 0;
+  min-height: 32px;
+  padding: 3px 6px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-bg);
+  color: var(--fuf-text);
+  font: inherit;
+}
+.cast-editor .cast-replace-row select:disabled { opacity: .55; }
+
+.cast-editor .cast-disabled-reasons {
+  margin: 0;
+  padding: 5px 8px;
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  border: 1px dashed var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-bg);
+  color: var(--fuf-prose);
+  font-size: 11px;
+  line-height: 1.45;
+}
+.cast-editor .cast-disabled-reasons li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.cast-editor .cast-disabled-reasons b {
+  color: var(--fuf-text);
+  font-weight: 700;
+}
+.cast-editor .cast-suggest-btn {
+  padding: 2px 8px;
+  min-height: 26px;
+  font-size: 11px;
+  font-weight: 600;
+  border-color: var(--fuf-accent);
+  color: var(--fuf-accent);
+  background: color-mix(in srgb, var(--fuf-accent) 10%, var(--fuf-bg));
+}
+.cast-editor .cast-suggest-btn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fuf-accent) 20%, var(--fuf-bg));
+}
+.cast-editor .cast-suggest-toggle[aria-pressed="true"],
+.cast-editor .cast-suggest-toggle[aria-pressed="true"]:hover:not(:disabled) {
+  background: var(--fuf-accent);
+  color: var(--fuf-bg);
+  border-color: var(--fuf-accent);
+  font-weight: 700;
+}
+
+.cast-editor .cast-anim-group {
+  display: grid;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-surface2);
+}
+.cast-editor .cast-anim-heading {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--fuf-prose);
+}
+.cast-editor .cast-anim-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px 7px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-bg);
+  font-size: 12px;
+}
+.cast-editor .cast-anim-group .cast-anim-row {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.cast-editor .cast-anim-label {
+  flex: 0 0 auto;
+  font-size: 11px;
+  color: var(--fuf-prose);
+  font-weight: 600;
+}
+.cast-editor .cast-anim-kind {
+  flex: 1 1 120px;
+  min-width: 0;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-bg);
+  color: var(--fuf-text);
+  font: inherit;
+  font-size: 12px;
+}
+.cast-editor .cast-anim-kind:disabled { opacity: .55; }
+.cast-editor .cast-anim-ms-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  color: var(--fuf-prose);
+}
+.cast-editor .cast-anim-ms {
+  width: 68px;
+  min-height: 28px;
+  padding: 2px 6px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-bg);
+  color: var(--fuf-text);
+  font: inherit;
+  font-size: 12px;
+  text-align: right;
+}
+.cast-editor .cast-anim-ms:disabled { opacity: .55; }
+
+.cast-editor .cast-preview-info {
+  display: grid;
+  gap: 2px;
+  padding: 7px 9px;
+  border: 1px solid var(--fuf-border);
+  border-left: 3px solid var(--fuf-accent);
+  border-radius: 8px;
+  background: var(--fuf-surface2);
+  font-size: 12px;
+  min-width: 0;
+}
+.cast-editor .cast-preview-info[data-valid="false"] {
+  border-left-color: color-mix(in srgb, #d64545 75%, var(--fuf-prose));
+}
+.cast-editor .cast-preview-info strong { font-weight: 700; }
+.cast-editor .cast-preview-info p { margin: 0; overflow-wrap: anywhere; }
+.cast-editor .cast-preview-info b { font-weight: 700; }
+.cast-editor .cast-preview-info small { color: var(--fuf-prose); font-size: 11px; line-height: 1.4; }
+
+.cast-editor .cast-pending {
+  margin: 0;
+  display: grid;
+  gap: 1px;
+  padding: 6px 9px;
+  border: 1px solid var(--fuf-accent);
+  border-left-width: 3px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--fuf-accent) 12%, var(--fuf-bg));
+  font-size: 12px;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.cast-editor .cast-pending b { font-weight: 700; }
+.cast-editor .cast-pending small { color: var(--fuf-prose); font-size: 11px; line-height: 1.35; }
+.cast-editor .cast-error { font-size: 12px; line-height: 1.45; overflow-wrap: anywhere; margin: 0; }
+
+.cast-editor > footer.cast-actions {
+  flex: none;
+  display: grid;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--fuf-surface2);
+  border-top: 1px solid var(--fuf-border);
+  max-height: 62dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.cast-editor .cast-action-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.cast-editor .cast-action-row button { flex: 1 1 auto; white-space: nowrap; }
+.cast-editor .cast-action-row [data-cast-cancel],
+.cast-editor .cast-action-row [data-cast-clear-cancel],
+.cast-editor .cast-action-row [data-cast-suggestion-cancel],
+.cast-editor .cast-action-row [data-cast-batch-move-clear] { margin-left: auto; }
+
+.cast-editor .cast-inline-offstage {
+  display: grid;
+  gap: 5px;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, #d64545 55%, var(--fuf-border));
+  border-left-width: 3px;
+  border-radius: 7px;
+  background: color-mix(in srgb, #d64545 9%, var(--fuf-bg));
+  font-size: 11px;
+  line-height: 1.45;
+}
+.cast-editor .cast-inline-offstage-msg {
+  margin: 0;
+  color: color-mix(in srgb, #d64545 45%, var(--fuf-text));
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.cast-editor .cast-inline-offstage-optin {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: var(--fuf-bg);
+  border: 1px solid var(--fuf-border);
+  color: var(--fuf-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 32px;
+}
+.cast-editor .cast-inline-offstage-optin:has(input:checked) {
+  border-color: var(--fuf-accent);
+  background: color-mix(in srgb, var(--fuf-accent) 14%, var(--fuf-bg));
+}
+.cast-editor .cast-inline-offstage-optin input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  margin: 0;
+  accent-color: var(--fuf-accent);
+}
+
+.cast-editor .cast-suggestion-confirm {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid var(--fuf-accent);
+  border-left-width: 3px;
+  border-radius: 8px;
+  background: var(--fuf-bg);
+  font-size: 12px;
+  min-width: 0;
+}
+.cast-editor .cast-suggestion-confirm > strong { font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.cast-editor .cast-suggestion-confirm > p { margin: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.cast-editor .cast-suggestion-steps {
+  margin: 0;
+  padding-left: 16px;
+  display: grid;
+  gap: 2px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--fuf-prose);
+}
+.cast-editor .cast-suggestion-steps b { color: var(--fuf-text); font-weight: 700; }
+
+.cast-editor .cast-clear-confirm {
+  display: grid;
+  gap: 6px;
+  padding: 8px;
+  border: 1px solid color-mix(in srgb, #d64545 55%, var(--fuf-border));
+  border-radius: 8px;
+  background: var(--fuf-bg);
+  font-size: 12px;
+  min-width: 0;
+}
+.cast-editor .cast-clear-confirm > strong { font-size: 13px; line-height: 1.45; overflow-wrap: anywhere; }
+.cast-editor .cast-clear-confirm > p { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
+
+.cast-editor .script-offstage {
+  gap: 4px;
+  padding: 6px 8px;
+  max-height: 210px;
+  overflow: auto;
+}
+.cast-editor .script-offstage > strong { font-size: 12px; line-height: 1.4; }
+.cast-editor .script-offstage > p { font-size: 11px; line-height: 1.45; }
+.cast-editor .script-offstage-list {
+  margin: 0;
+  padding-left: 16px;
+  gap: 2px;
+  max-height: 72px;
+  overflow: auto;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.cast-editor .script-offstage-list small { font-size: 10px; line-height: 1.35; }
+.cast-editor .script-offstage > small { font-size: 10px; line-height: 1.35; }
+.cast-editor .script-offstage-optin {
+  gap: 6px;
+  min-height: 32px;
+  padding: 4px 6px;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.cast-editor .script-offstage-optin input[type="checkbox"] { width: 16px; height: 16px; min-width: 16px; margin-top: 0; }
+
+/* Minimized: header only so the stage stays visible. */
+.cast-editor.minimized { max-height: none; }
+.cast-editor.minimized > :not(header) { display: none !important; }
+
+@media (min-width: 700px) {
+  .cast-editor .cast-head {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .cast-editor .cast-head:active { cursor: grabbing; }
+  .cast-editor .byobu-icon-button.cast-reset { display: inline-flex; }
+}
+
+@media (max-width: 699px) {
+  /* Dock flush under the measured work-header (incl. wrapped rows) and keep safe areas. */
+  dialog.cast-editor {
+    position: fixed;
+    left: calc(6px + env(safe-area-inset-left, 0px));
+    right: calc(6px + env(safe-area-inset-right, 0px));
+    top: calc(var(--byobu-main-header-h, 44px) + env(safe-area-inset-top, 0px)) !important;
+    bottom: auto !important;
+    width: auto;
+    max-width: none;
+    max-height: min(56dvh, 470px);
+    border-radius: 12px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .5);
+  }
+  .cast-editor > header.cast-head { padding-left: 10px; padding-right: 6px; }
+  .cast-editor .byobu-icon-button { width: 38px; min-width: 38px; height: 38px; }
+  .cast-editor .cast-body { padding: 8px 10px; min-height: 78px; overflow-anchor: none; }
+  .cast-editor .cast-chips button { min-height: 38px; }
+  .cast-editor .cast-timings label { min-height: 40px; }
+  .cast-editor .cast-replace-row select { min-height: 38px; }
+  .cast-editor .cast-anim-kind,
+  .cast-editor .cast-anim-ms { min-height: 36px; }
+  .cast-editor .cast-inline-offstage-optin { min-height: 38px; }
+  .cast-editor > footer.cast-actions { padding: 7px 10px; max-height: 46dvh; }
+  .cast-editor .cast-action-row button { min-height: 40px; }
+}

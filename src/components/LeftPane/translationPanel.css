@@ -1,0 +1,4 @@
+.translation-work textarea{width:100%;box-sizing:border-box;resize:vertical;min-height:4em;max-height:44vh;background:var(--fuf-bg);border:1px solid var(--fuf-border);border-radius:6px;color:var(--fuf-text);padding:8px;line-height:1.6;font:inherit}
+.translation-work p{white-space:pre-wrap;line-height:1.65;margin:8px 0;color:var(--fuf-prose)}
+.translation-work [role=status],.translation-work [role=alert]{padding:8px;border-inline-start:3px solid var(--fuf-accent)}
+.translation-work .drama-piece{min-width:0}

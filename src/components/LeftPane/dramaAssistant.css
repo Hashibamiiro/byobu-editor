@@ -1,0 +1,15 @@
+.drama-assist{min-width:0;overflow-wrap:anywhere;color:var(--fuf-text);font-size:13px}
+.drama-assist fieldset{min-width:0;margin:8px 0;padding:10px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:var(--fuf-surface);border:1px solid var(--fuf-border);border-radius:9px}
+.drama-assist label{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.drama-assist label select{flex:1 1 9em;min-width:0;max-width:100%;min-height:36px;background:var(--fuf-bg);color:inherit;border:1px solid var(--fuf-border);border-radius:6px;font:inherit}
+.drama-assist .drama-piece{padding:8px;border-radius:6px;background:var(--fuf-surface2)}
+.drama-piece [data-drama-text]{white-space:pre-wrap;line-height:1.7;padding:6px 0}
+.drama-assist small{font-size:12px;color:var(--fuf-prose)}
+.drama-assist button{min-height:36px;white-space:normal}
+.drama-assist .drama-range{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.drama-assist .drama-range input{width:5em;min-height:34px}
+.drama-assist .drama-review textarea{width:100%;min-width:0;min-height:6em;max-height:45vh;resize:vertical;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.5}
+.drama-assist .drama-review select,.drama-assist>label select{max-width:100%;min-height:36px}
+.drama-assist .drama-review [data-drama-pick]{width:100%;margin-top:8px}
+.drama-assist .drama-review [role=alert]{padding:8px;border-inline-start:3px solid var(--fuf-accent)}
+.drama-assist select,.drama-assist select option,.drama-assist .drama-range input{background-color:var(--fuf-bg);color:var(--fuf-text);border:1px solid var(--fuf-border);border-radius:6px;padding:5px}

@@ -1,0 +1,34 @@
+/* Scoped to the take editor only (all selectors start with .take-editor). */
+.take-editor > .take-guide{flex:none;margin:4px 0 6px;padding:0;border:1px solid var(--fuf-border);border-radius:8px;background:var(--fuf-surface2);line-height:1.5}
+.take-editor > .take-guide > .take-guide-summary{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 8px;cursor:pointer;list-style:none;font-size:11px;font-weight:600;color:var(--fuf-prose);user-select:none}
+.take-editor > .take-guide > .take-guide-summary::-webkit-details-marker{display:none}
+.take-editor > .take-guide > .take-guide-summary > span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.take-editor > .take-guide > .take-guide-summary .take-guide-chevron{flex:none;transition:transform .15s ease}
+.take-editor > .take-guide[open] > .take-guide-summary .take-guide-chevron{transform:rotate(180deg)}
+.take-editor > .take-guide > .take-guide-summary:focus-visible{outline:2px solid var(--fuf-accent);outline-offset:-2px;border-radius:7px}
+.take-editor > .take-guide > .take-guide-body{padding:0 8px 6px;border-top:1px solid var(--fuf-border);padding-top:5px}
+.take-editor > .take-guide p{margin:0}
+.take-editor > .take-guide p+p{margin-top:3px}
+.take-editor > .take-guide b{font-weight:700;color:var(--fuf-accent)}
+.take-editor > .take-guide [data-save=off]{color:var(--fuf-prose)}
+.take-editor .take-draft{display:flex;flex-direction:column;gap:4px;margin:6px 0 4px;padding:5px 7px;border:1px solid var(--fuf-border);border-radius:8px;background:var(--fuf-surface2)}
+.take-editor .take-draft .take-draft-actions{flex-wrap:wrap;gap:5px;align-items:center}
+.take-editor .take-draft .take-draft-consent{display:inline-flex;align-items:center;gap:4px;font-size:11px;white-space:normal}
+.take-editor .take-draft .take-draft-status{display:flex;flex-direction:column;gap:2px}
+.take-editor .take-draft .take-draft-status > small{display:block;line-height:1.45}
+.take-editor .take-draft [data-draft-state=saved]{color:var(--fuf-accent);font-weight:600}
+.take-editor .take-draft [data-draft-stale-hint]{color:var(--fuf-accent);font-weight:600}
+.take-editor .take-draft [data-draft-message]{color:var(--fuf-prose)}
+.take-editor > .take-body{flex:1 1 auto}
+.take-editor > .take-footer{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:6px;padding-top:6px;border-top:1px solid var(--fuf-border)}
+.take-editor > .take-footer small{flex:1;min-width:0}
+.take-editor > .take-footer [data-take-state=dirty]{color:var(--fuf-accent);font-weight:600}
+.take-editor > .take-footer .take-close{flex:none;min-width:88px;font-weight:600;border-color:var(--fuf-accent)}
+@media(max-width:480px){
+  .take-editor > .take-guide{font-size:11px}
+  .take-editor > .take-guide > .take-guide-summary{padding:5px 6px}
+  .take-editor > .take-guide > .take-guide-body{padding:4px 6px 5px}
+  .take-editor .take-draft{padding:4px 5px}
+  .take-editor .take-draft .take-tools button{min-height:34px}
+  .take-editor > .take-footer .take-close{min-width:96px;min-height:34px}
+}

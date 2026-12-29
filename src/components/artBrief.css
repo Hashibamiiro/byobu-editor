@@ -1,0 +1,11 @@
+.art-brief {display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:var(--fuf-surface2);border:1px solid var(--fuf-border);padding:12px;border-radius:10px;font-size:13px;line-height:1.55;min-width:0;margin:8px 0;text-align:start;flex:1 1 100%;overflow-wrap:anywhere}
+.art-brief label {cursor:pointer;min-width:0}
+.art-brief input {vertical-align:middle;accent-color:var(--fuf-accent)}
+.art-brief-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:10px}
+.art-brief-grid label,.art-output {display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.art-brief-grid select,.art-brief textarea {width:100%;min-width:0;box-sizing:border-box;font:inherit}
+.art-brief textarea {resize:vertical;min-height:7em;line-height:1.6;cursor:text}
+.art-brief-actions {display:flex;flex-wrap:wrap;gap:6px}
+.art-brief-actions button {white-space:normal;min-height:36px}
+.art-brief small {color:var(--fuf-prose);font-size:12px}
+.art-brief-warn,.art-brief b {color:var(--fuf-accent)}

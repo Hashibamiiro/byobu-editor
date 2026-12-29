@@ -1,0 +1,17 @@
+.byobu-shelf-title { margin: 0 0 6px; line-height: 0; }
+.byobu-shelf-logo svg { width: auto; max-width: 100%; height: clamp(48px, 12vw, 66px); }
+/* The lettering is drawn for light paper; lift only its ink on dark paper. */
+[data-dark='true'] .byobu-shelf-logo path[fill='#5a4a36'] { fill: var(--fuf-text); }
+/* Kept for screen readers and page search. */
+.byobu-shelf-title-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* High-contrast themes replace the paper but not drawn colours. */
+@media (forced-colors: active) {
+  .byobu-shelf-logo path { fill: CanvasText !important; stroke: none; }
+}

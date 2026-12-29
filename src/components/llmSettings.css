@@ -1,0 +1,375 @@
+/* Byobu Editor — LLM Settings, Vault, Prompt Slots & Typography Modal (Phase 3.0) */
+
+.byobu-floating-pane.llm-settings-window {
+  color-scheme: dark;
+  scrollbar-color: var(--fuf-accent) var(--fuf-bg);
+  accent-color: var(--fuf-accent);
+  font-size: 13px;
+}
+
+.byobu-floating-pane.llm-settings-window:not(.byobu-floating-pane--min) {
+  width: min(680px, calc(100vw - 28px));
+}
+
+.llm-settings-window *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+  background: var(--fuf-bg);
+}
+
+.llm-settings-window *::-webkit-scrollbar-thumb {
+  background: var(--fuf-accent);
+  border-radius: 9px;
+}
+
+/* The tabs stay in sight; only what is below them scrolls. */
+.llm-settings-window .byobu-floating-body {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.llm-settings-window-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.llm-settings-tabs {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 4px;
+  padding: 8px 14px 0;
+  border-bottom: 1px solid var(--fuf-border);
+  background: var(--fuf-surface);
+  overflow-x: auto;
+}
+
+.llm-settings-tab {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-bottom: 2px solid transparent;
+  border-radius: 8px 8px 0 0;
+  background: transparent;
+  color: var(--fuf-prose);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.llm-settings-tab:hover {
+  color: var(--fuf-text);
+  background: color-mix(in srgb, var(--fuf-text) 6%, transparent);
+}
+
+.llm-settings-tab[aria-selected='true'] {
+  color: var(--fuf-accent);
+  background: var(--fuf-surface2);
+  border-color: var(--fuf-border);
+  border-bottom-color: var(--fuf-accent);
+}
+
+.llm-settings-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  /* The same width with and without a scrollbar, from tab to tab. */
+  scrollbar-gutter: stable;
+  padding: 14px 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-color: var(--fuf-accent) var(--fuf-bg);
+  scrollbar-width: thin;
+}
+
+.llm-settings-card {
+  background: var(--fuf-surface2);
+  border: 1px solid var(--fuf-border);
+  border-radius: 8px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.llm-settings-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--fuf-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.llm-settings-help {
+  font-size: 11px;
+  color: var(--fuf-prose);
+  line-height: 1.55;
+  margin: 0;
+}
+
+.llm-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.llm-settings-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.llm-settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--fuf-text);
+}
+
+.llm-settings-field-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.llm-settings-value {
+  color: var(--fuf-accent);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.llm-settings-input,
+.llm-settings-select,
+.llm-settings-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--fuf-border);
+  background: var(--fuf-surface);
+  color: var(--fuf-text);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+.llm-settings-textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.llm-settings-btn {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 6px;
+  border: 1px solid var(--fuf-border);
+  background: color-mix(in srgb, var(--fuf-text) 9%, transparent);
+  color: var(--fuf-text);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.llm-settings-btn:hover:not(:disabled) {
+  border-color: var(--fuf-accent);
+  background: color-mix(in srgb, var(--fuf-accent) 16%, transparent);
+}
+
+.llm-settings-btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.llm-settings-btn--primary {
+  border-color: var(--fuf-accent);
+  background: var(--fuf-accent);
+  color: var(--fuf-bg);
+}
+
+.llm-settings-btn--primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+  background: var(--fuf-accent);
+}
+
+.llm-settings-btn--danger {
+  border-color: color-mix(in srgb, #d64545 55%, var(--fuf-border));
+  color: color-mix(in srgb, #d64545 62%, var(--fuf-text));
+}
+
+.llm-settings-btn--danger:hover:not(:disabled) {
+  border-color: #d64545;
+  background: color-mix(in srgb, #d64545 16%, transparent);
+}
+
+.llm-settings-btn[aria-pressed='true'] {
+  border-color: var(--fuf-accent);
+  background: color-mix(in srgb, var(--fuf-accent) 22%, transparent);
+  color: var(--fuf-accent);
+}
+
+.llm-settings-check {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.llm-settings-check input[type='checkbox'] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--fuf-accent);
+  cursor: pointer;
+}
+
+.llm-vault-notice {
+  padding: 9px 11px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--fuf-accent) 45%, var(--fuf-border));
+  background: color-mix(in srgb, var(--fuf-accent) 10%, var(--fuf-surface));
+  color: var(--fuf-text);
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.llm-vault-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid var(--fuf-border);
+}
+
+.llm-vault-badge--session {
+  background: color-mix(in srgb, var(--fuf-text) 10%, transparent);
+  color: var(--fuf-text);
+}
+
+.llm-vault-badge--unlocked {
+  border-color: color-mix(in srgb, var(--fuf-accent) 60%, var(--fuf-border));
+  background: color-mix(in srgb, var(--fuf-accent) 18%, transparent);
+  color: var(--fuf-accent);
+}
+
+.llm-vault-badge--locked {
+  border-color: color-mix(in srgb, #d69e2e 65%, var(--fuf-border));
+  background: color-mix(in srgb, #d69e2e 18%, transparent);
+  color: var(--fuf-text);
+}
+
+.llm-settings-status {
+  font-size: 12px;
+  color: var(--fuf-accent);
+  line-height: 1.5;
+}
+
+.llm-settings-error {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, #d64545 55%, var(--fuf-border));
+  background: color-mix(in srgb, #d64545 12%, var(--fuf-surface));
+  color: color-mix(in srgb, #d64545 58%, var(--fuf-text));
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.llm-slot-card {
+  background: var(--fuf-surface);
+  border: 1px solid var(--fuf-border);
+  border-radius: 8px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.llm-slot-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.llm-slot-label-input {
+  flex: 1 1 160px;
+}
+
+.llm-slot-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.llm-slot-controls .llm-settings-select {
+  width: auto;
+  flex: 1 1 130px;
+}
+
+.llm-typo-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.llm-typo-preview {
+  padding: 14px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--fuf-border);
+  background: var(--fuf-bg);
+  color: var(--fuf-text);
+}
+
+.llm-typo-preview p {
+  margin: 0 0 0.55em;
+}
+
+.llm-typo-preview p:last-child {
+  margin-bottom: 0;
+}
+
+.llm-settings-window button:focus-visible,
+.llm-settings-window input:focus-visible,
+.llm-settings-window select:focus-visible,
+.llm-settings-window textarea:focus-visible {
+  outline: 2px solid var(--fuf-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .byobu-floating-pane.llm-settings-window:not(.byobu-floating-pane--min) {
+    width: calc(100vw - 16px);
+  }
+
+  .llm-settings-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .llm-settings-input,
+  .llm-settings-select,
+  .llm-settings-textarea {
+    font-size: 16px;
+  }
+}

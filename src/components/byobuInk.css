@@ -1,0 +1,269 @@
+/* Ink cover animation layer + toggle (scoped to the Byobu shelf root). */
+.byobu-ink-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.byobu-ink-canvas[data-ink-enabled='false'] {
+  visibility: hidden;
+}
+
+.byobu-ink-grain,
+.byobu-ink-fiber {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.byobu-ink-grain {
+  opacity: 0.18;
+  mix-blend-mode: overlay;
+  background-size: 300px 300px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.byobu-ink-fiber {
+  opacity: 0.2;
+  mix-blend-mode: overlay;
+  background-size: 340px 340px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012 0.62' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+
+/* Shelf header action row: ink toggle sits left of the paper/language controls. */
+[data-shelf-paper='light']{--fuf-bg:#f2ebda;--fuf-surface:#fffcf4;--fuf-surface2:#fffaf0;--fuf-text:#332a20;--fuf-prose:#6c6050;--fuf-accent:#a18763;--fuf-on-accent:#000000;--fuf-border:#d7cab0;color-scheme:light}
+[data-shelf-paper='dark']{--fuf-bg:#17130f;--fuf-surface:#201c16;--fuf-surface2:#2a241c;--fuf-text:#d9c8aa;--fuf-prose:#a88d68;--fuf-accent:#baa27b;--fuf-on-accent:#17130f;--fuf-border:#3a2f20;color-scheme:dark}
+
+/* Frosted paper-glass cards over the ink canvas (new, drop and main panels). */
+.byobu-shelf-glass {
+  position: relative;
+  background: color-mix(in srgb, var(--fuf-surface) 74%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fuf-border) 88%, transparent);
+  box-shadow: 0 8px 22px color-mix(in srgb, #000 14%, transparent), inset 0 1px 0 color-mix(in srgb, #fff 18%, transparent);
+  -webkit-backdrop-filter: blur(12px) saturate(1.08);
+  backdrop-filter: blur(12px) saturate(1.08);
+  transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
+}
+
+[data-shelf-paper='light'] .byobu-shelf-glass {
+  background: color-mix(in srgb, #fffcf4 74%, transparent);
+  border-color: color-mix(in srgb, #d7cab0 90%, transparent);
+  box-shadow: 0 8px 22px rgba(96, 68, 32, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+[data-shelf-paper='dark'] .byobu-shelf-glass {
+  background: color-mix(in srgb, #201c16 74%, transparent);
+  border-color: color-mix(in srgb, #3a2f20 90%, transparent);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+/* Buttons without a style of their own follow the shelf, not the browser. */
+:where([data-shelf-paper] button) {
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--fuf-text) 32%, transparent);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--fuf-text);
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+:where([data-shelf-paper] button:disabled) {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.byobu-shelf-item {
+  display: flex;
+  align-items: center;
+  gap: 8px 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 8px;
+  background: var(--fuf-surface2);
+}
+
+.byobu-shelf-item-name {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.byobu-shelf-item-actions {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+
+.byobu-shelf-open {
+  border-color: var(--fuf-accent);
+  color: var(--fuf-accent);
+  font-weight: 700;
+}
+
+.byobu-shelf-delete {
+  color: var(--fuf-prose);
+}
+
+/* A work in a list of checkboxes: details move below a name they do not fit beside. */
+.byobu-shelf-pick {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.byobu-shelf-pick-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Name above, all actions in one row below. */
+@media (max-width: 560px) {
+  .byobu-shelf-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .byobu-shelf-item-name {
+    flex: none;
+  }
+
+  .byobu-shelf-item-actions > button {
+    flex: 1 1 auto;
+    padding-inline: 6px;
+  }
+
+  .byobu-shelf-item-actions > .byobu-shelf-delete {
+    flex: 0 0 44px;
+  }
+}
+
+.byobu-shelf-drop {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.byobu-shelf-drop[data-dragging='true'] {
+  background: color-mix(in srgb, var(--fuf-surface2) 82%, transparent);
+  border-color: var(--fuf-accent);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .byobu-shelf-glass { background: color-mix(in srgb, var(--fuf-surface) 94%, transparent); }
+  [data-shelf-paper='light'] .byobu-shelf-glass { background: color-mix(in srgb, #fffcf4 94%, transparent); }
+  [data-shelf-paper='dark'] .byobu-shelf-glass { background: color-mix(in srgb, #201c16 94%, transparent); }
+}
+
+@media (max-width: 640px) {
+  .byobu-shelf-glass {
+    -webkit-backdrop-filter: blur(9px) saturate(1.04);
+    backdrop-filter: blur(9px) saturate(1.04);
+  }
+  .byobu-shelf-glass button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .byobu-shelf-glass select {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .byobu-shelf-glass {
+    background: color-mix(in srgb, var(--fuf-surface) 94%, transparent);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  [data-shelf-paper='light'] .byobu-shelf-glass { background: color-mix(in srgb, #fffcf4 94%, transparent); }
+  [data-shelf-paper='dark'] .byobu-shelf-glass { background: color-mix(in srgb, #201c16 94%, transparent); }
+}
+
+.byobu-shelf-actions {
+  float: right;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px 8px;
+}
+
+@media (max-width: 520px) {
+  .byobu-shelf-actions {
+    float: none;
+    justify-content: flex-end;
+    margin: 0 0 6px;
+  }
+}
+
+.byobu-ink-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  border: 1px solid var(--fuf-border);
+  border-radius: 6px;
+  background: var(--fuf-surface2);
+  color: var(--fuf-text);
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.byobu-ink-toggle svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.byobu-ink-toggle:hover {
+  border-color: var(--fuf-accent);
+  color: var(--fuf-accent);
+}
+
+.byobu-ink-toggle[aria-pressed='true'] {
+  color: var(--fuf-accent);
+  border-color: color-mix(in srgb, var(--fuf-accent) 55%, var(--fuf-border));
+}
+
+.byobu-ink-toggle[aria-pressed='false'] {
+  opacity: 0.72;
+}
+
+.byobu-ink-toggle:focus-visible {
+  outline: 2px solid var(--fuf-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .byobu-ink-toggle {
+    transition: none;
+  }
+}
+/* Keep an unbroken work title within the project export form. */
+[data-shelf-card='modules'] fieldset > legend {
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+/* Use a darker foreground, while preserving the paper's existing accent border. */
+[data-shelf-paper='light'] .byobu-shelf-open {
+  color: #806641;
+}

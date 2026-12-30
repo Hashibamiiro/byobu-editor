@@ -9,6 +9,7 @@
  */
 
 import { browserLocalStorage } from './browserLocalStorage.ts';
+import { COMFY_URL, comfyName, comfyUrl } from './comfy.ts';
 
 export const IMAGE_GEN_CONFIG_STORAGE_KEY = 'byobu:imagegen:config:v1';
 
@@ -101,9 +102,9 @@ export function defaultImageGenPresets(): ImageGenPreset[] {
     },
     {
       id: 'local_comfyui',
-      name: 'ローカル ComfyUI (/comfy プロキシ)',
+      name: 'ローカル ComfyUI',
       provider: 'comfyui',
-      baseUrl: '/comfy',
+      baseUrl: COMFY_URL,
       model: '',
       defaultSize: '832x1216',
       defaultStylePrompt: 'masterpiece, best quality, anime style',
@@ -160,14 +161,14 @@ export function sanitizeImageGenConfig(raw: unknown): ImageGenConfig {
         ? ''
         : provider === 'comfyui' || provider === 'novelai'
           ? isValidImageGenEndpoint(baseUrlRaw)
-            ? baseUrlRaw
+            ? provider === 'comfyui' ? comfyUrl(baseUrlRaw) : baseUrlRaw
             : ''
           : isValidHttpUrl(baseUrlRaw)
             ? baseUrlRaw
             : '';
     presets.push({
       id,
-      name: typeof p.name === 'string' && p.name.trim() ? p.name.trim().slice(0, 100) : id,
+      name: typeof p.name === 'string' && p.name.trim() ? comfyName(p.name.trim().slice(0, 100)) : id,
       provider,
       baseUrl,
       model: typeof p.model === 'string' ? p.model.trim().slice(0, 120) : '',

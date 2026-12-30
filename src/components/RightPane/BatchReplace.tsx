@@ -96,10 +96,10 @@ function BatchCompare({asset, prepared, fileName}: {asset: AssetRecord; prepared
 
   const audio = prepared.kind === 'audio';
   return <div className="sound-batch-compare" ref={box} aria-label={`比較：${asset.name}`}>
-    <strong>比較：{asset.name}</strong>
+    <strong>比較：<span data-i18n-ignore="">{asset.name}</span></strong>
     <div className="sound-batch-compare-grid">
       <figure>
-        <figcaption>置き換え前：{asset.name}</figcaption>
+        <figcaption>置き換え前：<span data-i18n-ignore="">{asset.name}</span></figcaption>
         {beforeUrl
           ? (audio
             ? <audio controls preload="metadata" aria-label={`置き換え前の音声：${asset.name}`} src={beforeUrl}/>
@@ -108,7 +108,7 @@ function BatchCompare({asset, prepared, fileName}: {asset: AssetRecord; prepared
         <small>{asset.mime}・{bytes(asset.blob.size)}</small>
       </figure>
       <figure>
-        <figcaption>置き換え後：{fileName}</figcaption>
+        <figcaption>置き換え後：<span data-i18n-ignore="">{fileName}</span></figcaption>
         {afterUrl
           ? (audio
             ? <audio controls preload="metadata" aria-label={`置き換え後の音声：${fileName}`} src={afterUrl}/>
@@ -602,7 +602,7 @@ export function BatchReplace({work, assets, rows, archivedLines, sessions, onDon
                     onClick={() => changeTarget(it.key, name)}
                   ><span data-i18n-ignore="">{name}</span></button>)}
                 </div>}
-                {duplicate && <small role="alert">同じ素材「{it.target}」が重複しています。</small>}
+                {duplicate && <small role="alert">同じ素材「<span data-i18n-ignore="">{it.target}</span>」が重複しています。</small>}
                 {rowError && <small role="alert">{rowError}</small>}
                 <div className="sound-batch-row-actions">
                   <button

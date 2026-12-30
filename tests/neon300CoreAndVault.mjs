@@ -342,7 +342,7 @@ test('llmClient: formats 401, 404, and network errors with clear Japanese messag
           throw new TypeError('Failed to fetch');
         },
       }),
-    /ローカルLLMサーバーに接続できませんでした/,
+    /「127\.0\.0\.1:11434」が応答しません/,
   );
 
   await assert.rejects(
@@ -355,7 +355,7 @@ test('llmClient: formats 401, 404, and network errors with clear Japanese messag
           throw new TypeError('Failed to fetch');
         },
       }),
-    /CORS/,
+    /「ollama\.com」に届きませんでした/,
   );
 });
 

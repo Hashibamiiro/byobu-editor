@@ -59,6 +59,8 @@ import {
   type NaiStudioState,
 } from './NaiStudioPanel';
 import './llmSettings.css';
+import { COMFY_URL } from '../core/comfy';
+import { ComfyHelp } from './ComfyHelp';
 
 type StudioTab = 'single' | 'expressions' | 'providers';
 
@@ -1968,8 +1970,8 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                       nextProvider === 'comfyui' &&
                       (!baseUrlDraft.trim() || baseUrlDraft.trim() === 'http://127.0.0.1:7860')
                     ) {
-                      setBaseUrlDraft('/comfy');
-                      patchActivePreset({ provider: nextProvider, baseUrl: '/comfy' });
+                      setBaseUrlDraft(COMFY_URL);
+                      patchActivePreset({ provider: nextProvider, baseUrl: COMFY_URL });
                     } else if (nextProvider === 'novelai' && !baseUrlDraft.trim()) {
                       setBaseUrlDraft(NAI_URL);
                       setModelDraft(modelDraft.trim() || 'nai-diffusion-4-5-full');
@@ -2004,7 +2006,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                       data-imggen-base-url
                       placeholder={
                         activePreset.provider === 'comfyui'
-                          ? '/comfy （または http://127.0.0.1:8188）'
+                          ? COMFY_URL
                           : activePreset.provider === 'novelai'
                             ? NAI_URL
                             : 'https://generativelanguage.googleapis.com/v1beta'
@@ -2084,8 +2086,8 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                     <span className="llm-settings-help">
                       送信時に <code>{'{{prompt}}'}</code> <code>{'{{negative}}'}</code> <code>{'{{width}}'}</code>{' '}
                       <code>{'{{height}}'}</code> <code>{'{{seed}}'}</code>（img2img 時は <code>{'{{image}}'}</code>）を自動置換します。
-                      dev 環境ではエンドポイントに <code>/comfy</code> を指定すると Vite プロキシ経由で <code>http://127.0.0.1:8188</code> へ CORS 回避接続できます。
                     </span>
+                    <ComfyHelp />
                   </label>
                 ) : null}
 

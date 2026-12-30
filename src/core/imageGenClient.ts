@@ -13,6 +13,8 @@
 import { isNaiEconomy, NAI_ECONOMY_STEPS, naiReferenceFields, naiRequestModel, naiSourceBase64, prepareNaiReferences, type NaiPrepared, type NaiReference } from './naiImages.ts';
 import { unzipSync } from 'fflate';
 import { isValidHttpUrl, isValidImageGenEndpoint, type ImageGenPreset } from './imageGenConfig.ts';
+import { comfyMissing, COMFY_NO_PROXY } from './comfy.ts';
+import { reach } from './reach.ts';
 import { imageMimeFromBytes } from './assetTrashModel.ts';
 import { isLocalOrPrivateUrl } from './lnaPermission.ts';
 
@@ -240,7 +242,7 @@ export async function fetchNovelAiSubscription(
   if (!apiBase.startsWith('/')) {
     assertSafeApiKeyTransport(url, apiKey);
   }
-  const res = await fetch(url, {
+  const res = await reach(url, {
     method: 'GET',
     credentials: 'omit',
     headers: {
@@ -579,7 +581,7 @@ export async function generateImage(
     parts.push({ text: prompt });
 
     const aspectMatch = /^\d+:\d+$/.test((req.size ?? '').trim()) ? (req.size ?? '').trim() : '';
-    const res = await fetch(url, {
+    const res = await reach(url, {
       method: 'POST',
       credentials: 'omit',
       headers: {
@@ -642,7 +644,7 @@ export async function generateImage(
     if (req.size && /^\d+x\d+$/i.test(req.size.trim())) {
       body.size = req.size.trim();
     }
-    const res = await fetch(url, {
+    const res = await reach(url, {
       method: 'POST',
       credentials: 'omit',
       headers: {
@@ -667,7 +669,7 @@ export async function generateImage(
       };
     }
     if (typeof first?.url === 'string' && isValidHttpUrl(first.url)) {
-      const imgRes = await fetch(first.url, { credentials: 'omit', signal });
+      const imgRes = await reach(first.url, { credentials: 'omit', signal });
       if (!imgRes.ok) throw Error(`生成画像の取得に失敗しました (${imgRes.status})。`);
       const arr = new Uint8Array(await imgRes.arrayBuffer());
       const validated = bytesToValidatedImageBlob(arr, imgRes.headers.get('content-type') || undefined);
@@ -698,13 +700,13 @@ export async function generateImage(
       assertSafeApiKeyTransport(url, apiKey);
       headers.Authorization = `Bearer ${apiKey.trim()}`;
     }
-    const res = await fetch(url, {
+    const res = await reach(url, {
       method: 'POST',
       credentials: 'omit',
       headers,
       body: JSON.stringify(payload),
       signal,
-    });
+    }, { server: 'sdwebui' });
     if (!res.ok) {
       const detail = await res.text().catch(() => '');
       throw Error(`ローカル WebUI 生成エラー (${res.status}): ${detail.slice(0, 200) || res.statusText}`);
@@ -756,7 +758,7 @@ export async function generateImage(
       cfgRescale: req.naiCfgRescale,
       sampler: req.naiSampler,
     });
-    const res = await fetch(url, {
+    const res = await reach(url, {
       method: 'POST',
       credentials: 'omit',
       headers: {
@@ -846,12 +848,13 @@ export async function generateImage(
                 ? 'avif'
                 : 'png';
         fd.append('image', req.referenceBlob, `byobu_ref_${Date.now()}.${ext}`);
-        const upRes = await fetch(`${baseUrl}/upload/image`, {
+        const upRes = await reach(`${baseUrl}/upload/image`, {
           method: 'POST',
           credentials: 'omit',
           body: fd,
           signal: ac.signal,
-        });
+        }, { server: 'comfyui' });
+        if (comfyMissing(baseUrl, upRes)) throw Error(COMFY_NO_PROXY);
         if (!upRes.ok) {
           const detail = await upRes.text().catch(() => '');
           throw Error(`ComfyUI 参照画像アップロードエラー (${upRes.status}): ${detail.slice(0, 200) || upRes.statusText}`);
@@ -879,13 +882,14 @@ export async function generateImage(
           ? crypto.randomUUID()
           : `byobu-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
-      const promptRes = await fetch(`${baseUrl}/prompt`, {
+      const promptRes = await reach(`${baseUrl}/prompt`, {
         method: 'POST',
         credentials: 'omit',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: workflow, client_id: clientId }),
         signal: ac.signal,
-      });
+      }, { server: 'comfyui' });
+      if (comfyMissing(baseUrl, promptRes)) throw Error(COMFY_NO_PROXY);
       if (!promptRes.ok) {
         const detail = await promptRes.text().catch(() => '');
         throw Error(`ComfyUI /prompt エラー (${promptRes.status}): ${detail.slice(0, 200) || promptRes.statusText}`);
@@ -906,11 +910,11 @@ export async function generateImage(
           throw Error('ComfyUI の生成がタイムアウトしました。');
         }
 
-        const histRes = await fetch(`${baseUrl}/history/${encodeURIComponent(promptId)}`, {
+        const histRes = await reach(`${baseUrl}/history/${encodeURIComponent(promptId)}`, {
           method: 'GET',
           credentials: 'omit',
           signal: ac.signal,
-        });
+        }, { server: 'comfyui' });
         if (!histRes.ok) {
           const detail = await histRes.text().catch(() => '');
           throw Error(`ComfyUI /history エラー (${histRes.status}): ${detail.slice(0, 200) || histRes.statusText}`);
@@ -948,11 +952,11 @@ export async function generateImage(
         subfolder: foundImage.subfolder,
         type: foundImage.type,
       });
-      const viewRes = await fetch(`${baseUrl}/view?${viewParams.toString()}`, {
+      const viewRes = await reach(`${baseUrl}/view?${viewParams.toString()}`, {
         method: 'GET',
         credentials: 'omit',
         signal: ac.signal,
-      });
+      }, { server: 'comfyui' });
       if (!viewRes.ok) {
         const detail = await viewRes.text().catch(() => '');
         throw Error(`ComfyUI /view 取得エラー (${viewRes.status}): ${detail.slice(0, 200) || viewRes.statusText}`);

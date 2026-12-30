@@ -31,7 +31,7 @@ export function useTtsPermission(endpointUrl: string) {
   }, [refreshPermission]);
 
   /**
-   * 必ずボタンクリック等のユーザー操作起点で呼び出す（初回 LNA プロンプト発火用）
+   * 失敗した理由を返す（つながれば null）。必ずボタンクリック等のユーザー操作起点で呼び出す（初回 LNA プロンプト発火用）
    */
   const requestAndTest = useCallback(async () => {
     setTesting(true);
@@ -42,7 +42,7 @@ export function useTtsPermission(endpointUrl: string) {
     }
     await refreshPermission();
     setTesting(false);
-    return res.ok;
+    return res.ok ? null : res.error || '接続に失敗しました';
   }, [refreshPermission]);
 
   return {

@@ -10,6 +10,7 @@
  */
 
 import { browserLocalStorage } from './browserLocalStorage.ts';
+import { COMFY_URL, comfyName, comfyUrl } from './comfy.ts';
 
 import { isValidHttpUrl, isValidImageGenEndpoint } from './imageGenConfig.ts';
 
@@ -49,9 +50,9 @@ export function defaultSfxGenPresets(): SfxGenPreset[] {
     },
     {
       id: 'local_comfyui_audio',
-      name: 'ローカル ComfyUI Audio (/comfy プロキシ)',
+      name: 'ローカル ComfyUI Audio',
       provider: 'comfyui_audio',
-      baseUrl: '/comfy',
+      baseUrl: COMFY_URL,
       defaultDurationSec: 4.0,
       workflowJson: '',
     },
@@ -113,7 +114,7 @@ export function sanitizeSfxGenConfig(raw: unknown): SfxGenConfig {
         ? ''
         : provider === 'comfyui_audio'
           ? isValidImageGenEndpoint(baseUrlRaw)
-            ? baseUrlRaw
+            ? comfyUrl(baseUrlRaw)
             : ''
           : isValidHttpUrl(baseUrlRaw)
             ? baseUrlRaw
@@ -122,7 +123,7 @@ export function sanitizeSfxGenConfig(raw: unknown): SfxGenConfig {
     const inf = clampNum(p.defaultPromptInfluence, 0, 1);
     presets.push({
       id,
-      name: typeof p.name === 'string' && p.name.trim() ? p.name.trim().slice(0, 100) : id,
+      name: typeof p.name === 'string' && p.name.trim() ? comfyName(p.name.trim().slice(0, 100)) : id,
       provider,
       baseUrl,
       ...(dur !== undefined ? { defaultDurationSec: dur } : {}),

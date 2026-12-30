@@ -1,8 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import pwa from './src/pwa/build.mjs';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), pwa()],
   base: './',
   // Used only by the Lua worker, so the first scan misses it and would reload the page later.
   optimizeDeps: { include: ['wasmoon'] },

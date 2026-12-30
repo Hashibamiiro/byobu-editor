@@ -82,6 +82,9 @@ export type DuplicateLineAudioSnapshot = DuplicateAudioSnapshot;
 export type DuplicateLineAudioUpdate = DuplicateAudioUpdate;
 
 interface TtsJob {
+  /** Asked for with others in one go: these are all made with the settings they were begun with. */
+  bulk?: boolean;
+  text: string;
   hk: string;
   quoteIndex: number;
   voice: string;
@@ -192,7 +195,7 @@ export class IrodoriTtsClient {
   private genQueue: TtsJob[] = [];
   private genRunning: TtsJob | null = null;
   private activeFetchAbort: AbortController | null = null;
-  private waiters = new Map<string, Array<(buf: ArrayBuffer | null) => void>>();
+  private waiters = new Map<string, Array<{ job: TtsJob; done: (buf: ArrayBuffer | null) => void }>>();
 
   get cameraClock(){return (this.audioCtx?.currentTime??0)*1000}
   private audioCtx: AudioContext | null = null;
@@ -213,12 +216,16 @@ export class IrodoriTtsClient {
   }
   private callbackSubscribers = new Set<TtsPlaybackCallbacks>();
 
-  configure(partial: Partial<TtsClientConfig>): void {
+  private configured(partial: Partial<TtsClientConfig>): TtsClientConfig {
     let base: TtsClientConfig = this.config;
     if (partial.provider && partial.provider !== this.config.provider) {
       base = { ...this.config, ...providerRuntimeDefaults(partial.provider), provider: partial.provider };
     }
-    const next = { ...base, ...partial };
+    return { ...base, ...partial };
+  }
+
+  configure(partial: Partial<TtsClientConfig>): void {
+    const next = this.configured(partial);
     if (JSON.stringify(next) !== JSON.stringify(this.config)) this.cancelTurn();
     this.config = next;
   }
@@ -232,7 +239,19 @@ export class IrodoriTtsClient {
     this.configure(runtimePatchFromTtsConfig(loadTtsProvidersConfig()) as Partial<TtsClientConfig>);
   }
 
-  /** Something has just ended. What goes on with it does so at once; whatever the reader starts next is read with the new ones. */
+  /** One line has ended, and in a play the next begins at once: taken over between the two. The play goes on; what was made ahead with the ones before is made again. */
+  private followBetween(): void {
+    const ahead = [...this.jobsByHk.values()];
+    if (this.following === undefined || this.batch || this.editingTake || this.playingHk || this.currentSource || this.starting || ahead.some((job) => job.autoplay || job.bulk)) return;
+    clearTimeout(this.following);
+    this.following = undefined;
+    const next = this.configured(runtimePatchFromTtsConfig(loadTtsProvidersConfig()) as Partial<TtsClientConfig>);
+    if (JSON.stringify(next) === JSON.stringify(this.config)) return;
+    for (const job of ahead) this.cancelJob(job.hk);
+    this.config = next;
+    this.prefetchBatch(ahead);
+  }
+  /** Something has just ended, and nothing follows it: whatever the reader starts next is read with the new ones. */
   private followSoon(): void {
     if (this.following === undefined) return;
     clearTimeout(this.following);
@@ -308,6 +327,7 @@ export class IrodoriTtsClient {
   }
 
   private emit<K extends Exclude<keyof TtsPlaybackCallbacks, 'speaker'>>(key: K, ...args: Parameters<NonNullable<TtsPlaybackCallbacks[K]>>): void {
+    if (key === 'onLineEnd') this.followBetween();
     for (const callbacks of [...this.callbackSubscribers]) {
       const fn = callbacks[key] as ((...a: unknown[]) => void) | undefined;
       fn?.(...args);
@@ -791,7 +811,10 @@ export class IrodoriTtsClient {
         const {voice,text,quoteIndex}=next.value;
         if(!voice || this.isFullyCached(voice,text)) continue;
         const job=this.createJob(voice,text,quoteIndex,false);
-        if(!job.chunks.length || this.jobsByHk.has(job.hk)) continue;
+        if(!job.chunks.length) continue;
+        const queued=this.jobsByHk.get(job.hk);
+        if(queued) { queued.bulk=true; continue; }
+        job.bulk=true;
         this.errorHks.delete(job.hk);
         this.enqueueJob(job,false);
       }
@@ -1304,6 +1327,7 @@ export class IrodoriTtsClient {
       hk: makeLineHashKey(voice, text),
       quoteIndex,
       voice,
+      text,
       chunks: useLegacy?[normalizeTtsTextForProvider(this.config.provider,text,this.config.periodMode)].filter(Boolean):plan.chunks,
       seed: this.config.seed,
       periodMode: this.config.periodMode,
@@ -1357,12 +1381,12 @@ export class IrodoriTtsClient {
     this.resolveWaiters(key, buf);
   }
 
-  private waitForChunk(key: string): Promise<ArrayBuffer | null> {
+  private waitForChunk(key: string, job: TtsJob): Promise<ArrayBuffer | null> {
     const hit = this.cache.get(key);
     if (hit) {this.cache.delete(key);this.cache.set(key,hit);return Promise.resolve(hit);}
     return new Promise((resolve) => {
       const list = this.waiters.get(key) ?? [];
-      list.push(resolve);
+      list.push({ job, done: resolve });
       this.waiters.set(key, list);
     });
   }
@@ -1371,13 +1395,16 @@ export class IrodoriTtsClient {
     const list = this.waiters.get(key);
     if (!list) return;
     this.waiters.delete(key);
-    for (const cb of list) cb(buf);
+    for (const one of list) one.done(buf);
   }
 
+  /** Nothing more comes of this job. One that has taken its place, for the same line and maybe another server, goes on being waited for. */
   private releaseWaiters(job: TtsJob): void {
-    for (const chunk of job.chunks) {
-      const key = this.chunkKey(job.voice, chunk, job.seed, job.periodMode);
-      if (!this.cache.has(key)) this.resolveWaiters(key, null);
+    for (const [key, list] of [...this.waiters]) {
+      const rest = list.filter((one) => one.job !== job);
+      if (rest.length === list.length) continue;
+      if (rest.length) this.waiters.set(key, rest); else this.waiters.delete(key);
+      for (const one of list) if (one.job === job) one.done(null);
     }
   }
 
@@ -1445,7 +1472,7 @@ export class IrodoriTtsClient {
         break;
       }
       const key = this.chunkKey(job.voice, chunk, job.seed, job.periodMode);
-      const buf = await this.waitForChunk(key);
+      const buf = await this.waitForChunk(key, job);
       if (!buf || mySeq !== this.playSeq) {
         completed = false;
         break;

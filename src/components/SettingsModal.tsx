@@ -7,6 +7,7 @@ import { useViewerStore } from '../store/useViewerStore';
 import { IconButton } from './IconControls';
 import { RangeInput } from './RangeInput';
 import { TtsSettingsSection } from './TtsSettingsSection';
+import { PwaSettings } from './PwaParts';
 import { setLiveAnyway, setLiveSprites, useLiveChoice } from '../store/liveMotion';
 import { liveNow } from '../core/liveSprite';
 import { LanguageSelect, t, useLanguage } from '../i18n/runtime';
@@ -187,6 +188,8 @@ export const SettingsModal: React.FC<{onFull:()=>void;resetSplit:()=>void}> = ({
             </div>
             <LanguageSelect ariaLabel="表示言語" title="表示言語" testId="settings-language" />
           </div>
+
+          <PwaSettings />
 
           {/* カラーテーマ */}
           <div

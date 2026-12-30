@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { openTo } from '../src/core/cutFrame.ts';
 import { letIn, reach, whyUnreached } from '../src/core/reach.ts';
 import { comfyMissing, comfyName, comfyUrl, COMFY_URL } from '../src/core/comfy.ts';
-import { defaultTtsProvidersConfig, saveTtsProvidersConfig } from '../src/core/ttsProviders.ts';
+import { defaultTtsProvidersConfig, mergeTtsProviders, saveTtsProvidersConfig } from '../src/core/ttsProviders.ts';
 import { testLlmConnection } from '../src/core/llmClient.ts';
 import { registerTranslations, translateString } from '../src/i18n/runtime.ts';
 
@@ -80,7 +80,7 @@ test('every reason is there in every language, with the address and what to put 
   for (const key of Object.keys(words)) { const text = key.replace('{0}', /\{0\}[行件]/.test(key) ? '3' : '127.0.0.1:8188').replace('{1}', long);
     for (const lang of ['en', 'zh-CN', 'zh-TW', 'ko']) { const told = translateString(text, lang); assert.ok(told && told !== text, `${lang} ${text}`); assert.doesNotMatch(told, /[ぁ-んァ-ヶ]|\{\d\}/); if (key.includes('{0}')) assert.ok(told.includes(/\{0\}[行件]/.test(key) ? '3' : '127.0.0.1:8188')); if (key.includes('{1}')) assert.ok(told.includes(long)); } }
   // What the code says is what the dictionary knows.
-  const source = readFileSync(new URL('../src/core/reach.ts', import.meta.url), 'utf8').replaceAll('${url.pathname}', '').replaceAll('${at}', '{0}').replace(/\$\{(?:how|origin)\}/g, '{1}');
+  const source = readFileSync(new URL('../src/core/reach.ts', import.meta.url), 'utf8').replaceAll('${at}', '{0}').replace(/\$\{(?:how|origin)\}/g, '{1}');
   for (const [, , said] of source.matchAll(/(['`])([^'`\n]*[ぁ-ん][^'`\n]*)\1/g)) assert.ok(words[said] || said === '接続先URLの形式が正しくありません。' /* in another dictionary */, said);
 });
 
@@ -119,17 +119,36 @@ test('whoever gives up is not kept waiting, and nothing more is asked', async ()
 
 test('what the browser itself refuses is not laid on the server, and the key is not repeated', async () => {
   await on(SITE, 'granted', async () => {
-    for (const said of ["Failed to execute 'fetch' on 'Window': Failed to read the 'headers' property from 'RequestInit': String contains non ISO-8859-1 code point.", 'Window.fetch: Cannot convert value in record<ByteString, ByteString> branch to ByteString', "Header 'authorization' has invalid value: 'Bearer ｋｅｙ'", "Failed to execute 'fetch' on 'Window': Invalid value", 'Type error']) {
-      let n = 0; await assert.rejects(reach('https://api.example/', {}, { fetchImpl: async () => { n += 1; throw new TypeError(said); } }), (e) => /^APIキーに使えない文字/.test(e.message) && !e.cause); assert.equal(n, 1);
+    for (const said of ["String contains non ISO-8859-1 code point.", "Header 'authorization' has invalid value: 'Bearer ｋｅｙ'", 'Type error']) for (const headers of [{ authorization: 'Bearer ｋｅｙ' }, [['authorization', 'Bearer a\nb']], { authorization: 'Bearer a\x01b' }, { authorization: 'Bearer a\x7f' }]) {
+      let n = 0; await assert.rejects(reach('https://api.example/', { headers }, { fetchImpl: async () => { n += 1; throw new TypeError(said); } }), (e) => /^APIキーに使えない文字/.test(e.message) && !e.cause); assert.equal(n, 1);
     }
+    // The same words of an older Safari where there is no key, or a good one: the server is looked for. A line break after the key is taken off by the browser.
+    for (const headers of [undefined, { 'content-type': 'application/json' }, { authorization: 'Bearer key\n' }]) await assert.rejects(reach('https://api.example/', { headers }, { fetchImpl: async () => { throw new TypeError('Type error'); } }), /に届きませんでした/);
     // Safari says this of a server that does not let the page in.
     await assert.rejects(reach('https://api.example/', {}, { fetchImpl: async (_, init) => { if (init.mode === 'no-cors') return new Response(null); throw new TypeError('Request header field authorization is not allowed by Access-Control-Allow-Headers.'); } }), /CORSに対応/);
     let n = 0; assert.match(await whyUnreached('ftp://127.0.0.1/', { fetchImpl: async () => { n += 1; } }), /形式が正しくありません/); assert.equal(n, 0);
   });
   // A path of this very site: the page would always answer.
-  await on('https://editor.example/', 'granted', async () => { let n = 0; assert.match(await whyUnreached('/comfy/prompt', { server: 'comfyui', fetchImpl: async () => { n += 1; } }), /^「editor\.example\/comfy\/prompt」との通信が途中で/); assert.equal(n, 0); });
+  await on('https://editor.example/', 'granted', async () => { let n = 0; assert.match(await whyUnreached('/comfy/prompt', { server: 'comfyui', fetchImpl: async () => { n += 1; } }), /^「editor\.example」との通信が途中で/); assert.equal(n, 0); });
 });
 
 test('ComfyUI is asked in the same way from the first request to the last', () => {
   for (const file of ['imageGenClient', 'sfxGenClient']) assert.doesNotMatch(readFileSync(new URL(`../src/core/${file}.ts`, import.meta.url), 'utf8'), /await fetch\(`\$\{baseUrl\}/);
+});
+
+test('saving in one tab keeps what another has changed', () => {
+  const was = defaultTtsProvidersConfig(), copy = () => structuredClone(was), at = (n) => `http://127.0.0.1:${n}/v1/audio/speech`, over = (shown, now) => mergeTtsProviders(shown, was, { getItem: () => JSON.stringify(now) });
+  was.providers.openai.endpointUrl = at(1); const shown = copy(), now = copy(); shown.activeProvider = 'openai'; now.activeProvider = 'elevenlabs';
+  now.providers.irodori.endpointUrl = at(2); now.providers.openai.defaultVoice = 'theirs'; let got = over(shown, now);
+  assert.equal(got.activeProvider, 'openai'); assert.equal(got.providers.irodori.endpointUrl, at(2)); assert.equal(got.providers.openai.defaultVoice, 'theirs');
+  // Another server was stored: the one on screen it is, with all that is shown for it.
+  now.providers.openai.endpointUrl = at(3); got = over(shown, now); assert.deepEqual(got.providers.openai, shown.providers.openai); assert.equal(got.providers.irodori.endpointUrl, at(2));
+  // Changed here before going on to another provider: kept, with what they changed of the same server.
+  shown.providers.irodori.model = 'mine'; now.providers.irodori.endpointUrl = was.providers.irodori.endpointUrl; now.providers.irodori.seed = 7; got = over(shown, now);
+  assert.equal(got.providers.irodori.model, 'mine'); assert.equal(got.providers.irodori.seed, 7);
+  // Not on screen, and only its model was changed here: the server they have stored stays.
+  now.providers.irodori.endpointUrl = at(4); got = over(shown, now); assert.equal(got.providers.irodori.endpointUrl, at(4)); assert.equal(got.providers.irodori.model, 'mine');
+  shown.providers.irodori.endpointUrl = at(5); assert.deepEqual(over(shown, now).providers.irodori, shown.providers.irodori); shown.providers.irodori.endpointUrl = was.providers.irodori.endpointUrl;
+  // Nothing readable is stored: what is on screen can still be.
+  for (const getItem of [() => null, () => '{', () => '[]', () => { throw Error('no'); }]) assert.equal(mergeTtsProviders(shown, was, { getItem }), shown);
 });

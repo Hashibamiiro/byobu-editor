@@ -2072,7 +2072,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                 </div>
 
                 {activePreset.provider === 'comfyui' ? (
-                  <label className="llm-settings-field">
+                  <><label className="llm-settings-field">
                     <span>ComfyUI API形式ワークフロー (JSON)</span>
                     <textarea
                       className="llm-settings-textarea"
@@ -2087,8 +2087,8 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                       送信時に <code>{'{{prompt}}'}</code> <code>{'{{negative}}'}</code> <code>{'{{width}}'}</code>{' '}
                       <code>{'{{height}}'}</code> <code>{'{{seed}}'}</code>（img2img 時は <code>{'{{image}}'}</code>）を自動置換します。
                     </span>
-                    <ComfyHelp />
                   </label>
+                  <ComfyHelp /></>
                 ) : null}
 
                 <div className="llm-settings-field">

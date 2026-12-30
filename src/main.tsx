@@ -3,6 +3,8 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import { initI18n, translateText } from './i18n/runtime';
 import './store/nativePlayers';
+import { PwaNotice } from './components/PwaParts';
+import { startPwa } from './pwa/pwa';
 
 // Native dialogs aren't part of the DOM. Never translate the entered value.
 const nativeConfirm = window.confirm.bind(window);
@@ -21,6 +23,7 @@ import './components/RightPane/assetBatch.css';
 import './styles/lazy.css';
 
 initI18n();
+startPwa();
 // A selection ending outside a dialog can produce a click on its backdrop.
 let pressedDialog: Element | null = null;
 window.addEventListener('pointerdown', e=>{
@@ -38,5 +41,6 @@ window.addEventListener('click',e=>{
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <App />
+    <PwaNotice />
   </React.StrictMode>,
 );

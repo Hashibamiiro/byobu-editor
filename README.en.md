@@ -31,6 +31,8 @@ Importing works and playing bundled audio happen inside your browser. When gener
 - **Image and sound-effect generation**: Generation studios that connect to local generation environments, NovelAI, and similar services, with scene summaries feeding into image generation.
 - **Engine and compatibility**: byobuEngine (Lua 5.4, Worker sandbox) enables work-side dynamic axes and state control. Importing RisuAI-format card prompts and `{{getvar::...}}` is also supported.
 - **Multilingual UI**: The interface is available in Japanese, English, Simplified Chinese, Traditional Chinese, and Korean.
+- **Sprite micro-motion**: Add breathing with an expanding ribcage, blinking, left/right sway around the chest and waist, and lip-sync matched to the voice. Authors can adjust shoulder and waist height and the sway range per character and outfit.
+- **Expressions and breathing that respond**: During LLM chat, expressions and breathing change with the other party's reactions.
 - **Themes**: Multiple color themes, switchable instantly. Screen sizes and aspect ratios for PC, smartphones, and tablets are supported.
 
 ## How to use

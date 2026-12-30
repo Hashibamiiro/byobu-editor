@@ -15,7 +15,6 @@ Importing works and playing bundled audio happen inside your browser. When gener
 
 https://github.com/user-attachments/assets/a907696c-a770-41d3-9f4b-fbe6f37a544a
 
-
 ![Four kinds of layout: Byobu, Reading, Gallery, and Read aloud](docs/assets/screenshot-stage.jpg)
 
 *There are four kinds of layout: Byobu, Reading, Gallery, and Read aloud (example work). Switch how the sprites, text, and audio playback are arranged to suit the work or the scene.*

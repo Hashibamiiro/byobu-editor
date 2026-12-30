@@ -47,6 +47,10 @@ Importing works and playing bundled audio happen inside your browser. When gener
 - [Seven Views](https://github.com/Hashibamiiro/byobu-editor/releases/tag/sample-seven-views-v1) — a voiced sample in Japanese, English, Simplified Chinese, Traditional Chinese, and Korean.
 - [AI Sloppers!](https://github.com/Hashibamiiro/byobu-editor-sample/releases/tag/ai-sloppers-v1) — a fan sample in five languages, in a separate repository.
 
+## Browser permissions
+
+No special permission is needed just to read or create works. You will only be asked about local network access when connecting to an LLM or TTS running on your own PC. Allowing "insecure content" or disabling security features is not required.
+
 ## Privacy
 
 Cartridges and settings are stored only inside your browser.

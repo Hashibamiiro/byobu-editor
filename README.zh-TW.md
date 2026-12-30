@@ -47,6 +47,10 @@ LLM 聊天、本機 TTS、圖片與音效生成，則是使用者自行準備連
 - [七色屏風](https://github.com/Hashibamiiro/byobu-editor/releases/tag/sample-seven-views-v1) — 含日語、英語、簡體中文、繁體中文與韓語的語音範例。
 - [AI Sloppers!](https://github.com/Hashibamiiro/byobu-editor-sample/releases/tag/ai-sloppers-v1) — 五種語言的粉絲範例，位於單獨的儲存庫。
 
+## 關於瀏覽器權限
+
+僅閱讀或創作作品時，不需要任何特殊權限。只有連接自己電腦上執行的 LLM 或 TTS 時，才會詢問本地網路存取權限。無需允許「不安全內容」，也無需關閉安全功能。
+
 ## 隱私
 
 卡帶與設定僅保存在使用者自己的瀏覽器內。

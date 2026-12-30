@@ -40,6 +40,11 @@ LLM 聊天、本地 TTS、图片与音效生成，是在用户自备连接目标
 3. 对于未内置音频的作品，在设置画面指定本地 TTS 服务器的连接目标后即可生成语音。
 4. 布局可从预设中选择，也可拖动窗格边界按喜好调整。
 
+## 示例卡带
+
+- [七色屏风](https://github.com/Hashibamiiro/byobu-editor/releases/tag/sample-seven-views-v1) — 含日语、英语、简体中文、繁体中文与韩语的语音示例。
+- [AI Sloppers!](https://github.com/Hashibamiiro/byobu-editor-sample/releases/tag/ai-sloppers-v1) — 五种语言的粉丝示例，位于单独的仓库。
+
 ## 隐私
 
 卡带与设置仅保存在用户的浏览器内。

@@ -40,6 +40,11 @@ LLM 聊天、本機 TTS、圖片與音效生成，則是使用者自行準備連
 3. 若作品未內建音訊，可在設定畫面指定本機 TTS 伺服器的連線目標，即可生成語音。
 4. 版面配置可從預設中選擇，或拖曳窗格邊界依喜好調整。
 
+## 範例卡帶
+
+- [七色屏風](https://github.com/Hashibamiiro/byobu-editor/releases/tag/sample-seven-views-v1) — 含日語、英語、簡體中文、繁體中文與韓語的語音範例。
+- [AI Sloppers!](https://github.com/Hashibamiiro/byobu-editor-sample/releases/tag/ai-sloppers-v1) — 五種語言的粉絲範例，位於單獨的儲存庫。
+
 ## 隱私
 
 卡帶與設定僅保存在使用者自己的瀏覽器內。

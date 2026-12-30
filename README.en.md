@@ -40,6 +40,11 @@ Importing works and playing bundled audio happen inside your browser. When gener
 3. For works without bundled audio, specify a local TTS server endpoint in the settings screen to generate speech.
 4. Choose a layout preset, or drag the pane boundaries to adjust the layout to your liking.
 
+## Sample cartridges
+
+- [Seven Views](https://github.com/Hashibamiiro/byobu-editor/releases/tag/sample-seven-views-v1) — a voiced sample in Japanese, English, Simplified Chinese, Traditional Chinese, and Korean.
+- [AI Sloppers!](https://github.com/Hashibamiiro/byobu-editor-sample/releases/tag/ai-sloppers-v1) — a fan sample in five languages, in a separate repository.
+
 ## Privacy
 
 Cartridges and settings are stored only inside your browser.

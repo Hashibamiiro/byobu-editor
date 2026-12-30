@@ -40,6 +40,11 @@ LLM 채팅, 로컬 TTS, 이미지·효과음 생성은 사용자가 직접 연�
 3. 음성이 내장되지 않은 작품에서는 설정 화면에서 로컬 TTS 서버의 연결 대상을 지정하면 음성을 생성할 수 있습니다.
 4. 레이아웃은 프리셋에서 선택하거나 창 경계를 드래그하여 취향에 맞게 조정할 수 있습니다.
 
+## 샘플 카트리지
+
+- [일곱 가지 풍경](https://github.com/Hashibamiiro/byobu-editor/releases/tag/sample-seven-views-v1) — 일본어·영어·간체 중국어·번체 중국어·한국어 음성 샘플입니다.
+- [AI Sloppers!](https://github.com/Hashibamiiro/byobu-editor-sample/releases/tag/ai-sloppers-v1) — 별도 저장소에 있는 5개 언어 팬 샘플입니다.
+
 ## 개인정보
 
 카트리지와 설정은 사용자의 브라우저 안에만 저장됩니다.

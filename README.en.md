@@ -23,6 +23,8 @@ Importing works and playing bundled audio happen inside your browser. When gener
 - **Flexible layout**: Left/right and top/bottom splits, swapping the text and image panes, drag-adjustable pane boundaries, and individual show/hide toggles for image, text, and audio controls. Byobu / Reading / Gallery / Read aloud presets and a full-screen viewing mode are also available. Layout settings are saved per device.
 - **Multi-character staging**: Up to seven character sprites on screen, character swaps, expression and outfit switching, and cut-in displays. Work axes such as scene and progress are defined by the work itself, with conditional display and preview-then-confirm switching.
 - **Stage mode**: A stage display compositing transparent character sprites over backgrounds, plus cut-in / background-only / event-CG switching, speaker focus, expressions and reactions, and tracking of entrances, swaps, and rewinds. Staging can be edited too: character placement, expressions, backgrounds, CG camera moves, and more.
+- **Sprite micro-motion**: Add breathing with an expanding ribcage, blinking, left/right sway around the chest and waist, and lip-sync matched to the voice. Authors can adjust shoulder and waist height and the sway range per character and outfit.
+- **Expressions and breathing that respond**: During LLM chat, expressions and breathing change with the other party's reactions.
 - **Text–audio sync**: Line-by-line playback, highlighting and auto-scrolling of the text as it plays, focus on the speaker, keyboard controls, and choosing the playback position from the text.
 - **Script, cast, and sound production**: Create new works; add, delete, move, duplicate, and undo lines; register and manage characters; set entrance/exit animations; edit BGM, ambient sound, and sound effects; and manage assets.
 - **Local TTS connection and voice editing**: Connect to your own local TTS server (such as Irodori-TTS) to generate speech. Includes multi-take generation, auditioning, A/B comparison and adoption, read-aloud text editing, acting tags, caption-specified TTS, and speech transcription (ASR). Turning on "Save on device" stores generated audio in the browser, per work.
@@ -31,8 +33,6 @@ Importing works and playing bundled audio happen inside your browser. When gener
 - **Image and sound-effect generation**: Generation studios that connect to local generation environments, NovelAI, and similar services, with scene summaries feeding into image generation.
 - **Engine and compatibility**: byobuEngine (Lua 5.4, Worker sandbox) enables work-side dynamic axes and state control. Importing RisuAI-format card prompts and `{{getvar::...}}` is also supported.
 - **Multilingual UI**: The interface is available in Japanese, English, Simplified Chinese, Traditional Chinese, and Korean.
-- **Sprite micro-motion**: Add breathing with an expanding ribcage, blinking, left/right sway around the chest and waist, and lip-sync matched to the voice. Authors can adjust shoulder and waist height and the sway range per character and outfit.
-- **Expressions and breathing that respond**: During LLM chat, expressions and breathing change with the other party's reactions.
 - **Themes**: Multiple color themes, switchable instantly. Screen sizes and aspect ratios for PC, smartphones, and tablets are supported.
 
 ## How to use

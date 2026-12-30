@@ -4,7 +4,6 @@ import type {CartridgeRecord} from '../../types/storage';
 import {assetMeta} from '../../core/assetMeta';
 import {trashMime, restoreTrash, purgeTrash, ofAnother} from '../../core/assetTrash';
 import {restoreBatch} from '../../core/batchAssets';
-import { TRASH_CHANGED } from '../../core/shownTrash.ts';
 import {groupTrashRows, type TrashBucket} from '../../core/trashGroups';
 import type {SoundTrackLike} from '../../core/assetTrashModel';
 import {BlobPreview} from './BlobPreview';
@@ -51,7 +50,7 @@ export function AssetTrash({work, trash, rows, onRestored, onPurged}: Props) {
         : `「${alias || row.name}」をごみ箱から元に戻しました。`);
       await onRestored([result.name], result.swapped);
     } catch (e) {
-      if (e instanceof Error && e.message === TRASH_CHANGED) await onPurged();
+      await onPurged();
       setError(e instanceof Error ? e.message : '元に戻せませんでした。');
     } finally {
       setBusyId('');
@@ -76,7 +75,7 @@ export function AssetTrash({work, trash, rows, onRestored, onPurged}: Props) {
         : `一括差し替え前の素材 ${groupRows.length}件をまとめて元に戻しました。`);
       await onRestored(names, anyLive);
     } catch (e) {
-      if (e instanceof Error && e.message === TRASH_CHANGED) await onPurged();
+      await onPurged();
       setError(e instanceof Error ? e.message : 'まとめて元に戻せませんでした。');
     } finally {
       setBusyGroup('');
@@ -97,7 +96,7 @@ export function AssetTrash({work, trash, rows, onRestored, onPurged}: Props) {
       setNotice(`「${alias}」を完全に削除しました。`);
       await onPurged();
     } catch (e) {
-      if (e instanceof Error && e.message === TRASH_CHANGED) await onPurged();
+      await onPurged();
       setError(e instanceof Error ? e.message : '完全に削除できませんでした。');
     } finally {
       setBusyId('');

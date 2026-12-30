@@ -9,6 +9,8 @@ import { useViewerStore } from './store/useViewerStore';
 import { isLegacyFufCompat } from './adapters/fuf/compat';
 import {useEditorControl} from './store/editorControls';
 import { ByobuEmpty } from './components/ByobuEmpty';
+import { readyPainter } from './core/liveSprite';
+import { useLiveSprites } from './store/liveMotion';
 import {CastManagerFeature,ImageGenFeature,LlmSettingsFeature,ScriptEditorFeature,SceneGenFeature,SfxGenFeature,SoundAssetsFeature,SoundEditorFeature,WorldBoardEditorFeature} from './components/lazyFeatures';
 import {useSoundNav,setSoundLine,followPreview} from './store/soundNav';
 import { ChatStream } from './components/LeftPane/ChatStream';
@@ -39,6 +41,9 @@ export const App: React.FC = () => {
   const soundOpen=soundLine!==null;
   const scriptOpen=useScriptNav(s=>s.open);
   React.useLayoutEffect(()=>{closeScript()},[activeCartridge?.id]);
+  // Characters are going to be seen: what draws them is made ready now, not when the first one enters.
+  const lively=useLiveSprites()&&Object.keys(activeCartridge?.card.data.extensions?.byobu?.cast??{}).length>0;
+  React.useEffect(()=>{if(lively)readyPainter()},[lively]);
   const soundGuard=React.useRef<(()=>boolean)|null>(null);
   useEditorControl('sound', soundOpen ? ()=>{
     const guard=soundGuard.current;

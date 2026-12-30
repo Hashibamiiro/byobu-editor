@@ -295,7 +295,7 @@ export async function restoreTrash(
 ): Promise<{ name: string; swapped: boolean; assetCount?: number }> {
   // Decode before the transaction; reject a concurrent swap instead of restoring stale bytes.
   const source = await db.assetTrash.get(trashId);
-  if (!source || source.owner !== owner) throw Error('ごみ箱の素材が見つかりません。');
+  if (!source || source.owner !== owner) throw Error(shown ? TRASH_CHANGED : 'ごみ箱の素材が見つかりません。');
   if (shown && !sameShownTrash(shown, source)) throw Error(TRASH_CHANGED);
   const beforeAsset = await db.assets.get([owner, source.name]);
   const workForRefs = await db.cartridges.get(owner);
@@ -319,7 +319,7 @@ export async function restoreTrash(
   }
   return withMeta((moved) => db.transaction('rw', db.assets, db.assetTrash, db.cartridges, async () => {
     const row = await db.assetTrash.get(trashId);
-    if (!row || row.owner !== owner) throw Error('ごみ箱の素材が見つかりません。');
+    if (!row || row.owner !== owner) throw Error(shown ? TRASH_CHANGED : 'ごみ箱の素材が見つかりません。');
     const current = await db.assets.get([owner, row.name]);
     if (!sameShownTrash(row, source)) throw Error(TRASH_CHANGED);
     const work = await db.cartridges.get(owner);
@@ -420,7 +420,7 @@ export async function deleteUnusedAsset(
 export async function purgeTrash(owner: string, trashId: string, shown?: AssetTrashRecord): Promise<{ name: string }> {
   return withMeta((moved) => db.transaction('rw', db.assets, db.assetTrash, async () => {
     const row = await db.assetTrash.get(trashId);
-    if (!row || row.owner !== owner) throw Error('ごみ箱の素材が見つかりません。');
+    if (!row || row.owner !== owner) throw Error(shown ? TRASH_CHANGED : 'ごみ箱の素材が見つかりません。');
     if (shown && !sameShownTrash(shown, row)) throw Error(TRASH_CHANGED);
     const live = !!await db.assets.get([owner, row.name]), named = (await db.assetTrash.where('owner').equals(owner).toArray()).filter((r) => r.name === row.name);
     // The only one of its name leaves nothing to anyone: whose note it is need not be found out, and it goes also where the notes cannot be read.

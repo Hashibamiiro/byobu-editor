@@ -214,6 +214,26 @@ function noise(x: number, y: number): number {
   );
 }
 
+/** How far the outline of a stain reaches at each angle, once around. Per pixel, the spikes alone took most of the time a drop needs to land. */
+const ANGLES = 4096;
+export function stainEdge(seed: number, spikes: readonly (readonly [number, number, number])[]): Float32Array {
+  const edge = new Float32Array(ANGLES + 1);
+  for (let n = 0; n <= ANGLES; n++) {
+    const a = (n / ANGLES) * TAU - Math.PI;
+    const ca = Math.cos(a);
+    const sa = Math.sin(a);
+    let e = 1
+      + (noise(ca * 1.7 + seed, sa * 1.7) - 0.5) * 0.42
+      + (noise(ca * 7 + seed, sa * 7) - 0.5) * 0.16;
+    for (const [sA, len, wid] of spikes) { // 着地の衝撃で飛び出すトゲ
+      const da = Math.atan2(Math.sin(a - sA), Math.cos(a - sA));
+      e += len * Math.exp(-(da * da) / (wid * wid));
+    }
+    edge[n] = e;
+  }
+  return edge;
+}
+
 type CanvasPair = {
   cv: HTMLCanvasElement;
   g: CanvasRenderingContext2D;
@@ -249,6 +269,9 @@ function makeStain(
   const cos = Math.cos(dir);
   const sin = Math.sin(dir);
   const sp = Array.from({ length: spikes }, () => [rand(-Math.PI, Math.PI), rand(0.2, 0.65), rand(0.035, 0.09)] as const);
+  const edges = stainEdge(seed, sp);
+  const reach = R * edges.reduce((m, e) => Math.max(m, e), 0) * 1.47; // beyond it q is over 1.22: neither wet nor dry
+  const inked: number[] = []; // the pixels the ink ever gets to
 
   for (let j = 0, i = 0; j < P; j++) {
     for (let k = 0; k < P; k++, i++) {
@@ -257,16 +280,13 @@ function makeStain(
       const u = (lx * cos + ly * sin) / stretch;
       const v = -lx * sin + ly * cos;
       const d = Math.hypot(u, v);
-      const a = Math.atan2(v, u);
-      const ca = Math.cos(a);
-      const sa = Math.sin(a);
-      let edge = 1
-        + (noise(ca * 1.7 + seed, sa * 1.7) - 0.5) * 0.42
-        + (noise(ca * 7 + seed, sa * 7) - 0.5) * 0.16;
-      for (const [sA, len, wid] of sp) { // 着地の衝撃で飛び出すトゲ
-        const da = Math.atan2(Math.sin(a - sA), Math.cos(a - sA));
-        edge += len * Math.exp(-(da * da) / (wid * wid));
+      if (d > reach) {
+        Q[i] = 9;
+        continue;
       }
+      const at = ((Math.atan2(v, u) + Math.PI) / TAU) * ANGLES;
+      const n = Math.min(ANGLES - 1, Math.floor(at));
+      const edge = lerp(edges[n], edges[n + 1], at - n);
       const wx = x + lx;
       const wy = y + ly;
       const fiber = noise(wx * 0.09, wy * 0.6); // 横に流れる繊維
@@ -274,6 +294,8 @@ function makeStain(
       const blot = noise(wx * 0.09 + seed, wy * 0.09);
       const q = d / (R * edge) - (fiber - 0.5) * 0.34 - (grain - 0.5) * 0.14;
       Q[i] = q;
+      if (q >= 1.22) continue;
+      if (q < 1.15) inked.push(i);
       D[i] = clamp(0.74 + blot * 0.24 + (grain - 0.5) * 0.16, 0, 1);
 
       const inside = 1 - smooth((q - 0.96) / 0.08);
@@ -297,7 +319,7 @@ function makeStain(
   // front まで染み出した状態を描く
   const paint = (front: number) => {
     const data = wet.img.data;
-    for (let i = 0; i < Q.length; i++) {
+    for (const i of inked) {
       const t = (front - Q[i]) / 0.09;
       data[i * 4 + 3] = t <= 0 ? 0 : D[i] * (t >= 1 ? 1 : t) * 235;
     }
@@ -348,6 +370,7 @@ export function createByobuInkEngine(canvas: HTMLCanvasElement): InkEngine {
   let destroyed = false;
   let running = false;
   let raf = 0;
+  let nextDrop = 0;
   let last = performance.now();
   let W = 0;
   let H = 0;
@@ -388,6 +411,7 @@ export function createByobuInkEngine(canvas: HTMLCanvasElement): InkEngine {
     py = e.clientY;
     lastMoveT = now;
     inside = true;
+    wake();
   }
 
   function pickColor(): Rgb {
@@ -484,11 +508,12 @@ export function createByobuInkEngine(canvas: HTMLCanvasElement): InkEngine {
       landY: py + rand(10, 26),
       col: pickColor(),
     });
+    wake();
   }
 
-  function onPointerLeave() { inside = false; }
-  function onPointerEnter() { inside = true; }
-  function onBlur() { inside = false; }
+  function onPointerLeave() { inside = false; win.clearTimeout(nextDrop); }
+  function onPointerEnter() { inside = true; wake(); }
+  function onBlur() { inside = false; win.clearTimeout(nextDrop); }
 
   // ── ラメ（夜の紙だけ） ────────────────────────────────────────
   function drawStars(s: Stain, now: number, t: number, alpha: number) {
@@ -646,6 +671,20 @@ export function createByobuInkEngine(canvas: HTMLCanvasElement): InkEngine {
     }
     ctx!.globalAlpha = 1;
 
+    // Nothing is left to draw: rest until the pointer moves, or until the drop that falls now and then.
+    if (!air.length && !stains.length && (!inside || idle > 1700)) {
+      raf = 0;
+      pvx = pvy = 0;
+      if (inside) nextDrop = win.setTimeout(() => { idleAcc = 24.1; wake(); }, Math.max(0, 24 - idleAcc) * 1000);
+      return;
+    }
+    raf = win.requestAnimationFrame(frame);
+  }
+
+  function wake() {
+    if (destroyed || !running || raf) return;
+    win.clearTimeout(nextDrop);
+    last = performance.now();
     raf = win.requestAnimationFrame(frame);
   }
 
@@ -668,6 +707,7 @@ export function createByobuInkEngine(canvas: HTMLCanvasElement): InkEngine {
   function stop() {
     running = false;
     if (raf) win.cancelAnimationFrame(raf);
+    win.clearTimeout(nextDrop);
     raf = 0;
   }
 
@@ -706,7 +746,7 @@ export function createByobuInkEngine(canvas: HTMLCanvasElement): InkEngine {
 
   win.addEventListener('pointermove', onPointerMove, { passive: true });
   win.addEventListener('pointerdown', onPointerDown, { passive: true });
-  win.addEventListener('pointerenter', onPointerEnter);
+  doc.addEventListener('pointerenter', onPointerEnter);
   win.addEventListener('blur', onBlur);
   win.addEventListener('resize', onResize);
   doc.addEventListener('pointerleave', onPointerLeave);
@@ -738,7 +778,7 @@ export function createByobuInkEngine(canvas: HTMLCanvasElement): InkEngine {
       themeObserver = null;
       win.removeEventListener('pointermove', onPointerMove);
       win.removeEventListener('pointerdown', onPointerDown);
-      win.removeEventListener('pointerenter', onPointerEnter);
+      doc.removeEventListener('pointerenter', onPointerEnter);
       win.removeEventListener('blur', onBlur);
       win.removeEventListener('resize', onResize);
       doc.removeEventListener('pointerleave', onPointerLeave);

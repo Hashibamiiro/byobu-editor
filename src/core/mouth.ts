@@ -145,8 +145,8 @@ export function pretended(seconds = 3.2): Speech {
 }
 
 /** `who`: the key of a figure. `at`: how much of it has been heard, in seconds; null while it is held up. */
-type Voice = { who: string; speech: () => Speech; at: () => number | null };
-let now: (Voice & { heard?: Speech; strength?: number; made?: Uint8Array }) | null = null;
+type Voice = { who: string; speech: () => Speech | Promise<Speech>; at: () => number | null };
+let now: (Voice & { asked?: boolean; heard?: Speech; strength?: number; made?: Uint8Array }) | null = null;
 /** Only one voice at a time. Gives what ends it again. */
 export function speaks(voice: Voice): () => void {
   const mine = { ...voice };
@@ -177,7 +177,15 @@ export function mouthOf(who: string, strength: number): Mouth | null {
   const at = now.at();
   if (at === null) return null;
   // Listened to only when there is a mouth that moves with it.
-  now.heard ??= now.speech();
-  if (!now.made || now.strength !== strength) { now.made = shapes(now.heard, strength); now.strength = strength; }
-  return mouthBetween(now.made, now.heard.open, (at + AHEAD) * FRAMES);
+  let { heard } = now;
+  if (!heard) {
+    // Worked out beside the page, it is there a little later; until then the mouth waits.
+    if (now.asked) return null;
+    const mine = now, got = mine.speech();
+    mine.asked = true;
+    if (got instanceof Promise) { void got.then((speech) => { mine.heard = speech; }, () => {}); return null; }
+    heard = mine.heard = got;
+  }
+  if (!now.made || now.strength !== strength) { now.made = shapes(heard, strength); now.strength = strength; }
+  return mouthBetween(now.made, heard.open, (at + AHEAD) * FRAMES);
 }

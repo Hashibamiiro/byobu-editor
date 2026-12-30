@@ -15,10 +15,9 @@ import {
 import type { PreparedReplacement } from './assetReplace';
 import { annotation, createdAfter, swapMaterialFamily, restoreMime, withMeta, withType, inspectRestoreAudio, sniffAudioBlob } from './assetTrash';
 import { moveAssetMeta } from './assetMeta';
-import { sameShownTrash } from './shownTrash.ts';
+import { sameShownTrash, TRASH_CHANGED as STALE } from './shownTrash.ts';
 import { uuid } from './stable';
 
-const STALE = 'ごみ箱が更新されました。選び直してください。';
 const AUDIO_ONLY = '音声ファイル（WAV・MP3・OGG・M4A・FLAC・OPUS・AAC）を選択してください。';
 
 function validatePrepared(
@@ -196,7 +195,9 @@ export async function replaceBatch(
 export async function restoreBatch(owner: string, groupId: string, draftRows?: SoundTrackLike[], shown?: AssetTrashRecord[]): Promise<void> {
   if (!owner || !groupId) throw Error('まとめて元に戻す対象が見つかりません。');
   const rows = await db.assetTrash.where('owner').equals(owner).toArray();
-  const grouped = validateGroupRows(rows.filter(r => r.groupId === groupId), groupId);
+  const members = rows.filter(r => r.groupId === groupId);
+  if (shown && !members.length) throw Error(STALE);
+  const grouped = validateGroupRows(members, groupId);
   if (shown) {
     const expected = validateGroupRows(shown, groupId);
     if (expected.length !== grouped.length || grouped.some((r, i) => !sameShownTrash(r, expected[i]))) throw Error(STALE);

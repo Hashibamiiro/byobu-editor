@@ -27,6 +27,7 @@ import type {
 import {loadBackupModule, loadCharxParserModule, loadProjectModule} from '../components/lazyFeatures';
 import { formatLazyError } from '../core/lazyLoad';
 import { normalizePrefs } from '../core/projectFormat';
+import { loadTtsProvidersConfigForPrefs, runtimePatchFromTtsConfig } from '../core/ttsProviders';
 import { ttsClient, defaultEndpointUrl, type Take, type DuplicateLineAudioUpdate } from '../core/ttsClient';
 import {
   planLineDuplicate,
@@ -1535,7 +1536,8 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
       const prefs: UiPrefs = normalizePrefs(prefRec?.value, DEFAULT_PREFS);
       applyThemeToDocument(prefs.theme);
       if(get().castTurn) get().clearScene();
-    ttsClient.configure({ endpointUrl: prefs.ttsEndpoint, model: prefs.ttsModel });
+      // The same settings as the screen shows, not only what the preferences once kept of them.
+      ttsClient.configure(runtimePatchFromTtsConfig(loadTtsProvidersConfigForPrefs(prefs.ttsEndpoint, prefs.ttsModel)));
 
       const cartridges = await db.cartridges.orderBy('importedAt').reverse().toArray();
       if (navigator.storage?.persist) void navigator.storage.persist().catch(() => false);

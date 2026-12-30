@@ -127,3 +127,41 @@ html[data-split=stack] .byobu-shell[data-reverse=true][data-panel=true] .work-he
   font-size: var(--byobu-font-size, 15px);
   line-height: var(--byobu-line-height, 1.75);
 }
+
+.pwa-notice {
+  position: fixed;
+  /* Over the windows, which may be all over the screen. */
+  z-index: 5060;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(calc(100vw - 28px), 420px);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: var(--fuf-surface2);
+  border: 1px solid color-mix(in srgb, var(--fuf-accent) 55%, var(--fuf-border));
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.42);
+  color: var(--fuf-text);
+  font-size: 12.5px;
+}
+
+.pwa-notice button {
+  min-height: 34px;
+  padding: 4px 14px;
+  border: 1px solid var(--fuf-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fuf-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.pwa-notice .pwa-notice-main {
+  border-color: var(--fuf-accent);
+  background: var(--fuf-accent);
+  color: var(--fuf-bg);
+  font-weight: 700;
+}

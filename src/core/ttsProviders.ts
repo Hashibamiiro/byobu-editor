@@ -463,6 +463,36 @@ export function loadTtsProvidersConfig(
   }
 }
 
+/**
+ * What is to be stored when one of several tabs saves: what was changed here, over what is stored by now.
+ * `shown`: as on the screen that saves; `was`: as it was read there. With another server than the stored one, the settings on screen belong together and stay so; of a provider that is not on screen only when its server was changed here.
+ */
+export function mergeTtsProviders(
+  shown: TtsProvidersConfig,
+  was: TtsProvidersConfig,
+  storage?: Pick<Storage, 'getItem'> | null,
+): TtsProvidersConfig {
+  let now: TtsProvidersConfig;
+  try {
+    const raw = storageOf(storage)?.getItem(TTS_PROVIDER_STORAGE_KEY), stored: unknown = raw ? JSON.parse(raw) : null;
+    if (!stored || typeof stored !== 'object' || Array.isArray(stored)) return shown;
+    now = sanitizeTtsProvidersConfig(stored);
+  } catch {
+    // Nothing there that could be kept.
+    return shown;
+  }
+  const providers = { ...now.providers };
+  for (const id of TTS_PROVIDER_ORDER) {
+    const mine = shown.providers[id], before = was.providers[id];
+    const changed = (Object.keys(mine) as Array<keyof TtsProviderSettings>).filter((k) => mine[k] !== before[k]);
+    if (id !== shown.activeProvider && !changed.length) continue;
+    const together = mine.endpointUrl !== now.providers[id].endpointUrl && (id === shown.activeProvider || changed.includes('endpointUrl'));
+    providers[id] = together ? mine
+      : { ...now.providers[id], ...Object.fromEntries(changed.map((k) => [k, mine[k]])) };
+  }
+  return { ...now, activeProvider: shown.activeProvider, providers };
+}
+
 export function saveTtsProvidersConfig(
   config: TtsProvidersConfig,
   storage?: Pick<Storage, 'setItem'> | null,

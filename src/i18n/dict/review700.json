@@ -1,0 +1,146 @@
+{
+  "新しい版（{0}）があります。": [
+    "A new version ({0}) is available.",
+    "有新版本（{0}）。",
+    "有新版本（{0}）。",
+    "새 버전({0})이 있습니다."
+  ],
+  "新しい版があります。": [
+    "A new version is available.",
+    "有新版本。",
+    "有新版本。",
+    "새 버전이 있습니다."
+  ],
+  "新しい版に替わりました。作業を保存して、この画面を開き直してください。": [
+    "The app has moved to a new version. Save your work and reopen this page.",
+    "应用已切换到新版本。请保存工作后重新打开此页面。",
+    "應用程式已切換到新版本。請儲存工作後重新開啟此頁面。",
+    "앱이 새 버전으로 바뀌었습니다. 작업을 저장하고 이 화면을 다시 열어 주세요."
+  ],
+  "開き直す": [
+    "Reopen",
+    "重新打开",
+    "重新開啟",
+    "다시 열기"
+  ],
+  "更新する": [
+    "Update",
+    "更新",
+    "更新",
+    "업데이트"
+  ],
+  "あとで": [
+    "Later",
+    "稍后",
+    "稍後",
+    "나중에"
+  ],
+  "アプリとして使う": [
+    "Use as an app",
+    "作为应用使用",
+    "作為應用程式使用",
+    "앱으로 사용"
+  ],
+  "版 {0}": [
+    "Version {0}",
+    "版本 {0}",
+    "版本 {0}",
+    "버전 {0}"
+  ],
+  "この開き方では使えません。https:// で始まるアドレスか、このPCの localhost で開くと使えます。": [
+    "Not available the way this page was opened. Open it at an https:// address, or on localhost on this computer.",
+    "以当前方式打开时无法使用。请通过 https:// 地址或本机的 localhost 打开。",
+    "以目前方式開啟時無法使用。請透過 https:// 位址或本機的 localhost 開啟。",
+    "현재 연 방식으로는 사용할 수 없습니다. https:// 주소나 이 PC의 localhost로 열면 사용할 수 있습니다."
+  ],
+  "ネットがなくても起動できるようにする": [
+    "Start without an internet connection",
+    "允许在没有网络时启动",
+    "允許在沒有網路時啟動",
+    "인터넷 없이도 시작할 수 있게 하기"
+  ],
+  "アプリ本体（約4MB）をこのブラウザに保存します。作品・会話・APIキーの保存先は変わりません。AIやクラウドの音声を使うときは、ネットが必要です。": [
+    "Stores the app itself (about 4 MB) in this browser. Where works, chats and API keys are kept does not change. AI and cloud voices still need an internet connection.",
+    "将应用本体（约 4MB）保存到此浏览器。作品、对话和 API 密钥的保存位置不变。使用 AI 或云端语音时仍需要网络。",
+    "將應用程式本體（約 4MB）儲存到此瀏覽器。作品、對話和 API 金鑰的儲存位置不變。使用 AI 或雲端語音時仍需要網路。",
+    "앱 본체(약 4MB)를 이 브라우저에 저장합니다. 작품, 대화, API 키의 저장 위치는 바뀌지 않습니다. AI나 클라우드 음성을 사용할 때는 인터넷이 필요합니다."
+  ],
+  "準備できました。次に開くときから、ネットがなくても起動します。": [
+    "Ready. From the next time you open it, the app starts without an internet connection.",
+    "已准备好。下次打开时，即使没有网络也能启动。",
+    "已準備好。下次開啟時，即使沒有網路也能啟動。",
+    "준비되었습니다. 다음에 열 때부터 인터넷 없이도 시작합니다."
+  ],
+  "準備しています…": [
+    "Preparing…",
+    "正在准备…",
+    "正在準備…",
+    "준비 중…"
+  ],
+  "確認しています…": [
+    "Checking…",
+    "正在检查…",
+    "正在檢查…",
+    "확인 중…"
+  ],
+  "最新の版です。": [
+    "This is the latest version.",
+    "已是最新版本。",
+    "已是最新版本。",
+    "최신 버전입니다."
+  ],
+  "確認できませんでした。通信状況を確認してください。": [
+    "Could not check. Please check your connection.",
+    "无法检查。请确认网络状况。",
+    "無法檢查。請確認網路狀況。",
+    "확인할 수 없습니다. 통신 상태를 확인하세요."
+  ],
+  "更新を確認": [
+    "Check for updates",
+    "检查更新",
+    "檢查更新",
+    "업데이트 확인"
+  ],
+  "専用の窓で開けるようにする": [
+    "Open in its own window (install)",
+    "在独立窗口中打开（安装）",
+    "在獨立視窗中開啟（安裝）",
+    "전용 창에서 열기(설치)"
+  ],
+  "iPhone・iPadで「ホーム画面に追加」すると、作品の保存先がSafariとは別になります。作品は、先に制作バックアップを保存して、追加したアプリで読み込んでください。": [
+    "On iPhone and iPad, an app added to the Home Screen keeps its works separately from Safari. Save a production backup first, then load it in the added app.",
+    "在 iPhone・iPad 上“添加到主屏幕”后，作品的保存位置与 Safari 不同。请先保存制作备份，再在添加的应用中读取。",
+    "在 iPhone・iPad 上「加入主畫面」後，作品的儲存位置與 Safari 不同。請先儲存製作備份，再在加入的應用程式中讀取。",
+    "iPhone·iPad에서 ‘홈 화면에 추가’하면 작품의 저장 위치가 Safari와 달라집니다. 먼저 제작 백업을 저장한 뒤 추가한 앱에서 불러오세요."
+  ],
+  "更新すると、この画面を開き直します。保存していない入力、作成中のもの、このタブだけで使っているAPIキーは消えます。": [
+    "Updating reopens this page. Unsaved input, anything still being generated, and API keys used only in this tab will be lost.",
+    "更新时会重新打开此页面。未保存的输入、正在生成的内容以及仅在此标签页中使用的 API 密钥会消失。",
+    "更新時會重新開啟此頁面。未儲存的輸入、正在產生的內容以及僅在此分頁中使用的 API 金鑰會消失。",
+    "업데이트하면 이 화면을 다시 엽니다. 저장하지 않은 입력, 만들고 있는 것, 이 탭에서만 사용하는 API 키는 사라집니다."
+  ],
+  "開き直すと、保存していない入力、作成中のもの、このタブだけで使っているAPIキーは消えます。": [
+    "Reopening discards unsaved input, anything still being generated, and API keys used only in this tab.",
+    "重新打开后，未保存的输入、正在生成的内容以及仅在此标签页中使用的 API 密钥会消失。",
+    "重新開啟後，未儲存的輸入、正在產生的內容以及僅在此分頁中使用的 API 金鑰會消失。",
+    "다시 열면 저장하지 않은 입력, 만들고 있는 것, 이 탭에서만 사용하는 API 키는 사라집니다."
+  ],
+  "保存できませんでした。通信状況と端末の空き容量を確認して、もう一度試してください。": [
+    "Could not be stored. Check your connection and free space, then try again.",
+    "无法保存。请检查网络状况和设备的可用空间，然后重试。",
+    "無法儲存。請檢查網路狀況和裝置的可用空間，然後重試。",
+    "저장할 수 없습니다. 통신 상태와 기기의 여유 공간을 확인한 뒤 다시 시도해 주세요."
+  ],
+  "もう一度試す": [
+    "Try again",
+    "重试",
+    "重試",
+    "다시 시도"
+  ],
+  "新しい版を準備できませんでした。今の版はそのまま使えます。時間をおいて、もう一度確認してください。": [
+    "The new version could not be prepared. The current version keeps working. Please check again later.",
+    "无法准备新版本。当前版本可以继续使用。请稍后再次检查。",
+    "無法準備新版本。目前的版本可以繼續使用。請稍後再次檢查。",
+    "새 버전을 준비하지 못했습니다. 현재 버전은 그대로 사용할 수 있습니다. 잠시 후 다시 확인해 주세요."
+  ]
+}

@@ -612,7 +612,7 @@ export const SfxGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                 </label>
 
                 {activePreset.provider === 'comfyui_audio' ? (
-                  <label className="llm-settings-field">
+                  <><label className="llm-settings-field">
                     <span>ComfyUI Audio API形式ワークフロー (JSON)</span>
                     <textarea
                       className="llm-settings-textarea"
@@ -626,8 +626,8 @@ export const SfxGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                     <span className="llm-settings-help">
                       送信時に <code>{'{{prompt}}'}</code> <code>{'{{duration}}'}</code> <code>{'{{seed}}'}</code> を自動置換します。
                     </span>
-                    <ComfyHelp />
                   </label>
+                  <ComfyHelp /></>
                 ) : null}
 
                 {activePreset.provider !== 'comfyui_audio' ? (

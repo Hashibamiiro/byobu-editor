@@ -1,4 +1,6 @@
 import { LanguageSelect, t as paperLabel, useLanguage } from '../i18n/runtime';
+import { PwaSettings } from './PwaParts';
+import { usePwa } from '../pwa/pwa';
 import {readInkMode} from './byobuInkEngine';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ByobuInkLayer, ByobuInkToggle } from './ByobuInk';
@@ -59,6 +61,7 @@ function downloadPart(part: ExportPart) {
 }
 
 export const ByobuEmpty: React.FC = () => {
+  const canKeep = usePwa((s) => s.can);
   const {
     cartridges, loading, error, notice,
     stOpeningMode, setStOpeningMode,
@@ -1089,6 +1092,8 @@ export const ByobuEmpty: React.FC = () => {
             </div>
           ) : null}
         </div>
+
+        {canKeep ? <div className="byobu-shelf-glass" data-shelf-card="app" style={boxStyle}><PwaSettings shelf /></div> : null}
 
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
           <button

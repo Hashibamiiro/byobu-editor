@@ -39,7 +39,7 @@ export async function whyUnreached(raw: string, { server, fetchImpl = fetch, sig
     unsure = state === 'unsupported' && page.protocol === 'https:';
   }
   // Of this very site only the page itself would answer, and nothing has to be allowed: what is behind the path is the question.
-  if (page && url.origin === page.origin) return `「${at}${url.pathname}」との通信が途中で切れました。このアドレスで中継しているサーバーと、その先のサーバーが動いているかを確認してください。`;
+  if (page && url.origin === page.origin) return `「${at}」との通信が途中で切れました。このアドレスで中継しているサーバーと、その先のサーバーが動いているかを確認してください。`;
   // Does anything answer there at all? What it says cannot be read, and nothing of the request goes with it.
   const ac = new AbortController(), stop = () => ac.abort(), timer = setTimeout(stop, 3000);
   signal?.addEventListener('abort', stop, { once: true });
@@ -64,8 +64,9 @@ export async function whyUnreached(raw: string, { server, fetchImpl = fetch, sig
 /** What a request is refused with when there is no answer to it, in the browsers there are. */
 export const unanswered = (e: unknown): boolean => e instanceof Error && e.name !== 'AbortError' && (e instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(e.message));
 
-/** Refused by the browser before anything went out, for what is in a header. Some name it in full, with the key: not repeated. */
-const badHeader = (e: unknown): boolean => e instanceof TypeError && /ISO-8859-1|ByteString|header|invalid value|^Type error$/i.test(e.message) && !/access.control|preflight/i.test(e.message);
+/** Refused by the browser before anything went out, for what is in a header. Each says so in other words, some with the key in full: looked up in what was to be sent, and not repeated. */
+const badHeader = (e: unknown, headers: RequestInit['headers']): boolean => e instanceof TypeError && !!headers && !(headers instanceof Headers)
+  && (Array.isArray(headers) ? headers : Object.entries(headers)).some(([, value]) => /[^\x00-\xff]|[\x00-\x08\x0a-\x1f\x7f]/.test(String(value).replace(/^[\t\n\r ]+|[\t\n\r ]+$/g, '')));
 
 /** `fetch`, which also says where a server at home is, and why there was no answer. */
 export async function reach(url: string, init: RequestInit = {}, asked: Asked = {}): Promise<Response> {
@@ -74,7 +75,7 @@ export async function reach(url: string, init: RequestInit = {}, asked: Asked = 
     return await fetchImpl(url, space ? { ...init, targetAddressSpace: space } as RequestInit : init);
   } catch (e) {
     if (init.signal?.aborted) throw e;
-    if (badHeader(e)) throw Error('APIキーに使えない文字が入っています。全角文字や空白、改行が混じっていないかを確認してください。');
+    if (badHeader(e, init.headers)) throw Error('APIキーに使えない文字が入っています。全角文字や空白、改行が混じっていないかを確認してください。');
     if (!unanswered(e)) throw e;
     const why = await whyUnreached(url, { ...asked, fetchImpl, signal: init.signal });
     throw Error(why, { cause: e });

@@ -10,6 +10,7 @@ import {
   TTS_VOICE_SUGGESTIONS,
   getTtsCapabilities,
   loadTtsProvidersConfigForPrefs,
+  mergeTtsProviders,
   runtimePatchFromTtsConfig,
   saveTtsProvidersConfig,
   ttsKeyPolicy,
@@ -18,6 +19,7 @@ import {
   type TtsProviderSettings,
   type TtsProvidersConfig,
 } from '../core/ttsProviders';
+import { t, useLanguage } from '../i18n/runtime';
 import { deleteTtsSessionKey, getTtsSessionKey, setTtsSessionKey } from '../core/ttsSecrets';
 
 type TtsPrefs = { ttsEndpoint: string; ttsModel: string };
@@ -41,6 +43,7 @@ function nullableSeed(raw: string): number | null {
 }
 
 export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => {
+  const lang = useLanguage();
   const [config, setConfig] = useState<TtsProvidersConfig>(() =>
     loadTtsProvidersConfigForPrefs(prefs.ttsEndpoint, prefs.ttsModel),
   );
@@ -56,19 +59,20 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
   const testEpoch = useRef(0);
   /** Something was changed here and is not saved yet: then it is not replaced by what another tab stores. */
   const touched = useRef(false);
-  /** A key typed and not registered yet is for the server on show: that stays until it is saved or taken out again. */
+  /** A key is for the server on show: once one was typed, that stays, also while the field is emptied to put it in again. */
   const typingKey = useRef(false);
-  const behind = useRef(false);
+  /** The settings as they were read here, to tell what was changed since. */
+  const read = useRef(config);
+  const [behind, setBehind] = useState(false);
   const takeOver = () => {
-    behind.current = false;
-    setConfig(loadTtsProvidersConfigForPrefs(prefs.ttsEndpoint, prefs.ttsModel));
+    touched.current = false;
+    typingKey.current = false;
+    read.current = loadTtsProvidersConfigForPrefs(prefs.ttsEndpoint, prefs.ttsModel);
+    setBehind(false);
+    showKeyDraft('');
+    setConfig(read.current);
     setStatus('');
     setTestText('');
-  };
-  const setKeyDraft = (value: string) => {
-    typingKey.current = value !== '';
-    showKeyDraft(value);
-    if (!value && behind.current && !touched.current) takeOver();
   };
   const ttsPermission = useTtsPermission(settings.endpointUrl);
 
@@ -84,7 +88,7 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
   useEffect(() => {
     const onStorage = (event: StorageEvent) => {
       if (event.key !== null && event.key !== TTS_PROVIDER_STORAGE_KEY) return;
-      if (touched.current || typingKey.current) behind.current = true; else takeOver();
+      if (touched.current || typingKey.current) setBehind(true); else takeOver();
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
@@ -105,8 +109,9 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
 
   function switchProvider(next: TtsProviderId) {
     touched.current = true;
+    typingKey.current = false;
     setConfig((prev) => ({ ...prev, activeProvider: next }));
-    setKeyDraft('');
+    showKeyDraft('');
     setStatus('');
     setTestText('');
     setKeyTick((t) => t + 1);
@@ -132,23 +137,26 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
     };
     let clean: TtsProvidersConfig;
     try {
-      clean = saveTtsProvidersConfig(nextConfig);
+      clean = saveTtsProvidersConfig(mergeTtsProviders(nextConfig, read.current));
     } catch (error) {
       setStatus(error instanceof Error ? error.message : '保存に失敗しました。');
       return false;
     }
     touched.current = false;
-    behind.current = false;
+    typingKey.current = false;
+    read.current = clean;
+    setBehind(false);
     if (keyDraft.trim()) {
       setTtsSessionKey(activeProvider, keyDraft, endpointCheck.url);
       setKeyTick((t) => t + 1);
     }
-    setKeyDraft('');
+    showKeyDraft('');
     setConfig(clean);
+    // Before anything is waited for: another tab may store others meanwhile, and those are the later ones.
+    ttsClient.configure(runtimePatchFromTtsConfig(clean));
     const cleanSettings = clean.providers[clean.activeProvider];
     // Stored it is by now, and read from there next time. The copy in the preferences is only for those who never stored any.
     try { await setTtsConfig(cleanSettings.endpointUrl, cleanSettings.model); } catch { /* as above */ }
-    ttsClient.configure(runtimePatchFromTtsConfig(clean));
     return true;
   }
 
@@ -184,7 +192,8 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
 
   function handleDeleteKey() {
     deleteTtsSessionKey(activeProvider);
-    setKeyDraft('');
+    typingKey.current = false;
+    showKeyDraft('');
     setKeyTick((t) => t + 1);
     setStatus('APIキーを削除しました。');
   }
@@ -420,7 +429,7 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
               spellCheck={false}
               value={keyDraft}
               placeholder={keyConfigured ? '登録済み（変更する場合のみ入力）' : '未設定'}
-              onChange={(e) => setKeyDraft(e.target.value)}
+              onChange={(e) => { typingKey.current = true; showKeyDraft(e.target.value); }}
               style={{ display: 'block', width: '100%', marginTop: 3, boxSizing: 'border-box' }}
             />
           </label>
@@ -436,6 +445,12 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
         </div>
       ) : null}
 
+      {behind ? (
+        <div data-tts-behind role="status" style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', fontSize: 11, lineHeight: 1.55 }}>
+          <span>{t('別のタブでTTSの設定が変わりました。この画面にはまだ反映していません。読み込むと、ここで入力中の内容は消えます。', [], lang)}</span>
+          <button type="button" data-tts-take-over onClick={takeOver}>{t('変更を読み込む', [], lang)}</button>
+        </div>
+      ) : null}
       <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
         <button type="button" data-tts-save disabled={saving} onClick={() => void handleSave()}>
           保存

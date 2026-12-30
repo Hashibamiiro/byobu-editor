@@ -15,7 +15,6 @@ LLM 채팅, 로컬 TTS, 이미지·효과음 생성은 사용자가 직접 연�
 
 https://github.com/user-attachments/assets/55702570-cd8d-4fe6-9bde-107f6c9f0fc2
 
-
 ![병풍·독서·화집·낭독의 네 가지 레이아웃](docs/assets/screenshot-stage.jpg)
 
 *레이아웃은 병풍·독서·화집·낭독의 네 가지입니다(예시). 스탠딩 일러스트, 본문, 음성 재생의 배치를 작품이나 장면에 맞춰 전환할 수 있습니다.*

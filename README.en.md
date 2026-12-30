@@ -13,7 +13,7 @@ A work is complete with just its text, images, and bundled audio, so it can be e
 LLM chat, local TTS, and image/sound-effect generation are extensions you can add later, once you have endpoints of your own to connect to.
 Importing works and playing bundled audio happen inside your browser. When generating speech, the read-aloud text and related data are sent to the TTS server you specify.
 
-https://github.com/user-attachments/assets/e6911797-5d17-4e02-be57-68825a66cf7a
+https://github.com/user-attachments/assets/a907696c-a770-41d3-9f4b-fbe6f37a544a
 
 ![Four kinds of layout: Byobu, Reading, Gallery, and Read aloud](docs/assets/screenshot-stage.jpg)
 

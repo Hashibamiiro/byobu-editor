@@ -13,7 +13,7 @@
 LLM 채팅, 로컬 TTS, 이미지·효과음 생성은 사용자가 직접 연결 대상을 준비한 경우에 나중에 추가할 수 있는 확장 기능입니다.
 작품 가져오기와 내장 음성 재생은 브라우저 안에서 이루어집니다. 음성 생성 시에는 지정한 TTS 서버로 낭독문 등을 전송합니다.
 
-https://github.com/user-attachments/assets/e6911797-5d17-4e02-be57-68825a66cf7a
+https://github.com/user-attachments/assets/55702570-cd8d-4fe6-9bde-107f6c9f0fc2
 
 ![병풍·독서·화집·낭독의 네 가지 레이아웃](docs/assets/screenshot-stage.jpg)
 

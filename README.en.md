@@ -75,6 +75,16 @@ Voiced sample works are available for download. Download a `.charx` file and loa
 
 No special permission is needed just to read or create works. You will only be asked about local network access when connecting to an LLM or TTS running on your own PC. Allowing "insecure content" or disabling security features is not required.
 
+## Using it as an app (starting without an internet connection)
+
+The web version works as it is, with nothing to install. If you also want to start it where there is no internet connection, turn on [Start without an internet connection] under [Use as an app], at the bottom of the work shelf or in the settings. The app itself (about 4 MB) is stored in your browser. From the next time on, it starts without a connection and can play the works you have saved and their bundled audio. This is off by default, and nothing is stored unless you choose it.
+
+- Where works, chats, and API keys are kept does not change. Cloud AI and cloud voices still need an internet connection.
+- You are told when there is a new version. The current version keeps running until you press [Update], or close every window and open it again.
+- In supported browsers, [Open in its own window (install)] lets you open it as a separate window.
+- On iPhone and iPad, an app added to the Home Screen keeps its works separately from Safari. Save a production backup first, then load it in the added app.
+- You can turn it off at any time in the same place. Only the stored app is removed; your works are not affected.
+
 ## Privacy
 
 Cartridges and settings are stored only inside your browser.

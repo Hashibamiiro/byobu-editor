@@ -435,7 +435,7 @@ export function BatchReplace({work, assets, rows, archivedLines, sessions, onDon
           {items.map(it => {
             const same = sameName.get(it.key);
             return <li key={it.key}>
-              <strong>{it.target}</strong> ← {it.file.name}{same ? `（同名ファイル ${same.order}/${same.total}）` : ''}（{kindLabel(it.row.kind)}・{bytes(it.file.size)}）
+              <strong data-i18n-ignore="">{it.target}</strong> ← <span data-i18n-ignore="">{it.file.name}</span>{same ? `（同名ファイル ${same.order}/${same.total}）` : ''}（{kindLabel(it.row.kind)}・{bytes(it.file.size)}）
             </li>;
           })}
         </ul>
@@ -452,7 +452,7 @@ export function BatchReplace({work, assets, rows, archivedLines, sessions, onDon
           <strong>削除した行が参照している素材 {refAffected.length}件（削除した行 合計 {refDeletedLineCount}件）を置き換えます</strong>
           <ul>
             {refAffected.map(r => <li key={r.key}>
-              {r.target}：削除した行 {r.summary.deletedCount}件（{r.summary.deletedKinds.join('・')}）{r.summary.shared ? `・使用中の参照 ${r.summary.liveCount}件と共有` : ''}
+              <span data-i18n-ignore="">{r.target}</span>：削除した行 {r.summary.deletedCount}件（{r.summary.deletedKinds.join('・')}）{r.summary.shared ? `・使用中の参照 ${r.summary.liveCount}件と共有` : ''}
             </li>)}
           </ul>
           <small>置き換えても素材名は変わらないため、削除した行を復元した場合も新しい素材が使われます。</small>
@@ -545,7 +545,7 @@ export function BatchReplace({work, assets, rows, archivedLines, sessions, onDon
                 aria-label={`差し替えファイル：${it.file.name}${same ? `（同名ファイル ${same.order}/${same.total}）` : ''}`}
               >
                 <div className="sound-batch-file">
-                  <strong>{it.file.name}</strong>
+                  <strong data-i18n-ignore="">{it.file.name}</strong>
                   {same && <small className="sound-batch-ordinal">同名ファイル {same.order}/{same.total}</small>}
                   <small>{kindLabel(it.row.kind)}・{bytes(it.file.size)}</small>
                 </div>
@@ -590,7 +590,7 @@ export function BatchReplace({work, assets, rows, archivedLines, sessions, onDon
                     aria-label={`候補として選ぶ：${it.file.name} → ${name}`}
                     disabled={saving}
                     onClick={() => changeTarget(it.key, name)}
-                  >{name}</button>)}
+                  ><span data-i18n-ignore="">{name}</span></button>)}
                 </div>}
                 {suggestions.length > 0 && <div className="sound-batch-suggest">
                   <small>似た名前の候補（自動では選びません）：</small>
@@ -600,7 +600,7 @@ export function BatchReplace({work, assets, rows, archivedLines, sessions, onDon
                     aria-label={`候補として選ぶ：${it.file.name} → ${name}`}
                     disabled={saving}
                     onClick={() => changeTarget(it.key, name)}
-                  >{name}</button>)}
+                  ><span data-i18n-ignore="">{name}</span></button>)}
                 </div>}
                 {duplicate && <small role="alert">同じ素材「{it.target}」が重複しています。</small>}
                 {rowError && <small role="alert">{rowError}</small>}

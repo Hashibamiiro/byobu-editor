@@ -198,6 +198,17 @@ try {
   await start(); await b.run(`${PNG} const m = await import('/src/core/batchAssets.ts'); const { db } = await import('/src/db/database.ts'); await db.assets.put({ cartridgeId: 't', name: 'pic2.png', mime: 'image/png', blob: await PNG('#0000ff') }); await db.cartridges.update('t', { assetCount: 3 }); const blob = await PNG('#00ff00'); await m.replaceBatch('t', ['pic.png', 'pic2.png'].map((name) => ({ name, prepared: { kind: 'image', blob, mime: 'image/png', size: blob.size, width: 16, height: 16 } })));`); await a.load(); await a.run(showing);
   await b.run(`const { db } = await import('/src/db/database.ts'), m = await import('/src/core/batchAssets.ts'); await m.restoreBatch('t', (await db.assetTrash.toArray()).find((r) => r.groupId).groupId);`); const grouped = await a.run(`[...document.querySelectorAll('button')].find((e) => /まとめて元に戻す/.test(e.textContent)).click(); ${wait(900)} return document.body.textContent.includes('ごみ箱が更新されました。選び直してください。');`), whole3 = await b.run(state); ok('nor several at once', grouped && whole3[0] === BLUE, [grouped, whole3]);
 
+  // The other tab can also dissolve a group or remove a row, leaving nothing with the old ID to choose.
+  await b.run(`${DB} ${TRASH} const first = (await db.assetTrash.toArray()).find((r) => r.groupId); await trash.restoreTrash('t', first.id);`);
+  const disbanded = await a.run(`const btn = document.querySelector('[aria-label^="まとめて元に戻す："]'); btn.click(); ${wait(900)} return !document.querySelector('[aria-label^="まとめて元に戻す："]') && document.body.textContent.includes('ごみ箱が更新されました。選び直してください。');`);
+  ok('a dissolved group is removed from the stale list after a safe refusal', disbanded);
+  for (const action of ['完全に削除', '元に戻す']) {
+    await start(); await b.run(note('BLUE')); await b.run(drop); await a.load(); await a.run(showing);
+    await b.run(`${DB} ${TRASH} const r = (await db.assetTrash.toArray()).find((x) => x.owner === 't' && x.name === 'pic.png'); await trash.purgeTrash('t', r.id);`);
+    const refreshed = await a.run(hit(action)), gone = await a.run(`return !document.querySelector('[aria-label="完全に削除：pic.png"]');`);
+    ok('a removed row disappears after the stale ' + action + ' action', refreshed && gone);
+  }
+
   /* ---------- a backup leaves nothing out without a word ---------- */
   const pack = (extra) => `const { exportBackup, openBackup } = await import('/src/core/backup.ts'); let trash = null, said = ''; try { const made = await exportBackup('full', { mode: 'single', includeTrash: true, includeMeta: ${extra} }); trash = (await openBackup(new File([made.parts[0].blob], 'a.zip'))).manifest.trash.filter((r) => r.name === 'pic.png').map((r) => [r.memo?.length ?? 0, r.memo?.at(-1) ?? '']); } catch (e) { said = e.message; } return [trash, said];`;
   const long = (n) => `localStorage.setItem('byobu:asset-meta:v1:"t":pic.png', JSON.stringify({ alias: '', memo: 'あ'.repeat(${n} - 1) + '!' })); ${drop}`;

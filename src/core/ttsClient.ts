@@ -10,7 +10,8 @@ import type {
 import { inferTargetAddressSpace } from './lnaPermission';
 import { normalizeTTS } from './ttsText';
 import { buildTtsSpeechPayload } from './ttsCaption.ts';
-import { listen, speaks } from './mouth.ts';
+import { speaks } from './mouth.ts';
+import { listenAhead, readyToListen } from './mouthAhead.ts';
 import { concatWavBuffers, wrapPcm16LeAsWav } from './ttsWav.ts';
 import {
   TTS_VOICE_SUGGESTIONS,
@@ -257,6 +258,7 @@ export class IrodoriTtsClient {
     this.boundTurn += 1;
     this.prepareMix = prepareMix;
     this.turnSpeaker = callbacks.speaker;
+    if (this.turnSpeaker) readyToListen();
     const remove = this.setCallbacks(callbacks);
     const release = () => {
       remove();
@@ -1083,7 +1085,7 @@ export class IrodoriTtsClient {
         if (range) source.start(at, from, length); else source.start(at);
         if (this.turnSpeaker) {
           // Heard only once it has gone through the device, which takes long over the air.
-          const hush = this.hushMouth = speaks({ who: `${this.owner}:${this.turnSpeaker}`, speech: () => listen(decoded, from, length), at: () => (ctx.state === 'running' ? ctx.currentTime - at - (ctx.outputLatency || 0) : null) });
+          const hush = this.hushMouth = speaks({ who: `${this.owner}:${this.turnSpeaker}`, speech: () => listenAhead(decoded, from, length), at: () => (ctx.state === 'running' ? ctx.currentTime - at - (ctx.outputLatency || 0) : null) });
           source.addEventListener('ended', hush);
         }
         if (at>ctx.currentTime) {

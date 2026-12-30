@@ -132,9 +132,13 @@ export function isTtsProviderId(value: unknown): value is TtsProviderId {
 }
 
 export function defaultIrodoriEndpointUrl(): string {
-  const host = typeof location !== 'undefined' && location.hostname ? location.hostname : '127.0.0.1';
+  // A page opened from a computer at home has the voices on that computer, too, also over HTTPS. A public site has none: there they are on the reader's own.
+  const host = typeof location !== 'undefined' && location.hostname && (location.protocol !== 'https:' || isLocalOrPrivateUrl(`http://${location.hostname}/`)) ? location.hostname : '127.0.0.1';
   return `http://${host}:8092/v1/audio/speech`;
 }
+/** Up to 6.9.2 the public site was itself put in for the reader's computer, and stored. Only there: GitHub Pages never answers on this port, anywhere else someone may have meant it. */
+const ownComputer = (url: string): string =>
+  typeof location !== 'undefined' && location.protocol === 'https:' && location.hostname.endsWith('.github.io') && url === `http://${location.hostname}:8092/v1/audio/speech` ? defaultIrodoriEndpointUrl() : url;
 
 export function defaultTtsProviderSettings(provider: TtsProviderId): TtsProviderSettings {
   switch (provider) {
@@ -362,7 +366,7 @@ function sanitizeProviderSettings(provider: TtsProviderId, raw: unknown): TtsPro
   const src = raw as Record<string, unknown>;
   const endpointCandidate = typeof src.endpointUrl === 'string' ? src.endpointUrl.trim() : '';
   const validEndpoint = validateTtsEndpointUrl(endpointCandidate);
-  const endpointUrl = validEndpoint.ok ? validEndpoint.url.slice(0, 500) : defaults.endpointUrl;
+  const endpointUrl = validEndpoint.ok ? (provider === 'irodori' ? ownComputer(validEndpoint.url) : validEndpoint.url).slice(0, 500) : defaults.endpointUrl;
   const model =
     typeof src.model === 'string' && src.model.trim() ? src.model.trim().slice(0, 160) : defaults.model;
   const seed =
@@ -501,7 +505,7 @@ export function loadTtsProvidersConfigForPrefs(
   const config = loadTtsProvidersConfig(storage);
   if (stored) return config;
   const endpoint = validateTtsEndpointUrl(legacyEndpoint);
-  if (endpoint.ok) config.providers.irodori.endpointUrl = endpoint.url;
+  if (endpoint.ok) config.providers.irodori.endpointUrl = ownComputer(endpoint.url);
   if (legacyModel && legacyModel.trim()) config.providers.irodori.model = legacyModel.trim().slice(0, 160);
   return config;
 }

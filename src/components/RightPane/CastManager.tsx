@@ -1482,7 +1482,7 @@ export const CastManager: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                     data-cast-actor={row.id}
                   >
                     <div className="cast-card-main">
-                      <div className="cast-thumb">
+                      <div className="cast-thumb" data-i18n-ignore="">
                         {row.thumbAsset ? (
                           <AssetImg
                             name={row.thumbAsset}
@@ -1499,8 +1499,8 @@ export const CastManager: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
                       <div className="cast-card-info">
                         <div className="cast-card-name-row">
-                          <strong>{row.displayName}</strong>
-                          <small className="cast-actor-id">{row.id}</small>
+                          <strong data-i18n-ignore="">{row.displayName}</strong>
+                          <small className="cast-actor-id" data-i18n-ignore="">{row.id}</small>
                         </div>
                         <div className="cast-badges">
                           <span className="cast-badge cast-badge-slot" data-cast-slot-badge>
@@ -1552,10 +1552,10 @@ export const CastManager: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                       <div
                         className="cast-delete-confirm"
                         role="group"
-                        aria-label={`${row.displayName}の削除確認`}
+                        aria-label={t('{0}の削除確認', [row.displayName], lang)}
                         data-cast-delete-confirm={row.id}
                       >
-                        <span>「{row.displayName}」を削除しますか？</span>
+                        <span data-i18n-ignore="">{t('「{0}」を削除しますか？', [row.displayName], lang)}</span>
                         <div className="cast-delete-confirm-actions">
                           <button
                             type="button"

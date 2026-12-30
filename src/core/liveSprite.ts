@@ -201,13 +201,28 @@ class Painter {
   private gl: GL | null = null;
   private at = {} as Record<(typeof UNIFORMS)[number], WebGLUniformLocation | null>;
   private none: WebGLTexture | null = null;
+  /** Asked for, and not looked at yet: looking would wait until it is there. */
+  private coming: { gl: GL; program: WebGLProgram } | null = null;
   largest = 0;
   constructor() {
-    this.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.gl = null; for (const s of sprites) s.hide(); });
+    this.canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.gl = this.coming = null; for (const s of sprites) s.hide(); });
     this.canvas.addEventListener('webglcontextrestored', () => { this.start(); for (const s of sprites) s.take(); });
     this.start();
   }
-  get works(): boolean { return !!this.gl; }
+  /** Whether the program is there, told without waiting for it. */
+  get done(): boolean { const c = this.coming, ext = c && c.gl.getExtension('KHR_parallel_shader_compile'); return !c || (!!ext && !!c.gl.getProgramParameter(c.program, ext.COMPLETION_STATUS_KHR)); }
+  used = false;
+  /** The driver finishes its work only with the first picture: one that nobody sees. */
+  practise(): void {
+    if (!this.works || this.used) return;
+    const gl = this.gl!, to = document.createElement('canvas');
+    to.width = to.height = this.canvas.width = this.canvas.height = 2;
+    gl.viewport(0, 0, 2, 2);
+    for (let i = 0; i < 4 + LIP_AT.length; i++) { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, this.none); }
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    to.getContext('2d')?.drawImage(this.canvas, 0, 0);
+  }
+  get works(): boolean { if (this.coming) this.finish(); return !!this.gl; }
   private start(): void {
     const options = { alpha: true, premultipliedAlpha: true, antialias: false, depth: false };
     const gl = (this.canvas.getContext('webgl2', options) ?? this.canvas.getContext('webgl', options)) as GL | null;
@@ -218,6 +233,11 @@ class Painter {
       gl.shaderSource(shader, source); gl.compileShader(shader); gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
+    this.coming = { gl, program };
+  }
+  private finish(): void {
+    const { gl, program } = this.coming!;
+    this.coming = null;
     if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
     gl.useProgram(program);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
@@ -269,6 +289,7 @@ class Painter {
   paint(to: HTMLCanvasElement, s: { base: WebGLTexture; mask: WebGLTexture | null; half?: Eye | null; closed?: Eye | null; lips: ReadonlyArray<Eye | null>; mouth: ReadonlyArray<number>; wide: number; rest: Rim | null; shape: Shape; pose: Pose; time: number; lift: number; swell: number; grow: number; eyes: Eyes | null; eyeShift: readonly [number, number]; blink: number }): void {
     const { gl, canvas, at } = this;
     if (!gl) return;
+    this.used = true;
     const { width, height } = to;
     if (canvas.width < width) canvas.width = width;
     if (canvas.height < height) canvas.height = height;
@@ -320,6 +341,14 @@ const LIP_AT = [['u_lip1', 'u_boxLip1', 'u_rim1'], ['u_lip2', 'u_boxLip2', 'u_ri
 
 let painter: Painter | null = null;
 const sprites = new Set<LiveSprite>();
+/** Called where characters are going to be seen, before the first of them is. */
+export function readyPainter(): void {
+  if (painter) return;
+  const made = painter = new Painter();
+  let tries = 0;
+  const look = () => { if (painter !== made || made.used) return; if (made.done || ++tries > 40) made.practise(); else setTimeout(look, 50); };
+  setTimeout(look, 50);
+}
 let ticking = 0;
 /** For the settings: whether figures can be moved here at all, and how many are. */
 export const liveNow = (): { works: boolean; figures: number } =>
@@ -457,6 +486,7 @@ export class LiveSprite {
   }
   take = (): void => {
     this.wait(false);
+    if (!this.img.complete) { if (this.name) this.wait(true); return; }
     // A scene has all its pictures there from the start. Of very many, the ones not seen wait until they are.
     if (this.held && !this.base && [...sprites].filter((s) => s.base).length >= MANY) return;
     const { img } = this, width = img.naturalWidth, height = img.naturalHeight, url = img.src;
@@ -540,14 +570,16 @@ export class LiveSprite {
   plan(now: number): Plan | null {
     const { img, frame } = this;
     if (!this.base || !painter || this.held) return null;
-    const width = img.offsetWidth, height = img.offsetHeight;
-    if (!width || !height) return null;
-    const css = getComputedStyle(img), box = pictureBox({ width, height }, frame, css.objectFit, css.objectPosition);
+    if (!img.offsetWidth || !img.offsetHeight) return null;
+    // These are whole pixels: on its way to another place or size, the figure would tremble beside its picture.
+    const css = getComputedStyle(img), laid = css.position === 'absolute', exact = (whole: number, own: string) => { const v = parseFloat(own); return Math.abs(v - whole) <= 0.6 ? v : whole; };
+    const width = exact(img.offsetWidth, css.width), height = exact(img.offsetHeight, css.height), atLeft = laid ? exact(img.offsetLeft, css.left) : img.offsetLeft, atTop = laid ? exact(img.offsetTop, css.top) : img.offsetTop;
+    const box = pictureBox({ width, height }, frame, css.objectFit, css.objectPosition);
     // Wherever the picture is moved or enlarged to, about the same point.
     const above = box.h * HEADROOM - box.y, [ox, oy] = css.transformOrigin.split(' ').map(parseFloat);
-    const place = [`${img.offsetLeft + box.x}px`, `${img.offsetTop - above}px`, `${box.w}px`, `${box.h + box.h * HEADROOM}px`, css.transform, `${ox - box.x}px ${oy + above}px`, `${width}px`, `${height}px`].join('|');
+    const place = [`${atLeft + box.x}px`, `${atTop - above}px`, `${box.w}px`, `${box.h + box.h * HEADROOM}px`, css.transform, `${ox - box.x}px ${oy + above}px`, `${width}px`, `${height}px`].join('|');
     // Pictures may be enlarged on the stage; in steps, since an entrance changes it all the time.
-    const seen = img.getBoundingClientRect(), k = seen.height / height, zoom = clamp(Math.ceil((k - 0.05) * 2) / 2, 1, 3); // offsetHeight is rounded
+    const seen = img.getBoundingClientRect(), k = seen.height / height, zoom = clamp(Math.ceil((k - 0.05) * 2) / 2, 1, 3);
     const { head, ribs } = this.shape(), { top, bottom } = this.painted, flip = /^matrix(?:3d)?\(\s*-/.test(css.transform), x = seen.left + (flip ? width - box.x - box.w : box.x) * k, y = seen.top + box.y * k, w = box.w * k, h = box.h * k, wide = Math.max(0.12, (ribs?.reach ?? 0.1) * 2.4), across = (n: number) => (flip ? 1 - n : n), axis = across(ribs?.axis ?? head.x);
     const face = { x: x + across(head.x) * w, y: y + head.y * h, left: x + (axis - wide) * w, right: x + (axis + wide) * w, top: y + top * h, bottom: y + bottom * h };
     return { now, place, face, box: { x, y, w, h }, flip, wide: box.w, tall: box.h, fine: Math.max(1, Math.round(Math.min(box.w * devicePixelRatio * zoom, frame.width))) };

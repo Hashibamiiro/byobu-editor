@@ -41,6 +41,8 @@ function actorSprites(actor:{expressions?:Record<string,string>;sprites?:Record<
 }
 function stageSaveError(e:unknown,fallback:string){
  if(e instanceof WorkMoved)return e.message;
+ const name=typeof e==='object'&&e!==null&&'name' in e?e.name:'';
+ if(name==='QuotaExceededError'||name==='NS_ERROR_DOM_QUOTA_REACHED')return '端末の保存容量が不足しているため保存できませんでした。';
  const message=e instanceof Error?e.message:'';
  return /更新|切り替わ|読み込み直|選び直し|見つかりません|読み取れ|保存設定|保存容量/.test(message)?message:fallback;
 }

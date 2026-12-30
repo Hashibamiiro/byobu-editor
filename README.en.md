@@ -4,6 +4,8 @@
 
 ![Byobu Editor](docs/assets/byobu-hero-wide.jpg)
 
+**▶ [Open the web version](https://hashibamiiro.github.io/byobu-editor/)** (works in your browser)
+
 A static editor/viewer for images, text, and audio — no installation required.
 Load a `.charx` cartridge you have prepared, and play back or edit its text, images, and audio in sync.
 
@@ -11,15 +13,15 @@ A work is complete with just its text, images, and bundled audio, so it can be e
 LLM chat, local TTS, and image/sound-effect generation are extensions you can add later, once you have endpoints of your own to connect to.
 Importing works and playing bundled audio happen inside your browser. When generating speech, the read-aloud text and related data are sent to the TTS server you specify.
 
-![Stage view with up to five character sprites alongside the text](docs/assets/screenshot-stage.jpg)
+![Stage view with up to seven character sprites alongside the text](docs/assets/screenshot-stage.jpg)
 
-*The stage display (example work): up to five character sprites, the text, and audio playback on a single screen. Focus, expressions, and outfits change with the speaker.*
+*The stage display (example work): up to seven character sprites, the text, and audio playback on a single screen. Focus, expressions, and outfits change with the speaker.*
 
 ## Key features
 
 - **Standalone cartridge playback**: `.charx` files are unpacked inside the browser, and their images, text, and audio play back as-is. Cartridges with bundled audio play without any TTS server.
 - **Flexible layout**: Left/right and top/bottom splits, swapping the text and image panes, drag-adjustable pane boundaries, and individual show/hide toggles for image, text, and audio controls. Byobu / Reading / Gallery / Read aloud presets and a full-screen viewing mode are also available. Layout settings are saved per device.
-- **Multi-character staging**: Up to five character sprites on screen, character swaps, expression and outfit switching, and cut-in displays. Work axes such as scene and progress are defined by the work itself, with conditional display and preview-then-confirm switching.
+- **Multi-character staging**: Up to seven character sprites on screen, character swaps, expression and outfit switching, and cut-in displays. Work axes such as scene and progress are defined by the work itself, with conditional display and preview-then-confirm switching.
 - **Stage mode**: A stage display compositing transparent character sprites over backgrounds, plus cut-in / background-only / event-CG switching, speaker focus, expressions and reactions, and tracking of entrances, swaps, and rewinds. Staging can be edited too: character placement, expressions, backgrounds, CG camera moves, and more.
 - **Text–audio sync**: Line-by-line playback, highlighting and auto-scrolling of the text as it plays, focus on the speaker, keyboard controls, and choosing the playback position from the text.
 - **Script, cast, and sound production**: Create new works; add, delete, move, duplicate, and undo lines; register and manage characters; set entrance/exit animations; edit BGM, ambient sound, and sound effects; and manage assets.

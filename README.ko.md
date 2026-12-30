@@ -47,6 +47,10 @@ LLM 채팅, 로컬 TTS, 이미지·효과음 생성은 사용자가 직접 연�
 - [일곱 가지 풍경](https://github.com/Hashibamiiro/byobu-editor/releases/tag/sample-seven-views-v1) — 일본어·영어·간체 중국어·번체 중국어·한국어 음성 샘플입니다.
 - [AI Sloppers!](https://github.com/Hashibamiiro/byobu-editor-sample/releases/tag/ai-sloppers-v1) — 별도 저장소에 있는 5개 언어 팬 샘플입니다.
 
+## 브라우저 권한에 대해
+
+작품을 읽거나 만드는 것만으로는 특별한 권한이 필요하지 않습니다. 자신의 PC에서 실행 중인 LLM이나 TTS에 연결할 때만 로컬 네트워크 접근을 확인합니다. "안전하지 않은 콘텐츠" 허용이나 보안 기능 해제는 필요하지 않습니다.
+
 ## 개인정보
 
 카트리지와 설정은 사용자의 브라우저 안에만 저장됩니다.

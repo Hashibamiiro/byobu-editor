@@ -1,11 +1,21 @@
 # 屏風エディタ (Byobu Editor)
 
+**日本語** | [English](README.en.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [한국어](README.ko.md)
+
 ![屏風エディタ](docs/assets/byobu-hero-wide.jpg)
 
 **▶ [Web版を開く](https://hashibamiiro.github.io/byobu-editor/)**（ブラウザだけで使えます）
 
 インストール不要の、画像・テキスト・音声のための静的エディタ／ビューアです。
 利用者が用意した `.charx` カートリッジを読み込み、本文・画像・音声を同期して再生・編集できます。
+
+A static editor/viewer for images, text, and audio — no installation required. Load a `.charx` cartridge you have prepared, and play back or edit its text, images, and audio in sync.
+
+无需安装的静态编辑器／查看器，适用于图片、文本与音频。载入您准备的 `.charx` 卡带，即可同步播放与编辑正文、图片与音频。
+
+無需安裝的靜態編輯器／檢視器，適用於圖片、文本與音訊。載入您準備的 `.charx` 卡帶，即可同步播放與編輯正文、圖片與音訊。
+
+설치 없이 사용할 수 있는 이미지·텍스트·오디오용 정적 에디터/뷰어입니다. 준비한 `.charx` 카트리지를 불러와 본문·이미지·오디오를 동기화해 재생·편집할 수 있습니다.
 
 作者が同梱した本文・画像・音声だけでも一つの作品として完結し、LLMやTTSが使えない環境でも鑑賞できます。
 LLMチャット、ローカルTTS、画像・効果音生成は、利用者自身の接続先を用意した場合に後から足せる拡張です。

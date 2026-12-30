@@ -261,12 +261,12 @@
 
 .fuf-multi.locked > figure.lock,
 .fuf-multi > figure.mob-exp {
-  flex-grow: 6;
+  flex-grow: var(--open, 6);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .fuf-multi:not(.locked) > figure:hover {
-    flex-grow: 6;
+  .fuf-multi:not(.locked, .mob-dim) > figure:hover {
+    flex-grow: var(--open, 6);
   }
 }
 
@@ -274,8 +274,12 @@
 .fuf-multi > figure > img {
   position: absolute;
   inset: 0;
-  width: 100%;
+  /* As high as the frame, never larger: in a narrow one its sides are cut off, in a wide one it stands in the middle. */
+  margin-inline: auto;
+  width: auto;
+  max-width: 100%;
   height: 100%;
+  max-height: none;
   object-fit: cover;
   object-position: var(--fx, 50.05%) top;
   transition: filter 250ms ease;
@@ -283,7 +287,9 @@
   backface-visibility: hidden;
 }
 
+.fuf-multi.n1 > figure > .swap-away > img,
 .fuf-multi.n1 > figure > img {
+  width: 100%;
   object-fit: contain;
   object-position: center center;
 }

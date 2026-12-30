@@ -48,6 +48,7 @@ import { InteractiveBoardView } from './InteractiveBoardView';
 import { WorldAxisBar, type AxisRenderSurface } from './WorldAxisBar';
 import { WorldSceneStage } from './WorldSceneStage';
 import { closeScene, enterScene, useWorldScene } from '../../store/worldScene';
+import { openTo } from '../../core/cutFrame';
 // Keep the outgoing portrait and caption together while the slot collapses.
 function PortraitSlot(props: React.ComponentProps<'figure'> & {'data-portrait':string}) {
   const last = React.useRef<typeof props | null>(null);
@@ -56,7 +57,24 @@ function PortraitSlot(props: React.ComponentProps<'figure'> & {'data-portrait':s
     if (!hidden) last.current = props;
   }, [hidden, props]);
   const shown = hidden && last.current ? last.current : props;
-  return <figure {...props} data-portrait={shown['data-portrait']}>{shown.children}</figure>;
+  // The frame of the one who speaks opens as far as its picture is wide, and no further.
+  const frame = React.useRef<HTMLElement>(null), fit = React.useRef(() => {});
+  React.useLayoutEffect(() => {
+    const own = frame.current, row = own?.parentElement;
+    if (!own || !row) return;
+    fit.current = () => {
+      const img = own.querySelector<HTMLImageElement>(':scope > img');
+      if (!img?.naturalWidth || !row.clientHeight) return;
+      const others = [...row.children].filter((e) => e !== own && e.matches('figure:not([aria-hidden="true"])')).length;
+      own.style.setProperty('--open', String(openTo(row.clientWidth, row.clientHeight, img.naturalWidth / img.naturalHeight, others)));
+    };
+    const again = () => fit.current(), seen = new ResizeObserver(again);
+    seen.observe(row);
+    own.addEventListener('load', again, true);
+    return () => { seen.disconnect(); own.removeEventListener('load', again, true); };
+  }, []);
+  React.useLayoutEffect(() => fit.current());
+  return <figure {...props} ref={frame} data-portrait={shown['data-portrait']}>{shown.children}</figure>;
 }
 
 export const VisualPane: React.FC = () => {

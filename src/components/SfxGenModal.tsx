@@ -25,6 +25,8 @@ import {
 import { FloatingPane } from './FloatingPane';
 import { RangeInput } from './RangeInput';
 import './llmSettings.css';
+import { COMFY_URL } from '../core/comfy';
+import { ComfyHelp } from './ComfyHelp';
 
 type SfxTab = 'generate' | 'providers';
 
@@ -547,15 +549,15 @@ export const SfxGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                   onChange={(e) => {
                     const nextProvider = e.target.value as SfxGenProviderKind;
                     if (nextProvider === 'comfyui_audio' && !baseUrlDraft.trim()) {
-                      setBaseUrlDraft('/comfy');
-                      patchActivePreset({ provider: nextProvider, baseUrl: '/comfy' });
+                      setBaseUrlDraft(COMFY_URL);
+                      patchActivePreset({ provider: nextProvider, baseUrl: COMFY_URL });
                     } else {
                       patchActivePreset({ provider: nextProvider });
                     }
                   }}
                 >
                   <option value="elevenlabs">ElevenLabs Sound Effects (/v1/sound-generation)</option>
-                  <option value="comfyui_audio">ローカル ComfyUI Audio (/comfy プロキシ)</option>
+                  <option value="comfyui_audio">ローカル ComfyUI Audio (/prompt API)</option>
                   <option value="local_http">ローカル HTTP SE 生成 (AudioCraft / Stable Audio 等)</option>
                   <option value="external">外部生成アシスタント (Web版・手持ち素材取込)</option>
                 </select>
@@ -572,7 +574,7 @@ export const SfxGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                     data-sfxgen-base-url
                     placeholder={
                       activePreset.provider === 'comfyui_audio'
-                        ? '/comfy （または http://127.0.0.1:8188）'
+                        ? COMFY_URL
                         : activePreset.provider === 'elevenlabs'
                           ? 'https://api.elevenlabs.io/v1'
                           : 'http://127.0.0.1:7865/generate'
@@ -623,8 +625,8 @@ export const SfxGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                     />
                     <span className="llm-settings-help">
                       送信時に <code>{'{{prompt}}'}</code> <code>{'{{duration}}'}</code> <code>{'{{seed}}'}</code> を自動置換します。
-                      dev 環境では <code>/comfy</code> で ComfyUI（<code>127.0.0.1:8188</code>）へ CORS 回避接続できます。
                     </span>
+                    <ComfyHelp />
                   </label>
                 ) : null}
 

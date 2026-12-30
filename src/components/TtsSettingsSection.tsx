@@ -6,6 +6,7 @@ import {
   TTS_PROVIDER_LABELS,
   TTS_PROVIDER_LIMITATIONS,
   TTS_PROVIDER_ORDER,
+  TTS_PROVIDER_STORAGE_KEY,
   TTS_VOICE_SUGGESTIONS,
   getTtsCapabilities,
   loadTtsProvidersConfigForPrefs,
@@ -47,12 +48,28 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
   const settings = config.providers[activeProvider];
   const caps = getTtsCapabilities(activeProvider, settings.model);
   const keyPolicy = ttsKeyPolicy(activeProvider);
-  const [keyDraft, setKeyDraft] = useState('');
+  const [keyDraft, showKeyDraft] = useState('');
   const [keyTick, setKeyTick] = useState(0);
   const [status, setStatus] = useState('');
   const [testText, setTestText] = useState('');
   const [saving, setSaving] = useState(false);
   const testEpoch = useRef(0);
+  /** Something was changed here and is not saved yet: then it is not replaced by what another tab stores. */
+  const touched = useRef(false);
+  /** A key typed and not registered yet is for the server on show: that stays until it is saved or taken out again. */
+  const typingKey = useRef(false);
+  const behind = useRef(false);
+  const takeOver = () => {
+    behind.current = false;
+    setConfig(loadTtsProvidersConfigForPrefs(prefs.ttsEndpoint, prefs.ttsModel));
+    setStatus('');
+    setTestText('');
+  };
+  const setKeyDraft = (value: string) => {
+    typingKey.current = value !== '';
+    showKeyDraft(value);
+    if (!value && behind.current && !touched.current) takeOver();
+  };
   const ttsPermission = useTtsPermission(settings.endpointUrl);
 
   const keyConfigured =
@@ -64,7 +81,17 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
     };
   }, []);
 
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key !== null && event.key !== TTS_PROVIDER_STORAGE_KEY) return;
+      if (touched.current || typingKey.current) behind.current = true; else takeOver();
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [prefs.ttsEndpoint, prefs.ttsModel]);
+
   function patchSettings(partial: Partial<TtsProviderSettings>) {
+    touched.current = true;
     setConfig((prev) => ({
       ...prev,
       providers: {
@@ -77,6 +104,7 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
   }
 
   function switchProvider(next: TtsProviderId) {
+    touched.current = true;
     setConfig((prev) => ({ ...prev, activeProvider: next }));
     setKeyDraft('');
     setStatus('');
@@ -102,21 +130,25 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
         [activeProvider]: { ...settings, endpointUrl: endpointCheck.url, model },
       },
     };
-    const clean = saveTtsProvidersConfig(nextConfig);
-    if (keyDraft.trim()) {
-      setTtsSessionKey(activeProvider, keyDraft, endpointCheck.url);
-      setKeyDraft('');
-      setKeyTick((t) => t + 1);
-    }
-    setConfig(clean);
-    const cleanSettings = clean.providers[clean.activeProvider];
+    let clean: TtsProvidersConfig;
     try {
-      await setTtsConfig(cleanSettings.endpointUrl, cleanSettings.model);
-      ttsClient.configure(runtimePatchFromTtsConfig(clean));
+      clean = saveTtsProvidersConfig(nextConfig);
     } catch (error) {
       setStatus(error instanceof Error ? error.message : '保存に失敗しました。');
       return false;
     }
+    touched.current = false;
+    behind.current = false;
+    if (keyDraft.trim()) {
+      setTtsSessionKey(activeProvider, keyDraft, endpointCheck.url);
+      setKeyTick((t) => t + 1);
+    }
+    setKeyDraft('');
+    setConfig(clean);
+    const cleanSettings = clean.providers[clean.activeProvider];
+    // Stored it is by now, and read from there next time. The copy in the preferences is only for those who never stored any.
+    try { await setTtsConfig(cleanSettings.endpointUrl, cleanSettings.model); } catch { /* as above */ }
+    ttsClient.configure(runtimePatchFromTtsConfig(clean));
     return true;
   }
 
@@ -142,9 +174,9 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
         return;
       }
       if (epoch !== testEpoch.current) return;
-      const passed = await ttsPermission.requestAndTest();
+      const why = await ttsPermission.requestAndTest();
       if (epoch !== testEpoch.current) return;
-      setTestText(passed ? '接続できました。' : `接続できません: ${ttsPermission.lastError ?? ''}`);
+      setTestText(why === null ? '接続できました。' : why);
     } finally {
       if (epoch === testEpoch.current) setSaving(false);
     }
@@ -411,8 +443,8 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
         <button type="button" data-tts-test disabled={saving} onClick={() => void handleTest()}>
           接続テスト
         </button>
-        {status ? <span data-tts-status style={{ fontSize: 11 }}>{status}</span> : null}
-        {testText ? <span data-tts-test-result style={{ fontSize: 11 }}>{testText}</span> : null}
+        {status ? <span data-tts-status role="status" style={{ fontSize: 11 }}>{status}</span> : null}
+        {testText ? <span data-tts-test-result role="status" style={{ fontSize: 11, lineHeight: 1.55 }}>{testText}</span> : null}
         {ttsPermission.isDenied ? (
           <div style={{ fontSize: 11, color: 'color-mix(in srgb, #d64545 55%, var(--fuf-text))', lineHeight: 1.55 }}>
             ローカルネットワーク接続が拒否されています。ブラウザのサイト設定でローカルネットワーク／ループバック接続を許可してから、もう一度接続テストしてください。同梱音声はこの権限なしで再生できます。

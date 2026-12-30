@@ -12,6 +12,8 @@ import { isValidHttpUrl, isValidImageGenEndpoint } from './imageGenConfig.ts';
 import { isLocalOrPrivateUrl } from './lnaPermission.ts';
 import { audioMimeFromBytes, videoContainerFromBytes } from './audioMime.ts';
 import type { SfxGenPreset } from './sfxGenConfig.ts';
+import { comfyMissing, COMFY_NO_PROXY } from './comfy.ts';
+import { reach } from './reach.ts';
 
 export type SfxTemplate = {
   id: string;
@@ -168,7 +170,7 @@ export async function generateSfx(
     const url = `${baseUrl}/sound-generation`;
     assertSafeSfxApiKeyTransport(url, apiKey);
     const promptInfluence = Math.max(0, Math.min(1, req.promptInfluence ?? preset.defaultPromptInfluence ?? 0.3));
-    const res = await fetch(url, {
+    const res = await reach(url, {
       method: 'POST',
       credentials: 'omit',
       headers: {
@@ -202,7 +204,7 @@ export async function generateSfx(
       typeof req.seed === 'number' && Number.isFinite(req.seed)
         ? Math.trunc(req.seed)
         : Math.floor(Math.random() * 2_147_483_647);
-    const res = await fetch(baseUrl, {
+    const res = await reach(baseUrl, {
       method: 'POST',
       credentials: 'omit',
       headers,
@@ -265,13 +267,14 @@ export async function generateSfx(
           ? crypto.randomUUID()
           : `byobu-sfx-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
-      const promptRes = await fetch(`${baseUrl}/prompt`, {
+      const promptRes = await reach(`${baseUrl}/prompt`, {
         method: 'POST',
         credentials: 'omit',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: workflow, client_id: clientId }),
         signal: ac.signal,
-      });
+      }, { server: 'comfyui' });
+      if (comfyMissing(baseUrl, promptRes)) throw Error(COMFY_NO_PROXY);
       if (!promptRes.ok) {
         const detail = await promptRes.text().catch(() => '');
         throw Error(`ComfyUI Audio /prompt エラー (${promptRes.status}): ${detail.slice(0, 200) || promptRes.statusText}`);
@@ -291,11 +294,11 @@ export async function generateSfx(
         if (Date.now() > deadline) {
           throw Error('ComfyUI Audio の生成がタイムアウトしました。');
         }
-        const histRes = await fetch(`${baseUrl}/history/${encodeURIComponent(promptId)}`, {
+        const histRes = await reach(`${baseUrl}/history/${encodeURIComponent(promptId)}`, {
           method: 'GET',
           credentials: 'omit',
           signal: ac.signal,
-        });
+        }, { server: 'comfyui' });
         if (!histRes.ok) {
           const detail = await histRes.text().catch(() => '');
           throw Error(`ComfyUI Audio /history エラー (${histRes.status}): ${detail.slice(0, 200) || histRes.statusText}`);
@@ -337,11 +340,11 @@ export async function generateSfx(
         subfolder: foundAudio.subfolder,
         type: foundAudio.type,
       });
-      const viewRes = await fetch(`${baseUrl}/view?${viewParams.toString()}`, {
+      const viewRes = await reach(`${baseUrl}/view?${viewParams.toString()}`, {
         method: 'GET',
         credentials: 'omit',
         signal: ac.signal,
-      });
+      }, { server: 'comfyui' });
       if (!viewRes.ok) {
         const detail = await viewRes.text().catch(() => '');
         throw Error(`ComfyUI Audio /view 取得エラー (${viewRes.status}): ${detail.slice(0, 200) || viewRes.statusText}`);

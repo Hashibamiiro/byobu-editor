@@ -375,6 +375,10 @@ function localizeListError(message: string, lang: Language): string {
 
 export const CastManager: React.FC<{ onClose: () => void }> = ({ onClose }) => {
   const lang = useLanguage();
+  /** Why a character cannot be deleted; its parts are put into words one by one. */
+  const kept = ({ reason, usage }: ReturnType<typeof canDeleteActor>): string => (reason && usage.total > 0
+    ? t('使用中のため削除できません（{0}）。', [usage.reasons.map((r) => translateText(r, lang)).join(lang === 'ja' ? '・' : ' / ')], lang)
+    : translateText(reason ?? '', lang));
   const activeCartridge = useViewerStore((s) => s.activeCartridge);
   const script = activeCartridge?.card?.data?.extensions?.byobu;
   const cast: Record<string, any> = isObj(script?.cast) ? script.cast : {};
@@ -1530,7 +1534,7 @@ export const CastManager: React.FC<{ onClose: () => void }> = ({ onClose }) => {
                           type="button"
                           data-cast-delete={row.id}
                           disabled={!row.delCheck.ok || deletingId !== null || restoringId !== null}
-                          title={row.delCheck.reason ?? `${row.displayName}を削除`}
+                          title={kept(row.delCheck) || t('{0}を削除', [row.displayName], lang)}
                           onClick={() => {
                             setListError('');
                             setListNotice('');
@@ -1544,7 +1548,7 @@ export const CastManager: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
                     {!row.delCheck.ok && row.delCheck.reason && (
                       <p className="cast-delete-reason" data-cast-delete-reason={row.id}>
-                        {row.delCheck.reason}
+                        {kept(row.delCheck)}
                       </p>
                     )}
 

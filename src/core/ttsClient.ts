@@ -10,10 +10,12 @@ import type {
 import { inferTargetAddressSpace } from './lnaPermission';
 import { normalizeTTS } from './ttsText';
 import { buildTtsSpeechPayload } from './ttsCaption.ts';
+import { reach, unanswered } from './reach.ts';
 import { speaks } from './mouth.ts';
-import { listenAhead, readyToListen } from './mouthAhead.ts';
+import { forgetListener, listenAhead, readyToListen } from './mouthAhead.ts';
 import { concatWavBuffers, wrapPcm16LeAsWav } from './ttsWav.ts';
 import {
+  TTS_PROVIDER_STORAGE_KEY,
   TTS_VOICE_SUGGESTIONS,
   assertTtsKeyTransport,
   buildTtsProviderRequest,
@@ -177,6 +179,7 @@ export class IrodoriTtsClient {
   private config: TtsClientConfig;
 
   constructor() {
+    if (typeof window !== 'undefined') window.addEventListener('storage', (event) => { if (event.key === null || event.key === TTS_PROVIDER_STORAGE_KEY) this.follow(); });
     const saved = loadTtsProvidersConfig();
     const patch = runtimePatchFromTtsConfig(saved) as Partial<TtsClientConfig>;
     this.config = { ...DEFAULT_CONFIG, ...patch };
@@ -219,6 +222,24 @@ export class IrodoriTtsClient {
     if (JSON.stringify(next) !== JSON.stringify(this.config)) this.cancelTurn();
     this.config = next;
   }
+
+  private following: ReturnType<typeof setTimeout> | undefined;
+  /** Another tab has stored other settings: taken over as soon as nothing is being read or made with the ones before. */
+  follow(): void {
+    clearTimeout(this.following);
+    if (this.generating || this.editingTake || this.playingHk || this.currentSource || this.starting || this.releaseTurn) { this.following = setTimeout(() => this.follow(), 300); return; }
+    this.following = undefined;
+    this.configure(runtimePatchFromTtsConfig(loadTtsProvidersConfig()) as Partial<TtsClientConfig>);
+  }
+
+  /** Something has just ended. What goes on with it does so at once; whatever the reader starts next is read with the new ones. */
+  private followSoon(): void {
+    if (this.following === undefined) return;
+    clearTimeout(this.following);
+    this.following = setTimeout(() => this.follow(), 0);
+  }
+  /** Sounds that are being unpacked and not heard yet. */
+  private starting = 0;
 
   getConfig(): TtsConfig {
     return { ...this.config };
@@ -265,6 +286,7 @@ export class IrodoriTtsClient {
       if (this.releaseTurn !== release) return;
       this.releaseTurn = undefined; this.prepareMix = undefined; this.turnSpeaker = undefined;
       callbacks.onRelease?.();
+      this.followSoon();
     };
     this.releaseTurn = release;
     return release;
@@ -290,6 +312,7 @@ export class IrodoriTtsClient {
       const fn = callbacks[key] as ((...a: unknown[]) => void) | undefined;
       fn?.(...args);
     }
+    if (key === 'onLineEnd') this.followSoon();
   }
 
   private chunkKey(voice: string, chunk: string, seed: number | null, pm: string): string {
@@ -885,7 +908,7 @@ export class IrodoriTtsClient {
         init.targetAddressSpace = space;
       }
 
-      const res = await fetch(request.url, init);
+      const res = await reach(request.url, init);
       if (!res.ok) {
         const bodyText = await res.text().catch(() => '');
         const safeBody = sanitizeTtsErrorText(bodyText, apiKey);
@@ -1036,6 +1059,8 @@ export class IrodoriTtsClient {
    */
   async playAudioBuffer(buf: ArrayBuffer, mySeq: number, last=true, range?: {startMs?:number;endMs?:number}): Promise<'ended' | 'stopped' | 'error'> {
     if (mySeq !== this.playSeq) return 'stopped';
+    let waiting = true; this.starting += 1;
+    const started = () => { if (waiting) { waiting = false; this.starting -= 1; } };
     try {
       if (!this.audioCtx) {
         this.audioCtx = new AudioContext();
@@ -1049,7 +1074,7 @@ export class IrodoriTtsClient {
         this.audioCtx.decodeAudioData(buf.slice(0)), this.prepareMix?.(this.audioCtx)
       ]);
       if (mySeq !== this.playSeq) return 'stopped';
-      const from = Math.min(decoded.duration, (range?.startMs ?? 0) / 1000);
+      const from = Math.max(0, Math.min(decoded.duration, (range?.startMs ?? 0) / 1000));
       const length = Math.min(decoded.duration, (range?.endMs ?? Infinity) / 1000) - from;
       if (range && !(length > 0)) return 'error';
 
@@ -1061,7 +1086,7 @@ export class IrodoriTtsClient {
         const source = this.audioCtx.createBufferSource();
         source.buffer = decoded;
         source.connect(this.audioCtx.destination);
-        this.currentSource = source;
+        this.currentSource = source; started();
 
         const ctx = this.audioCtx;
         const plan = startMix?.(length,last);
@@ -1085,7 +1110,8 @@ export class IrodoriTtsClient {
         if (range) source.start(at, from, length); else source.start(at);
         if (this.turnSpeaker) {
           // Heard only once it has gone through the device, which takes long over the air.
-          const hush = this.hushMouth = speaks({ who: `${this.owner}:${this.turnSpeaker}`, speech: () => listenAhead(decoded, from, length), at: () => (ctx.state === 'running' ? ctx.currentTime - at - (ctx.outputLatency || 0) : null) });
+          const own = {}, stopShowing = speaks({ who: `${this.owner}:${this.turnSpeaker}`, speech: () => listenAhead(decoded, from, length, own), at: () => (ctx.state === 'running' ? ctx.currentTime - at - (ctx.outputLatency || 0) : null) });
+          const hush = this.hushMouth = () => { forgetListener(own); stopShowing(); };
           source.addEventListener('ended', hush);
         }
         if (at>ctx.currentTime) {
@@ -1098,7 +1124,7 @@ export class IrodoriTtsClient {
       });
     } catch {
       return 'error';
-    }
+    } finally { started(); }
   }
 
   /**
@@ -1391,7 +1417,7 @@ export class IrodoriTtsClient {
     } catch (error) {
       if (!job.cancelled) {
         const detail=error instanceof Error?error.message:'接続に失敗しました';
-        const message=`${job.voice}：${detail.includes('no voice named')?'音声IDが未登録です。 ':''}${detail}`;
+        const message=error instanceof Error&&error.cause&&unanswered(error.cause)?detail:`${job.voice}：${detail.includes('no voice named')?'音声IDが未登録です。 ':''}${detail}`;
         this.errorHks.set(job.hk,message);
         if(job.autoplay)this.emit('onError',message);
       }

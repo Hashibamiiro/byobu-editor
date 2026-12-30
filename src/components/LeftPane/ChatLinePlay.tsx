@@ -16,13 +16,15 @@ export const ChatLinePlay: React.FC<{ voiceKey: string; line: ChatVoiceLine; fol
     read();
     return ttsClient.setCallbacks({ onStatusChange: read });
   }, [line.voice, line.text]);
+  // Read by someone else, or over a moment ago: this button does not stop it, so it does not say so.
+  const shown = status === 'playing' ? 'cached' : status;
   const state = now ? (now.playing ? '再生中' : '生成中') : '再生';
   const failure = !now && status === 'error' ? ttsClient.failure(line.voice, line.text) : undefined;
   return (
     <button
       type="button"
       className="byobu-chat-line-play"
-      data-chat-voice={now ? (now.playing ? 'playing' : 'loading') : status}
+      data-chat-voice={now ? (now.playing ? 'playing' : 'loading') : shown}
       data-i18n-ignore
       aria-label={`${name} ${ui(state)}`}
       title={failure ? ui(failure) : now ? t('{0}を停止', [name], lang) : t('{0}を再生（後続の台詞も先読み生成）', [name], lang)}
@@ -32,7 +34,7 @@ export const ChatLinePlay: React.FC<{ voiceKey: string; line: ChatVoiceLine; fol
         if (following.length) ttsClient.prefetchBatch(following.map(({ voice, text }) => ({ voice, text })));
       }}
     >
-      {now ? (now.playing ? '■' : '⏳') : MARKS[status]}
+      {now ? (now.playing ? '■' : '⏳') : MARKS[shown]}
     </button>
   );
 };

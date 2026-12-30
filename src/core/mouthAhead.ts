@@ -6,7 +6,7 @@ import { listen, type Clip, type Speech } from './mouth.ts';
  */
 let helper: Worker | null | undefined;
 let asked = 0;
-const waiting = new Map<number, { done: (speech: Speech) => void; here: () => Speech }>();
+const waiting = new Map<number, { own?: object; done: (speech: Speech) => void; here: () => Speech }>();
 function giveUp(): void {
   helper?.terminate();
   helper = null;
@@ -26,11 +26,13 @@ export function readyToListen(): void {
 }
 /** Only the part that is heard, copied: the clip itself is being played. A few more samples than that are read in steps. */
 export function partOf(clip: Clip, from: number, seconds: number): Float32Array[] {
-  const start = Math.floor(from * clip.sampleRate), end = start + Math.ceil(seconds * clip.sampleRate) + 32;
+  const start = Math.max(0, Math.floor(from * clip.sampleRate)), end = start + Math.ceil(seconds * clip.sampleRate) + 32;
   return Array.from({ length: clip.numberOfChannels }, (_, c) => clip.getChannelData(c).slice(start, end));
 }
+/** One that was stopped is not waited for; its last word may come only after the next one has begun, and does nothing to that. */
+export function forgetListener(own: object): void { for (const [id, one] of waiting) if (one.own === own) waiting.delete(id); }
 /** The same as `listen`, without holding up the page; where that cannot be had, on it. */
-export function listenAhead(clip: Clip, from: number, seconds: number): Speech | Promise<Speech> {
+export function listenAhead(clip: Clip, from: number, seconds: number, own?: object): Speech | Promise<Speech> {
   readyToListen();
   const here = () => listen(clip, from, seconds), { sampleRate } = clip;
   if (!helper) return here();
@@ -38,7 +40,7 @@ export function listenAhead(clip: Clip, from: number, seconds: number): Speech |
     const id = ++asked;
     // Only one voice is heard at a time: nobody waits for the ones before it any more.
     waiting.clear();
-    waiting.set(id, { done, here });
+    waiting.set(id, { own, done, here });
     try {
       const channels = partOf(clip, from, seconds);
       helper!.postMessage({ id, channels, sampleRate, seconds }, channels.map((c) => c.buffer));

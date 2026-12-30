@@ -12,6 +12,7 @@
 
 import { isValidImageGenEndpoint } from './imageGenConfig.ts';
 import { inferTargetAddressSpace, isLocalOrPrivateUrl } from './lnaPermission.ts';
+import { reach } from './reach.ts';
 import { audioMimeFromBytes, videoContainerFromBytes } from './audioMime.ts';
 import type { AsrPreset } from './asrConfig.ts';
 
@@ -189,7 +190,7 @@ export async function transcribeAudio(
       signal: ac.signal,
     };
     if (space) init.targetAddressSpace = space;
-    const res = await fetch(endpoint, init);
+    const res = await reach(endpoint, init);
     const rawBody = await res.text();
     if (!res.ok) {
       let detail = rawBody.slice(0, 220);

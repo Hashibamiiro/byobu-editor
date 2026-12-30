@@ -1,0 +1,176 @@
+{
+  "インターネットにつながっていないため、接続できませんでした。": [
+    "Could not connect: you are offline.",
+    "未连接到互联网，无法连接。",
+    "未連上網際網路，無法連線。",
+    "인터넷에 연결되어 있지 않아 연결할 수 없습니다."
+  ],
+  "接続先「{0}」は http:// のため、https:// で開いたこのページからの通信をブラウザが止めます。https:// のURLを使うか、同じPCで動いているなら 127.0.0.1 を指定してください。": [
+    "\"{0}\" uses http://, so the browser blocks requests to it from this page, which was opened over https://. Use an https:// URL, or 127.0.0.1 if the server runs on this computer.",
+    "“{0}”使用 http://，而本页面以 https:// 打开，因此浏览器会拦截通信。请使用 https:// 的 URL；如果服务器就在这台电脑上，请填写 127.0.0.1。",
+    "「{0}」使用 http://，而本頁面以 https:// 開啟，因此瀏覽器會攔截通訊。請使用 https:// 的 URL；如果伺服器就在這台電腦上，請填寫 127.0.0.1。",
+    "\"{0}\"은(는) http:// 주소이므로 https://로 연 이 페이지에서 보내는 통신을 브라우저가 차단합니다. https:// URL을 사용하거나, 같은 PC에서 실행 중이라면 127.0.0.1을 지정하세요."
+  ],
+  "このPCへの接続が、ブラウザの設定で止められています。アドレスバーの左のアイコンからサイトの権限を開き、「デバイス上のアプリ」（なければ「ローカル ネットワーク」）を許可してから、もう一度お試しください。": [
+    "Your browser settings block connections to this computer. Open the site permissions from the icon at the left of the address bar, allow \"Apps on device\" (or \"Local network\" if it is not listed), then try again.",
+    "浏览器设置阻止了到这台电脑的连接。请点击地址栏左侧的图标打开网站权限，允许“设备上的应用”（如果没有，则允许“本地网络”），然后重试。",
+    "瀏覽器設定封鎖了到這台電腦的連線。請點選網址列左側的圖示開啟網站權限，允許「裝置上的應用程式」（如果沒有，則允許「區域網路」），然後再試一次。",
+    "브라우저 설정에서 이 PC로의 연결이 차단되어 있습니다. 주소창 왼쪽 아이콘에서 사이트 권한을 열고 '기기에 있는 앱'(없으면 '로컬 네트워크')을 허용한 뒤 다시 시도하세요."
+  ],
+  "同じネットワークの機器への接続が、ブラウザの設定で止められています。アドレスバーの左のアイコンからサイトの権限を開き、「ローカル ネットワーク」を許可してから、もう一度お試しください。": [
+    "Your browser settings block connections to devices on your network. Open the site permissions from the icon at the left of the address bar, allow \"Local network\", then try again.",
+    "浏览器设置阻止了到同一网络中设备的连接。请点击地址栏左侧的图标打开网站权限，允许“本地网络”，然后重试。",
+    "瀏覽器設定封鎖了到同一網路中裝置的連線。請點選網址列左側的圖示開啟網站權限，允許「區域網路」，然後再試一次。",
+    "브라우저 설정에서 같은 네트워크에 있는 기기로의 연결이 차단되어 있습니다. 주소창 왼쪽 아이콘에서 사이트 권한을 열고 '로컬 네트워크'를 허용한 뒤 다시 시도하세요."
+  ],
+  "ブラウザの確認で「許可」を選ぶと接続できます。確認が出ないときは、サーバーが起動しているか、URLとポート番号が合っているかを確認してください。": [
+    "Choose \"Allow\" when the browser asks, and it can connect. If it does not ask, check that the server is running and that the URL and port number are correct.",
+    "在浏览器的确认提示中选择“允许”即可连接。如果没有出现提示，请检查服务器是否已启动，以及 URL 和端口号是否正确。",
+    "在瀏覽器的確認提示中選擇「允許」即可連線。如果沒有出現提示，請檢查伺服器是否已啟動，以及 URL 和連接埠號碼是否正確。",
+    "브라우저의 확인 창에서 '허용'을 선택하면 연결할 수 있습니다. 확인 창이 나오지 않으면 서버가 실행 중인지, URL과 포트 번호가 올바른지 확인하세요."
+  ],
+  "接続先「{0}」に届きませんでした。通信状況と、URLが合っているかを確認してください。": [
+    "Could not reach \"{0}\". Check your connection and that the URL is correct.",
+    "无法访问“{0}”。请检查网络状况以及 URL 是否正确。",
+    "無法連上「{0}」。請檢查網路狀況以及 URL 是否正確。",
+    "\"{0}\"에 연결할 수 없습니다. 통신 상태와 URL이 올바른지 확인하세요."
+  ],
+  "接続先「{0}」につながりませんでした。サーバーが起動しているか、URLとポート番号が合っているかを確認してください。このブラウザが、公開ページから自分のPCへの接続に対応していないこともあります。": [
+    "Could not connect to \"{0}\". Check that the server is running and that the URL and port number are correct. This browser may also not support connections from a public page to your own computer.",
+    "无法连接到“{0}”。请检查服务器是否已启动，以及 URL 和端口号是否正确。也可能是此浏览器不支持从公开页面连接到自己的电脑。",
+    "無法連線到「{0}」。請檢查伺服器是否已啟動，以及 URL 和連接埠號碼是否正確。也可能是此瀏覽器不支援從公開頁面連線到自己的電腦。",
+    "\"{0}\"에 연결할 수 없습니다. 서버가 실행 중인지, URL과 포트 번호가 올바른지 확인하세요. 이 브라우저가 공개 페이지에서 내 PC로의 연결을 지원하지 않을 수도 있습니다."
+  ],
+  "接続先「{0}」が応答しません。サーバーが起動しているか、URLとポート番号が合っているかを確認してください。": [
+    "\"{0}\" does not respond. Check that the server is running and that the URL and port number are correct.",
+    "“{0}”没有响应。请检查服务器是否已启动，以及 URL 和端口号是否正确。",
+    "「{0}」沒有回應。請檢查伺服器是否已啟動，以及 URL 和連接埠號碼是否正確。",
+    "\"{0}\"이(가) 응답하지 않습니다. 서버가 실행 중인지, URL과 포트 번호가 올바른지 확인하세요."
+  ],
+  "接続先「{0}」には届きましたが、ブラウザから直接使うことを許可していないようです。接続先の説明で、CORSに対応しているかを確認してください。": [
+    "\"{0}\" was reached, but it does not seem to allow direct use from a browser. Check its documentation for CORS support.",
+    "已连接到“{0}”，但对方似乎不允许从浏览器直接使用。请查看其说明，确认是否支持 CORS。",
+    "已連上「{0}」，但對方似乎不允許從瀏覽器直接使用。請查看其說明，確認是否支援 CORS。",
+    "\"{0}\"에는 연결되었지만 브라우저에서 직접 사용하는 것을 허용하지 않는 것 같습니다. 해당 서비스의 설명에서 CORS 지원 여부를 확인하세요."
+  ],
+  "ComfyUI「{0}」には届きましたが、このページからの利用を許可していないか、通信が途中で切れました。ComfyUIの起動オプションに「{1}」がなければ加えて、起動し直してください。": [
+    "ComfyUI at \"{0}\" was reached, but it does not allow this page to use it, or the connection was cut off. If ComfyUI's startup options do not include \"{1}\", add it and restart ComfyUI.",
+    "已连接到 ComfyUI“{0}”，但它不允许本页面使用，或通信中途断开。如果 ComfyUI 的启动参数中没有“{1}”，请加入后重新启动。",
+    "已連上 ComfyUI「{0}」，但它不允許本頁面使用，或通訊中途中斷。如果 ComfyUI 的啟動參數中沒有「{1}」，請加入後重新啟動。",
+    "ComfyUI \"{0}\"에 연결되었지만 이 페이지에서의 사용을 허용하지 않거나 통신이 도중에 끊겼습니다. ComfyUI의 실행 옵션에 \"{1}\"이(가) 없으면 추가하고 다시 실행하세요."
+  ],
+  "WebUI「{0}」には届きましたが、このページからの利用を許可していないか、通信が途中で切れました。WebUIの起動オプションに「{1}」がなければ加えて、起動し直してください。": [
+    "The WebUI at \"{0}\" was reached, but it does not allow this page to use it, or the connection was cut off. If the WebUI's startup options do not include \"{1}\", add it and restart the WebUI.",
+    "已连接到 WebUI“{0}”，但它不允许本页面使用，或通信中途断开。如果 WebUI 的启动参数中没有“{1}”，请加入后重新启动。",
+    "已連上 WebUI「{0}」，但它不允許本頁面使用，或通訊中途中斷。如果 WebUI 的啟動參數中沒有「{1}」，請加入後重新啟動。",
+    "WebUI \"{0}\"에 연결되었지만 이 페이지에서의 사용을 허용하지 않거나 통신이 도중에 끊겼습니다. WebUI의 실행 옵션에 \"{1}\"이(가) 없으면 추가하고 다시 실행하세요."
+  ],
+  "Ollama「{0}」には届きましたが、このページからの利用を許可していないか、通信が途中で切れました。環境変数「{1}」がなければ設定し、Ollamaを完全に終了してから起動し直してください。": [
+    "Ollama at \"{0}\" was reached, but it does not allow this page to use it, or the connection was cut off. If the environment variable \"{1}\" is not set, set it, quit Ollama completely, then start it again.",
+    "已连接到 Ollama“{0}”，但它不允许本页面使用，或通信中途断开。如果没有设置环境变量“{1}”，请设置后完全退出 Ollama 再重新启动。",
+    "已連上 Ollama「{0}」，但它不允許本頁面使用，或通訊中途中斷。如果沒有設定環境變數「{1}」，請設定後完全結束 Ollama 再重新啟動。",
+    "Ollama \"{0}\"에 연결되었지만 이 페이지에서의 사용을 허용하지 않거나 통신이 도중에 끊겼습니다. 환경 변수 \"{1}\"이(가) 없으면 설정하고 Ollama를 완전히 종료한 뒤 다시 실행하세요."
+  ],
+  "LM Studio「{0}」には届きましたが、このページからの利用を許可していないか、通信が途中で切れました。LM Studioのサーバー設定で「{1}」がオンになっているかを確認してください。": [
+    "LM Studio at \"{0}\" was reached, but it does not allow this page to use it, or the connection was cut off. Check that \"{1}\" is turned on in LM Studio's server settings.",
+    "已连接到 LM Studio“{0}”，但它不允许本页面使用，或通信中途断开。请确认 LM Studio 的服务器设置中已开启“{1}”。",
+    "已連上 LM Studio「{0}」，但它不允許本頁面使用，或通訊中途中斷。請確認 LM Studio 的伺服器設定中已開啟「{1}」。",
+    "LM Studio \"{0}\"에 연결되었지만 이 페이지에서의 사용을 허용하지 않거나 통신이 도중에 끊겼습니다. LM Studio의 서버 설정에서 \"{1}\"이(가) 켜져 있는지 확인하세요."
+  ],
+  "接続先「{0}」には届きましたが、このページからの利用を許可していないか、エラーを返したか、通信が途中で切れました。接続先のCORS設定で「{1}」を許可しているかを確認してください。": [
+    "\"{0}\" was reached, but it does not allow this page to use it, returned an error, or the connection was cut off. Check that its CORS settings allow \"{1}\".",
+    "已连接到“{0}”，但它不允许本页面使用、返回了错误，或通信中途断开。请确认其 CORS 设置允许“{1}”。",
+    "已連上「{0}」，但它不允許本頁面使用、傳回了錯誤，或通訊中途中斷。請確認其 CORS 設定允許「{1}」。",
+    "\"{0}\"에 연결되었지만 이 페이지에서의 사용을 허용하지 않거나, 오류를 반환했거나, 통신이 도중에 끊겼습니다. 해당 서버의 CORS 설정에서 \"{1}\"을(를) 허용하는지 확인하세요."
+  ],
+  "この環境では、エンドポイント /comfy を使えません。エンドポイント URL を http://127.0.0.1:8188 に変えてください。": [
+    "The endpoint /comfy is not available here. Change the endpoint URL to http://127.0.0.1:8188.",
+    "此环境无法使用端点 /comfy。请将端点 URL 改为 http://127.0.0.1:8188。",
+    "此環境無法使用端點 /comfy。請將端點 URL 改為 http://127.0.0.1:8188。",
+    "이 환경에서는 엔드포인트 /comfy를 사용할 수 없습니다. 엔드포인트 URL을 http://127.0.0.1:8188로 변경하세요."
+  ],
+  "このページからComfyUIを使うには、ComfyUIの起動オプションに次を加えて、起動し直してください。": [
+    "To use ComfyUI from this page, add the following to ComfyUI's startup options and restart it:",
+    "要从本页面使用 ComfyUI，请在 ComfyUI 的启动参数中加入以下内容，然后重新启动：",
+    "要從本頁面使用 ComfyUI，請在 ComfyUI 的啟動參數中加入以下內容，然後重新啟動：",
+    "이 페이지에서 ComfyUI를 사용하려면 ComfyUI의 실행 옵션에 다음을 추가하고 다시 실행하세요:"
+  ],
+  "ローカル ComfyUI": [
+    "Local ComfyUI",
+    "本地 ComfyUI",
+    "本機 ComfyUI",
+    "로컬 ComfyUI"
+  ],
+  "ローカル ComfyUI Audio": [
+    "Local ComfyUI Audio",
+    "本地 ComfyUI Audio",
+    "本機 ComfyUI Audio",
+    "로컬 ComfyUI Audio"
+  ],
+  "ローカル ComfyUI Audio (/prompt API)": [
+    "Local ComfyUI Audio (/prompt API)",
+    "本地 ComfyUI Audio（/prompt API）",
+    "本機 ComfyUI Audio（/prompt API）",
+    "로컬 ComfyUI Audio(/prompt API)"
+  ],
+  "）を自動置換します。": [
+    ") are replaced automatically.",
+    "）会被自动替换。",
+    "）會被自動替換。",
+    ")가 자동 치환됩니다."
+  ],
+  "を自動置換します。": [
+    "are replaced automatically.",
+    "会被自动替换。",
+    "會被自動替換。",
+    "이(가) 자동 치환됩니다."
+  ],
+  "ローカルLLMサーバーに接続できませんでした。起動状態とURLを確認してください。": [
+    "Lost the connection to the local LLM server. Check that it is running and that the URL is correct.",
+    "无法连接到本地 LLM 服务器。请检查其运行状态和 URL。",
+    "無法連線到本機 LLM 伺服器。請檢查其執行狀態和 URL。",
+    "로컬 LLM 서버에 연결할 수 없습니다. 실행 상태와 URL을 확인하세요."
+  ],
+  "APIサーバーに接続できませんでした。通信状況、またはブラウザのCORS制限（必要に応じてローカル中継プロキシ）を確認してください。": [
+    "Could not connect to the API server. Check your connection, or the browser's CORS restrictions (use a local relay proxy if needed).",
+    "无法连接到 API 服务器。请检查网络状况或浏览器的 CORS 限制（必要时使用本地中继代理）。",
+    "無法連線到 API 伺服器。請檢查網路狀況或瀏覽器的 CORS 限制（必要時使用本機中繼代理）。",
+    "API 서버에 연결할 수 없습니다. 통신 상태 또는 브라우저의 CORS 제한(필요하면 로컬 중계 프록시)을 확인하세요."
+  ],
+  "ブラウザに保存できないため、接続先を変えていません。サイトデータの保存を許可してください。": [
+    "The server was not changed because the browser cannot store it. Allow this site to save data.",
+    "浏览器无法保存，因此未更改连接目标。请允许本网站保存数据。",
+    "瀏覽器無法儲存，因此未變更連線目標。請允許本網站儲存資料。",
+    "브라우저에 저장할 수 없어 연결 대상을 변경하지 않았습니다. 사이트 데이터 저장을 허용하세요."
+  ],
+  "使用中のため削除できません（{0}）。": [
+    "In use and cannot be deleted ({0}).",
+    "正在使用，无法删除（{0}）。",
+    "使用中，無法刪除（{0}）。",
+    "사용 중이므로 삭제할 수 없습니다({0})."
+  ],
+  "登退場・表情指定 {0}行": [
+    "Entrances, exits and expressions: {0} lines",
+    "登退场・表情指定 {0} 行",
+    "登退場・表情指定 {0} 行",
+    "등퇴장·표정 지정 {0}행"
+  ],
+  "削除した台詞 {0}件": [
+    "Deleted lines: {0}",
+    "已删除的台词 {0} 条",
+    "已刪除的台詞 {0} 筆",
+    "삭제한 대사 {0}건"
+  ],
+  "「{0}」との通信が途中で切れました。このアドレスで中継しているサーバーと、その先のサーバーが動いているかを確認してください。": [
+    "The connection to \"{0}\" was cut off. Check that the server that relays this address, and the one behind it, are running.",
+    "与“{0}”的通信中途断开。请检查在此地址进行中继的服务器及其后端服务器是否正在运行。",
+    "與「{0}」的通訊中途中斷。請檢查在此位址進行中繼的伺服器及其後端伺服器是否正在執行。",
+    "\"{0}\"와(과)의 통신이 도중에 끊겼습니다. 이 주소를 중계하는 서버와 그 뒤의 서버가 실행 중인지 확인하세요."
+  ],
+  "APIキーに使えない文字が入っています。全角文字や空白、改行が混じっていないかを確認してください。": [
+    "The API key contains characters that cannot be used. Check it for full-width characters, spaces or line breaks.",
+    "API 密钥中含有无法使用的字符。请检查是否混入了全角字符、空格或换行。",
+    "API 金鑰中含有無法使用的字元。請檢查是否混入了全形字元、空格或換行。",
+    "API 키에 사용할 수 없는 문자가 들어 있습니다. 전각 문자, 공백, 줄바꿈이 섞여 있지 않은지 확인하세요."
+  ]
+}

@@ -573,7 +573,7 @@ export class LiveSprite {
     if (!img.offsetWidth || !img.offsetHeight) return null;
     // These are whole pixels: on its way to another place or size, the figure would tremble beside its picture.
     const css = getComputedStyle(img), laid = css.position === 'absolute', exact = (whole: number, own: string) => { const v = parseFloat(own); return Math.abs(v - whole) <= 0.6 ? v : whole; };
-    const width = exact(img.offsetWidth, css.width), height = exact(img.offsetHeight, css.height), atLeft = laid ? exact(img.offsetLeft, css.left) : img.offsetLeft, atTop = laid ? exact(img.offsetTop, css.top) : img.offsetTop;
+    const width = exact(img.offsetWidth, css.width), height = exact(img.offsetHeight, css.height), atLeft = laid ? exact(img.offsetLeft, `${parseFloat(css.left) + (parseFloat(css.marginLeft) || 0)}`) : img.offsetLeft, atTop = laid ? exact(img.offsetTop, css.top) : img.offsetTop;
     const box = pictureBox({ width, height }, frame, css.objectFit, css.objectPosition);
     // Wherever the picture is moved or enlarged to, about the same point.
     const above = box.h * HEADROOM - box.y, [ox, oy] = css.transformOrigin.split(' ').map(parseFloat);
@@ -810,6 +810,13 @@ export async function restOf(blob: Blob, { picture, box, rim }: Patch, face?: Bl
     }, picture, box, rim);
   } finally { for (const l of layers) l.close(); }
 }
+/** By way of a canvas: Firefox (162) hands a bitmap cut from a bitmap to WebGL uncut, and the whole picture was squeezed into the place of the eyes. */
+async function cutOut(picture: ImageBitmap, x: number, y: number, width: number, height: number): Promise<ImageBitmap> {
+  const c = document.createElement('canvas');
+  c.width = width; c.height = height;
+  c.getContext('2d')!.drawImage(picture, -x, -y);
+  return createImageBitmap(c, { premultiplyAlpha: 'premultiply' });
+}
 /** Of the width of the figure's picture; those made for a mouth take up an eighth. */
 const MOUTH_MOST = 0.3;
 /** `mouth`: also where the mouth in it is. */
@@ -831,7 +838,7 @@ export async function patchOf(blob: Blob, mouth = false): Promise<Patch | null> 
     const head = ((x1 + 1 - x0) * 8) / width > MOUTH_MOST;
     // One step more on every side: also the clear edge around it.
     x0 = (x0 - 1) * 8; y0 = (y0 - 1) * 8; x1 = (x1 + 2) * 8; y1 = (y1 + 2) * 8;
-    const box: Patch['box'] = [x0 / width, y0 / height, x1 / width, y1 / height], cut = await createImageBitmap(picture, x0, y0, x1 - x0, y1 - y0, { premultiplyAlpha: 'premultiply' });
+    const box: Patch['box'] = [x0 / width, y0 / height, x1 / width, y1 / height], cut = await cutOut(picture, x0, y0, x1 - x0, y1 - y0);
     const rim = mouth && !head ? rimOf((g, w2, h2) => { g.drawImage(cut, 0, 0, w2, h2); }, cut, box) : null;
     return { picture: cut, box, ...(mouth ? { rim } : {}), ...(rim ? { lips: spread(cut) } : {}) };
   } finally {

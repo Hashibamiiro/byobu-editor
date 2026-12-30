@@ -8,6 +8,7 @@
 
 import { isStandardOllamaCloud, type ChatApiMessage, type ChatImageMessage, type LlmPreset } from './llmConfig.ts';
 import { inferTargetAddressSpace, isLocalOrPrivateUrl } from './lnaPermission.ts';
+import { reach, unanswered } from './reach.ts';
 
 export type ChatCompletionResult = {
   text: string;
@@ -128,6 +129,7 @@ function formatNetworkError(err: unknown, url: string): Error {
   if (err instanceof Error && err.name === 'AbortError') {
     return Error('生成を中止しました。');
   }
+  if (err instanceof Error && err.cause && unanswered(err.cause)) return err;
   const msg = err instanceof Error ? err.message : String(err);
   if (/Failed to fetch|NetworkError|Load failed|CORS/i.test(msg)) {
     const isLocal = isLocalOrPrivateUrl(url);
@@ -223,7 +225,7 @@ export async function sendChatCompletion(args: {
   const startedAt = Date.now();
   let res: Response;
   try {
-    res = await fetchImpl(url, init);
+    res = await reach(url, init, { fetchImpl });
   } catch (e) {
     throw formatNetworkError(e, url);
   }
@@ -354,7 +356,7 @@ export async function testLlmConnection(args: {
       credentials: 'omit',
     };
     if (targetAddressSpace) init.targetAddressSpace = targetAddressSpace;
-    const res = await fetchImpl(url, init);
+    const res = await reach(url, init, { fetchImpl });
     if (!res.ok) {
       const txt = await res.text().catch(() => '');
       return { ok: false, models: [], message: formatHttpError(res.status, txt, apiKey, isStandardOllamaCloud({ baseUrl, model: args.model ?? '' })) };

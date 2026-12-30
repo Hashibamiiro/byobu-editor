@@ -469,12 +469,14 @@ export function saveTtsProvidersConfig(
 ): TtsProvidersConfig {
   const clean = sanitizeTtsProvidersConfig(config);
   const st = storageOf(storage);
-  if (st) {
-    try {
-      st.setItem(TTS_PROVIDER_STORAGE_KEY, JSON.stringify(clean));
-    } catch {
-      // ignore quota/storage errors; runtime still keeps the in-memory config
-    }
+  const text = JSON.stringify(clean);
+  try {
+    if (!st) throw Error('no storage');
+    st.setItem(TTS_PROVIDER_STORAGE_KEY, text);
+  } catch (error) {
+    // Nothing may be read by an address the next visit does not know of: the caller keeps what was typed, and says why.
+    const full = error instanceof Error && /QuotaExceeded|QUOTA_REACHED/.test(error.name);
+    throw Error(full ? '端末の保存容量が不足しているため保存できませんでした。' : 'ブラウザに保存できないため、接続先を変えていません。サイトデータの保存を許可してください。', { cause: error });
   }
   return clean;
 }

@@ -13,7 +13,7 @@
 LLM 聊天、本地 TTS、图片与音效生成，是在用户自备连接目标后可另行添加的扩展功能。
 作品的导入与内置音频的播放均在浏览器内进行。生成语音时，会向指定的 TTS 服务器发送朗读文本等内容。
 
-https://github.com/user-attachments/assets/e6911797-5d17-4e02-be57-68825a66cf7a
+https://github.com/user-attachments/assets/f4447dd8-0b33-4e29-ba75-2f3a0035dff8
 
 ![屏风、阅读、画集、朗读四种布局](docs/assets/screenshot-stage.jpg)
 

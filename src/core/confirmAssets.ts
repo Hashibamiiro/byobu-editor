@@ -73,6 +73,8 @@ export function confirmAssets(
   }
   const listing=put('p','');listing.style.overflowWrap='anywhere';
   const warning=put('p','');warning.style.overflowWrap='anywhere';
+  // What is told with names in it has been put into words already.
+  listing.dataset.i18nIgnore=warning.dataset.i18nIgnore='';
   const audioLine=put('p','');audioLine.style.overflowWrap='anywhere';
   const audioWarning=put('p','');audioWarning.style.overflowWrap='anywhere';
   const chosen=document.createElement('p');chosen.dataset.audienceChosen='';chosen.setAttribute('role','status');chosen.style.overflowWrap='anywhere';
@@ -82,17 +84,17 @@ export function confirmAssets(
    if(preview){
     const {cuts,full}=preview(selected,mode);
     naming.hidden=original||!cuts.size;
-    listing.textContent=naming.hidden?'':'配布先に見える名前：'+[...cuts.values()].flat().map(c=>c.name).join('、');
+    listing.textContent=naming.hidden?'':t('配布先に見える名前：{0}',[[...cuts.values()].flat().map(c=>c.name).join(t('、'))]);
     const shared=[...cuts.keys()].filter(k=>full.has(k));
-    warning.textContent=original?'⚠ 指定範囲外の音や元ファイルの情報もすべて渡ります。':
-     '範囲指定した音響は区間ごとにWAV（48 kHz・16 bit）に変換します。容量が増える場合があります。使用中の素材を共有する無効な音響は除外します。制作データは変わりません。'+
-     (shared.length?` ⚠ 台詞・場面音声・全範囲の音響でも使用するため、次の元ファイル全体も渡ります：${shared.join('、')}`:'');
+    warning.textContent=original?t('⚠ 指定範囲外の音や元ファイルの情報もすべて渡ります。'):
+     t('範囲指定した音響は区間ごとにWAV（48 kHz・16 bit）に変換します。容量が増える場合があります。使用中の素材を共有する無効な音響は除外します。制作データは変わりません。')+
+     (shared.length?' '+t('⚠ 台詞・場面音声・全範囲の音響でも使用するため、次の元ファイル全体も渡ります：{0}',[shared.join(t('、'))]):'');
    }
    if(summarize){
     const result=summarize(selected,{original,compat,mode});
-    audioLine.textContent=audioSummaryLine(result);
+    audioLine.textContent=audioSummaryLine(result,t);
     audioWarning.textContent=compat
-     ?`⚠ 収録するすべての音声（台詞音声を含む）をWAV（PCM16）に変換します（変換 ${result.converted}件 ／ 音声の元サイズ ${(result.sourceBytes/1048576).toFixed(2)} MB）。元の形式より容量が増える場合があります。`
+     ?t('⚠ 収録するすべての音声（台詞音声を含む）をWAV（PCM16）に変換します（変換 {0}件 ／ 音声の元サイズ {1} MB）。元の形式より容量が増える場合があります。',[result.converted,(result.sourceBytes/1048576).toFixed(2)])
      :result.converted>0
       ?'切り出した区間はWAV（PCM16）に変換します。容量が増える場合があります。'
       :'音声は元の形式・元の音声データのまま収録します。';
@@ -102,11 +104,11 @@ export function confirmAssets(
    }
    const omitted=records.filter(a=>optional.has(a.name)&&!selected.has(a.name));
    const size=omitted.reduce((n,a)=>n+a.blob.size,0);
-   summary.textContent=`台本 ${lines}行 ｜ 変換前の素材 ${records.length-optional.size+selected.size}件 ｜ 除外 ${omitted.length}件（${(size/1048576).toFixed(2)} MB）`};
+   summary.textContent=t('台本 {0}行 ｜ 変換前の素材 {1}件 ｜ 除外 {2}件（{3} MB）',[lines,records.length-optional.size+selected.size,omitted.length,(size/1048576).toFixed(2)])};
   update();
   const urls:string[]=[];
   if(optional.size){
-   put('p',`参照の見つからない素材・無効な音響 ${optional.size}件。チェックしたものだけ配布します。制作側にはすべて残ります。元カードの画像は互換性のため初期選択しています。`);
+   put('p',t('参照の見つからない素材・無効な音響 {0}件。チェックしたものだけ配布します。制作側にはすべて残ります。元カードの画像は互換性のため初期選択しています。',[optional.size]));
    if(withdrawn)put('p','退避した人物だけが使っていた画像は、初期選択から外しています。');
    const clear=put('button','候補をすべて外す');clear.style.minHeight='40px';
    const optionalList=document.createElement('div');dialog.append(optionalList);
@@ -115,11 +117,11 @@ export function confirmAssets(
     const label=put('label','',optionalList);label.style.cssText='display:flex;align-items:center;gap:9px;overflow-wrap:anywhere;min-height:44px';
     const box=put('input','',label);box.type='checkbox';box.checked=selected.has(a.name);box.onchange=()=>{if(box.checked)selected.add(a.name);else selected.delete(a.name);update()};
     if(/^image\/(jpeg|png|webp|avif)$/.test(a.mime)){const img=put('img','',label);img.loading='lazy';img.width=56;img.height=48;img.style.objectFit='contain';img.src=URL.createObjectURL(a.blob);urls.push(img.src)}
-    put('span',`${a.name} · ${(a.blob.size/1048576).toFixed(2)} MB`,label);
+    put('span',`${a.name} · ${(a.blob.size/1048576).toFixed(2)} MB`,label).dataset.i18nIgnore='';
    }
   }
   const details=put('details','');put('summary','使用中の素材を確認',details);
-  put('div',records.filter(a=>!optional.has(a.name)).map(a=>a.name).join(' ／ '),details).style.overflowWrap='anywhere';
+  const used=put('div',records.filter(a=>!optional.has(a.name)).map(a=>a.name).join(' ／ '),details);used.style.overflowWrap='anywhere';used.dataset.i18nIgnore='';
   put('p','配役・場面の差分は保持します。外部拡張で使う素材や画像の位置情報に注意してください。共有前にご確認ください。');
   if(kinds.length)dialog.append(chosen);
   const cancel=put('button','キャンセル'),ok=put('button','鑑賞版を書き出す');

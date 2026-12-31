@@ -82,6 +82,10 @@ export type DuplicateLineAudioSnapshot = DuplicateAudioSnapshot;
 export type DuplicateLineAudioUpdate = DuplicateAudioUpdate;
 
 interface TtsJob {
+  /** Its parts as they are made. A play that comes to one later than the cache holds it still finds it here. */
+  made: Map<string, ArrayBuffer>;
+  /** Why no more of it is made. */
+  failed?: string;
   /** Asked for with others in one go: these are all made with the settings they were begun with. */
   bulk?: boolean;
   text: string;
@@ -247,8 +251,11 @@ export class IrodoriTtsClient {
     this.following = undefined;
     const next = this.configured(runtimePatchFromTtsConfig(loadTtsProvidersConfig()) as Partial<TtsClientConfig>);
     if (JSON.stringify(next) === JSON.stringify(this.config)) return;
-    for (const job of ahead) this.cancelJob(job.hk);
+    // What makes no difference to these lines is no reason to have them made, and paid for, twice.
+    const sound = () => JSON.stringify(ahead.map((job) => this.standardPlan(job.voice, job.text).keys)), before = sound();
     this.config = next;
+    if (sound() === before) return;
+    for (const job of ahead) this.cancelJob(job.hk);
     this.prefetchBatch(ahead);
   }
   /** Something has just ended, and nothing follows it: whatever the reader starts next is read with the new ones. */
@@ -1333,6 +1340,7 @@ export class IrodoriTtsClient {
       periodMode: this.config.periodMode,
       autoplay,
       cancelled: false,
+      made: new Map(),
     };
   }
 
@@ -1384,6 +1392,8 @@ export class IrodoriTtsClient {
   private waitForChunk(key: string, job: TtsJob): Promise<ArrayBuffer | null> {
     const hit = this.cache.get(key);
     if (hit) {this.cache.delete(key);this.cache.set(key,hit);return Promise.resolve(hit);}
+    // Over already: what it has not made by now does not come any more.
+    if (this.jobsByHk.get(job.hk) !== job) return Promise.resolve(job.made.get(key) ?? null);
     return new Promise((resolve) => {
       const list = this.waiters.get(key) ?? [];
       list.push({ job, done: resolve });
@@ -1419,6 +1429,7 @@ export class IrodoriTtsClient {
         if (job.cancelled) break;
         const key = this.chunkKey(job.voice, chunk, job.seed, job.periodMode);
         if (this.cache.has(key)) {
+          job.made.set(key, this.cache.get(key)!);
           this.resolveWaiters(key, this.cache.get(key)!);
           continue;
         }
@@ -1426,7 +1437,7 @@ export class IrodoriTtsClient {
         if(owner && this.saved.has(key)) {
           const record=await db.audio.get([owner,key]);
           if(job.cancelled) break;
-          if(record){this.remember(key,record.data);continue;}
+          if(record){job.made.set(key,record.data);this.remember(key,record.data);continue;}
           this.saved.delete(key);
         }
         const buf = await this.fetchSpeech(job.voice, chunk, job.seed);
@@ -1439,6 +1450,7 @@ export class IrodoriTtsClient {
           }
         }
         if (job.cancelled) break;
+        job.made.set(key, buf);
         this.remember(key, buf);
       }
     } catch (error) {
@@ -1446,7 +1458,8 @@ export class IrodoriTtsClient {
         const detail=error instanceof Error?error.message:'接続に失敗しました';
         const message=error instanceof Error&&error.cause&&unanswered(error.cause)?detail:`${job.voice}：${detail.includes('no voice named')?'音声IDが未登録です。 ':''}${detail}`;
         this.errorHks.set(job.hk,message);
-        if(job.autoplay)this.emit('onError',message);
+        // Told by the play when it comes to what is missing: the parts before it may still be heard.
+        job.failed=message;
       }
     } finally {
       if (this.jobsByHk.get(job.hk) === job) this.jobsByHk.delete(job.hk);
@@ -1465,7 +1478,7 @@ export class IrodoriTtsClient {
     this.emit('onLineStart', job.quoteIndex);
     this.emit('onStatusChange');
 
-    let completed = true;
+    let completed = true, missing = false;
     for (const [part,chunk] of job.chunks.entries()) {
       if (mySeq !== this.playSeq) {
         completed = false;
@@ -1475,6 +1488,7 @@ export class IrodoriTtsClient {
       const buf = await this.waitForChunk(key, job);
       if (!buf || mySeq !== this.playSeq) {
         completed = false;
+        missing = !buf;
         break;
       }
       const st = await this.playAudioBuffer(buf, mySeq, part===job.chunks.length-1);
@@ -1490,6 +1504,8 @@ export class IrodoriTtsClient {
       this.playingLine = undefined;
       if (completed) {
         this.emit('onLineEnd', job.quoteIndex);
+      } else if (missing && job.failed) {
+        this.emit('onError', job.failed);
       }
       this.emit('onStatusChange');
     }

@@ -1,0 +1,254 @@
+{
+  "使用範囲だけを切り出す（推奨）": [
+    "Trim to the range in use (recommended)",
+    "仅剪出使用范围（推荐）",
+    "僅剪出使用範圍（建議）",
+    "사용 범위만 잘라내기(권장)"
+  ],
+  "元ファイル全体を収録し、範囲指定を残す": [
+    "Include the whole original file and keep the range setting",
+    "收录整个原文件，并保留范围设置",
+    "收錄整個原檔案，並保留範圍設定",
+    "원본 파일 전체를 수록하고 범위 지정을 유지"
+  ],
+  "元の素材名を継承": [
+    "Keep the original asset name",
+    "沿用原素材名",
+    "沿用原素材名",
+    "원래 소재 이름 유지"
+  ],
+  "表示名を継承（未設定は匿名）": [
+    "Keep the display name (anonymous if none is set)",
+    "沿用显示名（未设置则为匿名）",
+    "沿用顯示名稱（未設定則為匿名）",
+    "표시 이름 유지(설정하지 않으면 익명)"
+  ],
+  "収録する音声をすべて WAV（PCM16）に変換する（互換性優先）": [
+    "Convert all included audio to WAV (PCM16) (for compatibility)",
+    "将收录的所有音频转换为 WAV（PCM16）（兼容性优先）",
+    "將收錄的所有音訊轉換為 WAV（PCM16）（相容性優先）",
+    "수록하는 모든 음성을 WAV(PCM16)로 변환(호환성 우선)"
+  ],
+  "使用範囲の切り出しとは独立です。チェックを外した場合、切り出した区間を除き元の形式・元の音声データのまま収録します。": [
+    "This is independent of trimming. If unticked, everything except trimmed sections is included in its original format with the original audio data.",
+    "此项与使用范围的剪出相互独立。取消勾选时，除剪出的区间外，均按原格式和原音频数据收录。",
+    "此項與使用範圍的剪出相互獨立。取消勾選時，除剪出的區間外，均按原格式和原音訊資料收錄。",
+    "사용 범위 잘라내기와는 별개입니다. 선택을 해제하면 잘라낸 구간을 제외하고 원래 형식과 원래 음성 데이터 그대로 수록합니다."
+  ],
+  "配布先に見える名前：{0}": [
+    "Names recipients will see: {0}",
+    "接收者可看到的名称：{0}",
+    "接收者可看到的名稱：{0}",
+    "받는 사람에게 보이는 이름: {0}"
+  ],
+  "範囲指定した音響は区間ごとにWAV（48 kHz・16 bit）に変換します。容量が増える場合があります。使用中の素材を共有する無効な音響は除外します。制作データは変わりません。": [
+    "Sounds with a range are converted to WAV (48 kHz, 16 bit), one file per section. The size may increase. Disabled sounds that share an asset in use are left out. Your production data does not change.",
+    "指定了范围的音响会按区间转换为 WAV（48 kHz・16 bit）。容量可能会增加。共用使用中素材的无效音响会被排除。制作数据不会改变。",
+    "指定了範圍的音響會按區間轉換為 WAV（48 kHz・16 bit）。容量可能會增加。共用使用中素材的無效音響會被排除。製作資料不會改變。",
+    "범위를 지정한 음향은 구간마다 WAV(48 kHz·16 bit)로 변환합니다. 용량이 늘어날 수 있습니다. 사용 중인 소재를 공유하는 비활성 음향은 제외합니다. 제작 데이터는 바뀌지 않습니다."
+  ],
+  "⚠ 台詞・場面音声・全範囲の音響でも使用するため、次の元ファイル全体も渡ります：{0}": [
+    "⚠ These original files are included in full as well, because lines, scene audio, or untrimmed sounds also use them: {0}",
+    "⚠ 由于台词、场景音频或全范围的音响也在使用，以下原文件也会完整包含：{0}",
+    "⚠ 由於台詞、場景音訊或全範圍的音響也在使用，以下原檔案也會完整包含：{0}",
+    "⚠ 대사·장면 음성·전체 범위 음향에서도 사용하므로 다음 원본 파일 전체도 포함됩니다: {0}"
+  ],
+  "⚠ 収録するすべての音声（台詞音声を含む）をWAV（PCM16）に変換します（変換 {0}件 ／ 音声の元サイズ {1} MB）。元の形式より容量が増える場合があります。": [
+    "⚠ All included audio, line audio too, is converted to WAV (PCM16) (files converted: {0} / original audio size: {1} MB). It may be larger than in the original format.",
+    "⚠ 将收录的所有音频（包括台词音频）转换为 WAV（PCM16）（转换 {0} 项 ／ 音频原大小 {1} MB）。容量可能大于原格式。",
+    "⚠ 將收錄的所有音訊（包括台詞音訊）轉換為 WAV（PCM16）（轉換 {0} 項 ／ 音訊原大小 {1} MB）。容量可能大於原格式。",
+    "⚠ 수록하는 모든 음성(대사 음성 포함)을 WAV(PCM16)로 변환합니다(변환 {0}건 / 음성 원본 크기 {1} MB). 원래 형식보다 용량이 늘어날 수 있습니다."
+  ],
+  "音声は元の形式・元の音声データのまま収録します。": [
+    "Audio is included in its original format with the original audio data.",
+    "音频按原格式和原音频数据收录。",
+    "音訊按原格式和原音訊資料收錄。",
+    "음성은 원래 형식과 원래 음성 데이터 그대로 수록합니다."
+  ],
+  "チェック中：すべての音声（台詞音声を含む）をデコードしてWAV PCM16に変換します。デコードできない音声がある場合は書き出しを中止します。": [
+    "Ticked: all audio, line audio too, is decoded and converted to WAV PCM16. If any audio cannot be decoded, the export stops.",
+    "已勾选：将解码所有音频（包括台词音频）并转换为 WAV PCM16。如有无法解码的音频，将中止导出。",
+    "已勾選：將解碼所有音訊（包括台詞音訊）並轉換為 WAV PCM16。如有無法解碼的音訊，將中止匯出。",
+    "선택함: 모든 음성(대사 음성 포함)을 디코딩해 WAV PCM16으로 변환합니다. 디코딩할 수 없는 음성이 있으면 내보내기를 중지합니다."
+  ],
+  "チェックすると、切り出しの有無にかかわらず収録するすべての音声（台詞音声を含む）をWAV PCM16に変換します。初期状態では元の形式を保持します。": [
+    "If ticked, all included audio, line audio too, is converted to WAV PCM16, trimmed or not. By default the original format is kept.",
+    "勾选后，无论是否剪出，都会将收录的所有音频（包括台词音频）转换为 WAV PCM16。默认保留原格式。",
+    "勾選後，無論是否剪出，都會將收錄的所有音訊（包括台詞音訊）轉換為 WAV PCM16。預設保留原格式。",
+    "선택하면 잘라내기 여부와 관계없이 수록하는 모든 음성(대사 음성 포함)을 WAV PCM16으로 변환합니다. 기본 상태에서는 원래 형식을 유지합니다."
+  ],
+  "台本 {0}行 ｜ 変換前の素材 {1}件 ｜ 除外 {2}件（{3} MB）": [
+    "Script lines: {0} | Assets before conversion: {1} | Left out: {2} ({3} MB)",
+    "剧本 {0} 行 ｜ 转换前的素材 {1} 项 ｜ 排除 {2} 项（{3} MB）",
+    "劇本 {0} 行 ｜ 轉換前的素材 {1} 項 ｜ 排除 {2} 項（{3} MB）",
+    "대본 {0}행 | 변환 전 소재 {1}건 | 제외 {2}건({3} MB)"
+  ],
+  "参照の見つからない素材・無効な音響 {0}件。チェックしたものだけ配布します。制作側にはすべて残ります。元カードの画像は互換性のため初期選択しています。": [
+    "Assets that nothing refers to, and disabled sounds: {0}. Only those you tick are distributed. All of them stay in your production data. Images of the original card are ticked by default for compatibility.",
+    "未找到引用的素材与无效的音响：{0} 项。仅分发勾选的内容。制作数据中会全部保留。为保证兼容性，原卡片的图片默认已勾选。",
+    "未找到引用的素材與無效的音響：{0} 項。僅散布勾選的內容。製作資料中會全部保留。為確保相容性，原卡片的圖片預設已勾選。",
+    "참조를 찾을 수 없는 소재·비활성 음향 {0}건. 선택한 것만 배포합니다. 제작 데이터에는 모두 남습니다. 원본 카드의 이미지는 호환성을 위해 기본으로 선택되어 있습니다."
+  ],
+  "候補をすべて外す": [
+    "Untick all candidates",
+    "取消勾选所有候选项",
+    "取消勾選所有候選項",
+    "후보 모두 선택 해제"
+  ],
+  "使用中の素材を確認": [
+    "View the assets in use",
+    "查看使用中的素材",
+    "查看使用中的素材",
+    "사용 중인 소재 확인"
+  ],
+  "配役・場面の差分は保持します。外部拡張で使う素材や画像の位置情報に注意してください。共有前にご確認ください。": [
+    "Variants for the cast and scenes are kept. Watch for assets used by external extensions, and for location data in images. Please check before sharing.",
+    "角色与场景的差分会保留。请注意外部扩展所用的素材以及图片中的位置信息。分享前请确认。",
+    "角色與場景的差分會保留。請注意外部擴充功能所用的素材以及圖片中的位置資訊。分享前請確認。",
+    "배역·장면의 차분은 유지됩니다. 외부 확장에서 사용하는 소재와 이미지의 위치 정보에 주의하세요. 공유하기 전에 확인하세요."
+  ],
+  "鑑賞版を書き出す": [
+    "Export the viewing copy",
+    "导出观赏版",
+    "匯出觀賞版",
+    "감상판 내보내기"
+  ],
+  "書き出しを取り消しました。": [
+    "Export cancelled.",
+    "已取消导出。",
+    "已取消匯出。",
+    "내보내기를 취소했습니다."
+  ],
+  "収録する音声 0件": [
+    "Audio files included: 0",
+    "收录的音频：0 项",
+    "收錄的音訊：0 項",
+    "수록하는 음성 0건"
+  ],
+  "収録する音声 {0}件（最終形式：{1}）": [
+    "Audio files included: {0} (final format: {1})",
+    "收录的音频：{0} 项（最终格式：{1}）",
+    "收錄的音訊：{0} 項（最終格式：{1}）",
+    "수록하는 음성 {0}건(최종 형식: {1})"
+  ],
+  "使用範囲が不正です。": [
+    "The range in use is not valid.",
+    "使用范围无效。",
+    "使用範圍無效。",
+    "사용 범위가 올바르지 않습니다."
+  ],
+  "切り出し後のWAVがサイズ上限を超えます。": [
+    "The trimmed WAV would exceed the size limit.",
+    "剪出后的 WAV 会超出大小上限。",
+    "剪出後的 WAV 會超出大小上限。",
+    "잘라낸 WAV가 크기 제한을 초과합니다."
+  ],
+  "音声確認待ちの行が{0}件あります（{1}）。台本から音声を確認してから書き出してください。": [
+    "Lines whose audio still needs checking: {0} ({1}). Check their audio in the script, then export.",
+    "有 {0} 行的音频尚待确认（{1}）。请在剧本中确认音频后再导出。",
+    "有 {0} 行的音訊尚待確認（{1}）。請在劇本中確認音訊後再匯出。",
+    "음성 확인이 필요한 행이 {0}건 있습니다({1}). 대본에서 음성을 확인한 뒤 내보내세요."
+  ],
+  "音声確認待ちの行が{0}件あります（{1} ほか）。台本から音声を確認してから書き出してください。": [
+    "Lines whose audio still needs checking: {0} ({1}, and more). Check their audio in the script, then export.",
+    "有 {0} 行的音频尚待确认（{1} 等）。请在剧本中确认音频后再导出。",
+    "有 {0} 行的音訊尚待確認（{1} 等）。請在劇本中確認音訊後再匯出。",
+    "음성 확인이 필요한 행이 {0}건 있습니다({1} 외). 대본에서 음성을 확인한 뒤 내보내세요."
+  ],
+  "{0}行目：{1}": [
+    "Line {0}: {1}",
+    "第{0}行：{1}",
+    "第{0}行：{1}",
+    "{0}행: {1}"
+  ],
+  "書き出しサイズ上限を超えています。": [
+    "The export exceeds the size limit.",
+    "超出导出大小上限。",
+    "超出匯出大小上限。",
+    "내보내기 크기 제한을 초과했습니다."
+  ],
+  "素材数が上限を超えます。": [
+    "There are more assets than the limit allows.",
+    "素材数量超出上限。",
+    "素材數量超出上限。",
+    "소재 수가 제한을 초과합니다."
+  ],
+  "「{0}」のPNGからカード情報などのメタデータを除去できないため、書き出しを中止しました：{1}": [
+    "The export was stopped because card data and other metadata could not be removed from the PNG \"{0}\": {1}",
+    "无法从“{0}”的 PNG 中移除卡片信息等元数据，已中止导出：{1}",
+    "無法從「{0}」的 PNG 中移除卡片資訊等中繼資料，已中止匯出：{1}",
+    "\"{0}\"의 PNG에서 카드 정보 등의 메타데이터를 제거할 수 없어 내보내기를 중지했습니다: {1}"
+  ],
+  "「{0}」のPNGを正しくデコードできないため、書き出しを中止しました：{1}": [
+    "The export was stopped because the PNG \"{0}\" could not be decoded properly: {1}",
+    "无法正确解码“{0}”的 PNG，已中止导出：{1}",
+    "無法正確解碼「{0}」的 PNG，已中止匯出：{1}",
+    "\"{0}\"의 PNG를 올바르게 디코딩할 수 없어 내보내기를 중지했습니다: {1}"
+  ],
+  "PNGを読み取れませんでした。": [
+    "The PNG could not be read.",
+    "无法读取 PNG。",
+    "無法讀取 PNG。",
+    "PNG를 읽을 수 없습니다."
+  ],
+  "PNGをデコードできませんでした。": [
+    "The PNG could not be decoded.",
+    "无法解码 PNG。",
+    "無法解碼 PNG。",
+    "PNG를 디코딩할 수 없습니다."
+  ],
+  "「{0}」は音声素材ではないため書き出しを中止しました。": [
+    "The export was stopped because \"{0}\" is not an audio asset.",
+    "“{0}”不是音频素材，已中止导出。",
+    "「{0}」不是音訊素材，已中止匯出。",
+    "\"{0}\"은(는) 음성 소재가 아니어서 내보내기를 중지했습니다."
+  ],
+  "「{0}」をデコードできないため書き出しを中止しました。": [
+    "The export was stopped because \"{0}\" could not be decoded.",
+    "无法解码“{0}”，已中止导出。",
+    "無法解碼「{0}」，已中止匯出。",
+    "\"{0}\"을(를) 디코딩할 수 없어 내보내기를 중지했습니다."
+  ],
+  "音響を切り出し中：{0}": [
+    "Trimming sound: {0}",
+    "正在剪出音响：{0}",
+    "正在剪出音響：{0}",
+    "음향 잘라내는 중: {0}"
+  ],
+  "音声を互換WAVに変換中：{0}": [
+    "Converting to compatible WAV: {0}",
+    "正在转换为兼容 WAV：{0}",
+    "正在轉換為相容 WAV：{0}",
+    "호환 WAV로 변환 중: {0}"
+  ],
+  "「{0}」をWAVに変換するとサイズ上限を超えます。": [
+    "\"{0}\" would exceed the size limit as WAV.",
+    "“{0}”转换为 WAV 后会超出大小上限。",
+    "「{0}」轉換為 WAV 後會超出大小上限。",
+    "\"{0}\"을(를) WAV로 변환하면 크기 제한을 초과합니다."
+  ],
+  "{0}行目の音声がありません。": [
+    "Line {0} has no audio.",
+    "第{0}行没有音频。",
+    "第{0}行沒有音訊。",
+    "{0}행의 음성이 없습니다."
+  ],
+  "{0}行目の音声をWAVに変換できないため書き出しを中止しました。": [
+    "The export was stopped because the audio of line {0} could not be converted to WAV.",
+    "无法将第{0}行的音频转换为 WAV，已中止导出。",
+    "無法將第{0}行的音訊轉換為 WAV，已中止匯出。",
+    "{0}행의 음성을 WAV로 변환할 수 없어 내보내기를 중지했습니다."
+  ],
+  "{0}行目の採用音声を再生できません。": [
+    "The adopted take of line {0} cannot be played.",
+    "无法播放第{0}行采用的音频。",
+    "無法播放第{0}行採用的音訊。",
+    "{0}행의 채택 음성을 재생할 수 없습니다."
+  ],
+  "{0}行目の音声はWAV変換後のサイズ上限を超えるため書き出しを中止しました。": [
+    "The export was stopped because the audio of line {0} would exceed the size limit as WAV.",
+    "第{0}行的音频转换为 WAV 后会超出大小上限，已中止导出。",
+    "第{0}行的音訊轉換為 WAV 後會超出大小上限，已中止匯出。",
+    "{0}행의 음성은 WAV로 변환하면 크기 제한을 초과하므로 내보내기를 중지했습니다."
+  ]
+}

@@ -27,16 +27,23 @@ delete process.env.BYOBU_VERSION; delete process.env.BYOBU_PWA;
 const kept = (name) => Object.keys(JSON.parse(/FILES = (\{.*?\});/.exec(readFileSync(path.join(dist[name], 'sw.js'), 'utf8'))[1]));
 
 /** What is out: a folder, and files that are still those of another one, as while it is being put out. */
-let out = dist.one, late = {}, odd = false, asked = [], server;
+let out = dist.one, late = {}, odd = false, asked = [], server, gone = null, stuck = null, slow = null;
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.wasm': 'application/wasm', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const start = () => new Promise((r) => { server = createServer((req, res) => {
   const name = new URL(req.url, APP).pathname.replace(/^\/editor\//, '') || 'index.html'; asked.push(`${req.method} ${name}`);
   if (name.startsWith('comfy/')) { res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify({ from: 'server', name, method: req.method })); return; }
+  if (name === 'companion.js') { res.writeHead(200, { 'content-type': 'text/javascript' }).end('self.addEventListener("install", () => self.skipWaiting());'); return; }
+  if (name === gone) { res.writeHead(404).end(); return; }
+  if (name === stuck) return;
+  if (name === slow) { slow = null; setTimeout(() => serveFile(name, res), 2500); return; }
+  serveFile(name, res);
+}); server.listen(PORT, 'localhost', r); });
+const serveFile = (name, res) => {
   if (name === 'other.html') { res.writeHead(200, { 'content-type': 'text/html' }).end('<title>another page</title>'); return; }
   const file = path.join(late[name] ?? out, name); if (!existsSync(file)) { res.writeHead(404).end(); return; }
   // Kept for ten minutes, as GitHub Pages has it.
   res.writeHead(200, { 'content-type': (odd && /index-.*\.js$/.test(name) ? null : TYPES[path.extname(name)]) ?? 'application/octet-stream', 'cache-control': 'max-age=600', etag: `"${path.basename(late[name] ?? out)}"` }).end(readFileSync(file));
-}); server.listen(PORT, 'localhost', r); });
+};
 const stop = () => new Promise((r) => { server.close(r); server.closeAllConnections(); });
 await start();
 
@@ -88,8 +95,23 @@ try {
   // Turned off before it has begun.
   await a.again(); await settings(a); await flip(); await sleep(3500); got = await a.run(`${regs} ${ours} return [list.length, own.length, document.querySelector('[data-pwa-on]').checked];`); ok('turned off as soon as the page is there, it stays off', JSON.stringify(got) === '[0,0,false]', got);
   // A server that gives the wrong kind of file for a while.
-  const clean = async () => { await a.run(`localStorage.setItem('byobu.offline', 'off'); ${regs} ${ours} for (const r of list) await r.unregister(); for (const k of own) await caches.delete(k);`); await a.fresh(); await settings(a); };
+  const clean = async () => { await a.run(`for (const k of Object.keys(localStorage)) if (k.startsWith('byobu.offline')) localStorage.removeItem(k); ${regs} ${ours} for (const r of list) await r.unregister(); for (const k of own) await caches.delete(k);`); await a.fresh(); await settings(a); };
   await clean(); odd = true; await a.send('Network.clearBrowserCache'); await flip(); await a.wait('return /ready|failed/.test(document.querySelector("[data-pwa-state]")?.dataset.pwaState)', 20000); odd = false; await a.fresh(); got = await a.run('return document.querySelector("#root").childElementCount'); ok('a server that names a file wrongly leaves nothing that cannot start', got > 0, got);
+  // Asked for in 7.0.1, which had one name for the whole site.
+  await clean(); await a.run('localStorage.setItem("byobu.offline", "on")'); await a.fresh(); await settings(a); await a.wait(READY, 20000); got = [await a.run(count), await a.run('return document.querySelector("[data-pwa-on]").checked')]; ok('asked for in the version before, it goes on', got[0] === all && got[1], got);
+  await flip(); await a.wait(`${ours} ${regs} return !own.length && !list.length;`); await a.fresh(); await sleep(2500); await settings(a); got = await a.run(`${regs} ${ours} return [list.length, own.length, document.querySelector('[data-pwa-on]').checked, Object.keys(localStorage).filter((k) => k.startsWith('byobu.offline')).length];`); ok('and turned off now, it stays off, and nothing is left of it', JSON.stringify(got) === '[0,0,false,0]', got);
+  // The browser stores nothing more.
+  await clean(); await a.run('for (let n = 4000000; n >= 1; n = Math.floor(n / 2)) for (let i = 0; i < 9; i += 1) try { localStorage.setItem("junk" + n + "-" + i, "x".repeat(n)); } catch { break; }'); await flip(); await sleep(2500);
+  got = await a.run(`${regs} ${ours} return [list.length, own.length, document.querySelector('[data-pwa-on]').checked, document.querySelector('[data-pwa-unkept]')?.textContent ?? ''];`); ok('where the choice cannot be stored it is not turned on, and that is said', JSON.stringify(got.slice(0, 3)) === '[0,0,false]' && /オンにできませんでした/.test(got[3]), got);
+  await a.run('for (const k of Object.keys(localStorage)) if (k.startsWith("junk")) localStorage.removeItem(k)'); await flip(); await a.wait(READY, 20000); ok('with room again it can be', (await a.run(count)) === all && (await a.run('return !document.querySelector("[data-pwa-unkept]")')));
+  // Another app looks after the same folder.
+  await clean(); await a.run('await navigator.serviceWorker.register("companion.js", { scope: "./" }); await navigator.serviceWorker.ready;'); await a.fresh(); await sleep(2000); await settings(a); const theirs = `${regs} return list.map((r) => r.active?.scriptURL.split('/').pop()).join();`; got = [await a.run(theirs)]; await flip(); await a.wait('return document.querySelector("[data-pwa-state]")?.dataset.pwaState === "failed"', 8000); got.push(await a.run(theirs), await a.run('return document.querySelector("[data-pwa-state]")?.dataset.pwaState')); await flip(); await sleep(800); got.push(await a.run(theirs)); ok('the worker of another app is left alone', JSON.stringify(got) === '["companion.js","companion.js","failed","companion.js"]', got);
+  // One file is not there, and another does not come.
+  await clean(); [gone, stuck] = kept('one').filter((f) => /\.js$/.test(f)).slice(0, 2); let from = Date.now(); await flip(); await a.wait('return document.querySelector("[data-pwa-state]")?.dataset.pwaState === "failed"', 25000); got = [Date.now() - from, await a.run(count)]; ok('with one file missing the others are not waited for', got[0] < 15000 && got[1] === 0, got);
+  gone = stuck = null; await a.run('document.querySelector("[data-pwa-retry]")?.click()'); await a.wait(READY, 20000); ok('tried again, it is all there', (await a.run(count)) === all && !!(await a.run(READY)));
+  // Given up, and there after all.
+  const { identifier } = await a.send('Page.addScriptToEvaluateOnNewDocument', { source: 'const real = window.setTimeout; window.setTimeout = (f, ms, ...more) => real(f, ms === 900000 ? 700 : ms, ...more);' });
+  await a.run(`${ours} for (const k of own) await caches.delete(k);`); slow = kept('one').find((f) => f.endsWith('.wasm')); await a.fresh(); await settings(a); got = [!!(await a.wait('return document.querySelector("[data-pwa-state]")?.dataset.pwaState === "failed"', 2400)), !!(await a.wait(READY, 9000)), await a.run(count)]; ok('what comes after it was given up is still told', got[0] && got[1] && got[2] === all, got); await a.send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
   // The window it was asked for in is not served by the worker yet, and another one is.
   await clean(); await flip(); await a.wait(READY, 20000); const d = await open(); out = dist.two; await a.wait('return !!document.querySelector("[data-pwa-look]")'); await a.run('document.querySelector("[data-pwa-look]").click()'); await a.wait('return !!document.querySelector("[data-pwa-settings-use]")', 20000);
   got = [(await a.run('return !navigator.serviceWorker.controller')) && (await d.run('return !!navigator.serviceWorker.controller'))]; await a.run('window.__old = true; document.querySelector("[data-pwa-settings-use]").click()'); await a.wait('return !window.__old && !!document.querySelector("#root")?.childElementCount', 6000); got.push(await a.main()); ok('in the first window as well it is enough to ask for the newer version once', got[0] && got[1] === main.two, got);

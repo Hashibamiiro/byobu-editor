@@ -137,9 +137,11 @@ export function audioFormatSummary(input:AudioSummaryInput):AudioFormatSummary{
  return {total,formats,converted,sourceBytes,sizeRisk:converted>0,original,compat};
 }
 /** One-line summary shown before export; only formats/counts, never names or memos. */
-export function audioSummaryLine(summary:AudioFormatSummary){
- if(!summary.total)return '収録する音声 0件';
+type Say=(key:string,values:readonly (string|number)[])=>string;
+const plain:Say=(key,values)=>key.replace(/\{(\d)\}/g,(_,i)=>String(values[Number(i)]));
+export function audioSummaryLine(summary:AudioFormatSummary,say:Say=plain){
+ if(!summary.total)return say('収録する音声 0件',[]);
  const entries=Object.entries(summary.formats).filter(([,n])=>n>0)
   .sort((a,b)=>formatRank(a[0])-formatRank(b[0])||a[0].localeCompare(b[0]));
- return `収録する音声 ${summary.total}件（最終形式：${entries.map(([ext,n])=>`${ext.toUpperCase()} ${n}件`).join(' ／ ')}）`;
+ return say('収録する音声 {0}件（最終形式：{1}）',[summary.total,entries.map(([ext,n])=>say('{0} {1}件',[ext.toUpperCase(),n])).join(' ／ ')]);
 }

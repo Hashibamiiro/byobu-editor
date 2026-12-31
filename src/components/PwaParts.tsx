@@ -16,7 +16,14 @@ const NextText: React.FC = () => {
 /** Where it lies over nothing that is worked with. What can be scrolled away from under it does not count; a bar that stays in place does. */
 function freePlace(box: HTMLElement): React.CSSProperties {
   const M = 14, W = innerWidth, H = innerHeight, w = box.offsetWidth, h = box.offsetHeight, taken: DOMRect[] = [];
-  const scrolls = (e: Element | null): boolean => { for (; e && e !== document.body; e = e.parentElement) { const { position, overflowY } = getComputedStyle(e); if (/sticky|fixed/.test(position)) return false; if (e.scrollHeight > e.clientHeight + 1 && /auto|scroll/.test(overflowY)) return true; } return false; };
+  // Asked of hundreds of buttons, most of which lie in the same few boxes.
+  const known = new Map<Element, boolean>();
+  const scrolls = (e: Element | null): boolean => {
+    if (!e || e === document.body) return false;
+    let yes = known.get(e);
+    if (yes === undefined) { const { position, overflowY } = getComputedStyle(e); yes = !/sticky|fixed/.test(position) && ((/auto|scroll/.test(overflowY) && e.scrollHeight > e.clientHeight + 1) || scrolls(e.parentElement)); known.set(e, yes); }
+    return yes;
+  };
   for (const e of document.querySelectorAll('button, input, select, textarea, a[href], [role="button"], [role="slider"], [role="separator"]')) {
     if (box.contains(e)) continue;
     const r = e.getBoundingClientRect();
@@ -59,7 +66,15 @@ export const PwaNotice: React.FC = () => {
 
 /** In the settings of the screen, and on the shelf where it can be used. */
 export const PwaSettings: React.FC<{ shelf?: boolean }> = ({ shelf }) => {
-  const lang = useLanguage(), { can, on, state, next, replaced, install } = usePwa(), [said, say] = React.useState(''), tell = (key: string) => t(key, [], lang);
+  const lang = useLanguage(), { can, on, state, next, replaced, install } = usePwa(), [said, say] = React.useState(''), [unkept, setUnkept] = React.useState(false), [looking, setLooking] = React.useState(false), asked = React.useRef(0), tell = (key: string) => t(key, [], lang);
+  const choose = async (v: boolean) => { setUnkept(false); setUnkept(!(await setOffline(v)) && v); };
+  // What was found out before it was turned off or on is not said any more.
+  React.useEffect(() => { asked.current += 1; setLooking(false); say(''); }, [on]);
+  const look = async () => {
+    const mine = (asked.current += 1); setLooking(true); say('確認しています…');
+    const r = await lookForNext(); if (mine !== asked.current) return;
+    setLooking(false); say(r === 'newest' ? '最新の版です。' : r === 'found' ? '' : r === 'broken' ? '新しい版を準備できませんでした。今の版はそのまま使えます。時間をおいて、もう一度確認してください。' : '確認できませんでした。通信状況を確認してください。');
+  };
   const small: React.CSSProperties = { fontSize: 11, color: 'var(--fuf-prose)', lineHeight: 1.55 };
   if (shelf && !can) return null;
   return (
@@ -68,12 +83,13 @@ export const PwaSettings: React.FC<{ shelf?: boolean }> = ({ shelf }) => {
       {!OFFERED ? null : !can ? <div style={small}>{tell('この開き方では使えません。https:// で始まるアドレスか、このPCの localhost で開くと使えます。')}</div> : (
         <>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 12, minHeight: 32, cursor: 'pointer' }}>
-            <input type="checkbox" data-pwa-on checked={on} onChange={(e) => { say(''); void setOffline(e.target.checked); }} />
+            <input type="checkbox" data-pwa-on checked={on} onChange={(e) => void choose(e.target.checked)} />
             <span>{tell('ネットがなくても起動できるようにする')}</span>
           </label>
           <div style={small}>{tell('アプリ本体（約4MB）をこのブラウザに保存します。作品・会話・APIキーの保存先は変わりません。AIやクラウドの音声を使うときは、ネットが必要です。')}</div>
+          {unkept ? <div role="alert" data-pwa-unkept style={{ fontSize: 11 }}>{tell('ブラウザに設定を保存できないため、オンにできませんでした。空き容量か、サイトデータの許可を確かめてください。')}</div> : null}
           {on ? <div role="status" data-pwa-state={state} style={{ fontSize: 11 }}>{tell(state === 'ready' ? '準備できました。次に開くときから、ネットがなくても起動します。' : state === 'failed' ? '保存できませんでした。通信状況と端末の空き容量を確認して、もう一度試してください。' : '準備しています…')}</div> : null}
-          {on && state === 'failed' ? <div><button type="button" data-pwa-retry onClick={() => void setOffline(true)}>{tell('もう一度試す')}</button></div> : null}
+          {on && state === 'failed' ? <div><button type="button" data-pwa-retry onClick={() => void choose(true)}>{tell('もう一度試す')}</button></div> : null}
           {next !== null || replaced ? (
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', fontSize: 11 }}>
               <NextText />
@@ -81,7 +97,7 @@ export const PwaSettings: React.FC<{ shelf?: boolean }> = ({ shelf }) => {
             </div>
           ) : on && state === 'ready' ? (
             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', fontSize: 11 }}>
-              <button type="button" data-pwa-look onClick={() => { say('確認しています…'); void lookForNext().then((r) => say(r === 'newest' ? '最新の版です。' : r === 'found' ? '' : r === 'broken' ? '新しい版を準備できませんでした。今の版はそのまま使えます。時間をおいて、もう一度確認してください。' : '確認できませんでした。通信状況を確認してください。')); }}>{tell('更新を確認')}</button>
+              <button type="button" data-pwa-look disabled={looking} onClick={() => void look()}>{tell('更新を確認')}</button>
               {said ? <span role="status" data-pwa-said>{tell(said)}</span> : null}
             </div>
           ) : null}

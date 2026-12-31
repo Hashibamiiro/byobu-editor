@@ -58,8 +58,8 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
   // Block unresolved pending text/speaker reviews before any dialog, prompt or partial output.
   const blockedLines=stalePlaybackLines(script,i=>!!client.chosen(i)||!!script.lines[i]?.audioParts?.length);
   if(blockedLines.length){
-    const shown=blockedLines.slice(0,12).map(i=>`${i+1}行目`).join('、');
-    throw Error(`音声確認待ちの行が${blockedLines.length}件あります（${shown}${blockedLines.length>12?' ほか':''}）。台本から音声を確認してから書き出してください。`);
+    const shown=blockedLines.slice(0,12).map(i=>t('{0}行目',[i+1])).join(t('、'));
+    throw Error(t(blockedLines.length>12?'音声確認待ちの行が{0}件あります（{1} ほか）。台本から音声を確認してから書き出してください。':'音声確認待ちの行が{0}件あります（{1}）。台本から音声を確認してから書き出してください。',[blockedLines.length,shown]));
   }
   const prepared=preparePublicVoice(script.lines,message=>window.confirm(message));
   // Rebuild the audience card/data/extensions by allowlist after voice review data is
@@ -78,7 +78,7 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
       standardCounts.set(i,audio.length);
     }catch(e){
       const detail=e instanceof Error&&e.message.includes('未生成の音声があります')?e.message:'未生成の音声があります。一括事前生成してください。';
-      throw Error(`${i+1}行目：${detail}`);
+      throw Error(t('{0}行目：{1}',[i+1,t(detail)]));
     }
   }
   const zip=archive();let size=0;
@@ -101,9 +101,9 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
     const photo=photoKind(bytes);
     if(isPngBytes(bytes)||ext.toLowerCase()==='png'){
       try{safe=stripAudiencePngMetadata(bytes)}
-      catch(e){throw Error(`「${name}」のPNGからカード情報などのメタデータを除去できないため、書き出しを中止しました：${e instanceof Error?e.message:'PNGを読み取れませんでした。'}`)}
+      catch(e){throw Error(t('「{0}」のPNGからカード情報などのメタデータを除去できないため、書き出しを中止しました：{1}',[name,t(e instanceof Error?e.message:'PNGを読み取れませんでした。')]))}
       try{await verifyAudiencePngDecodes(safe)}
-      catch(e){throw Error(`「${name}」のPNGを正しくデコードできないため、書き出しを中止しました：${e instanceof Error?e.message:'PNGをデコードできませんでした。'}`)}
+      catch(e){throw Error(t('「{0}」のPNGを正しくデコードできないため、書き出しを中止しました：{1}',[name,t(e instanceof Error?e.message:'PNGをデコードできませんでした。')]))}
     }
     // Also one that is only named so: it may be a good picture of another kind.
     else if(photo||/^(jpe?g|webp)$/i.test(ext)){
@@ -141,7 +141,7 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
     let head:Uint8Array;
     try{head=new Uint8Array(await a.blob.slice(0,512).arrayBuffer())}catch{head=new Uint8Array(0)}
     if(videoContainerFromBytes(head)&&(declared.startsWith('audio/')||relaxed)){
-      throw Error(`「${a.name}」は音声素材ではないため書き出しを中止しました。`);
+      throw Error(t('「{0}」は音声素材ではないため書き出しを中止しました。',[a.name]));
     }
     const magic=audioMimeFromBytes(head);
     if(magic)audioMimes.set(a.name,magic);
@@ -153,7 +153,7 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
   const recordMime=new Map(records.map(a=>[a.name,mimeOf(a)]));
   if(script.lines.some(l=>l.art&&!available.has(l.art.asset)))throw Error('CGの画像が見つかりません。');
   const lostBackdrop=scriptBackdropAssets(script).find(name=>!available.has(name)||!recordMime.get(name)?.startsWith('image/'));
-  if(lostBackdrop!==undefined)throw Error(`背景の画像「${lostBackdrop}」が見つかりません。`);
+  if(lostBackdrop!==undefined)throw Error(t('背景の画像「{0}」が見つかりません。',[lostBackdrop]));
   const lostWorldImage=missingWorldImage(data.extensions?.byobuWorld,name=>!!recordMime.get(name)?.startsWith('image/'));
   if(lostWorldImage)throw Error(lostWorldImage);
   // A picture the stage has none for is shown nowhere; the author may not know of it.
@@ -232,7 +232,7 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
     try{
       return await decodeContext().decodeAudioData(await bytes.arrayBuffer());
     }catch{
-      throw Error(`「${label}」をデコードできないため書き出しを中止しました。`);
+      throw Error(t('「{0}」をデコードできないため書き出しを中止しました。',[label]));
     }
   }
   for(const [i,a] of records.entries()){
@@ -245,7 +245,7 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
     let decoded:AudioBuffer|undefined;
     const decode=async()=>decoded??=await decodeAudio(a.blob,a.name);
     if(cuts){
-      progress(`音響を切り出し中：${a.name}`);
+      progress(t('音響を切り出し中：{0}',[a.name]));
       const buffer=await decode();
       for(const cut of cuts){
         const limit=Math.min(limits.singleEntryBytes,limits.fileBytes-size);
@@ -254,10 +254,10 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
       if(!plan!.full.has(a.name))continue;
     }
     if(audio&&compat){
-      progress(`音声を互換WAVに変換中：${a.name}`);
+      progress(t('音声を互換WAVに変換中：{0}',[a.name]));
       const buffer=await decode();
       const limit=Math.min(limits.singleEntryBytes,limits.fileBytes-size);
-      if(wavPcm16Bytes(buffer.length,buffer.numberOfChannels)>limit)throw Error(`「${a.name}」をWAVに変換するとサイズ上限を超えます。`);
+      if(wavPcm16Bytes(buffer.length,buffer.numberOfChannels)>limit)throw Error(t('「{0}」をWAVに変換するとサイズ上限を超えます。',[a.name]));
       await asset(a.name,'wav',segmentWav(buffer,0,undefined,limit),'audio');
       continue;
     }
@@ -272,18 +272,18 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
     progress(`音声 ${i+1}/${script.lines.length}`);
     const take=takes[i];
     if(source(!!take,l.audioParts)==='embedded'){
-      if(!l.audioParts!.every(k=>names.has(k)))throw Error(`${i+1}行目の音声がありません。`);
+      if(!l.audioParts!.every(k=>names.has(k)))throw Error(t('{0}行目の音声がありません。',[i+1]));
       continue;
     }
     check();
     const parts=take?[await client.takeData(take)]:await client.standardAudio(work.id,script.cast[l.speaker].voice,readings[i]||l.text,i);
-    if(!parts.length)throw Error(`${i+1}行目の音声がありません。`);
+    if(!parts.length)throw Error(t('{0}行目の音声がありません。',[i+1]));
     if(!take && parts.length!==standardCounts.get(i))throw Error('収録確認後に音声の分割数が変わりました。もう一度書き出してください。');
     let takeBuffer:AudioBuffer|undefined;
     if(take){
       try{takeBuffer=await decodeContext().decodeAudioData(parts[0].slice(0))}
-      catch{throw Error(compat?`${i+1}行目の音声をWAVに変換できないため書き出しを中止しました。`:`${i+1}行目の採用音声を再生できません。`)}
-      if(!takeBuffer||!(takeBuffer.length>0))throw Error(compat?`${i+1}行目の音声をWAVに変換できないため書き出しを中止しました。`:`${i+1}行目の採用音声を再生できません。`);
+      catch{throw Error(t(compat?'{0}行目の音声をWAVに変換できないため書き出しを中止しました。':'{0}行目の採用音声を再生できません。',[i+1]))}
+      if(!takeBuffer||!(takeBuffer.length>0))throw Error(t(compat?'{0}行目の音声をWAVに変換できないため書き出しを中止しました。':'{0}行目の採用音声を再生できません。',[i+1]));
     }
     const written:string[]=[];
     for(const [partIndex,buf] of parts.entries()){
@@ -292,9 +292,9 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
         let audio:AudioBuffer;
         if(takeBuffer&&partIndex===0)audio=takeBuffer;
         else try{audio=await decodeContext().decodeAudioData(buf.slice(0))}
-        catch{throw Error(`${i+1}行目の音声をWAVに変換できないため書き出しを中止しました。`)}
+        catch{throw Error(t('{0}行目の音声をWAVに変換できないため書き出しを中止しました。',[i+1]))}
         const limit=Math.min(limits.singleEntryBytes,limits.fileBytes-size);
-        if(wavPcm16Bytes(audio.length,audio.numberOfChannels)>limit)throw Error(`${i+1}行目の音声はWAV変換後のサイズ上限を超えるため書き出しを中止しました。`);
+        if(wavPcm16Bytes(audio.length,audio.numberOfChannels)>limit)throw Error(t('{0}行目の音声はWAV変換後のサイズ上限を超えるため書き出しを中止しました。',[i+1]));
         await asset(name,'wav',segmentWav(audio,0,undefined,limit),'audio');
       }else{
         const raw=new Uint8Array(buf);

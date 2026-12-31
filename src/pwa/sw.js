@@ -17,7 +17,8 @@ const missing = async () => { const out = []; for (const name of Object.keys(FIL
 /** Every file as it was built, or none: a page of one version must not get parts of another. */
 async function fill(signal) {
   const todo = await missing(); if (!todo.length) return;
-  const was = await caches.has(MINE), cache = await caches.open(MINE); let failed = null;
+  const was = await caches.has(MINE), cache = await caches.open(MINE), run = new AbortController(), stop = () => run.abort(); let failed = null;
+  signal.addEventListener('abort', stop); if (signal.aborted) stop();
   const good = async (res, name) => {
     if (!res?.ok) return null;
     const data = await res.arrayBuffer(), sum = [...new Uint8Array(await crypto.subtle.digest('SHA-256', data))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -28,19 +29,20 @@ async function fill(signal) {
     return new Response(data, { headers });
   };
   const get = async (name) => {
-    const own = new AbortController(), end = () => own.abort(), t = setTimeout(end, 180_000); signal.addEventListener('abort', end);
-    try { return await good(await fetch(at(name), { cache: 'no-cache', signal: own.signal }), name); } finally { clearTimeout(t); signal.removeEventListener('abort', end); }
+    const own = new AbortController(), end = () => own.abort(), t = setTimeout(end, 180_000); run.signal.addEventListener('abort', end); if (run.signal.aborted) end();
+    try { return await good(await fetch(at(name), { cache: 'no-cache', signal: own.signal }), name); } finally { clearTimeout(t); run.signal.removeEventListener('abort', end); }
   };
   const one = async () => {
     for (let name = todo.shift(); name !== undefined && !failed; name = todo.shift()) {
-      if (signal.aborted) throw Error('no longer wanted');
       const res = (await good(await inOthers(name), name)) ?? (await get(name));
       if (!res) throw Error(`not as it was built: ${name}`);
-      if (!failed) await cache.put(at(name), res);
+      if (run.signal.aborted) throw Error('no longer wanted');
+      await cache.put(at(name), res);
     }
   };
-  // All of them have ended before anything is taken away again.
-  await Promise.all([1, 2, 3, 4].map(() => one().catch((e) => { failed ??= e; })));
+  // With one of them nothing comes of the others. All have ended before anything is taken away again.
+  await Promise.all([1, 2, 3, 4].map(() => one().catch((e) => { failed ??= e; stop(); })));
+  signal.removeEventListener('abort', stop);
   if (failed) { if (!was) await caches.delete(MINE); throw failed; }
 }
 let halt = new AbortController(), line = Promise.resolve();
@@ -64,5 +66,7 @@ self.addEventListener('fetch', (event) => {
   const asked = url.pathname.slice(ROOT.length), page = request.mode === 'navigate';
   if (page ? asked !== '' && asked !== 'index.html' : !Object.hasOwn(FILES, asked) && !asked.startsWith('assets/')) return;
   const name = page ? 'index.html' : asked;
-  event.respondWith((async () => (await caches.match(at(name), { cacheName: MINE })) ?? (page ? undefined : await inOthers(name)) ?? fetch(request))());
+  // Where the browser cannot read what it has kept, it is as if there were nothing.
+  const held = async () => (await caches.match(at(name), { cacheName: MINE })) ?? (page ? undefined : await inOthers(name));
+  event.respondWith(held().catch(() => undefined).then((res) => res ?? fetch(request)));
 });

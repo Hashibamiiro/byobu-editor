@@ -18,6 +18,9 @@ const partOf = (name: string): { stem: string; key: string } | null => {
   return m ? { stem: m[1].toLowerCase(), key: m[2].toLowerCase() } : null;
 };
 
+/** Pictures of one pose have their eyes and mouth in the same place: a standing picture and the faces made for it. */
+export const poseOf = (picture: string): string => partOf(picture)?.stem ?? pictureStem(picture);
+
 export function facePartName(base: string, expression: string, ext: string): string {
   return `${wholeStem(base)}_${faceKey(expression)}_patch.${ext}`;
 }

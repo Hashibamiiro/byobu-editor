@@ -138,14 +138,24 @@ try {
     try { playChatLines('same', ['甲', '乙', '丙'].map((x, line) => ({ line, speaker: 'a', voice: 'yantar', text: x + 'は一度だけの台詞です' }))); await until(() => begun.length >= 3 && !useChatVoice.getState().now, 9000); return [sent.map((x) => x[0]).join(''), begun.length, ttsClient.getConfig().defaultVoice === want]; } finally { off(); back(); }`);
   ok('a change that these lines do not sound any different for does not have them made twice', JSON.stringify(got) === '["甲乙丙",3,true]', got);
 
-  // The dialog in which is chosen what goes into the viewing copy: nothing of it stays Japanese in another language.
+  // The dialog in which is chosen what goes into the Viewing Build: nothing of it stays Japanese in another language.
   for (const lang of ['en', 'zh-CN', 'zh-TW', 'ko']) {
     got = await run(`const { setLanguage } = await import('/src/i18n/runtime.ts'), { confirmAssets } = await import('/src/core/confirmAssets.ts'); setLanguage('${lang}', { persist: false }); const wav = (name) => ({ name, mime: 'audio/wav', blob: new Blob([new Uint8Array(4000)]) }), records = [{ name: 'face', mime: 'image/png', blob: new Blob([new Uint8Array(99)]) }, wav('rain'), wav('left'), { name: '背景', mime: 'image/png', blob: new Blob([new Uint8Array(99)]) }];
       const cuts = { cuts: new Map([['rain', [{ name: 'sound_1', start: 0, end: 1 }]]]), full: new Map([['rain', 1]]) }, asked = confirmAssets(records, new Set(['left']), 3, new Set(), () => cuts, (_, o) => ({ total: 2, formats: { wav: 1, mp3: 1 }, converted: o.compat ? 2 : 0, sourceBytes: 4000, sizeRisk: false, original: o.original, compat: o.compat }), 1, { lore: [{ name: 'x', enabled: false }], profiles: ['x'], keptProfiles: ['y'], regex: [{ name: 'x', enabled: false }], prompts: ['x'] }).catch((e) => e.message);
       const dialog = document.querySelector('dialog'), seen = new Set(), look = async () => { await new Promise((r) => setTimeout(r, 60)); const walk = document.createTreeWalker(dialog, NodeFilter.SHOW_TEXT); for (let x; (x = walk.nextNode());) seen.add(x.nodeValue); seen.add(dialog.getAttribute('aria-label')); }; await look(); for (const pick of ['[name=audioCompat]', '[name=trimExport]:not(:checked)']) { dialog.querySelector(pick).click(); await look(); }
       const names = [...dialog.querySelectorAll('details')].at(-1).lastChild.textContent; dialog.close(); return { left: [...seen].filter((x) => /[ぁ-んァ-ヶ]|元の|候補/.test(x)), said: seen.size, names, ends: await asked };`);
     const told = await run(`const { translateText } = await import('/src/i18n/runtime.ts'); const s = translateText(${JSON.stringify(got.ends)}, '${lang}'); (await import('/src/i18n/runtime.ts')).setLanguage('ja', { persist: false }); return s;`);
-    ok(`the dialog of the viewing copy is all in ${lang}, and names of files stay as they are`, !got.left.length && got.said > 35 && got.names === 'face ／ rain ／ 背景' && !/[ぁ-ん]/.test(told), [got, told]);
+    ok(`the dialog of the Viewing Build is all in ${lang}, and names of files stay as they are`, !got.left.length && got.said > 35 && got.names === 'face ／ rain ／ 背景' && !/[ぁ-ん]/.test(told), [got, told]);
+  }
+
+  // The settings of the voice, for each of the services.
+  await visit(SITE); await settings();
+  for (const lang of ['en', 'zh-CN', 'zh-TW', 'ko']) {
+    got = await run(`const i = await import('/src/i18n/runtime.ts'); i.setLanguage('${lang}', { persist: false }); const left = new Set(), wait = () => new Promise((r) => setTimeout(r, 120)); let said = 0;
+      for (const id of ['openai', 'drama3', 'elevenlabs', 'irodori']) { const e = document.querySelector('[data-tts-provider]'); Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value').set.call(e, id); e.dispatchEvent(new Event('change', { bubbles: true })); await wait(); if (id === 'irodori') { document.querySelector('[data-tts-save]').click(); await wait(); await wait(); }
+        const box = document.querySelector('[data-tts-settings]'), walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT), texts = [...box.querySelectorAll('[placeholder]')].map((x) => x.placeholder); for (let x; (x = walk.nextNode());) texts.push(x.nodeValue); said += texts.length; for (const x of texts) if (${lang.startsWith('zh') ? '/[ぁ-んァ-ヺ]/' : '/[ぁ-んァ-ヺ一-龠]/'}.test(x)) left.add(x); }
+      i.setLanguage('ja', { persist: false }); return [[...left], said];`);
+    ok(`the settings of the voice are all in ${lang}`, !got[0].length && got[1] > 100, got);
   }
 
   // A key that is typed here while another tab changes the server: it is only ever given to the one that was on show.

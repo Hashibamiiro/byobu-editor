@@ -33,9 +33,11 @@ test('what is said of it is there in every language', () => {
 test('what was asked for holds for one folder, and goes on from 7.0.1', () => {
   const store = (first = {}, room = Infinity) => { const m = new Map(Object.entries(first)), used = () => [...m].reduce((n, [k, v]) => n + k.length + v.length, 0); return { m, getItem: (k) => m.get(k) ?? null, removeItem: (k) => void m.delete(k), setItem: (k, v) => { const had = m.get(k); m.set(k, v); if (used() > room) { if (had === undefined) m.delete(k); else m.set(k, had); throw Error('full'); } } }; };
   const A = 'https://example.test/a/', B = 'https://example.test/b/'; let st = store();
-  assert.equal(isAsked(st, A), false); assert.equal(isAsked(null, A), false); assert.equal(keepAsked(st, A, true), true); assert.equal(isAsked(st, A), true); assert.equal(isAsked(st, B), false); assert.equal(keepAsked(st, A, false), true); assert.equal(st.m.size, 0);
+  assert.equal(isAsked(st, A), false); assert.equal(isAsked(null, A), false); assert.equal(keepAsked(st, A, true), true); assert.equal(isAsked(st, A), true); assert.equal(isAsked(st, B), false); assert.equal(keepAsked(st, A, false), true); assert.equal(isAsked(st, A), false); assert.equal(st.m.has(BEFORE), false);
+  // Asked for in another folder that is still 7.0.1: it stays off here.
+  st.setItem(BEFORE, 'on'); assert.equal(isAsked(st, A), false); assert.equal(isAsked(st, B), true);
   // Asked for in 7.0.1: still so, until it is turned off here, also where there is no room.
-  for (const room of [Infinity, BEFORE.length + 2]) { st = store({ [BEFORE]: 'on' }, room); assert.equal(isAsked(st, A), true); assert.equal(keepAsked(st, A, true), true); assert.equal(keepAsked(st, A, false), true); assert.equal(st.m.size, 0); }
+  for (const room of [Infinity, BEFORE.length + 2]) { st = store({ [BEFORE]: 'on' }, room); assert.equal(isAsked(st, A), true); assert.equal(keepAsked(st, A, true), true); assert.equal(keepAsked(st, A, false), true); assert.equal(isAsked(st, A), false); assert.equal(st.m.has(BEFORE), false); assert.ok(![...st.m.values()].includes('on')); }
   // Taken over in both folders, each goes its own way.
   st = store({ [BEFORE]: 'on' }); keepAsked(st, A, true); keepAsked(st, B, true); keepAsked(st, A, false); assert.equal(isAsked(st, A), false); assert.equal(isAsked(st, B), true);
   st = store({ [BEFORE]: 'off' }); assert.equal(isAsked(st, A), false); assert.equal(keepAsked(st, A, true), true); assert.equal(isAsked(st, A), true);

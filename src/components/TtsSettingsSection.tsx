@@ -274,7 +274,7 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
       </label>
 
       <div data-tts-capabilities style={{ fontSize: 11, color: 'var(--fuf-prose)', lineHeight: 1.55 }}>
-        このモデルで使える機能: {featureBadges.length ? featureBadges.join(' / ') : '基本合成のみ'}。
+        {t('このモデルで使える機能：{0}', [(featureBadges.length ? featureBadges : ['基本合成のみ']).map((b) => t(b, [], lang)).join(' / ')], lang)}
         <br />
         {captionHelp}
       </div>
@@ -473,7 +473,7 @@ export const TtsSettingsSection: React.FC<Props> = ({ prefs, setTtsConfig }) => 
       </div>
 
       <details data-tts-limitations style={{ fontSize: 11, color: 'var(--fuf-prose)' }}>
-        <summary style={{ cursor: 'pointer' }}>残っている制限（日本語）</summary>
+        <summary style={{ cursor: 'pointer' }}>残っている制限</summary>
         <ul style={{ margin: '6px 0 0', paddingLeft: 18, lineHeight: 1.55 }}>
           {TTS_PROVIDER_LIMITATIONS.map((item) => (
             <li key={item}>{item}</li>

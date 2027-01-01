@@ -130,10 +130,16 @@ test('a face alone is told by what is painted', () => {
 });
 test('a file named by the service that made it says nothing about the expression', () => {
   for (const n of ['Gemini_Generated_Image (59).png', 'Gemini_Generated_Image.png', 'ChatGPT Image (2).png']) assert.equal(guessExpressionFromFileName(n), 'normal', n);
+  for (const n of ['Gemini_Generated_Image - 2027-01-01T143551.254.png', 'Gemini_Generated_Image_8kq2h68kq2h68kq2.png', 'ChatGPT Image 2027年1月1日 14_35_51.png', '20270101T143551.png']) assert.equal(guessExpressionFromFileName(n), 'normal', n);
+  for (const n of ['ChatGPT Image Jan 1, 2027, 02_35_51 PM.png', 'ChatGPT Image Apr 4, 2027 at 11_05_09 AM (2).png', 'ChatGPT Image 2027년 1월 1일 오후 02_35_51.png', 'ChatGPT Image 1 janv. 2027, 14_35_51.png', 'ChatGPT Image 2027. 1. 1. 14_35_51.png', 'ChatGPT Image Jan 1, 2027, 02_35 PM.png', 'ChatGPT Image 2027년 1월 1일 오후 02_35.png', 'ChatGPT Image 1 janv. 2027, 14_35.png', 'ChatGPT Image Jan 1, 2027, 02_35_51 p. m..png', 'ChatGPT Image Jan 1, 2027, 02_35_51\u202fPM.png', 'ChatGPT_Image_Jan_1_2027_02_35_51_PM.png', 'ChatGPT_Image_2027_01_01_02_35_51_PM.png', 'ChatGPT Image 2027年1月1日 02_35_51 下午.png', 'Gemini_Generated_Image_xnpbvdxnpbvdxnpb.png', 'Gemini_Generated_Image_8kq2h68kq2h68kq2 (1).png']) assert.equal(guessExpressionFromFileName(n), 'normal', n);
+  for (const [n, key] of [['Gemini_Generated_Image_衣装2.png', '衣装2'], ['Gemini_Generated_Image - 衣装2.png', '衣装2'], ['ChatGPT Image 笑顔2.png', '笑顔2'], ['Gemini_Generated_Image_stage2.png', 'stage2'], ['ChatGPT Image Jan 1, 2027, 02_35_51 PM 照れ2.png', '照れ2'], ['ChatGPT Image Jan 1, 2027, 02_35 PM_照れ2.png', '照れ2'], ['Gemini_Generated_Image_embarrassedsmile.png', 'embarrassedsmile'], ['Gemini_Generated_Image_8kq2h68kq2h68kq2_泣き顔.png', '泣き顔']]) assert.equal(guessExpressionFromFileName(n), key, n);
+  assert.equal(guessExpressionFromFileName('Gemini_Generated_Image_angry.png'), 'angry'); assert.equal(guessExpressionFromFileName('aki_standing_衣装2.png'), '衣装2');
   assert.equal(guessExpressionFromFileName('aki_default_standing_angry_patch.avif'), 'angry'); assert.equal(guessExpressionFromFileName('武装時.png'), '武装時');
 });
 test('the request for faces alone is the one that works with Nano Banana 3', () => {
-  assert.equal(expressionBrief('ja', ['angry', 'sad', 'surprised', 'blush', 'happy'], false, false, '', true), '画像サイズと透明背景は維持したままで、5種類の表情差分（怒り・悲しみ・驚き・照れ・笑顔）を顔周辺のみの差分パッチ形式で、サムネイル形式にはせずに、それぞれ1枚ずつ出力してください。');
+  assert.equal(expressionBrief('ja', ['angry', 'sad', 'surprised', 'blush', 'happy'], false, false, '', true), '画像サイズと透明背景と顔の明るさと顔にかかる影は維持したままで、顔の色を明るくせずに、5種類の表情差分（怒り・悲しみ・驚き・照れ・笑顔）を、顔にかかる髪は透過させずに顔周辺の髪まで含め、睫毛だけが飛び出さないような差分パッチ形式で、サムネイル形式にはせずに、それぞれ1枚ずつ出力してください。');
+  assert.ok(expressionBrief('ja', ['happy'], false, false, '', true).endsWith('サムネイル形式にはせずに、1枚出力してください。'));
+  for (const [lang, lighter] of [['en', 'any lighter'], ['zh-CN', '变亮'], ['zh-TW', '變亮'], ['ko', '밝게 하지 말고']]) assert.ok(expressionBrief(lang, ['angry', 'sad'], false, false, '', true).includes(lighter), lang);
   for (const lang of ['en', 'zh-CN', 'zh-TW', 'ko']) assert.ok(expressionBrief(lang, ['angry'], true, true, 'メモ', true).endsWith('\nメモ'), lang);
   assert.ok(expressionBrief('ja', ['angry'], true, true, '').startsWith('透明背景と画像サイズを維持したまま'));
 });

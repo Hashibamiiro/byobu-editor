@@ -25,14 +25,17 @@ const shoot = async (name) => { window.__shot = name; await waitFor(() => !windo
 
 const COLORS = { inn: '#8a5a2b', forest: '#1f6b3a', rain: '#34506e', lit: '#c9a227', evening: '#b0603a', night: '#1a2040' };
 const HANDS = { rock: '#aa1111', scissors: '#11aa11', paper: '#1111aa' };
-async function png(color, w = 320, h = 200) {
+/** While the stage moves, Chrome takes a second to write each picture: every one is made once. */
+const madeOnce = (make, had = new Map()) => (...how) => { const key = JSON.stringify(how); if (!had.has(key)) had.set(key, make(...how)); return had.get(key); };
+const png = madeOnce((...how) => pngOnce(...how)), person = madeOnce((...how) => personOnce(...how));
+async function pngOnce(color, w = 320, h = 200) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
   g.fillStyle = color; g.fillRect(0, 0, w, h);
   return new Promise((r) => c.toBlob(r, 'image/png'));
 }
-async function person(color) {
+async function personOnce(color) {
   const c = document.createElement('canvas');
   c.width = 200; c.height = 600;
   const g = c.getContext('2d');
@@ -342,7 +345,7 @@ async function scenario(checks, failed) {
     /* ---------- faces laid over a standing picture ---------- */
     const FACE = { angry: '#ff0000', sad: '#0000ff', happy: '#00ff00', blush: '#ff00ff', surprised: '#ffff00' };
     /** A body with a grey head; a face is only the head, twice as large as the frame of the body. */
-    const figure = async (body, head = '#888888', only = false, k = 1) => { const c = document.createElement('canvas'); c.width = 200 * k; c.height = 600 * k; const g = c.getContext('2d'); g.scale(k, k); g.fillStyle = head; g.beginPath(); g.arc(100, 90, 60, 0, 7); g.fill(); if (!only) { g.fillStyle = body; g.fillRect(50, 150, 100, 450); } return new Promise((x) => c.toBlob(x, 'image/png')); };
+    const figure = madeOnce(async (body, head = '#888888', only = false, k = 1) => { const c = document.createElement('canvas'); c.width = 200 * k; c.height = 600 * k; const g = c.getContext('2d'); g.scale(k, k); g.fillStyle = head; g.beginPath(); g.arc(100, 90, 60, 0, 7); g.fill(); if (!only) { g.fillStyle = body; g.fillRect(50, 150, 100, 450); } return new Promise((x) => c.toBlob(x, 'image/png')); });
     const faceFile = async (key, name = `${key}.png`) => new File([await figure('', FACE[key], true, 2)], name, { type: 'image/png' });
     const at = (img, x, y) => { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const g = c.getContext('2d'); g.drawImage(img, 0, 0); return '#' + [...g.getImageData(Math.floor(c.width * x), Math.floor(c.height * y), 1, 1).data].slice(0, 3).map((n) => n.toString(16).padStart(2, '0')).join(''); };
     const onStage = () => q('.theatre > button[data-stage-slot="1"] img'); const looksLike = async (head, body) => waitFor(() => { const i = onStage(); return i?.complete && i.naturalWidth && at(i, 0.5, 0.15) === head && at(i, 0.5, 0.7) === body; }, 'picture', 4000).then(() => true, () => false); const seen = () => { const i = onStage(); return json([q('.theatre > button[data-stage-slot="1"]')?.dataset.sprite, i?.naturalWidth && [at(i, 0.5, 0.15), at(i, 0.5, 0.7), i.naturalWidth]]); };
@@ -355,10 +358,16 @@ async function scenario(checks, failed) {
     const batchInput = () => q('[data-image-gen-modal] input[type=file][multiple]');
 
     await dress(); await studio('external_assistant', '表情'); await pickBase('aki_standing_normal.png'); const brief = () => q('[data-brief-output]').value, before658 = brief(); click(q('[data-brief-face]')); await sleep(80);
-    ok('the request for faces alone can be chosen', !before658.includes('差分パッチ') && brief().includes('顔周辺のみの差分パッチ形式') && brief().includes('サムネイル形式にはせず') && q('[data-brief-alpha]').checked && q('[data-brief-alpha]').disabled, brief()); await shoot('face-brief');
+    ok('the request for faces alone can be chosen', !before658.includes('差分パッチ') && brief().includes('睫毛だけが飛び出さないような差分パッチ形式') && brief().includes('サムネイル形式にはせず') && q('[data-brief-alpha]').checked && q('[data-brief-alpha]').disabled, brief()); await shoot('face-brief'); /* Without a window in front the browser refuses to copy, and then nothing has been handed over. */ Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async () => {}, write: async (items) => { await items[0].getType('image/png'); } } }); const handOver = async () => { click(await waitFor(() => q('[data-cut-copy]'), 'hand over')); await sleep(400); }; await handOver();
     give(batchInput(), await faceFile('angry', 'Gemini_Generated_Image (59).png'), await faceFile('sad', 'x_sad.png'), new File([await person('#123456')], 'whole_happy.png', { type: 'image/png' })); await waitFor(() => qa('[data-batch-key]').length === 3, 'three'); await sleep(200);
-    ok('faces are told from whole pictures by what is painted', qa('[data-batch-part]').length === 2, json(qa('[data-batch-key]').map((e) => e.value))); const firstKey = q('[data-batch-key]').value; if (firstKey !== 'angry') { fill(q('[data-batch-key]'), 'angry'); await sleep(80); }
+    { const all = qa('[data-batch-part]').length, whole = qa('[data-batch-key]')[2].parentElement.querySelector('[data-batch-lay]'); click(whole); await waitFor(() => qa('[data-batch-part]').length === 2, 'a picture of its own', 4000).catch(() => {}); ok('of a whole figure the face is used as well, unless it is to be a picture of its own', all === 3 && qa('[data-batch-key]')[2].value === 'happy' && qa('[data-batch-key]')[0].value !== 'happy', json([all, qa('[data-batch-key]').map((e) => e.value)])); }
+    ok('faces and whole pictures can be taken in together', qa('[data-batch-part]').length === 2, json(qa('[data-batch-key]').map((e) => e.value))); const firstKey = q('[data-batch-key]').value; if (firstKey !== 'angry') { fill(q('[data-batch-key]'), 'angry'); await sleep(80); }
     ok('which expression it is can be set, and none is there twice', q('[data-batch-key]').value === 'angry' && new Set(qa('[data-batch-key]').map((e) => e.value)).size === 3, json(qa('[data-batch-key]').map((e) => e.value))); q('[data-batch-key]').scrollIntoView({ block: 'end' }); await shoot('face-batch');
+    { const part = () => qa('[data-batch-cut] img'), side = (img) => at(img, 0.24, 0.15), middle = (img) => at(img, 0.5, 0.15), whole = () => qa('[data-batch-key]').find((e) => !e.parentElement.querySelector('[data-batch-part]')).parentElement;
+      ok('of what comes back only the face is used, within the oval it is handed over with', part().length === 2 && q('[data-cut-first]').checked && q('[data-cut-side="use"]').getAttribute('aria-pressed') === 'true' && part().every((i) => side(i) === '#888888' && ['#ff0000', '#0000ff'].includes(middle(i))) && !whole().querySelector('[data-batch-cut]') && !q('[data-tune-option="soft"]'), json(part().map((i) => [side(i), middle(i)])));
+      const was = part().map((i) => i.src), wide = q('[data-oval-slide="wide"]'); fill(wide, '0.5'); await waitFor(() => part().length === 2 && part().every((i) => !was.includes(i.src) && i.complete && i.naturalWidth && side(i) !== '#888888'), 'cut anew', 8000).catch(() => {});
+      ok('another oval cuts all of them anew', part().every((i) => ['#ff0000', '#0000ff'].includes(side(i))) && !!q('[data-cut-same]'), json(part().map((i) => [side(i), middle(i)]))); click(q('[data-cut-same]')); await waitFor(() => part().every((i) => i.complete && i.naturalWidth && side(i) === '#888888'), 'as given', 8000).catch(() => {}); ok('and the oval it was handed over with is there again', part().every((i) => side(i) === '#888888') && !q('[data-cut-same]'));
+      q('[data-face-desk]').scrollIntoView({ block: 'start' }); await shoot('face-desk'); click(q('[data-cut-first]')); await waitFor(() => !part().length, 'as it came', 8000).catch(() => {}); ok('without cutting they are laid on as they came', !part().length && qa('[data-batch-part]').every((e) => side(e.parentElement.querySelector('img')) !== '#888888')); click(q('[data-cut-first]')); await waitFor(() => part().length === 2, 'cut', 8000); await sleep(200); }
     await adopt(); const ex = cast().expressions; ok('they are named after the picture they go on', ex.angry?.startsWith('aki_standing_angry_patch.') && ex.sad?.startsWith('aki_standing_sad_patch.') && !Object.values(ex).filter((n) => /patch/.test(n)).some((n) => /happy/.test(n)) && cast().faces.join() === 'aki_standing_normal.png', json(cast())); await closeStudio();
     const { applyLook } = await import('/src/core/appearance.ts'); const wear = async (index, look) => { const base = structuredClone(store().activeCartridge.card.data.extensions.byobu); await store().saveLook(index, 'a', look, 'line', base); await seek(index); await sleep(100); }; void applyLook;
     await seek(0); ok('the usual face', await looksLike('#888888', '#101010'), seen()); await wear(0, { expression: 'angry' }); ok('an angry one on the same body, in one picture of its size', await looksLike('#ff0000', '#101010') && onStage().naturalWidth === 200 && qa('.theatre > button[data-stage-slot="1"] img').length === 1, seen()); await shoot('face-on-stage');

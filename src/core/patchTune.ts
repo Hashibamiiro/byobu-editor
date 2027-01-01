@@ -115,19 +115,24 @@ export async function tunePatch(patch: Blob, shown: Blob, tune: Tune): Promise<B
   }
 }
 
-/** How much of the picture a patch changes. Of two pictures of the eyes, the closed ones change more. */
-export async function changeOf(patch: Blob, shown: Blob): Promise<number> {
+/** How much the patch differs from the picture at every place of a small copy, 0 to 255; 0 also where either is not painted. */
+export async function diffOf(patch: Blob, shown: Blob): Promise<{ diff: Uint8Array; /** Where the patch is the lighter one. */ lighter: Uint8Array; w: number; h: number }> {
   const [a, b] = await Promise.all([createImageBitmap(patch), createImageBitmap(shown)]);
   try {
     const w = 416, h = Math.max(1, Math.round((w * a.height) / a.width));
     const { image: { data: p } } = await pixels(a, w, h), { image: { data: q } } = await pixels(b, w, h);
-    let sum = 0;
+    const diff = new Uint8Array(w * h), lighter = new Uint8Array(w * h);
     for (let i = 0; i < p.length; i += 4) if (p[i + 3] > 200 && q[i + 3] > 200) {
-      const off = Math.max(Math.abs(p[i] - q[i]), Math.abs(p[i + 1] - q[i + 1]), Math.abs(p[i + 2] - q[i + 2]));
-      if (off > 40) sum += off;
+      const r = p[i] - q[i], g = p[i + 1] - q[i + 1], l = p[i + 2] - q[i + 2];
+      diff[i / 4] = Math.max(Math.abs(r), Math.abs(g), Math.abs(l)); lighter[i / 4] = r + g + l > 0 ? 1 : 0;
     }
-    return sum;
+    return { diff, lighter, w, h };
   } finally {
     a.close(); b.close();
   }
+}
+
+/** How much of the picture a patch changes. Of two pictures of the eyes, the closed ones change more. */
+export async function changeOf(patch: Blob, shown: Blob): Promise<number> {
+  return (await diffOf(patch, shown)).diff.reduce((sum, off) => (off > 40 ? sum + off : sum), 0);
 }

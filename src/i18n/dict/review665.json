@@ -60,7 +60,7 @@
     "받은 사람이 LLM을 연결해 대화할 때 쓰입니다. 파일을 열면 누구나 읽을 수 있으니 보여 주고 싶지 않은 내용이 없는지 확인하세요. ‘공통’ 로어북과 정규식은 들어가지 않습니다."
   ],
   "この作品に、鑑賞版へ入れられるロアブック・人物設定・正規表現はありません。「共通」のものは入りません。": [
-    "This work has no lorebook, character profiles or regex rules that could go into the audience version. Shared (“common”) ones are not included.",
+    "This work has no lorebook, character profiles or regex rules that could go into the Viewing Build. Shared (“common”) ones are not included.",
     "此作品没有可收录到鉴赏版的世界书、人物设定或正则表达式。“通用”的内容不会收录。",
     "此作品沒有可收錄到鑑賞版的世界書、人物設定或正規表示式。「通用」的內容不會收錄。",
     "이 작품에는 감상판에 넣을 수 있는 로어북·인물 설정·정규식이 없습니다. ‘공통’ 항목은 들어가지 않습니다."

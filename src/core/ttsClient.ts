@@ -1392,8 +1392,11 @@ export class IrodoriTtsClient {
   private waitForChunk(key: string, job: TtsJob): Promise<ArrayBuffer | null> {
     const hit = this.cache.get(key);
     if (hit) {this.cache.delete(key);this.cache.set(key,hit);return Promise.resolve(hit);}
+    // Made, but gone from the cache since: nobody would tell of it a second time.
+    const made = job.made.get(key);
+    if (made) return Promise.resolve(made);
     // Over already: what it has not made by now does not come any more.
-    if (this.jobsByHk.get(job.hk) !== job) return Promise.resolve(job.made.get(key) ?? null);
+    if (this.jobsByHk.get(job.hk) !== job) return Promise.resolve(null);
     return new Promise((resolve) => {
       const list = this.waiters.get(key) ?? [];
       list.push({ job, done: resolve });

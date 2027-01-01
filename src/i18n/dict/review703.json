@@ -1,0 +1,704 @@
+{
+  "楕円を大きく表示": [
+    "Zoom to the ovals",
+    "放大显示椭圆",
+    "放大顯示橢圓",
+    "타원 크게 보기"
+  ],
+  "全体を表示": [
+    "Show the whole picture",
+    "显示整张图",
+    "顯示整張圖",
+    "전체 보기"
+  ],
+  "切り落とす部分をうすく表示": [
+    "Show what is cut away faintly",
+    "淡淡显示被裁掉的部分",
+    "淡淡顯示被裁掉的部分",
+    "잘려 나갈 부분을 흐리게 표시"
+  ],
+  "ぼかし": [
+    "Feather",
+    "羽化",
+    "羽化",
+    "페더"
+  ],
+  "傾き": [
+    "Tilt",
+    "倾斜",
+    "傾斜",
+    "기울기"
+  ],
+  "切り抜く絵": [
+    "Picture to cut out from",
+    "要裁剪的图片",
+    "要裁剪的圖片",
+    "오려 낼 그림"
+  ],
+  "左右の目を別々の楕円にする": [
+    "A separate oval for each eye",
+    "左右眼分别使用椭圆",
+    "左右眼分別使用橢圓",
+    "양쪽 눈에 타원을 따로 쓰기"
+  ],
+  "画像をコピーできませんでした。「参照画像を保存」で保存した画像を添付してください。": [
+    "The image could not be copied. Save it with “Save reference image” and attach the file.",
+    "无法复制图片。请用“保存参考图”保存后再添加附件。",
+    "無法複製圖片。請用「儲存參考圖」儲存後再附加。",
+    "이미지를 복사하지 못했습니다. 참조 이미지를 저장한 뒤 첨부해 주세요."
+  ],
+  "口パク差分を取り込む": [
+    "Import mouth variants",
+    "导入口型差分",
+    "匯入口型差分",
+    "입 모양 차분 가져오기"
+  ],
+  "口パク差分 {0} 件を読み込みました。": [
+    "Loaded {0} mouth variants.",
+    "已读取 {0} 张口型差分。",
+    "已讀取 {0} 張口型差分。",
+    "입 모양 차분 {0}장을 불러왔습니다."
+  ],
+  "{0} に口パク差分を {1} 件登録しました。": [
+    "Added {1} mouth variants to {0}.",
+    "已为 {0} 登记 {1} 张口型差分。",
+    "已為 {0} 登記 {1} 張口型差分。",
+    "{0}에 입 모양 차분 {1}장을 등록했습니다."
+  ],
+  "口パク差分を登録できませんでした。": [
+    "The mouth variants could not be added.",
+    "无法登记口型差分。",
+    "無法登記口型差分。",
+    "입 모양 차분을 등록하지 못했습니다."
+  ],
+  "開いた口の差分がない絵では、口が動きません：": [
+    "The mouth does not move in pictures without an open-mouth variant:",
+    "没有张口差分的图片，嘴不会动：",
+    "沒有張口差分的圖片，嘴不會動：",
+    "벌린 입 차분이 없는 그림에서는 입이 움직이지 않습니다:"
+  ],
+  "口元以外も描かれています。話すたびに全身がちらつくことがあります。": [
+    "More than the mouth is painted. The whole figure may flicker while speaking.",
+    "除嘴部外还画了其他部分，说话时全身可能会闪烁。",
+    "除嘴部外還畫了其他部分，說話時全身可能會閃爍。",
+    "입가 외의 부분도 그려져 있습니다. 말할 때마다 전신이 깜빡일 수 있습니다."
+  ],
+  "口の形": [
+    "Mouth shape",
+    "口型",
+    "口型",
+    "입 모양"
+  ],
+  "渡す画像（サイズは立ち絵のまま）": [
+    "Image to hand over (same size as the sprite)",
+    "交给AI的图片（尺寸与立绘相同）",
+    "交給AI的圖片（尺寸與立繪相同）",
+    "전달할 이미지(크기는 스탠딩 그림 그대로)"
+  ],
+  "顔全体を切り抜く（色が変わりにくい）": [
+    "Cut out the whole face (colours stay closest)",
+    "裁出整张脸（颜色不易改变）",
+    "裁出整張臉（顏色不易改變）",
+    "얼굴 전체 오려 내기(색이 잘 변하지 않음)"
+  ],
+  "目元だけを切り抜く": [
+    "Cut out only the eyes",
+    "只裁出眼部",
+    "只裁出眼部",
+    "눈가만 오려 내기"
+  ],
+  "口元だけを切り抜く": [
+    "Cut out only the mouth",
+    "只裁出嘴部",
+    "只裁出嘴部",
+    "입가만 오려 내기"
+  ],
+  "立ち絵全体": [
+    "The whole sprite",
+    "整张立绘",
+    "整張立繪",
+    "스탠딩 그림 전체"
+  ],
+  "戻ってきた絵から、目元だけを切り抜いて使う": [
+    "Use only the eyes of the returned images",
+    "只裁用返回图片中的眼部",
+    "只裁用返回圖片中的眼部",
+    "돌아온 그림에서 눈가만 오려서 사용"
+  ],
+  "戻ってきた絵から、口元だけを切り抜いて使う": [
+    "Use only the mouth of the returned images",
+    "只裁用返回图片中的嘴部",
+    "只裁用返回圖片中的嘴部",
+    "돌아온 그림에서 입가만 오려서 사용"
+  ],
+  "切り抜く範囲": [
+    "Area to cut out",
+    "裁剪范围",
+    "裁剪範圍",
+    "오려 낼 범위"
+  ],
+  "渡す範囲": [
+    "Area to hand over",
+    "交出的范围",
+    "交出的範圍",
+    "전달할 범위"
+  ],
+  "使う範囲": [
+    "Area to use",
+    "使用的范围",
+    "使用的範圍",
+    "사용할 범위"
+  ],
+  "戻ってきた絵を表示しています。描き変わった場所が欠けないように合わせてください。": [
+    "This is the returned image. Adjust the ovals so that nothing redrawn is cut off.",
+    "当前显示的是返回的图片。请调整椭圆，避免裁掉重画的部分。",
+    "目前顯示的是返回的圖片。請調整橢圓，避免裁掉重畫的部分。",
+    "돌아온 그림을 표시하고 있습니다. 새로 그려진 부분이 잘리지 않도록 맞춰 주세요."
+  ],
+  "戻ってきた絵を取り込むと、楕円は描き変わった場所に自動で合います。": [
+    "When you import the returned images, the ovals move to the redrawn area automatically.",
+    "导入返回的图片后，椭圆会自动对准重画的部分。",
+    "匯入返回的圖片後，橢圓會自動對準重畫的部分。",
+    "돌아온 그림을 가져오면 타원이 새로 그려진 부분에 자동으로 맞춰집니다."
+  ],
+  "渡す画像をコピー": [
+    "Copy the image to hand over",
+    "复制要交给AI的图片",
+    "複製要交給AI的圖片",
+    "전달할 이미지 복사"
+  ],
+  "渡す画像をコピーしました。": [
+    "The image to hand over was copied.",
+    "已复制要交给AI的图片。",
+    "已複製要交給AI的圖片。",
+    "전달할 이미지를 복사했습니다."
+  ],
+  "楕円を自動で合わせる": [
+    "Place the ovals automatically",
+    "自动对准椭圆",
+    "自動對準橢圓",
+    "타원 자동 맞추기"
+  ],
+  "変わった場所を見分けられませんでした。楕円を動かして合わせてください。": [
+    "The changed area could not be found. Please move the ovals yourself.",
+    "无法识别变化的部分。请手动移动椭圆。",
+    "無法辨識變化的部分。請手動移動橢圓。",
+    "바뀐 부분을 찾지 못했습니다. 타원을 직접 움직여 맞춰 주세요."
+  ],
+  "戻ってきた絵から、顔だけを切り抜いて使う": [
+    "Use only the face of the returned images",
+    "只裁用返回图片中的脸部",
+    "只裁用返回圖片中的臉部",
+    "돌아온 그림에서 얼굴만 오려서 사용"
+  ],
+  "表情が変わる場所（眉・目・頬・口）が欠けないように合わせてください。すべての表情に同じ範囲を使います。": [
+    "Adjust it so that nothing that changes with the expression (brows, eyes, cheeks, mouth) is cut off. All expressions use the same area.",
+    "请调整范围，避免裁掉随表情变化的部分（眉、眼、脸颊、嘴）。所有表情使用同一范围。",
+    "請調整範圍，避免裁掉隨表情變化的部分（眉、眼、臉頰、嘴）。所有表情使用同一範圍。",
+    "표정에 따라 바뀌는 부분(눈썹, 눈, 볼, 입)이 잘리지 않도록 맞춰 주세요. 모든 표정에 같은 범위를 사용합니다."
+  ],
+  "最初は、渡す範囲と同じ場所を使います。": [
+    "At first, the same place as the area to hand over is used.",
+    "最初使用与交出范围相同的位置。",
+    "最初使用與交出範圍相同的位置。",
+    "처음에는 전달할 범위와 같은 위치를 사용합니다."
+  ],
+  "表示する表情": [
+    "Expression to show",
+    "要显示的表情",
+    "要顯示的表情",
+    "표시할 표정"
+  ],
+  "渡す範囲と同じ場所に戻す": [
+    "Back to the area handed over",
+    "恢复为交出的范围",
+    "恢復為交出的範圍",
+    "전달할 범위와 같은 위치로 되돌리기"
+  ],
+  "幅": [
+    "Width",
+    "宽度",
+    "寬度",
+    "너비"
+  ],
+  "高さ": [
+    "Height",
+    "高度",
+    "高度",
+    "높이"
+  ],
+  "保存しました。": [
+    "Saved.",
+    "已保存。",
+    "已儲存。",
+    "저장했습니다."
+  ],
+  "接続できました。": [
+    "Connected.",
+    "连接成功。",
+    "連線成功。",
+    "연결되었습니다."
+  ],
+  "APIキーを削除しました。": [
+    "The API key was deleted.",
+    "已删除 API 密钥。",
+    "已刪除 API 金鑰。",
+    "API 키를 삭제했습니다."
+  ],
+  "声ID欄に「caption:説明」を入れると voice_caption として送信します。": [
+    "Enter \"caption:description\" as the voice ID to send it as voice_caption.",
+    "在声音 ID 栏填写“caption:说明”，会作为 voice_caption 发送。",
+    "在聲音 ID 欄填寫「caption:說明」，會作為 voice_caption 傳送。",
+    "음성 ID 칸에 \"caption:설명\"을 넣으면 voice_caption으로 보냅니다."
+  ],
+  "声ID欄に「caption:説明」を入れると instructions として送信します。": [
+    "Enter \"caption:description\" as the voice ID to send it as instructions.",
+    "在声音 ID 栏填写“caption:说明”，会作为 instructions 发送。",
+    "在聲音 ID 欄填寫「caption:說明」，會作為 instructions 傳送。",
+    "음성 ID 칸에 \"caption:설명\"을 넣으면 instructions로 보냅니다."
+  ],
+  "声ID欄に「caption:説明」を入れると本文先頭に [説明] を付け、voice=none で送ります。": [
+    "Enter \"caption:description\" as the voice ID to put [description] before the text and send it with voice=none.",
+    "在声音 ID 栏填写“caption:说明”，会在正文开头加上 [说明]，并以 voice=none 发送。",
+    "在聲音 ID 欄填寫「caption:說明」，會在正文開頭加上 [說明]，並以 voice=none 傳送。",
+    "음성 ID 칸에 \"caption:설명\"을 넣으면 본문 앞에 [설명]을 붙여 voice=none으로 보냅니다."
+  ],
+  "このモデルは caption: による声指定に対応していません。通常の音声IDを指定してください。": [
+    "This model does not support describing a voice with caption:. Use a normal voice ID.",
+    "此模型不支持用 caption: 指定声音。请填写普通的声音 ID。",
+    "此模型不支援用 caption: 指定聲音。請填寫一般的聲音 ID。",
+    "이 모델은 caption:으로 음성을 지정할 수 없습니다. 일반 음성 ID를 지정해 주세요."
+  ],
+  "シード": [
+    "Seed",
+    "种子",
+    "種子",
+    "시드"
+  ],
+  "caption: / 本文キュー": [
+    "caption: / cue in the text",
+    "caption: / 正文提示",
+    "caption: / 正文提示",
+    "caption: / 본문 큐"
+  ],
+  "句点変換・読み辞書（Irodori）": [
+    "Full-stop conversion and reading dictionary (Irodori)",
+    "句号转换与读音词典（Irodori）",
+    "句號轉換與讀音詞典（Irodori）",
+    "마침표 변환·읽기 사전(Irodori)"
+  ],
+  "音声設定": [
+    "Voice settings",
+    "语音设置",
+    "語音設定",
+    "음성 설정"
+  ],
+  "音声生成（TTS）": [
+    "Speech generation (TTS)",
+    "语音生成（TTS）",
+    "語音生成（TTS）",
+    "음성 생성(TTS)"
+  ],
+  "同梱音声が無い台詞・場面で使います。接続先へ読み上げ文が送られます。Irodori が既定で、ローカルネットワーク権限:": [
+    "Used for lines and scenes without bundled audio. The text to be read is sent to the server. Irodori is the default. Local network permission:",
+    "用于没有内置音频的台词和场面。朗读文本会发送到连接目标。默认使用 Irodori。本地网络权限：",
+    "用於沒有內建音訊的台詞和場面。朗讀文字會傳送到連線目標。預設使用 Irodori。區域網路權限：",
+    "내장 음성이 없는 대사와 장면에서 사용합니다. 읽을 문장이 연결 대상으로 전송됩니다. 기본값은 Irodori입니다. 로컬 네트워크 권한:"
+  ],
+  "プロバイダ": [
+    "Provider",
+    "提供商",
+    "提供商",
+    "프로바이더"
+  ],
+  "このモデルで使える機能：{0}": [
+    "Available with this model: {0}",
+    "此模型可用的功能：{0}",
+    "此模型可用的功能：{0}",
+    "이 모델에서 쓸 수 있는 기능: {0}"
+  ],
+  "基本合成のみ": [
+    "Basic synthesis only",
+    "仅基本合成",
+    "僅基本合成",
+    "기본 합성만"
+  ],
+  "既定の音声ID（接続テスト用）": [
+    "Default voice ID (for the connection test)",
+    "默认声音 ID（用于连接测试）",
+    "預設聲音 ID（用於連線測試）",
+    "기본 음성 ID(연결 테스트용)"
+  ],
+  "既定の声（接続テスト用 / caption 時）": [
+    "Default voice (for the connection test and with caption)",
+    "默认声音（用于连接测试 / caption 时）",
+    "預設聲音（用於連線測試 / caption 時）",
+    "기본 음성(연결 테스트용 / caption 사용 시)"
+  ],
+  "シード（任意・空欄はサーバー任せ）": [
+    "Seed (optional; empty leaves it to the server)",
+    "种子（可选，留空则由服务器决定）",
+    "種子（選填，留空則由伺服器決定）",
+    "시드(선택, 비우면 서버에 맡김)"
+  ],
+  "声の指示（instructions・任意）": [
+    "Voice instructions (optional)",
+    "声音指示（instructions，可选）",
+    "聲音指示（instructions，選填）",
+    "음성 지시(instructions, 선택)"
+  ],
+  "速度（speed・0.25〜4.0、空欄は既定）": [
+    "Speed (0.25–4.0; empty for the default)",
+    "速度（speed，0.25～4.0，留空为默认）",
+    "速度（speed，0.25～4.0，留空為預設）",
+    "속도(speed, 0.25~4.0, 비우면 기본값)"
+  ],
+  "出力形式（PCM を WAV に変換）": [
+    "Output format (PCM is converted to WAV)",
+    "输出格式（将 PCM 转换为 WAV）",
+    "輸出格式（將 PCM 轉換為 WAV）",
+    "출력 형식(PCM을 WAV로 변환)"
+  ],
+  "stability（0〜1・空欄は既定）": [
+    "stability (0–1; empty for the default)",
+    "stability（0～1，留空为默认）",
+    "stability（0～1，留空為預設）",
+    "stability(0~1, 비우면 기본값)"
+  ],
+  "similarity_boost（0〜1・空欄は既定）": [
+    "similarity_boost (0–1; empty for the default)",
+    "similarity_boost（0～1，留空为默认）",
+    "similarity_boost（0～1，留空為預設）",
+    "similarity_boost(0~1, 비우면 기본값)"
+  ],
+  "style（0〜1・空欄は既定）": [
+    "style (0–1; empty for the default)",
+    "style（0～1，留空为默认）",
+    "style（0～1，留空為預設）",
+    "style(0~1, 비우면 기본값)"
+  ],
+  "ElevenLabs APIキー（必須）": [
+    "ElevenLabs API key (required)",
+    "ElevenLabs API 密钥（必填）",
+    "ElevenLabs API 金鑰（必填）",
+    "ElevenLabs API 키(필수)"
+  ],
+  "OpenAI APIキー（公式エンドポイントでは必須・ローカル互換は空欄可）": [
+    "OpenAI API key (required for the official endpoint; may be empty for a compatible local server)",
+    "OpenAI API 密钥（官方端点必填，本地兼容服务器可留空）",
+    "OpenAI API 金鑰（官方端點必填，本機相容伺服器可留空）",
+    "OpenAI API 키(공식 엔드포인트에서는 필수, 로컬 호환 서버는 비워도 됨)"
+  ],
+  "登録済み（変更する場合のみ入力）": [
+    "Registered (enter only to change it)",
+    "已注册（仅在更改时输入）",
+    "已註冊（僅在變更時輸入）",
+    "등록됨(변경할 때만 입력)"
+  ],
+  "登録済み（このタブのみ）": [
+    "Registered (this tab only)",
+    "已注册（仅限此标签页）",
+    "已註冊（僅限此分頁）",
+    "등록됨(이 탭에서만)"
+  ],
+  "キーの削除": [
+    "Delete the key",
+    "删除密钥",
+    "刪除金鑰",
+    "키 삭제"
+  ],
+  "APIキーはこのタブのメモリだけに保持し、作品・バックアップ・端末保存には含めません。タブを閉じると消えます。接続先のオリジンに紐付け、変更時は再入力が必要です。": [
+    "The API key is kept only in this tab's memory and is not included in works, backups or device storage. It is gone when the tab is closed. It belongs to the origin of the server, so it must be entered again when that changes.",
+    "API 密钥只保留在此标签页的内存中，不会包含在作品、备份或设备存储中。关闭标签页后即消失。密钥与连接目标的来源绑定，更改连接目标后需要重新输入。",
+    "API 金鑰只保留在此分頁的記憶體中，不會包含在作品、備份或裝置儲存中。關閉分頁後即消失。金鑰與連線目標的來源綁定，變更連線目標後需要重新輸入。",
+    "API 키는 이 탭의 메모리에만 보관하며 작품, 백업, 기기 저장에는 포함하지 않습니다. 탭을 닫으면 사라집니다. 연결 대상의 오리진에 묶여 있어, 연결 대상을 바꾸면 다시 입력해야 합니다."
+  ],
+  "残っている制限": [
+    "Known limitations",
+    "现有限制",
+    "現有限制",
+    "남아 있는 제한"
+  ],
+  "Irodori-TTS（ローカル・既定）": [
+    "Irodori-TTS (local, default)",
+    "Irodori-TTS（本地，默认）",
+    "Irodori-TTS（本機，預設）",
+    "Irodori-TTS(로컬, 기본)"
+  ],
+  "OpenAI 互換（/v1/audio/speech）": [
+    "OpenAI compatible (/v1/audio/speech)",
+    "OpenAI 兼容（/v1/audio/speech）",
+    "OpenAI 相容（/v1/audio/speech）",
+    "OpenAI 호환(/v1/audio/speech)"
+  ],
+  "Drama 3（speech.cpp 互換）": [
+    "Drama 3 (speech.cpp compatible)",
+    "Drama 3（speech.cpp 兼容）",
+    "Drama 3（speech.cpp 相容）",
+    "Drama 3(speech.cpp 호환)"
+  ],
+  "ローカル Whisper（APIキー不要）": [
+    "Local Whisper (no API key needed)",
+    "本地 Whisper（无需 API 密钥）",
+    "本機 Whisper（無需 API 金鑰）",
+    "로컬 Whisper(API 키 불필요)"
+  ],
+  "APIキーはこのタブのメモリだけに保持します（セッション限定）。再読み込みやタブ終了で消え、作品・バックアップ・端末保存には含めません。": [
+    "API keys are kept only in this tab's memory, for this session. They are gone after a reload or when the tab is closed, and are not included in works, backups or device storage.",
+    "API 密钥只保留在此标签页的内存中（仅限本次会话）。重新加载或关闭标签页后即消失，不会包含在作品、备份或设备存储中。",
+    "API 金鑰只保留在此分頁的記憶體中（僅限本次工作階段）。重新載入或關閉分頁後即消失，不會包含在作品、備份或裝置儲存中。",
+    "API 키는 이 탭의 메모리에만 보관합니다(세션 한정). 새로고침하거나 탭을 닫으면 사라지며 작품, 백업, 기기 저장에는 포함하지 않습니다."
+  ],
+  "Irodori の句点変換・読み辞書・<whisper> 等のスコープタグ・caption: の voice_caption 送信は Irodori でのみ有効です。": [
+    "Full-stop conversion, the reading dictionary, scope tags such as <whisper>, and sending caption: as voice_caption work only with Irodori.",
+    "句号转换、读音词典、<whisper> 等范围标签，以及将 caption: 作为 voice_caption 发送，仅在 Irodori 中有效。",
+    "句號轉換、讀音詞典、<whisper> 等範圍標籤，以及將 caption: 作為 voice_caption 傳送，僅在 Irodori 中有效。",
+    "마침표 변환, 읽기 사전, <whisper> 같은 범위 태그, caption:을 voice_caption으로 보내는 기능은 Irodori에서만 작동합니다."
+  ],
+  "Drama 3 の caption: は voice=none と本文先頭の [説明] キューに変換します。voice_caption パラメータは送りません。": [
+    "With Drama 3, caption: becomes voice=none and a [description] cue before the text. The voice_caption parameter is not sent.",
+    "使用 Drama 3 时，caption: 会转换为 voice=none 和正文开头的 [说明] 提示，不发送 voice_caption 参数。",
+    "使用 Drama 3 時，caption: 會轉換為 voice=none 和正文開頭的 [說明] 提示，不傳送 voice_caption 參數。",
+    "Drama 3에서는 caption:을 voice=none과 본문 앞의 [설명] 큐로 바꿉니다. voice_caption 매개변수는 보내지 않습니다."
+  ],
+  "Drama 3 の話者タグ <|speaker:N|> は自動付与せず、行の読み上げ文をそのまま送ります。声ファイルは speech voice と --add-voice で事前に登録してください。": [
+    "Drama 3 speaker tags <|speaker:N|> are not added; the text of the line is sent as it is. Register voice files beforehand with speech voice and --add-voice.",
+    "不会自动添加 Drama 3 的说话人标签 <|speaker:N|>，而是原样发送该行的朗读文本。请事先用 speech voice 和 --add-voice 注册声音文件。",
+    "不會自動加上 Drama 3 的說話者標籤 <|speaker:N|>，而是原樣傳送該行的朗讀文字。請事先用 speech voice 和 --add-voice 註冊聲音檔案。",
+    "Drama 3의 화자 태그 <|speaker:N|>는 자동으로 붙이지 않고 해당 줄의 읽을 문장을 그대로 보냅니다. 음성 파일은 speech voice와 --add-voice로 미리 등록해 주세요."
+  ],
+  "Drama 3 本体は約20.8GBのモデルと大きなメモリを必要とし、初回起動や推論速度は speech.cpp 側の環境に依存します。": [
+    "Drama 3 itself needs a model of about 20.8 GB and a lot of memory. How fast it starts and runs depends on your speech.cpp setup.",
+    "Drama 3 本体需要约 20.8GB 的模型和大量内存，首次启动和推理速度取决于 speech.cpp 的运行环境。",
+    "Drama 3 本體需要約 20.8GB 的模型和大量記憶體，首次啟動和推論速度取決於 speech.cpp 的執行環境。",
+    "Drama 3 본체에는 약 20.8GB의 모델과 많은 메모리가 필요하며, 첫 실행과 추론 속도는 speech.cpp 환경에 따라 달라집니다."
+  ],
+  "OpenAI 互換は /v1/audio/speech と Bearer 認証のみ対応します。Azure の api-key ヘッダーや Realtime API は未対応です。": [
+    "OpenAI compatible means /v1/audio/speech with Bearer authentication only. Azure's api-key header and the Realtime API are not supported.",
+    "OpenAI 兼容仅支持 /v1/audio/speech 和 Bearer 认证，不支持 Azure 的 api-key 标头和 Realtime API。",
+    "OpenAI 相容僅支援 /v1/audio/speech 和 Bearer 驗證，不支援 Azure 的 api-key 標頭和 Realtime API。",
+    "OpenAI 호환은 /v1/audio/speech와 Bearer 인증만 지원합니다. Azure의 api-key 헤더와 Realtime API는 지원하지 않습니다."
+  ],
+  "OpenAI の tts-1 / tts-1-hd は instructions 非対応のため、caption: 指定はエラーになります。gpt-4o-mini-tts 系でのみ instructions を使えます。": [
+    "OpenAI tts-1 and tts-1-hd do not support instructions, so caption: causes an error. Instructions work only with the gpt-4o-mini-tts family.",
+    "OpenAI 的 tts-1 / tts-1-hd 不支持 instructions，因此使用 caption: 会报错。只有 gpt-4o-mini-tts 系列可以使用 instructions。",
+    "OpenAI 的 tts-1 / tts-1-hd 不支援 instructions，因此使用 caption: 會出錯。只有 gpt-4o-mini-tts 系列可以使用 instructions。",
+    "OpenAI의 tts-1 / tts-1-hd는 instructions를 지원하지 않아 caption:을 지정하면 오류가 납니다. gpt-4o-mini-tts 계열에서만 instructions를 쓸 수 있습니다."
+  ],
+  "ElevenLabs は PCM（pcm_44100 等）を WAV に変換して扱います。mp3/opus 出力、caption:、ダイアログや音声クローン管理画面は未対応です。": [
+    "ElevenLabs audio is received as PCM (such as pcm_44100) and converted to WAV. mp3/opus output, caption:, dialogue and voice clone management are not supported.",
+    "ElevenLabs 的音频以 PCM（pcm_44100 等）接收并转换为 WAV。不支持 mp3/opus 输出、caption:、对话功能和声音克隆管理。",
+    "ElevenLabs 的音訊以 PCM（pcm_44100 等）接收並轉換為 WAV。不支援 mp3/opus 輸出、caption:、對話功能和聲音複製管理。",
+    "ElevenLabs 음성은 PCM(pcm_44100 등)으로 받아 WAV로 변환합니다. mp3/opus 출력, caption:, 대화 기능, 음성 복제 관리 화면은 지원하지 않습니다."
+  ],
+  "長文の自動分割は Irodori/その他とも 220 文字（120 モードは 120 文字）基準です。プロバイダ側の上限より小さく分割するため、長文は複数リクエストになります。": [
+    "Long text is split at about 220 characters with every provider (120 in the 120 mode). This is below the providers' own limits, so a long text takes several requests.",
+    "无论使用 Irodori 还是其他服务，长文都以 220 字（120 模式为 120 字）为准自动分割。由于小于提供商的上限，长文会分成多次请求。",
+    "無論使用 Irodori 還是其他服務，長文都以 220 字（120 模式為 120 字）為準自動分割。由於小於提供商的上限，長文會分成多次請求。",
+    "긴 글은 Irodori와 그 밖의 프로바이더 모두 220자(120 모드는 120자)를 기준으로 자동 분할합니다. 프로바이더의 상한보다 작게 나누므로 긴 글은 여러 번 요청합니다."
+  ],
+  "ローカル以外の HTTP 接続先へは API キーを送信できません。HTTPS またはローカル／プライベートネットワークの URL を指定してください。": [
+    "API keys cannot be sent to an HTTP server that is not local. Use HTTPS, or a URL on your local or private network.",
+    "不能向非本地的 HTTP 连接目标发送 API 密钥。请指定 HTTPS 或本地／专用网络的 URL。",
+    "無法向非本機的 HTTP 連線目標傳送 API 金鑰。請指定 HTTPS 或本機／私人網路的 URL。",
+    "로컬이 아닌 HTTP 연결 대상에는 API 키를 보낼 수 없습니다. HTTPS 또는 로컬/사설 네트워크의 URL을 지정해 주세요."
+  ],
+  "speech.cpp の HTTP サーバーは認証を持たないため、必要な場合は --cors-origin でこのアプリのオリジンを許可し、信頼できるローカル接続先のみを指定してください。": [
+    "The HTTP server of speech.cpp has no authentication. If needed, allow this app's origin with --cors-origin, and use only local servers you trust.",
+    "speech.cpp 的 HTTP 服务器没有认证功能。必要时请用 --cors-origin 允许本应用的来源，并只指定可信的本地连接目标。",
+    "speech.cpp 的 HTTP 伺服器沒有驗證功能。必要時請用 --cors-origin 允許本應用程式的來源，並只指定可信任的本機連線目標。",
+    "speech.cpp의 HTTP 서버에는 인증 기능이 없습니다. 필요하면 --cors-origin으로 이 앱의 오리진을 허용하고, 신뢰할 수 있는 로컬 연결 대상만 지정해 주세요."
+  ],
+  "「全データ削除」は暗号化保管庫のキーを消去しますが、TTSのセッションキーはこのタブを閉じるまでメモリに残ります。共有端末ではタブを閉じてください。": [
+    "\"Delete all data\" erases the keys in the encrypted vault, but the TTS keys of this session stay in memory until this tab is closed. On a shared device, close the tab.",
+    "“删除全部数据”会清除加密保管库中的密钥，但 TTS 的会话密钥会留在内存中，直到关闭此标签页。在共用设备上请关闭标签页。",
+    "「刪除全部資料」會清除加密保管庫中的金鑰，但 TTS 的工作階段金鑰會留在記憶體中，直到關閉此分頁。在共用裝置上請關閉分頁。",
+    "\"모든 데이터 삭제\"는 암호화 보관함의 키를 지우지만, TTS 세션 키는 이 탭을 닫을 때까지 메모리에 남습니다. 공용 기기에서는 탭을 닫아 주세요."
+  ],
+  "音声キャッシュはプロバイダ・モデル・音声・各種設定ごとに別キーですが、プロバイダを切り替えても既存の Irodori キャッシュは互換のため旧キー形式のままです。": [
+    "Audio is cached separately for each provider, model, voice and set of settings. Audio already cached for Irodori keeps its old kind of key for compatibility, also after switching providers.",
+    "音频缓存按提供商、模型、声音和各项设置分别使用不同的键。为保持兼容，即使切换提供商，已有的 Irodori 缓存仍沿用旧的键格式。",
+    "音訊快取依提供商、模型、聲音和各項設定分別使用不同的鍵。為保持相容，即使切換提供商，既有的 Irodori 快取仍沿用舊的鍵格式。",
+    "음성 캐시는 프로바이더, 모델, 음성, 각종 설정마다 키가 다릅니다. 프로바이더를 바꿔도 기존 Irodori 캐시는 호환을 위해 예전 키 형식을 그대로 씁니다."
+  ],
+  "接続先URLは http:// または https:// を指定してください。": [
+    "The server URL must begin with http:// or https://.",
+    "连接目标 URL 请以 http:// 或 https:// 开头。",
+    "連線目標 URL 請以 http:// 或 https:// 開頭。",
+    "연결 대상 URL은 http:// 또는 https://로 시작해야 합니다."
+  ],
+  "接続先URLにユーザー名やパスワードを含めないでください。": [
+    "Do not put a user name or password in the server URL.",
+    "请不要在连接目标 URL 中包含用户名或密码。",
+    "請不要在連線目標 URL 中包含使用者名稱或密碼。",
+    "연결 대상 URL에 사용자 이름이나 비밀번호를 넣지 마세요."
+  ],
+  "接続先URLのクエリにAPIキー等の認証情報を含めないでください。": [
+    "Do not put an API key or other credentials in the query of the server URL.",
+    "请不要在连接目标 URL 的查询参数中包含 API 密钥等认证信息。",
+    "請不要在連線目標 URL 的查詢參數中包含 API 金鑰等驗證資訊。",
+    "연결 대상 URL의 쿼리에 API 키 같은 인증 정보를 넣지 마세요."
+  ],
+  "API キーを送信できる有効な接続先URL（HTTPS またはローカル）を指定してください。": [
+    "Enter a valid server URL that an API key can be sent to (HTTPS or local).",
+    "请指定可以发送 API 密钥的有效连接目标 URL（HTTPS 或本地）。",
+    "請指定可以傳送 API 金鑰的有效連線目標 URL（HTTPS 或本機）。",
+    "API 키를 보낼 수 있는 올바른 연결 대상 URL(HTTPS 또는 로컬)을 지정해 주세요."
+  ],
+  "ElevenLabs は caption: による声指定に対応していません。音声IDを指定してください。": [
+    "ElevenLabs does not support describing a voice with caption:. Use a voice ID.",
+    "ElevenLabs 不支持用 caption: 指定声音。请填写声音 ID。",
+    "ElevenLabs 不支援用 caption: 指定聲音。請填寫聲音 ID。",
+    "ElevenLabs는 caption:으로 음성을 지정할 수 없습니다. 음성 ID를 지정해 주세요."
+  ],
+  "ElevenLabs の音声IDが未設定です。話者または既定の音声IDを入力してください。": [
+    "No ElevenLabs voice ID is set. Enter one for the speaker, or a default voice ID.",
+    "尚未设置 ElevenLabs 的声音 ID。请填写说话人的声音 ID 或默认声音 ID。",
+    "尚未設定 ElevenLabs 的聲音 ID。請填寫說話者的聲音 ID 或預設聲音 ID。",
+    "ElevenLabs 음성 ID가 설정되지 않았습니다. 화자의 음성 ID나 기본 음성 ID를 입력해 주세요."
+  ],
+  "ElevenLabs の音声IDが未設定です。": [
+    "No ElevenLabs voice ID is set.",
+    "尚未设置 ElevenLabs 的声音 ID。",
+    "尚未設定 ElevenLabs 的聲音 ID。",
+    "ElevenLabs 음성 ID가 설정되지 않았습니다."
+  ],
+  "読み上げ文が空です。": [
+    "There is no text to read.",
+    "朗读文本为空。",
+    "朗讀文字為空。",
+    "읽을 문장이 비어 있습니다."
+  ],
+  "OpenAI API キーが未設定です。設定画面で入力してください（このタブのセッション限定で保持します）。": [
+    "No OpenAI API key is set. Enter it in the settings (it is kept for this tab and session only).",
+    "尚未设置 OpenAI API 密钥。请在设置画面中输入（仅在此标签页的本次会话中保留）。",
+    "尚未設定 OpenAI API 金鑰。請在設定畫面中輸入（僅在此分頁的本次工作階段中保留）。",
+    "OpenAI API 키가 설정되지 않았습니다. 설정 화면에서 입력해 주세요(이 탭의 세션 동안에만 보관합니다)."
+  ],
+  "ElevenLabs API キーが未設定です。設定画面で入力してください（このタブのセッション限定で保持します）。": [
+    "No ElevenLabs API key is set. Enter it in the settings (it is kept for this tab and session only).",
+    "尚未设置 ElevenLabs API 密钥。请在设置画面中输入（仅在此标签页的本次会话中保留）。",
+    "尚未設定 ElevenLabs API 金鑰。請在設定畫面中輸入（僅在此分頁的本次工作階段中保留）。",
+    "ElevenLabs API 키가 설정되지 않았습니다. 설정 화면에서 입력해 주세요(이 탭의 세션 동안에만 보관합니다)."
+  ],
+  "横位置": [
+    "Horizontal position",
+    "水平位置",
+    "水平位置",
+    "가로 위치"
+  ],
+  "縦位置": [
+    "Vertical position",
+    "垂直位置",
+    "垂直位置",
+    "세로 위치"
+  ],
+  "調整する楕円": [
+    "Oval to adjust",
+    "要调整的椭圆",
+    "要調整的橢圓",
+    "조정할 타원"
+  ],
+  "左の楕円": [
+    "Left oval",
+    "左侧椭圆",
+    "左側橢圓",
+    "왼쪽 타원"
+  ],
+  "右の楕円": [
+    "Right oval",
+    "右侧椭圆",
+    "右側橢圓",
+    "오른쪽 타원"
+  ],
+  "切り抜き済み（そのまま使う）": [
+    "Already cut out (use as it is)",
+    "已裁剪（直接使用）",
+    "已裁剪（直接使用）",
+    "이미 오려 냄(그대로 사용)"
+  ],
+  "切り抜く範囲に絵がありません。": [
+    "There is no image in the area to cut out.",
+    "裁剪范围内没有图像。",
+    "裁剪範圍內沒有圖像。",
+    "오려 낼 범위에 그림이 없습니다."
+  ],
+  "切り抜く範囲に絵がない差分があるため、登録していません。楕円を動かすか、「切り抜き済み」を選んでください。": [
+    "Nothing was registered, because one of the variants has no image in the area to cut out. Move the oval, or choose \"Already cut out\".",
+    "有差分在裁剪范围内没有图像，因此未注册。请移动椭圆，或勾选“已裁剪”。",
+    "有差分在裁剪範圍內沒有圖像，因此未註冊。請移動橢圓，或勾選「已裁剪」。",
+    "오려 낼 범위에 그림이 없는 차분이 있어 등록하지 않았습니다. 타원을 옮기거나 \"이미 오려 냄\"을 선택해 주세요."
+  ],
+  "この絵は切り抜き済みなので、そのまま使います。切り抜くときは、下の「切り抜き済み」を外してください。": [
+    "This image has already been cut out, so it is used as it is. To cut it here, clear \"Already cut out\" below.",
+    "此图片已裁剪，将直接使用。如需在此裁剪，请取消勾选下方的“已裁剪”。",
+    "此圖片已裁剪，將直接使用。如需在此裁剪，請取消勾選下方的「已裁剪」。",
+    "이 그림은 이미 오려 낸 것이므로 그대로 사용합니다. 여기서 오려 내려면 아래의 \"이미 오려 냄\"을 해제해 주세요."
+  ],
+  "描き変わった場所を見分けられませんでした。「使う範囲」の楕円を動かして合わせてください。": [
+    "The redrawn area could not be found. Move the oval of the area to use until it fits.",
+    "无法识别重新绘制的位置。请移动使用范围的椭圆进行调整。",
+    "無法辨識重新繪製的位置。請移動使用範圍的橢圓進行調整。",
+    "다시 그려진 위치를 알아내지 못했습니다. 사용할 범위의 타원을 움직여 맞춰 주세요."
+  ],
+  "渡す画像をコピーしました（{0} 枚のうち1枚）。残りは「切り抜く絵」を替えてコピーしてください。": [
+    "Copied 1 of {0} images to hand over. For the others, change the image to cut and copy again.",
+    "已复制要交出的图片（{0} 张中的 1 张）。其余图片请切换要裁剪的图片后再复制。",
+    "已複製要交出的圖片（{0} 張中的 1 張）。其餘圖片請切換要裁剪的圖片後再複製。",
+    "전달할 그림을 복사했습니다({0}장 중 1장). 나머지는 오려 낼 그림을 바꿔서 복사해 주세요."
+  ],
+  "「少し開いた口」と「すぼめた口」は、自動では見分けきれません。絵と合っているか確かめ、逆のときは選び直してください（入れ替わります）。": [
+    "\"Slightly open\" and \"Rounded\" mouths cannot always be told apart automatically. Check them against the images, and choose again if they are reversed (they change places).",
+    "无法始终自动区分“微张的嘴”和“嘟起的嘴”。请对照图片确认，如果相反请重新选择（两者会互换）。",
+    "無法始終自動區分「微張的嘴」和「嘟起的嘴」。請對照圖片確認，如果相反請重新選擇（兩者會互換）。",
+    "\"조금 벌린 입\"과 \"오므린 입\"은 자동으로 완전히 구분할 수 없습니다. 그림과 맞는지 확인하고, 반대라면 다시 선택해 주세요(서로 바뀝니다)."
+  ],
+  "✓ コピーしました": [
+    "✓ Copied",
+    "✓ 已复制",
+    "✓ 已複製",
+    "✓ 복사했습니다"
+  ],
+  "✕ コピー失敗": [
+    "✕ Not copied",
+    "✕ 复制失败",
+    "✕ 複製失敗",
+    "✕ 복사 실패"
+  ],
+  "うち {0} 件は切り抜き済みとみなし、そのまま使います。違うときは、絵の下の「切り抜き済み」を外してください。": [
+    "{0} of them look cut out already and are used as they are. If not, clear “Already cut out” below the picture.",
+    "其中 {0} 张视为已裁剪，将原样使用。如果不对，请取消图片下方的“已裁剪”。",
+    "其中 {0} 張視為已裁剪，將原樣使用。如果不對，請取消圖片下方的「已裁剪」。",
+    "그중 {0}장은 이미 잘라낸 그림으로 보고 그대로 사용합니다. 아니라면 그림 아래의 ‘이미 오려 냄’을 해제하세요."
+  ],
+  "描き変わった場所を見分けられなかったので、切り抜かずに取り込みました。切り抜くときは「切り抜き済み」を外し、「使う範囲」の楕円を合わせてください。": [
+    "What has changed could not be told, so the picture was taken in without being cut. To cut it, clear “Already cut out” and fit the ovals of the area to use.",
+    "无法辨认改变的位置，因此未裁剪就导入了。如需裁剪，请取消“已裁剪”，并调整“使用的范围”的椭圆。",
+    "無法辨認改變的位置，因此未裁剪就匯入了。如需裁剪，請取消「已裁剪」，並調整「使用的範圍」的橢圓。",
+    "달라진 부분을 알아볼 수 없어 자르지 않고 가져왔습니다. 자르려면 ‘이미 오려 냄’을 해제하고 사용할 범위의 타원을 맞추세요."
+  ],
+  "小さな絵の3割以上が、切り抜きで消えます。仕上げ済みの絵なら「切り抜き済み」を選んでください。": [
+    "More than 30% of this small picture is cut away. If it is finished already, choose “Already cut out”.",
+    "这张小图有三成以上会被裁掉。如果是已完成的图片，请选择“已裁剪”。",
+    "這張小圖有三成以上會被裁掉。如果是已完成的圖片，請選擇「已裁剪」。",
+    "작은 그림의 30% 이상이 잘려 나갑니다. 이미 완성된 그림이라면 ‘이미 오려 냄’을 선택하세요."
+  ],
+  "ファイル名から表情が分からない絵は、選んだ表情の順に割り当てました。絵と合っているか確かめ、違うときは選び直してください（入れ替わります）。": [
+    "Pictures whose file names do not tell the expression were given the chosen ones in order. Check that they match, and choose again if not (the two are exchanged).",
+    "文件名看不出表情的图片，已按所选表情的顺序分配。请确认是否与图片相符，不符时请重新选择（两者会互换）。",
+    "檔名看不出表情的圖片，已依所選表情的順序分配。請確認是否與圖片相符，不符時請重新選擇（兩者會互換）。",
+    "파일 이름으로 표정을 알 수 없는 그림에는 선택한 표정을 순서대로 지정했습니다. 그림과 맞는지 확인하고, 다르면 다시 선택하세요(서로 바뀝니다)."
+  ],
+  "全身や背景のある絵 {0} 件は、1枚の立ち絵として取り込みました。顔だけを使うときは、絵の下の「立ち絵に重ねる」を選んでください。": [
+    "{0} with a whole figure or a background were taken in as pictures of their own. To use only the face, choose “Lay over the standing picture” below the picture.",
+    "{0} 张全身或带背景的图片已作为单独的立绘导入。如果只用脸部，请选择图片下方的“叠加到立绘上”。",
+    "{0} 張全身或帶背景的圖片已作為單獨的立繪匯入。如果只用臉部，請選擇圖片下方的「疊加到立繪上」。",
+    "전신이거나 배경이 있는 그림 {0}장은 한 장의 스탠딩 그림으로 가져왔습니다. 얼굴만 쓰려면 그림 아래의 ‘스탠딩 이미지에 겹치기’를 선택하세요."
+  ],
+  "全身や背景のある絵 {0} 件は、顔だけを切り抜きました。1枚の立ち絵として使うときは、絵の下の「立ち絵に重ねる」を外してください。": [
+    "Of {0} with a whole figure or a background, only the face was cut out. To use them as pictures of their own, clear “Lay over the standing picture” below the picture.",
+    "{0} 张全身或带背景的图片只裁剪了脸部。如果要作为单独的立绘使用，请取消图片下方的“叠加到立绘上”。",
+    "{0} 張全身或帶背景的圖片只裁剪了臉部。如果要作為單獨的立繪使用，請取消圖片下方的「疊加到立繪上」。",
+    "전신이거나 배경이 있는 그림 {0}장에서는 얼굴만 잘라냈습니다. 한 장의 스탠딩 그림으로 쓰려면 그림 아래의 ‘스탠딩 이미지에 겹치기’를 해제하세요."
+  ]
+}

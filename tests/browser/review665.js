@@ -302,7 +302,7 @@ async function scenario(checks, failed) {
     const pack = async (look = async () => {}) => {
       let error = null, zipped = null; const files = []; const realClick = HTMLAnchorElement.prototype.click, mk = URL.createObjectURL;
       HTMLAnchorElement.prototype.click = function () { if (this.download) files.push(this.download); else realClick.call(this); }; URL.createObjectURL = (b) => { if (b.size > 3000 && !/^(image|audio)/.test(b.type)) zipped = b; return mk.call(URL, b); };
-      try { const going = packAudio(store().activeCartridge, () => {}).catch((e) => { error = e; }); const ready = await Promise.race([waitFor(() => qa('dialog button').find((b) => /鑑賞版を書き出す|Export the viewing copy/.test(b.textContent)), 'pack dialog'), going]); if (ready) { await look(); click(qa('dialog button').find((b) => /鑑賞版を書き出す|Export the viewing copy/.test(b.textContent))); } await going; }
+      try { const going = packAudio(store().activeCartridge, () => {}).catch((e) => { error = e; }); const ready = await Promise.race([waitFor(() => qa('dialog button').find((b) => /鑑賞版を書き出す|Export the Viewing Build/.test(b.textContent)), 'pack dialog'), going]); if (ready) { await look(); click(qa('dialog button').find((b) => /鑑賞版を書き出す|Export the Viewing Build/.test(b.textContent))); } await going; }
       finally { HTMLAnchorElement.prototype.click = realClick; URL.createObjectURL = mk; }
       const made = zipped && files.length ? await parseAndStoreCharx(new File([zipped], 'out.charx')) : null, out = made ? await db.cartridges.get(made.id) : null; return { files: files.length, error: error?.message ?? '', out, ext: out?.card.data.extensions };
     };

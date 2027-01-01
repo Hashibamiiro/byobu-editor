@@ -1,3 +1,4 @@
+import { CopyButton, type Copied } from './CopyButton';
 import {useEffect,useState} from 'react';
 import {LANGUAGES, LANGUAGE_LABELS, type Language} from '../i18n/runtime';
 import {db} from '../db/database';
@@ -31,10 +32,12 @@ export function useArtSize(owner:string|undefined, asset:string) {
 }
 
 export type ArtEdit={source:string;text:string};
-export function ArtBrief({settings,setSettings,batch,blink,lips,standing,source,edit,setEdit,conflict,hasReference,copy,disabled,dimensions,download}: {
+export function ArtBrief({settings,setSettings,batch,blink,lips,standing,source,edit,setEdit,conflict,hasReference,copy,disabled,held,dimensions,download}: {
   settings:ArtSettings;setSettings:(s:ArtSettings)=>void;batch?:boolean;blink?:boolean;lips?:boolean;standing?:boolean;
   source:string;edit:ArtEdit|null;setEdit:(e:ArtEdit|null)=>void;conflict?:boolean;hasReference:boolean;
-  copy:(text:string)=>void;disabled?:boolean;dimensions?:string;download?:()=>void;
+  copy:(text:string)=>Promise<Copied>;disabled?:boolean;dimensions?:string;download?:()=>void;
+  /** While pictures are taken in or registered, none is handed over. */
+  held?:boolean;
 }) {
   const change=(update:Partial<ArtSettings>)=>setSettings({...settings,...update});
   const stale=!!edit && edit.source!==source;
@@ -64,10 +67,10 @@ export function ArtBrief({settings,setSettings,batch,blink,lips,standing,source,
     </label>
     {stale&&<div role="status" className="art-brief-warn">条件が変わりました。編集内容を残すか、新しい条件で組み直してください。</div>}
     <div className="art-brief-actions">
-      <button type="button" className="llm-settings-btn llm-settings-btn--primary" data-copy-brief disabled={disabled||!output.trim()||stale} onClick={()=>copy(output)}>{lips?'口パク差分の指示をコピー':blink?'まばたき差分の指示をコピー':batch?'選択した表情の指示をコピー':'プロンプトをコピー'}</button>
+      <CopyButton data-copy-brief disabled={disabled||!output.trim()||stale} copy={()=>copy(output)}>{lips?'口パク差分の指示をコピー':blink?'まばたき差分の指示をコピー':batch?'選択した表情の指示をコピー':'プロンプトをコピー'}</CopyButton>
       {edit&&<button type="button" className="llm-settings-btn" onClick={()=>setEdit(null)}>編集を破棄して再構成</button>}
       {stale&&<button type="button" className="llm-settings-btn" onClick={()=>setEdit({source,text:output})}>編集した指示を使う</button>}
-      {hasReference&&download&&<button type="button" className="llm-settings-btn" onClick={download}>参照画像を保存</button>}
+      {hasReference&&download&&<button type="button" className="llm-settings-btn" data-brief-save disabled={held} onClick={download}>参照画像を保存</button>}
     </div>
     {disabled?<small>{lips?'口パクを付ける絵を1つ以上選択してください。':blink?'まばたきを付ける絵を1つ以上選択してください。':'表情を1つ以上選択してください。'}</small>:hasReference?<small>指示を貼り付け、参照画像も外部サービスに添付してください。</small>:batch?<small>元画像を外部サービスに添付してください。未選択のため寸法は記載しません。</small>:null}
     {(blink||lips||(batch?settings.keepAlpha||settings.facePart:standing&&settings.background==='transparent'))&&<small>透過の可否は生成先によります。取り込み後に輪郭と背景を確認してください。</small>}

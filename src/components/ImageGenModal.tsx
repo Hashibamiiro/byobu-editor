@@ -48,8 +48,10 @@ import { isNaiEconomy, naiSizeFor } from '../core/naiImages';
 import { coverageOf, facePartName, isFacePart, layFace, tellFacePart } from '../core/faceParts';
 import { OUTFIT_KEYS } from '../core/appearance';
 import { FACE_TUNE, tunePatch, type Tune } from '../core/patchTune';
-import { BlinkBatch, TuneChoice } from './BlinkBatch';
-import { LipBrief } from './LipBrief';
+import { NOTHING, alphaOf, areaOf, cutAlready, cutOvals, cutTold, losesMuch, type Cut } from '../core/ovalCut';
+import { CopyButton, type Copied } from './CopyButton';
+import { AS_IT_IS, AS_WHOLE, CutDesk, FACE, FACE_ONLY, useHanded, copyPicture, faceUse, nearTo, useCuts, type Side } from './CutDesk';
+import { BlinkBatch, TuneChoice, savePictures } from './BlinkBatch';
 import { FloatingPane } from './FloatingPane';
 import { RangeInput } from './RangeInput';
 import {
@@ -73,6 +75,20 @@ type BatchExprResult = {
   /** As it looks on the picture. */
   previewBlob?: Blob;
   previewUrl: string;
+  /** The oval it was cut out with, to see when that has changed; empty when it is laid on as it came. */
+  cut?: string;
+  /** How its light was fitted, for the same reason. */
+  tuned?: string;
+  /** It has been cut out already, and is laid on as it is. */
+  ready?: boolean;
+  /** Nothing of it lies within the oval. */
+  empty?: boolean;
+  /** A small picture of which much is cut away: it may have been finished already. */
+  less?: boolean;
+  /** A whole figure, or one with a background, that a face can be taken from. */
+  figure?: boolean;
+  /** Its file did not tell which expression it is. */
+  unnamed?: boolean;
   removeBg: boolean;
   selected: boolean;
   /** A face alone, and the picture it goes on. */
@@ -123,6 +139,10 @@ function triggerBlobDownload(blob: Blob, filename: string): void {
 }
 
 /** Their pictures are let go when the window is closed. */
+/** Another number for every picture, whichever expression it is taken for. */
+const numbers = new WeakMap<Blob, number>();
+let lastNumber = 0;
+const numberOf = (blob: Blob): number => { let n = numbers.get(blob); if (!n) numbers.set(blob, n = lastNumber += 1); return n; };
 const REMADE = { wake: <T extends { previewUrl: string; previewBlob?: Blob; processedBlob?: Blob; blob?: Blob; done?: boolean }>(list: T[]): T[] => list.filter((one) => !one.done).map((one) => ({ ...one, previewUrl: URL.createObjectURL((one.previewBlob ?? one.processedBlob ?? one.blob)!) })) };
 
 export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
@@ -202,8 +222,18 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
   const [batchResults, setBatchResults] = useKept<BatchExprResult[]>(workKey, 'batchResults', [], REMADE);
   const [batchRemoveBg, setBatchRemoveBg] = useKept(workKey, 'batchRemoveBg', false, asItIs);
   const [batchKind, setBatchKind] = useKept<'expressions' | 'blink' | 'lips'>(workKey, 'batchKind', 'expressions', asItIs);
-  const [faceTune, setFaceTune] = useState<Tune>(FACE_TUNE);
+  const [faceTune, setFaceTune] = useKept<Tune>(workKey, 'expr.tune', FACE_TUNE, asItIs);
   const [retuning, setRetuning] = useState(false);
+  // Files being taken in, and those chosen meanwhile.
+  const [takingBatch, setTakingBatch] = useState(false), [laterBatch, setLaterBatch] = useState<File[]>([]);
+  // Eyes or a mouth being taken in or registered by their own window.
+  const [eyesHeld, setEyesHeld] = useState(false);
+  const takeNow = useRef<((files: File[]) => Promise<void>) | null>(null);
+  // A face that has been cut out before it was given away is used within the same oval, until another one is set.
+  const givenFaces = useCuts(workKey, 'face.cuts', batchActorId), usedFaces = useCuts(workKey, 'expr.cuts', batchActorId), handed = useHanded(workKey, batchActorId);
+  const [faceGive, setFaceGive] = useKept<'face' | 'whole'>(workKey, 'expr.give', 'face', asItIs);
+  const [faceCut, setFaceCut] = useKept<boolean | null>(workKey, 'expr.cutting', null, asItIs);
+  const [faceSide, setFaceSide] = useState<Side>('give'), [faceShown, setFaceShown] = useState('');
 
   const uiLanguage=useLanguage();
   const [art, setArt] = useKept(workKey, 'art', initialArt, asItIs);
@@ -391,6 +421,23 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
     setModelDraft(activePreset.model);
     setStylePromptDraft(activePreset.defaultStylePrompt ?? '');
   }, [activePreset.id]);
+
+  const faceGiven = (picture: string): Cut => givenFaces.of(picture) ?? FACE;
+  /** Only the area around the face is asked for, with a standing picture that a face can be laid on. */
+  const facing = external && art.facePart && !!batchBaseAsset && !isFacePart(batchBaseAsset);
+  const cutsFace = (picture: string) => faceCut ?? (facing && faceGive === 'face' || !!usedFaces.own(picture));
+  const faceUsed = (picture: string): Cut => usedFaces.own(picture) ?? faceUse(faceGiven(picture));
+  const faceKey = (picture: string | undefined, ready = false) => (picture && !ready && cutsFace(picture) ? JSON.stringify(faceUsed(picture)) : '');
+  // The oval has been changed after pictures were taken in: they are cut anew, once the hand rests.
+  const faceStale = batchResults.filter((r) => r.actorId === batchActorId && r.partOf && ((r.cut ?? '') !== faceKey(r.partOf, r.ready) || r.tuned !== JSON.stringify(faceTune))), faceTried = useRef('');
+  const refitNow = useRef<((change: (r: BatchExprResult) => string | undefined | null) => Promise<void>) | null>(null);
+  const faceWanted = faceStale.length ? JSON.stringify([faceTune, ...faceStale.map((r) => [r.previewUrl, faceKey(r.partOf, r.ready)])]) : '';
+  useEffect(() => {
+    if (!faceWanted || retuning || savingBatch || takingBatch || faceTried.current === faceWanted) return;
+    const timer = window.setTimeout(() => { faceTried.current = faceWanted; const stale = new Set(faceStale.map((r) => r.previewUrl)); void refitNow.current?.((r) => (stale.has(r.previewUrl) ? r.partOf : null)); }, faceStale.every((r) => r.tuned === JSON.stringify(faceTune) && !!r.cut && !!faceKey(r.partOf, r.ready)) ? 350 : 0);
+    return () => window.clearTimeout(timer);
+  }, [faceWanted, retuning, savingBatch, takingBatch]);
+  useEffect(() => { if (!laterBatch.length || retuning || savingBatch || takingBatch) return; setLaterBatch([]); void takeNow.current?.(laterBatch); }, [laterBatch, retuning, savingBatch, takingBatch]);
 
   if (!activeCartridge) return null;
 
@@ -810,24 +857,36 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
   };
 
   /** How a picture from elsewhere is to be saved, and what it looks like then. */
-  const fitBatchImage = async (raw: Blob, on: string | undefined, tune: Tune) => {
+  const fitBatchImage = async (raw: Blob, on: string | undefined, ready = false) => {
     const base = on ? await resolveReferenceBlob(on, null) : null;
     if (on && !base) throw Error(t('素材「{0}」が見つかりません。', [on]));
-    const made = base ? await tunePatch(raw, base, tune) : batchRemoveBg ? await removeOuterBackground(raw, bgTol) : raw;
+    const cut = faceKey(on, ready), tuned = base ? await tunePatch(raw, base, cut ? { ...faceTune, soft: false } : faceTune) : raw;
+    const held = base && cut ? await cutTold(tuned, JSON.parse(cut)) : null;
+    const made = held ? held.blob : base ? tuned : batchRemoveBg ? await removeOuterBackground(raw, bgTol) : raw;
     const seen = base ? await layFace(base, made) : made;
-    return { processedBlob: made, previewBlob: seen, removeBg: !base && batchRemoveBg, partOf: on, previewUrl: URL.createObjectURL(seen) };
+    return { processedBlob: made, previewBlob: seen, removeBg: !base && batchRemoveBg, partOf: on, cut, tuned: JSON.stringify(faceTune), ready, empty: !!held && held.filled < NOTHING, less: !!held && losesMuch(held.lost, held.painted), previewUrl: URL.createObjectURL(seen) };
   };
-  const refitBatch = async (change: (r: BatchExprResult) => string | undefined | null, tune = faceTune) => {
+  /** Makes some of them anew, and tells what has become of each, by the address it had. All or none. */
+  const renewBatch = async (change: (r: BatchExprResult) => string | undefined | null) => {
+    // null: this one stays as it is.
+    const before = batchResultsRef.current.flatMap((r) => { const on = change(r); return on === null ? [] : [[r, on] as const]; });
+    // What has been registered is not offered again for an oval that has moved.
+    const tried = await Promise.allSettled(before.map(async ([r, on]) => [r.previewUrl, { ...(await fitBatchImage(r.rawBlob, on, r.ready)), done: r.done && on === r.partOf }] as const));
+    const failed = tried.find((r) => r.status === 'rejected'), made = tried.flatMap((r) => (r.status === 'fulfilled' ? [r.value] : []));
+    if (failed || !mountedRef.current) { for (const [, m] of made) URL.revokeObjectURL(m.previewUrl); if (failed) throw failed.reason; return null; }
+    const next = new Map(made), there = new Set(batchResultsRef.current.map((r) => r.previewUrl));
+    const renewed = (all: BatchExprResult[]) => all.map((r) => ({ ...r, ...next.get(r.previewUrl) }));
+    batchResultsRef.current = renewed(batchResultsRef.current);
+    setBatchResults(renewed);
+    // One that is gone meanwhile has no use for its new picture.
+    for (const [url, m] of made) URL.revokeObjectURL(there.has(url) ? url : m.previewUrl);
+    return next;
+  };
+  const refitBatch = async (change: (r: BatchExprResult) => string | undefined | null) => {
     setRetuning(true);
     setErrorMsg('');
     try {
-      // null: this one stays as it is.
-      const before = batchResultsRef.current.flatMap((r) => { const on = change(r); return on === null ? [] : [[r, on] as const]; });
-      const made = await Promise.all(before.map(async ([r, on]) => [r.previewUrl, await fitBatchImage(r.rawBlob, on, tune)] as const));
-      const next = new Map(made);
-      if (!mountedRef.current) { for (const [, m] of made) URL.revokeObjectURL(m.previewUrl); return; }
-      setBatchResults((prev) => prev.map((r) => ({ ...r, ...next.get(r.previewUrl) })));
-      for (const [url] of made) URL.revokeObjectURL(url);
+      await renewBatch(change);
     } catch (e) {
       if (mountedRef.current) setErrorMsg(e instanceof Error ? e.message : '画像を準備できませんでした。');
     } finally {
@@ -835,9 +894,58 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
     }
   };
 
-  const handleBatchExternalDrop = async (files: FileList | null) => {
-    if (!files || files.length === 0) return;
-    const targetActorId = batchActorId;
+  refitNow.current = refitBatch;
+  const shownFace = async (picture: string): Promise<Blob> => { const blob = await resolveReferenceBlob(picture, null); if (!blob) throw Error(t('素材「{0}」が見つかりません。', [picture])); return blob; };
+  /** The oval is remembered with it: what comes back is cut the same way. */
+  const faceToGive = async (picture: string): Promise<Blob> => { const cut = faceGiven(picture); givenFaces.set(picture, cut); return cutOvals(await shownFace(picture), cut); };
+  const copyFace = async (): Promise<Copied> => {
+    setErrorMsg(''); setStatusMsg('');
+    try { await copyPicture(() => (faceGive === 'face' ? faceToGive(batchBaseAsset) : shownFace(batchBaseAsset))); handed.add(batchBaseAsset); setStatusMsg('渡す画像をコピーしました。'); }
+    catch { const failed = '画像をコピーできませんでした。「参照画像を保存」で保存した画像を添付してください。'; setErrorMsg(failed); return { failed }; }
+  };
+
+  const laid = batchResults.filter((r) => r.actorId === batchActorId && r.partOf), faceBack = laid.find((r) => r.key === faceShown) ?? laid.find((r) => !r.ready) ?? laid[0];
+  const facePicture = faceBack?.partOf ?? batchBaseAsset, givesFace = facing && faceGive === 'face', cutsNow = cutsFace(facePicture);
+  const faceAt: Side = givesFace && (faceSide === 'give' || !cutsNow) ? 'give' : 'use', deskPicture = faceAt === 'give' ? batchBaseAsset : facePicture;
+  const faceDesk = facing || (external && laid.length) ? (
+    <div data-face-desk style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
+      {facing ? (
+        <label className="llm-settings-field">
+          <span>渡す画像（サイズは立ち絵のまま）</span>
+          <select className="llm-settings-select" data-cut-give disabled={savingBatch || takingBatch} value={faceGive} onChange={(e) => { setFaceGive(e.target.value as 'face' | 'whole'); setFaceSide('give'); }}>
+            <option value="face">顔全体を切り抜く（色が変わりにくい）</option>
+            <option value="whole">立ち絵全体</option>
+          </select>
+        </label>
+      ) : null}
+      <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
+        <input type="checkbox" data-cut-first disabled={savingBatch || takingBatch} checked={cutsNow} onChange={(e) => setFaceCut(e.target.checked)} />
+        <span>戻ってきた絵から、顔だけを切り抜いて使う</span>
+      </label>
+      {deskPicture && (faceAt === 'give' || cutsNow) ? (
+        <CutDesk picture={deskPicture} shown={() => shownFace(deskPicture)} back={faceAt === 'use' && faceBack ? { id: String(numberOf(faceBack.rawBlob)), blob: faceBack.rawBlob } : undefined}
+          side={faceAt} both={givesFace && cutsNow} onSide={setFaceSide} disabled={savingBatch || takingBatch} onError={setErrorMsg}
+          cut={faceAt === 'give' ? faceGiven(deskPicture) : faceUsed(deskPicture)} onCut={(next) => { (faceAt === 'give' ? givenFaces : usedFaces).set(deskPicture, next); handed.add(deskPicture); }}
+          told={faceAt === 'use' ? (faceBack?.ready ? 'この絵は切り抜き済みなので、そのまま使います。切り抜くときは、下の「切り抜き済み」を外してください。' : faceBack ? '表情が変わる場所（眉・目・頬・口）が欠けないように合わせてください。すべての表情に同じ範囲を使います。' : '最初は、渡す範囲と同じ場所を使います。') : null}
+          tools={faceAt === 'use' && laid.length > 1 ? (
+            <select className="llm-settings-select" aria-label="表示する表情" data-cut-picture value={faceBack.key} onChange={(e) => setFaceShown(e.target.value)}>
+              {laid.map((r) => <option key={r.key} value={r.key}>{r.labelJa}</option>)}
+            </select>
+          ) : null}>
+          {faceAt === 'use' && usedFaces.own(deskPicture) ? <button type="button" className="llm-settings-btn" data-cut-same disabled={savingBatch || takingBatch} onClick={() => usedFaces.set(deskPicture, null)}>渡す範囲と同じ場所に戻す</button> : null}
+        </CutDesk>
+      ) : null}
+      {facing ? <div className="llm-settings-row"><CopyButton key={batchBaseAsset} data-cut-copy disabled={savingBatch || takingBatch} copy={copyFace}>渡す画像をコピー</CopyButton></div> : null}
+    </div>
+  ) : null;
+
+  /** Another character or picture now would get what is meant for this one. */
+  const held = takingBatch || savingBatch || eyesHeld || laterBatch.length > 0;
+  const handleBatchExternalDrop = async (files: File[]) => {
+    if (!files.length) return;
+    if (takingBatch || retuning || savingBatch) { setLaterBatch((all) => [...all, ...files]); return; }
+    const targetActorId = batchActorId, expectedWorkId = activeCartridge.id;
+    setTakingBatch(true);
     setErrorMsg('');
     const createdUrls: string[] = [];
     try {
@@ -847,7 +955,9 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
       const baseCoverage = baseBlob && !isFacePart(batchBaseAsset) ? await coverageOf(baseBlob).catch(() => null) : null;
       const misfits: string[] = [], broken: string[] = [];
       const added: BatchExprResult[] = [];
-      const usedKeys = new Set(batchResultsRef.current.filter((r) => r.actorId === targetActorId).map((r) => r.key));
+      const before = batchResultsRef.current.filter((r) => r.actorId === targetActorId), usedKeys = new Set(before.map((r) => r.key)), again = new Set<string>();
+      // An expression that one of the files is named after is not given to another.
+      const named = new Set(list.map((f) => guessExpressionFromFileName(f.name, targetActorId)));
       for (let i = 0; i < list.length; i++) {
         const f = list[i];
         // A face alone is told by what is painted, whatever the file is called.
@@ -856,18 +966,28 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         const kind = baseCoverage ? tellFacePart(seen, baseCoverage) : 'whole';
         const fits = baseCoverage && Math.abs(Math.log((seen.width / seen.height) / (baseCoverage.width / baseCoverage.height))) < 0.02 ? batchBaseAsset : undefined;
         if (kind === 'shape') { misfits.push(f.name); continue; }
-        const guessed = guessExpressionFromFileName(f.name);
+        const guessed = guessExpressionFromFileName(f.name, targetActorId);
+        // One that has been registered makes room for a new picture that is named after it.
+        if (guessed !== 'normal' && usedKeys.has(guessed) && !again.has(guessed) && before.every((r) => r.key !== guessed || r.done) && !added.some((r) => r.key === guessed)) { again.add(guessed); usedKeys.delete(guessed); }
         let exprKey =
           guessed && guessed !== 'normal' && !usedKeys.has(guessed)
             ? guessed
-            : (targets.find((t) => !usedKeys.has(t.key))?.key ?? `expr_${usedKeys.size + 1}`);
+            : ((targets.find((t) => !usedKeys.has(t.key) && !named.has(t.key)) ?? targets.find((t) => !usedKeys.has(t.key)))?.key ?? `expr_${usedKeys.size + 1}`);
         while (usedKeys.has(exprKey)) exprKey = `${exprKey}_${usedKeys.size + 1}`;
         usedKeys.add(exprKey);
         const labelJa = EXPRESSION_PRESETS.find((e) => e.key === exprKey)?.labelJa ?? exprKey;
-        const part = kind === 'part';
-        const fitted = await fitBatchImage(f, part ? batchBaseAsset : undefined, faceTune);
+        // Of a whole figure, or one with a background, the face is used once one has been handed over, or the box ticked by hand.
+        // Before that it was made elsewhere, and is a picture of its own.
+        const back = handed.has(batchBaseAsset), part = kind === 'part' || (!!fits && facing && cutsFace(batchBaseAsset) && (back || faceCut === true));
+        let ready = false;
+        if (kind === 'part') {
+          // Also while nothing is cut: that may be turned on afterwards. 
+          const { alpha, w, h } = await alphaOf(f), given = faceGiven(batchBaseAsset);
+          ready = cutAlready(alpha, w, h, { given, use: faceUsed(batchBaseAsset), most: Math.max(0.1, areaOf(given) * 1.5), least: 0, asked: back });
+        }
+        const fitted = await fitBatchImage(f, part ? batchBaseAsset : undefined, ready);
         createdUrls.push(fitted.previewUrl);
-        if (!mountedRef.current) {
+        if (!mountedRef.current || useViewerStore.getState().activeCartridge?.id !== expectedWorkId) {
           for (const u of createdUrls) URL.revokeObjectURL(u);
           return;
         }
@@ -879,25 +999,35 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
           ...fitted,
           selected: true,
           fits,
+          figure: kind === 'whole' && !!fits,
+          unnamed: !guessed || guessed === 'normal',
         });
       }
-      setBatchResults((prev) => [...prev, ...added]);
+      const over = new Set(before.filter((r) => again.has(r.key) && added.some((a) => a.key === r.key)).map((r) => r.previewUrl));
+      setBatchResults((prev) => [...prev.filter((r) => !over.has(r.previewUrl)), ...added]);
+      for (const url of over) URL.revokeObjectURL(url);
+      if (added.some((r) => r.cut)) setFaceSide('use');
       const parts = added.filter((r) => r.partOf).length;
-      if (added.length) setStatusMsg(parts ? t('外部生成画像 {0} 件を読み込みました。うち {1} 件は、立ち絵に重ねる顔の差分です。', [added.length, parts]) : `外部生成画像 ${added.length} 件を表情差分候補として読み込みました。`);
+      const asIs = added.filter((r) => r.ready && r.partOf && cutsFace(r.partOf)).length;
+      const figures = facing ? added.filter((r) => r.figure) : [], faceOnly = figures.filter((r) => r.cut).length, asWhole = figures.filter((r) => !r.partOf).length;
+      if (added.length) setStatusMsg([parts ? [t('外部生成画像 {0} 件を読み込みました。うち {1} 件は、立ち絵に重ねる顔の差分です。', [added.length, parts]), asIs ? t(AS_IT_IS, [asIs]) : ''].filter(Boolean).join(' ') : t('外部生成画像 {0} 件を表情差分候補として読み込みました。', [added.length]), faceOnly ? t(FACE_ONLY, [faceOnly]) : '', asWhole ? t(AS_WHOLE, [asWhole]) : ''].filter(Boolean).join(' '));
       const said = [broken.length ? t('画像として読み込めませんでした：{0}', [broken.join('、')]) : '', misfits.length ? t('立ち絵と縦横比が違うため、重ねる位置が分かりません：{0}', [misfits.join('、')]) : ''].filter(Boolean);
       if (said.length) setErrorMsg(said.join(' '));
     } catch (e) {
       for (const u of createdUrls) URL.revokeObjectURL(u);
-      setErrorMsg(e instanceof Error ? e.message : '外部生成画像の読み込みに失敗しました。');
+      if (mountedRef.current) setErrorMsg(e instanceof Error ? e.message : '外部生成画像の読み込みに失敗しました。');
+    } finally {
+      if (mountedRef.current) setTakingBatch(false);
     }
   };
+  takeNow.current = handleBatchExternalDrop;
 
   const handleBatchAdoptAll = async () => {
-    if (savingBatch) return;
+    if (savingBatch || retuning || takingBatch) return;
     const targetActorId = batchActorId;
     const actorEntry = castList.find((c) => c.id === targetActorId);
     if (!actorEntry) return;
-    const chosen = batchResults.filter((r) => r.actorId === targetActorId && r.selected);
+    let chosen = batchResults.filter((r) => r.actorId === targetActorId && r.selected);
     if (chosen.length === 0) {
       setErrorMsg('登録する表情差分を 1 つ以上チェックしてください。');
       return;
@@ -907,6 +1037,14 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
     setStatusMsg('');
     setSavingBatch(true);
     try {
+      // What is given to the character is what is set now, however quickly the button was pressed.
+      const late = new Set(faceStale.filter((r) => r.selected).map((r) => r.previewUrl));
+      if (late.size) {
+        const next = await renewBatch((r) => (late.has(r.previewUrl) ? r.partOf : null));
+        if (!next) return;
+        chosen = chosen.map((r) => ({ ...r, ...next.get(r.previewUrl) }));
+      }
+      if (chosen.some((r) => r.empty)) throw Error(t('切り抜く範囲に絵がない差分があるため、登録していません。楕円を動かすか、「切り抜き済み」を選んでください。', []));
       const existingExprs: Record<string, string> = {
         ...(actorEntry.actor.sprites ?? {}),
         ...(actorEntry.actor.expressions ?? {}),
@@ -945,7 +1083,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         return Array.from(set).sort();
       });
       // Also when the window has been closed meanwhile: they would be offered again.
-      changeKept<BatchExprResult[]>(expectedWorkId, 'batchResults', (prev) => prev.map((r) => (chosen.some((c) => c.rawBlob === r.rawBlob) ? { ...r, done: true } : r)));
+      changeKept<BatchExprResult[]>(expectedWorkId, 'batchResults', (prev) => prev.map((r) => (chosen.some((c) => c.rawBlob === r.rawBlob && c.actorId === r.actorId && c.key === r.key) ? { ...r, done: true } : r)));
       setStatusMsg(`${actorEntry.name} に ${chosen.length} 件の表情差分を一括登録しました！`);
     } catch (e) {
       setErrorMsg(e instanceof Error ? e.message : '表情差分の一括登録に失敗しました。');
@@ -954,24 +1092,27 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
     }
   };
 
-  const copyToClipboard = async (text: string, label: string) => {
+  const copyToClipboard = async (text: string, label: string): Promise<Copied> => {
     try {
       await navigator.clipboard.writeText(text);
       setStatusMsg(`${label}をクリップボードへコピーしました。`);
     } catch {
-      setErrorMsg('クリップボードへのコピーに失敗しました。テキストを手動で選択してコピーしてください。');
+      const failed = 'クリップボードへのコピーに失敗しました。テキストを手動で選択してコピーしてください。';
+      setErrorMsg(failed);
+      return { failed };
     }
   };
 
   const downloadRefAsset = async (assetName: string, batch=false) => {
     const blob = await resolveReferenceBlob(assetName, batch?null:refFile);
-    if (!blob) return;
+    if (!blob) { setErrorMsg(t('素材「{0}」が見つかりません。', [assetName])); return false; }
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = assetName || refFile?.name || 'reference.png';
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return true;
   };
 
   const trimmedBaseDraft = baseUrlDraft.trim().replace(/\/+$/, '');
@@ -1037,6 +1178,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
             data-imggen-preset-select
             style={{ width: 'auto', maxWidth: 260 }}
             value={activePreset.id}
+            disabled={eyesHeld}
             onChange={(e) => updateConfig({ ...config, activePresetId: e.target.value })}
           >
             {config.presets.map((p) => (
@@ -1048,13 +1190,13 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         </div>
 
         <div className="llm-settings-tabs" role="tablist" style={{ padding: 0, borderBottom: 'none' }}>
-          <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'single'} onClick={() => setTab('single')}>
+          <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'single'} disabled={eyesHeld} onClick={() => setTab('single')}>
             🎨 単発生成
           </button>
           <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'expressions'} onClick={() => setTab('expressions')}>
             😊 表情差分バッチ
           </button>
-          <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'providers'} onClick={() => setTab('providers')}>
+          <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'providers'} disabled={eyesHeld} onClick={() => setTab('providers')}>
             ⚙ 接続先・APIキー
           </button>
         </div>
@@ -1467,7 +1609,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                   <ArtBrief settings={art} setSettings={setArt} standing={standing} source={singleBrief}
                     edit={singleEdit} setEdit={setSingleEdit} hasReference={!!(refAssetName||refFile)}
                     conflict={standing&&conflictingBackground([shared.promptPrefix,prompt||subject,shared.promptSuffix,shared.stylePrompt].join(','),art.background)}
-                    copy={text=>void copyToClipboard(text,'生成プロンプト')} download={()=>void downloadRefAsset(refAssetName)}/>
+                    copy={text=>copyToClipboard(text,'生成プロンプト')} download={()=>void downloadRefAsset(refAssetName)}/>
                   <div className="llm-settings-row" style={{ flexWrap: 'wrap' }}>
                     <button type="button" className="llm-settings-btn" onClick={() => extDropInputRef.current?.click()}>
                       📂 生成した画像を取り込む
@@ -1727,6 +1869,8 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                   <span>対象人物</span>
                   <select
                     className="llm-settings-select"
+                    data-batch-actor
+                    disabled={held}
                     value={batchActorId}
                     onChange={(e) => {
                       const nextId = e.target.value;
@@ -1745,7 +1889,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                 </label>
                 {blinking ? null : <label className="llm-settings-field">
                   <span>ベース立ち絵（参照画像）</span>
-                  <select className="llm-settings-select" value={batchBaseAsset} onChange={(e) => setBatchBaseAsset(e.target.value)}>
+                  <select className="llm-settings-select" disabled={held} value={batchBaseAsset} onChange={(e) => setBatchBaseAsset(e.target.value)}>
                     <option value="">（選択してください）</option>
                     {workImages.map((n) => (
                       <option key={n} value={n}>
@@ -1759,7 +1903,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
               {external ? (
                 <label className="llm-settings-field">
                   <span>作るもの</span>
-                  <select className="llm-settings-select" data-batch-kind value={batchKind} onChange={(e) => setBatchKind(e.target.value as 'expressions' | 'blink' | 'lips')}>
+                  <select className="llm-settings-select" data-batch-kind disabled={held} value={batchKind} onChange={(e) => setBatchKind(e.target.value as 'expressions' | 'blink' | 'lips')}>
                     <option value="expressions">表情差分</option>
                     <option value="blink">まばたき差分（目を閉じた絵・半分閉じた絵）</option>
                     <option value="lips">口パク差分（少し開いた口・開いた口・すぼめた口）</option>
@@ -1803,20 +1947,18 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                 <span>生成後に外周の単色背景を自動透過する</span>
               </label>}
 
-              {blinking && batchKind === 'lips' ? (
-                <LipBrief key={`${activeCartridge.id}:${blinking.id}`} actor={blinking.actor} settings={art} setSettings={setArt} notes={batchExtraNotes}
-                  copy={(text) => void copyToClipboard(text, '口パク差分の指示')} onError={setErrorMsg} />
-              ) : blinking ? (
-                <BlinkBatch key={`${activeCartridge.id}:${blinking.id}`} workId={activeCartridge.id} actor={blinking} settings={art} setSettings={setArt} notes={batchExtraNotes} saveFormat={saveFormat}
-                  copy={(text) => void copyToClipboard(text, 'まばたき差分の指示')} onStatus={setStatusMsg} onError={setErrorMsg}
-                  onSaved={(names) => setWorkImages((prev) => [...new Set([...prev, ...names])].sort())} />
+              {blinking ? (
+                <BlinkBatch key={`${batchKind}:${activeCartridge.id}:${blinking.id}`} kind={batchKind === 'lips' ? 'lips' : 'blink'} workId={activeCartridge.id} actor={blinking} settings={art} setSettings={setArt} notes={batchExtraNotes} saveFormat={saveFormat}
+                  copy={(text) => copyToClipboard(text, batchKind === 'lips' ? '口パク差分の指示' : 'まばたき差分の指示')} onStatus={setStatusMsg} onError={setErrorMsg}
+                  onSaved={(names) => setWorkImages((prev) => [...new Set([...prev, ...names])].sort())} onHeld={setEyesHeld} />
               ) : activePreset.provider === 'external' ? (
                 <div className="llm-settings-row" style={{ flexWrap: 'wrap' }}>
+                  {faceDesk}
                   <ArtBrief batch settings={art} setSettings={setArt} source={batchBrief} edit={batchEdit} setEdit={setBatchEdit}
-                    disabled={!selectedExprKeys.length} dimensions={dims?`${dims.width} × ${dims.height} px`:undefined}
-                    hasReference={!!batchBaseAsset} download={()=>void downloadRefAsset(batchBaseAsset,true)}
-                    copy={text=>void copyToClipboard(text,'表情差分プロンプト一式')}/>
-                  <button type="button" className="llm-settings-btn" onClick={() => batchDropInputRef.current?.click()}>
+                    disabled={!selectedExprKeys.length} held={savingBatch || takingBatch} dimensions={dims?`${dims.width} × ${dims.height} px`:undefined}
+                    hasReference={!!batchBaseAsset} download={()=>void (givesFace?savePictures([{asset:batchBaseAsset,label:''}],setErrorMsg,()=>faceToGive(batchBaseAsset),handed.add):downloadRefAsset(batchBaseAsset,true).then((begun)=>{if(begun&&facing)handed.add(batchBaseAsset);}))}
+                    copy={text=>copyToClipboard(text,'表情差分プロンプト一式')}/>
+                  <button type="button" className="llm-settings-btn" disabled={takingBatch || retuning || savingBatch} onClick={() => batchDropInputRef.current?.click()}>
                     📂 外部生成画像を一括取り込み
                   </button>
                   <input
@@ -1826,8 +1968,9 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                     multiple
                     hidden
                     onChange={(e) => {
-                      void handleBatchExternalDrop(e.target.files);
+                      const files = [...(e.target.files ?? [])];
                       e.target.value = '';
+                      void handleBatchExternalDrop(files);
                     }}
                   />
                 </div>
@@ -1882,19 +2025,22 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                     <button
                       type="button"
                       className="llm-settings-btn llm-settings-btn--primary"
-                      disabled={savingBatch || retuning}
+                      disabled={savingBatch || retuning || takingBatch}
                       onClick={() => void handleBatchAdoptAll()}
                     >
                       {savingBatch ? '⏳ 一括登録中…' : '✔ 選択した差分を人物へ一括登録'}
                     </button>
                   </div>
-                  {actorBatchResults.some((r) => r.partOf) ? <TuneChoice value={faceTune} disabled={retuning || savingBatch} onChange={(next) => { setFaceTune(next); void refitBatch((r) => r.partOf ?? null, next); }} /> : null}
+                  {actorBatchResults.some((r) => r.partOf) ? <TuneChoice value={faceTune} without={actorBatchResults.some((r) => r.cut) && !actorBatchResults.some((r) => r.ready) ? 'soft' : undefined} disabled={retuning || savingBatch || takingBatch} onChange={setFaceTune} /> : null}
+                  {actorBatchResults.some((r) => r.unnamed && !r.done) ? <p className="llm-settings-help" data-batch-unnamed style={{ margin: 0 }}>ファイル名から表情が分からない絵は、選んだ表情の順に割り当てました。絵と合っているか確かめ、違うときは選び直してください（入れ替わります）。</p> : null}
                   <div className="byobu-card-grid">
                     {actorBatchResults.map((item) => (
                       <div key={`${item.actorId}:${item.key}`} className="byobu-board-card" style={{ padding: 8, gap: 6 }}>
                         <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
                           <input
                             type="checkbox"
+                            data-batch-pick
+                            disabled={savingBatch || takingBatch}
                             checked={item.selected}
                             onChange={(e) =>
                               setBatchResults((prev) =>
@@ -1906,8 +2052,9 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                           />
                           <span>{item.labelJa}（{item.key}）</span>
                         </label>
-                        <img src={item.previewUrl} alt={item.labelJa} style={{ width: '100%', height: 150, objectFit: 'contain' }} />
-                        <select className="llm-settings-select" aria-label="この画像の表情" data-batch-key={item.key} value={item.key} onChange={(e) => {
+                        {item.cut ? <div data-batch-cut style={{ height: 190, overflow: 'clip', position: 'relative' }}><img src={item.previewUrl} alt={item.labelJa} style={nearTo(item.cut)} /></div>
+                          : <img src={item.previewUrl} alt={item.labelJa} style={{ width: '100%', height: 150, objectFit: 'contain' }} />}
+                        <select className="llm-settings-select" aria-label="この画像の表情" data-batch-key={item.key} disabled={savingBatch || takingBatch} value={item.key} onChange={(e) => {
                           const key = e.target.value, name = (k: string) => EXPRESSION_PRESETS.find((x) => x.key === k)?.labelJa ?? k;
                           // The one that had it takes the other in exchange.
                           setBatchResults((prev) => prev.map((x) => x.actorId !== item.actorId ? x : x.key === item.key ? { ...x, key, labelJa: name(key) } : x.key === key ? { ...x, key: item.key, labelJa: name(item.key) } : x));
@@ -1916,15 +2063,22 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
                           {EXPRESSION_PRESETS.map((x) => <option key={x.key} value={x.key}>{x.labelJa}</option>)}
                         </select>
                         {item.partOf ? <small data-batch-part title={item.partOf}>立ち絵に重ねる顔の差分</small> : null}
-                        {item.fits ? <label style={{ fontSize: 12 }}><input type="checkbox" data-batch-lay disabled={retuning} checked={!!item.partOf} onChange={(e) => { const on = e.target.checked ? item.fits : undefined; void refitBatch((r) => (r.previewUrl === item.previewUrl ? on : null)); }} /> 立ち絵に重ねる</label> : null}
+                        {item.partOf && cutsFace(item.partOf) ? <label style={{ fontSize: 12 }}><input type="checkbox" data-batch-ready disabled={retuning || savingBatch || takingBatch} checked={!!item.ready} onChange={(e) => { const ready = e.target.checked; setBatchResults((prev) => prev.map((x) => (x.previewUrl === item.previewUrl ? { ...x, ready } : x))); }} /> <span>切り抜き済み（そのまま使う）</span></label> : null}
+                        {item.less && !item.empty ? <small data-batch-less>小さな絵の3割以上が、切り抜きで消えます。仕上げ済みの絵なら「切り抜き済み」を選んでください。</small> : null}
+                        {item.empty ? <small className="llm-settings-error" data-batch-empty>切り抜く範囲に絵がありません。</small> : null}
+                        {item.fits ? <label style={{ fontSize: 12 }}><input type="checkbox" data-batch-lay disabled={retuning || savingBatch || takingBatch} checked={!!item.partOf} onChange={(e) => { const on = e.target.checked ? item.fits : undefined; void refitBatch((r) => (r.previewUrl === item.previewUrl ? on : null)); }} /> 立ち絵に重ねる</label> : null}
                         <button
                           type="button"
                           className="llm-settings-btn"
                           style={{ marginTop: 4, width: '100%', fontSize: 11, padding: '3px 6px' }}
-                          onClick={() => {
-                            const ext = extFromMime(item.processedBlob.type, 'png');
+                          disabled={retuning || savingBatch || takingBatch}
+                          onClick={async () => {
+                            let blob = item.processedBlob, empty = item.empty;
+                            if (faceStale.includes(item)) try { const made = await fitBatchImage(item.rawBlob, item.partOf, item.ready); URL.revokeObjectURL(made.previewUrl); blob = made.processedBlob; empty = made.empty; } catch (e) { setErrorMsg(e instanceof Error ? e.message : '画像を準備できませんでした。'); return; }
+                            if (empty) { setErrorMsg('切り抜く範囲に絵がありません。'); return; }
+                            const ext = extFromMime(blob.type, 'png');
                             const slug = item.partOf ? facePartName(item.partOf, item.key, ext) : `${sanitizeSlug(item.actorId || 'actor')}_standing_${sanitizeSlug(item.key)}.${ext}`;
-                            triggerBlobDownload(item.processedBlob, slug);
+                            triggerBlobDownload(blob, slug);
                           }}
                         >
                           ⬇ 保存

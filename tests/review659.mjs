@@ -160,7 +160,7 @@ test('edges fade inwards, but not at the frame and not twice; half transparency 
 
 /* ---------- the request, and the scene ---------- */
 test('the request says how many pictures there are to be', () => {
-  assert.equal(blinkBrief('ja', 1, ''), '画像サイズと透明背景と顔の明るさと顔にかかる髪の影は維持したままで、まばたき用の目元差分（目を閉じた状態・半分目を閉じた状態）を、顔にかかる髪は透過させずに顔周辺の髪まで含めた差分パッチ形式で、サムネイル形式にはせずに、計2枚出力してください。');
+  assert.equal(blinkBrief('ja', 1, ''), '画像サイズと透明背景と明るさと顔にかかる髪の影は維持したままで、顔の色を明るくせずに、2種類のまばたき用の目元差分（目を閉じた状態・半分目を閉じた状態）を、顔にかかる髪は透過させずに顔周辺の髪まで含めた差分パッチ形式で、サムネイル形式にはせずに、計2枚出力してください。');
   assert.match(blinkBrief('ja', 6, '睫毛を残す'), /計12枚[\s\S]*6枚それぞれについて、2枚ずつ[\s\S]*睫毛を残す$/);
   for (const lang of ['en', 'zh-CN', 'zh-TW', 'ko']) assert.match(blinkBrief(lang, 3, ''), /6/, lang);
   assert.equal(blinkBrief('ja', 0, 'x'), '');

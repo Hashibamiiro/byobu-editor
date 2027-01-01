@@ -25,14 +25,17 @@ const shoot = async (name) => { window.__shot = name; await waitFor(() => !windo
 
 const COLORS = { inn: '#8a5a2b', forest: '#1f6b3a', rain: '#34506e', lit: '#c9a227', evening: '#b0603a', night: '#1a2040' };
 const HANDS = { rock: '#aa1111', scissors: '#11aa11', paper: '#1111aa' };
-async function png(color, w = 320, h = 200) {
+/** While the stage moves, Chrome takes a second to write each picture: every one is made once. */
+const madeOnce = (make, had = new Map()) => (...how) => { const key = JSON.stringify(how); if (!had.has(key)) had.set(key, make(...how)); return had.get(key); };
+const png = madeOnce((...how) => pngOnce(...how)), person = madeOnce((...how) => personOnce(...how));
+async function pngOnce(color, w = 320, h = 200) {
   const c = document.createElement('canvas');
   c.width = w; c.height = h;
   const g = c.getContext('2d');
   g.fillStyle = color; g.fillRect(0, 0, w, h);
   return new Promise((r) => c.toBlob(r, 'image/png'));
 }
-async function person(color) {
+async function personOnce(color) {
   const c = document.createElement('canvas');
   c.width = 200; c.height = 600;
   const g = c.getContext('2d');
@@ -292,7 +295,7 @@ async function scenario(checks, failed) {
 
     const FACE = { angry: '#ff0000', sad: '#0000ff', happy: '#00ff00', blush: '#ff00ff', surprised: '#ffff00' };
     /** A body with a grey head; a face is only the head, twice as large as the frame of the body. */
-    const figure = async (body, head = '#888888', only = false, k = 1) => { const c = document.createElement('canvas'); c.width = 200 * k; c.height = 600 * k; const g = c.getContext('2d'); g.scale(k, k); g.fillStyle = head; g.beginPath(); g.arc(100, 90, 60, 0, 7); g.fill(); if (!only) { g.fillStyle = body; g.fillRect(50, 150, 100, 450); } return new Promise((x) => c.toBlob(x, 'image/png')); };
+    const figure = madeOnce(async (body, head = '#888888', only = false, k = 1) => { const c = document.createElement('canvas'); c.width = 200 * k; c.height = 600 * k; const g = c.getContext('2d'); g.scale(k, k); g.fillStyle = head; g.beginPath(); g.arc(100, 90, 60, 0, 7); g.fill(); if (!only) { g.fillStyle = body; g.fillRect(50, 150, 100, 450); } return new Promise((x) => c.toBlob(x, 'image/png')); });
     const faceFile = async (key, name = `${key}.png`) => new File([await figure('', FACE[key], true, 2)], name, { type: 'image/png' });
     const at = (img, x, y) => { const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight; const g = c.getContext('2d'); g.drawImage(img, 0, 0); return '#' + [...g.getImageData(Math.floor(c.width * x), Math.floor(c.height * y), 1, 1).data].slice(0, 3).map((n) => n.toString(16).padStart(2, '0')).join(''); };
     const onStage = () => q('.theatre > button[data-stage-slot="1"] img'); const looksLike = async (head, body) => waitFor(() => { const i = onStage(); return i?.complete && i.naturalWidth && at(i, 0.5, 0.15) === head && at(i, 0.5, 0.7) === body; }, 'picture', 4000).then(() => true, () => false); const seen = () => { const i = onStage(); return json([q('.theatre > button[data-stage-slot="1"]')?.dataset.sprite, i?.naturalWidth && [at(i, 0.5, 0.15), at(i, 0.5, 0.7), i.naturalWidth]]); };
@@ -383,10 +386,10 @@ async function scenario(checks, failed) {
       ok('there is one mouth all the while', seen682.every((r) => r[1] <= 1 && r[3] <= 1), json(seen682.filter((r) => r[1] > 1 || r[3] > 1))); const ends = seen682.filter(([f]) => f >= 44).map((r) => r[4]); ok('it shuts by getting flat', ends.some((v) => v > 2 && v < 18) && ends.at(-1) === 0 && ends.every((v, i) => !i || v <= ends[i - 1] + 1), json(ends)); }
 
     /* ---------- the request for such pictures ---------- */
-    { await withLips(); await studio('external_assistant', '表情'); const kind = q('[data-batch-kind]'); fill(kind, 'lips'); await sleep(200); const asks = () => q('[data-art-brief="lips"] [data-brief-output]')?.value ?? '', boxes = () => qa('[data-lip-picture]'), copied = []; ok('one that has a mouth already is not chosen, the others are', boxes().length > 1 && boxes().every((b) => b.checked !== (b.dataset.lipPicture === 'aki_standing_normal.png')), json(boxes().map((b) => [b.dataset.lipPicture, b.checked])));
+    { await withLips(); await studio('external_assistant', '表情'); const kind = q('[data-batch-kind]'); fill(kind, 'lips'); await sleep(200); const asks = () => q('[data-art-brief="lips"] [data-brief-output]')?.value ?? '', boxes = () => qa('[data-lip-picture]'), copied = []; ok('one that has a mouth already is not chosen, the first of the others is', boxes().length > 1 && boxes().filter((b) => b.checked).length === 1 && !boxes().find((b) => b.dataset.lipPicture === 'aki_standing_normal.png').checked, json(boxes().map((b) => [b.dataset.lipPicture, b.checked])));
       for (const b of boxes()) if (!b.checked) { click(b); await sleep(60); } const all = boxes().length; ok('three are asked for of every picture', asks().includes(`計${all * 3}枚`) && asks().includes('円唇') && asks().includes('RGB値'), asks()); await shoot('lip-brief');
       const clip = Object.getOwnPropertyDescriptor(navigator, 'clipboard'); Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async (s) => { copied.push(s); } } }); click(q('[data-art-brief="lips"] [data-copy-brief]')); await sleep(150); ok('it is copied as it is shown', copied.length === 1 && copied[0] === asks(), json(copied)); if (clip) Object.defineProperty(navigator, 'clipboard', clip); else delete navigator.clipboard;
-      ok('and what to do with the pictures is told, with a name', /_lip1/.test(q('[data-lip-next]')?.textContent ?? '') && /_lip1\.png/.test(q('[data-lip-next]').textContent), q('[data-lip-next]')?.textContent);
+      ok('the mouth can be cut out first, and what comes back is taken in there', !!q('[data-cut-first]')?.checked && !!(await waitFor(() => q('[data-oval="0"]'), 'oval')) && !!q('[data-cut-copy]') && !!button('口パク差分を取り込む'), q('[data-lip-brief]')?.textContent);
       for (const b of boxes()) { click(b); await sleep(60); } ok('with none chosen nothing can be copied', q('[data-art-brief="lips"] [data-copy-brief]').disabled); fill(q('[data-batch-kind]'), 'blink'); await sleep(120); ok('the request for blinks is still there', !!q('[data-art-brief="blink"]') && !q('[data-lip-brief]')); fill(q('[data-batch-kind]'), 'expressions'); await sleep(80); await closeStudio(); }
 
     /* ---------- a whole head instead of a mouth ---------- */

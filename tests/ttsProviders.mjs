@@ -590,7 +590,7 @@ test('TTS UI wiring and provider dictionary: providers, key password field, Japa
   assert.match(ui, /setTtsSessionKey/);
   assert.match(ui, /getTtsSessionKey/);
   assert.match(ui, /deleteTtsSessionKey/);
-  assert.match(ui, /残っている制限（日本語）/);
+  assert.match(ui, /残っている制限/);
   assert.match(ui, /作品・バックアップ・端末保存には含めません/);
   assert.doesNotMatch(ui, /localStorage|indexedDB|sessionStorage/);
   assert.match(ui, /data-tts-speed/);

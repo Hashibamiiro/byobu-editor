@@ -62,7 +62,12 @@
   transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
-.llm-settings-tab:hover {
+.llm-settings-tab:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.llm-settings-tab:not(:disabled):hover {
   color: var(--fuf-text);
   background: color-mix(in srgb, var(--fuf-text) 6%, transparent);
 }
@@ -207,6 +212,80 @@
 .llm-settings-btn--primary:hover:not(:disabled) {
   filter: brightness(1.06);
   background: var(--fuf-accent);
+}
+
+/* It gives way under the finger. */
+.llm-settings-btn {
+  transition: transform 90ms ease-out, filter 90ms ease-out, background-color 160ms ease-out;
+}
+
+.llm-settings-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.975);
+  filter: brightness(0.88);
+}
+
+.copy-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.copy-button > button {
+  display: inline-grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0;
+}
+
+/* As wide as the longer of both texts, so that nothing beside it moves. */
+.copy-button > button::after {
+  content: attr(data-hold);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.copy-button > button[data-copied],
+.copy-button > button[data-copied]:hover:not(:disabled) {
+  border-color: #27784c;
+  background: #27784c;
+  color: #fff;
+}
+
+.copy-button > button[data-copied='failed'],
+.copy-button > button[data-copied='failed']:hover:not(:disabled) {
+  border-color: #a63a3a;
+  background: #a63a3a;
+}
+
+.copy-button > button[data-copied] > span {
+  animation: byobu-copied 260ms ease-out;
+}
+
+.copy-button > small {
+  white-space: normal;
+}
+
+.copy-told {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@keyframes byobu-copied {
+  from { transform: scale(0.86); opacity: 0.3; }
+  60% { transform: scale(1.05); opacity: 1; }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .llm-settings-btn { transition: none; }
+  .llm-settings-btn:active:not(:disabled) { transform: none; }
+  .copy-button > button[data-copied] > span { animation: none; }
 }
 
 .llm-settings-btn--danger {

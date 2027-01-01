@@ -12,7 +12,7 @@
     "보관된 인물 및 명부 메모({0}건)"
   ],
   "制作データ内（extensions.byobuCastArchive）に退避しています。鑑賞版には含まれません。": [
-    "Stored in the production data (extensions.byobuCastArchive). Not included in audience exports.",
+    "Stored in the production data (extensions.byobuCastArchive). Not included in Viewing Builds.",
     "保存在制作数据内（extensions.byobuCastArchive）。不会包含在鉴赏版中。",
     "儲存在製作資料內（extensions.byobuCastArchive）。不會包含在鑑賞版中。",
     "제작 데이터(extensions.byobuCastArchive)에 보관됩니다. 감상판에는 포함되지 않습니다."

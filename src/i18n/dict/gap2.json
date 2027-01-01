@@ -618,7 +618,7 @@
     "외모의 표정이 잘못되었습니다."
   ],
   "⚠ 指定範囲外の音や元ファイルの情報もすべて渡ります。": [
-    "⚠ Everything outside the specified range and the original file info will also be included.",
+    "⚠ Audio outside the specified range and all original file info will also be included.",
     "⚠ 指定范围外的声音以及原文件的信息也会全部包含。",
     "⚠ 指定範圍外的聲音以及原檔案資訊也會全部包含。",
     "⚠ 지정 범위 밖의 소리와 원본 파일 정보도 모두 포함됩니다."

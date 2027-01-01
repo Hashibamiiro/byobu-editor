@@ -12,8 +12,9 @@ export function isAsked(st: Store | null, scope: string): boolean {
 export function keepAsked(st: Store | null, scope: string, on: boolean): boolean {
   try {
     if (on) st?.setItem(nameFor(scope), 'on');
-    // As at first, with nothing left of it. The page of the version before may still come out of the browser's own cache, and goes by the old name.
-    else { st?.removeItem(nameFor(scope)); st?.removeItem(BEFORE); }
+    // The page of the version before may still come out of the browser's own cache, and goes by the old name.
+    // Turned off is written down: asked for anew under the old name, in another folder, it is not on again here.
+    else { st?.removeItem(nameFor(scope)); st?.removeItem(BEFORE); st?.setItem(nameFor(scope), 'off'); }
   } catch { /* told below */ }
   return isAsked(st, scope) === on;
 }

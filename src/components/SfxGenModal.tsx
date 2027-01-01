@@ -27,6 +27,7 @@ import { RangeInput } from './RangeInput';
 import './llmSettings.css';
 import { COMFY_URL } from '../core/comfy';
 import { ComfyHelp } from './ComfyHelp';
+import { CopyButton, type Copied } from './CopyButton';
 
 type SfxTab = 'generate' | 'providers';
 
@@ -256,16 +257,19 @@ export const SfxGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
     setStatusMsg(`音声「${slug}.${ext}」をダウンロード保存しました。`);
   };
 
-  const copyPrompt = async () => {
+  const copyPrompt = async (): Promise<Copied> => {
     if (!prompt.trim()) {
-      setErrorMsg('コピーするプロンプトを入力してください。');
-      return;
+      const failed = 'コピーするプロンプトを入力してください。';
+      setErrorMsg(failed);
+      return { failed };
     }
     try {
       await navigator.clipboard.writeText(prompt.trim());
       setStatusMsg('効果音プロンプトをクリップボードへコピーしました。');
     } catch {
-      setErrorMsg('クリップボードへのコピーに失敗しました。手動で選択してコピーしてください。');
+      const failed = 'クリップボードへのコピーに失敗しました。手動で選択してコピーしてください。';
+      setErrorMsg(failed);
+      return { failed };
     }
   };
 
@@ -415,9 +419,7 @@ export const SfxGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) => {
 
               {activePreset.provider === 'external' ? (
                 <div className="llm-settings-row" style={{ flexWrap: 'wrap' }}>
-                  <button type="button" className="llm-settings-btn llm-settings-btn--primary" onClick={() => void copyPrompt()}>
-                    📋 プロンプトをコピー
-                  </button>
+                  <CopyButton copy={copyPrompt}>📋 プロンプトをコピー</CopyButton>
                   <button type="button" className="llm-settings-btn" onClick={() => dropInputRef.current?.click()}>
                     📂 生成音声ファイルを取り込む
                   </button>

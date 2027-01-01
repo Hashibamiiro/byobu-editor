@@ -163,7 +163,9 @@ const NOISE_TOKENS = new Set([
  * - "武装時.png" -> "武装時"
  */
 export function guessExpressionFromFileName(fileName: string, actorHint?: string): string {
-  const base = fileName.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').trim();
+  // ChatGPT writes the date in the language of its user: "ChatGPT Image Jan 1, 2027, 02_35_51 PM.png".
+  // Some have no seconds, or lines instead of the spaces.
+  const base = fileName.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').trim().replace(/^(chatgpt[\s_-]+image)[\s_-](?:.*?\d{4}.*[^\d]\d{1,2}[_.:]\d{2}[_.:]\d{2}|.*?\d{4}.*?[^\d]\d{1,2}[_.:]\d{2})(?!\d)(?:[\s_-]*(?:[ap]\.?\s?m\.?(?![a-z])|[上下]午|오[전후]))?/i, '$1 ');
   if (!base) return 'normal';
 
   const lower = base.toLowerCase();
@@ -177,8 +179,12 @@ export function guessExpressionFromFileName(fileName: string, actorHint?: string
   // 2. Strip actorHint + noise tokens from original-case segments (preserves Japanese like 武装時)
   const rawTokens = base.split(/[_\-\s]+/).filter(Boolean);
   const hintLower = (actorHint || '').trim().toLowerCase();
+  // Services add the time or a code of 16 letters, often a few over and over: "Gemini_Generated_Image - 2027-01-01T143551.254.png",
+  // "Gemini_Generated_Image_8kq2h68kq2h68kq2.png". What the author has added to it stays: "Gemini_Generated_Image_衣装2.png".
+  const made = /^(?:gemini[\s_-]+generated[\s_-]+image|chatgpt[\s_-]+image)/i.test(base);
   const kept = rawTokens.filter((t) => {
     const tl = t.toLowerCase();
+    if (/^\d{1,8}t\d{4,}(?:\.\d+)?z?$/.test(tl) || (made && (/^\d[\d.,:年月日時分秒]*$/.test(tl) || (/^[a-z\d]{16}$/.test(tl) && (/\d/.test(tl) || tl.slice(6) === tl.slice(0, -6)))))) return false;
     if (NOISE_TOKENS.has(tl)) return false;
     if (hintLower && tl === hintLower) return false;
     if (/^\(?\d+\)?$/.test(tl)) return false;

@@ -974,7 +974,7 @@ const expressions:Record<string,Record<ExternalArtLanguage,string>>={
   sad:{ja:'悲しみ',en:'Sadness','zh-CN':'悲伤','zh-TW':'悲傷',ko:'슬픔'},
   surprised:{ja:'驚き',en:'Surprise','zh-CN':'惊讶','zh-TW':'驚訝',ko:'놀람'},
   blush:{ja:'照れ',en:'Shy blush','zh-CN':'害羞脸红','zh-TW':'害羞臉紅',ko:'수줍은 홍조'},
-  serious:{ja:'真剣',en:'Determination','zh-CN':'认真','zh-TW':'認真',ko:'진지한 표정'},
+  serious:{ja:'真剣',en:'Serious expression','zh-CN':'认真','zh-TW':'認真',ko:'진지한 표정'},
   troubled:{ja:'困り顔',en:'Uneasy expression','zh-CN':'为难','zh-TW':'為難',ko:'난처한 표정'},
 };
 export function artExpressionLabel(key:string,lang:ExternalArtLanguage){return expressions[key]?.[lang]??key}
@@ -982,11 +982,11 @@ export function expressionBrief(lang:ExternalArtLanguage,keys:string[],alpha:boo
  const list=[...new Set(keys)]; const n=list.length;if(!n)return '';
  const labels=list.map(k=>k==='annoyed'?pick(lang,'呆れ','Exasperation','无语','無言','어이없음'):k==='smile'&&lang==='ja'?'微笑':artExpressionLabel(k,lang));
  if(part)return [pick(lang,
-  `画像サイズと透明背景は維持したままで、${n}種類の表情差分（${labels.join('・')}）を顔周辺のみの差分パッチ形式で、サムネイル形式にはせずに、それぞれ1枚ずつ出力してください。`,
-  `Keep the image size and the transparent background. Create ${n} expression variants (${labels.join(', ')}) as difference patches that contain only the area around the face, and output each one as a separate full-size image, not as thumbnails.`,
-  `保持图像尺寸和透明背景不变，以仅包含脸部周围的差分补丁形式制作${n}种表情差分（${labels.join('、')}），不要做成缩略图形式，请每种各输出一张。`,
-  `維持圖片尺寸和透明背景不變，以僅包含臉部周圍的差分補丁形式製作${n}種表情差分（${labels.join('、')}），不要做成縮圖形式，請每種各輸出一張。`,
-  `이미지 크기와 투명 배경을 유지한 채, ${n}가지 표정(${labels.join(', ')})을 얼굴 주변만 담은 차분 패치 형식으로 만들어 주세요. 섬네일 형식이 아니라 한 장씩 따로 출력해 주세요.`),notes.trim()].filter(Boolean).join('\n');
+  `画像サイズと透明背景と顔の明るさと顔にかかる影は維持したままで、顔の色を明るくせずに、${n}種類の表情差分（${labels.join('・')}）を、顔にかかる髪は透過させずに顔周辺の髪まで含め、睫毛だけが飛び出さないような差分パッチ形式で、サムネイル形式にはせずに、${n>1?'それぞれ1枚ずつ':'1枚'}出力してください。`,
+  `Keep the image size, the transparent background, the brightness of the face and the shadows on the face. Do not make the colour of the face any lighter. Create ${n} expression variant${n>1?'s':''} (${labels.join(', ')}) as ${n>1?'difference patches that include':'a difference patch that includes'} the hair around the face, without making the hair over the face transparent and without eyelashes sticking out on their own. Output ${n>1?'each one as a separate full-size image, not as thumbnails':'one full-size image, not a thumbnail'}.`,
+  `保持图像尺寸、透明背景、脸部亮度以及落在脸上的阴影不变，不要让脸部颜色变亮，制作${n}种表情差分（${labels.join('、')}）。请采用包含脸部周围头发的差分补丁形式，不要让盖在脸上的头发变透明，不要只有睫毛突出在外，也不要做成缩略图形式，${n>1?'请每种各输出一张':'请输出一张'}。`,
+  `維持圖片尺寸、透明背景、臉部亮度以及落在臉上的陰影不變，不要讓臉部顏色變亮，製作${n}種表情差分（${labels.join('、')}）。請採用包含臉部周圍頭髮的差分補丁形式，不要讓蓋在臉上的頭髮變透明，不要只有睫毛突出在外，也不要做成縮圖形式，${n>1?'請每種各輸出一張':'請輸出一張'}。`,
+  `이미지 크기, 투명 배경, 얼굴의 밝기, 얼굴에 드리운 그림자를 유지한 채, 얼굴색을 밝게 하지 말고, 표정 차분 ${n}종류(${labels.join(', ')})를 만들어 주세요. 얼굴을 덮는 머리카락은 투명하게 하지 말고 얼굴 주변 머리카락까지 포함하며, 속눈썹만 튀어나오지 않는 차분 패치 형식으로, 섬네일 형식이 아니라 ${n>1?'한 장씩 따로':'한 장'} 출력해 주세요.`),notes.trim()].filter(Boolean).join('\n');
  const keep=[alpha?pick(lang,'透明背景','the transparent background','透明背景','透明背景','투명 배경'):'',size?pick(lang,'画像サイズ','the original pixel dimensions','图像尺寸','圖片尺寸','이미지 크기'):''].filter(Boolean);
  const prompt=pick(lang,
   `${keep.length?keep.join('と')+'を維持したまま、':''}表情以外の部分には変更を加えずに、${n}種類の表情差分（${labels.join('・')}）を作ってください。${alpha?'各画像は透過PNGで出力してください。':''}`,
@@ -1000,11 +1000,11 @@ export function expressionBrief(lang:ExternalArtLanguage,keys:string[],alpha:boo
 export function blinkBrief(lang:ExternalArtLanguage,pictures:number,notes:string){
  const n=pictures*2;if(!n)return '';
  return [pick(lang,
-  `画像サイズと透明背景と顔の明るさと顔にかかる髪の影は維持したままで、まばたき用の目元差分（目を閉じた状態・半分目を閉じた状態）を、顔にかかる髪は透過させずに顔周辺の髪まで含めた差分パッチ形式で、サムネイル形式にはせずに、計${n}枚出力してください。`,
-  `Keep the image size, the transparent background, the brightness of the face and the shadows the hair casts on it. Create eye variants for blinking (eyes closed, eyes half closed) as difference patches that include the hair around the face, without making the hair over the face transparent. Output ${n} separate full-size images in total, not thumbnails.`,
-  `保持图像尺寸、透明背景、脸部亮度以及头发落在脸上的阴影不变，制作眨眼用的眼部差分（闭眼状态、半闭眼状态）。请采用包含脸部周围头发的差分补丁形式，不要让盖在脸上的头发变透明，也不要做成缩略图形式，共输出${n}张。`,
-  `維持圖片尺寸、透明背景、臉部亮度以及頭髮落在臉上的陰影不變，製作眨眼用的眼部差分（閉眼狀態、半閉眼狀態）。請採用包含臉部周圍頭髮的差分補丁形式，不要讓蓋在臉上的頭髮變透明，也不要做成縮圖形式，共輸出${n}張。`,
-  `이미지 크기, 투명 배경, 얼굴 밝기, 얼굴에 드리운 머리카락 그림자를 유지한 채, 눈 깜빡임용 눈가 차분(눈을 감은 상태, 반쯤 감은 상태)을 만들어 주세요. 얼굴을 덮는 머리카락은 투명하게 하지 말고 얼굴 주변 머리카락까지 포함한 차분 패치 형식으로, 섬네일 형식이 아니라 모두 ${n}장을 출력해 주세요.`),
+  `画像サイズと透明背景と明るさと顔にかかる髪の影は維持したままで、顔の色を明るくせずに、2種類のまばたき用の目元差分（目を閉じた状態・半分目を閉じた状態）を、顔にかかる髪は透過させずに顔周辺の髪まで含めた差分パッチ形式で、サムネイル形式にはせずに、計${n}枚出力してください。`,
+  `Keep the image size, the transparent background, the brightness and the shadows the hair casts on the face. Do not make the colour of the face any lighter. Create 2 eye variants for blinking (eyes closed, eyes half closed) as difference patches that include the hair around the face, without making the hair over the face transparent. Output ${n} separate full-size images in total, not thumbnails.`,
+  `保持图像尺寸、透明背景、亮度以及头发落在脸上的阴影不变，不要让脸部颜色变亮，制作2种眨眼用的眼部差分（闭眼状态、半闭眼状态）。请采用包含脸部周围头发的差分补丁形式，不要让盖在脸上的头发变透明，也不要做成缩略图形式，共输出${n}张。`,
+  `維持圖片尺寸、透明背景、亮度以及頭髮落在臉上的陰影不變，不要讓臉部顏色變亮，製作2種眨眼用的眼部差分（閉眼狀態、半閉眼狀態）。請採用包含臉部周圍頭髮的差分補丁形式，不要讓蓋在臉上的頭髮變透明，也不要做成縮圖形式，共輸出${n}張。`,
+  `이미지 크기, 투명 배경, 밝기, 얼굴에 드리운 머리카락 그림자를 유지한 채, 얼굴색을 밝게 하지 말고, 눈 깜빡임용 눈가 차분 2종류(눈을 감은 상태, 반쯤 감은 상태)를 만들어 주세요. 얼굴을 덮는 머리카락은 투명하게 하지 말고 얼굴 주변 머리카락까지 포함한 차분 패치 형식으로, 섬네일 형식이 아니라 모두 ${n}장을 출력해 주세요.`),
   pictures>1?pick(lang,`添付した${pictures}枚それぞれについて、2枚ずつ作ってください。`,`Make two for each of the ${pictures} attached images.`,`请为附上的${pictures}张图片各制作2张。`,`請為附上的${pictures}張圖片各製作2張。`,`첨부한 ${pictures}장 각각에 대해 2장씩 만들어 주세요.`):'',
   notes.trim()].filter(Boolean).join('\n');
 }
@@ -1012,31 +1012,31 @@ export function blinkBrief(lang:ExternalArtLanguage,pictures:number,notes:string
 export function lipBrief(lang:ExternalArtLanguage,pictures:number,notes:string){
  const n=pictures*3;if(!n)return '';
  return [pick(lang,
-  `画像サイズと透明背景と明るさと顔にかかる髪の影は維持したままで、顔の色味を全く変えずに(口元付近の肌のRGB値を元の画像とできる限り同一に)、
+  `画像サイズと透明背景と明るさと顔にかかる髪の影は維持したままで、顔の色味を全く変えずに(口元付近の肌のRGB値を元の画像とできる限り同一に)、鼻の位置や影を変えずに、
 3種類の口パク用の口元差分
 (微開 — 唇が少しだけ開いた形。小声で「あ」を言いかけたくらい
 開 — 口を大きめに開いた形。はっきり「あ」を言う感じ（母音 a / 大きい声）
 円唇 — 唇を丸めた形。「お」「う」の感じ)
 を顔にかかる髪は透過させずに顔周辺の髪まで含めた差分パッチ形式で、サムネイル形式にはせずに、計${n}枚出力してください。`,
-  `Keep the image size, the transparent background, the brightness and the shadows the hair casts on the face. Do not change the colour of the face at all (keep the RGB values of the skin around the mouth as close to the original image as possible).
+  `Keep the image size, the transparent background, the brightness and the shadows the hair casts on the face. Do not change the colour of the face at all (keep the RGB values of the skin around the mouth as close to the original image as possible). Do not change the position or the shadow of the nose.
 Create 3 mouth variants for lip sync
 (Slightly open: the lips only just parted, as if about to say a quiet "ah"
 Open: the mouth opened fairly wide, clearly saying "ah" (the vowel a, a loud voice)
 Rounded: the lips rounded, as in "oh" or "oo")
 as difference patches that include the hair around the face, without making the hair over the face transparent. Output ${n} separate full-size images in total, not thumbnails.`,
-  `保持图像尺寸、透明背景、亮度以及头发落在脸上的阴影不变，完全不要改变脸部的色调（嘴部附近皮肤的RGB值尽可能与原图一致）。
+  `保持图像尺寸、透明背景、亮度以及头发落在脸上的阴影不变，完全不要改变脸部的色调（嘴部附近皮肤的RGB值尽可能与原图一致），也不要改变鼻子的位置和阴影。
 制作3种用于口型同步的嘴部差分
 （微张：嘴唇只稍微张开，像是小声要说“啊”的样子
 张开：嘴巴张得较大，清楚地说“啊”的感觉（元音 a／大声）
 圆唇：嘴唇收圆，像说“哦”“呜”的感觉）
 请采用包含脸部周围头发的差分补丁形式，不要让盖在脸上的头发变透明，也不要做成缩略图形式，共输出${n}张。`,
-  `維持圖片尺寸、透明背景、亮度以及頭髮落在臉上的陰影不變，完全不要改變臉部的色調（嘴部附近皮膚的RGB值盡可能與原圖一致）。
+  `維持圖片尺寸、透明背景、亮度以及頭髮落在臉上的陰影不變，完全不要改變臉部的色調（嘴部附近皮膚的RGB值盡可能與原圖一致），也不要改變鼻子的位置和陰影。
 製作3種用於口型同步的嘴部差分
 （微張：嘴唇只稍微張開，像是小聲要說「啊」的樣子
 張開：嘴巴張得較大，清楚地說「啊」的感覺（母音 a／大聲）
 圓唇：嘴唇收圓，像說「喔」「嗚」的感覺）
 請採用包含臉部周圍頭髮的差分補丁形式，不要讓蓋在臉上的頭髮變透明，也不要做成縮圖形式，共輸出${n}張。`,
-  `이미지 크기, 투명 배경, 밝기, 얼굴에 드리운 머리카락 그림자를 유지한 채, 얼굴 색감을 전혀 바꾸지 말고(입 주변 피부의 RGB 값을 원본 이미지와 최대한 같게)
+  `이미지 크기, 투명 배경, 밝기, 얼굴에 드리운 머리카락 그림자를 유지한 채, 얼굴 색감을 전혀 바꾸지 말고(입 주변 피부의 RGB 값을 원본 이미지와 최대한 같게), 코의 위치와 그림자도 바꾸지 말고
 립싱크용 입가 차분 3종류
 (살짝 벌림: 입술만 조금 벌어진 모양. 작은 소리로 "아"를 말하려는 정도
 벌림: 입을 크게 벌린 모양. 또렷하게 "아"라고 말하는 느낌(모음 a / 큰 목소리)

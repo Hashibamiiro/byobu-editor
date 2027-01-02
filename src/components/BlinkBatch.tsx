@@ -13,7 +13,7 @@ import { BLINK_TUNE, changeOf, diffOf, tunePatch, type Tune } from '../core/patc
 import { t, useLanguage, type Language } from '../i18n/runtime';
 import { ArtBrief, type ArtEdit, type ArtSettings } from './ArtBrief';
 import { CopyButton, type Copied } from './CopyButton';
-import { AS_IT_IS, CutDesk, FACE, useHanded, copyPicture, nearTo, useCuts, type Side } from './CutDesk';
+import { AS_IT_IS, BLANK, CutDesk, FACE, useHanded, copyPicture, nearTo, useCuts, type Side } from './CutDesk';
 
 /** What is done to patches from elsewhere, so that they fit the picture they go on. */
 export const TuneChoice: React.FC<{ value: Tune; onChange: (next: Tune) => void; disabled?: boolean; without?: keyof Tune }> = ({ value, onChange, disabled, without }) => (
@@ -131,7 +131,9 @@ export const BlinkBatch: React.FC<{
   const [looked, setLooked] = useState(''), [desk, setDesk] = useState<Side>(eyes.length ? 'use' : 'give');
   const [edit, setEdit] = useState<ArtEdit | null>(null);
   const [busy, setBusy] = useState(false), [saving, setSaving] = useState(false), [taking, setTaking] = useState(false);
-  useEffect(() => { onHeld(taking || saving); return () => onHeld(false); }, [taking, saving]);
+  // Chosen while something was being made.
+  const [later, setLater] = useState<File[]>([]), holds = taking || saving || later.length > 0;
+  useEffect(() => { onHeld(holds); return () => onHeld(false); }, [holds]);
   const input = useRef<HTMLInputElement>(null), kept = useRef(eyes), here = useRef(true);
   useEffect(() => { kept.current = eyes; }, [eyes]);
   useEffect(() => { here.current = true; return () => { here.current = false; setTimeout(() => { if (!here.current) for (const e of kept.current) URL.revokeObjectURL(e.url); }); }; }, []);
@@ -177,18 +179,20 @@ export const BlinkBatch: React.FC<{
     if (busy) { setLater((all) => [...all, ...files]); return; }
     setBusy(true); setTaking(true); onError(''); onStatus('');
     try {
-      const taken = new Set(kept.current.map((e) => `${e.picture}\n${e.state}`)), broken: string[] = [], misfits: string[] = [];
+      const taken = new Set(kept.current.map((e) => `${e.picture}\n${e.state}`)), broken: string[] = [], misfits: string[] = [], blank: string[] = [], over: string[] = [];
       const free = (p: string, s: OverlayState) => !taken.has(`${p}\n${s}`);
       const add: Array<Pick<Eyes, 'picture' | 'state' | 'file' | 'whole' | 'ready'> & { told: boolean; /** Put where nothing was asked for, as those that were have theirs. */ over: boolean }> = [];
       for (const file of files) {
         const seen = await coverageOf(file).catch(() => null);
         if (!seen) { broken.push(file.name); continue; }
+        // Registered, it would make the eyes vanish whenever they blink.
+        if (!seen.share && !(await alphaOf(file)).alpha.some((a) => a > 8)) { blank.push(file.name); continue; }
         // The file name tells it, or else the order in which they were asked for: closed, then half closed.
         const told = guessOverlay(file.name, actor.id), named = told && states.includes(told.state) ? told : null, byName = named && pictures.find((p) => p.label.toLowerCase() === named.expression.toLowerCase());
         const order = [...asked, ...pictures.filter((p) => !asked.includes(p))];
         const spot = byName && free(byName.asset, named.state) ? { picture: byName.asset, state: named.state }
           : order.flatMap((p) => states.map((state) => ({ picture: p.asset, state }))).find((s) => free(s.picture, s.state));
-        if (!spot) break;
+        if (!spot) { over.push(file.name); continue; }
         const below = await coverageOf(await shownOf(spot.picture));
         if (Math.abs(Math.log((seen.width / seen.height) / (below.width / below.height))) >= 0.02) { misfits.push(file.name); continue; }
         taken.add(`${spot.picture}\n${spot.state}`);
@@ -229,7 +233,8 @@ export const BlinkBatch: React.FC<{
       const made: Eyes[] = [];
       try { for (const { told: _, over: __, ...e } of add) made.push({ ...e, uid: `eyes_${crypto.randomUUID?.() ?? Math.random()}`, ...(await fit(e, tune, placed[poseOf(e.picture)]?.cut)) }); }
       catch (err) { for (const e of made) URL.revokeObjectURL(e.url); throw err; }
-      if (!here.current) { for (const e of made) URL.revokeObjectURL(e.url); return; }
+      // The window has been closed meanwhile: they are there when it is opened again.
+      if (!here.current) { for (const { cut: next, own, picture } of Object.values(placed)) cuts.set(picture, next, { own }); changeKept<Eyes[]>(workId, keptAs, (all) => [...all, ...made.filter((e) => !all.some((x) => x.picture === e.picture && x.state === e.state))]); return; }
       for (const [pose, { cut: next, by, own, picture }] of Object.entries(placed)) {
         cuts.set(picture, next, { own });
         setAutos(({ [`${actor.id}\n${pose}`]: _, ...others }) => (by === main ? others : { ...others, [`${actor.id}\n${pose}`]: JSON.stringify(next) }));
@@ -238,7 +243,7 @@ export const BlinkBatch: React.FC<{
       setEyes((all) => [...all, ...made]);
       const asIs = cutting ? made.filter((e) => e.ready).length : 0;
       if (made.length) onStatus([t(words.taken, [made.length]), asIs ? t(AS_IT_IS, [asIs]) : ''].filter(Boolean).join(' '));
-      const said = [broken.length ? t('画像として読み込めませんでした：{0}', [broken.join('、')]) : '', misfits.length ? t('立ち絵と縦横比が違うため、重ねる位置が分かりません：{0}', [misfits.join('、')]) : '', lost.size ? t(add.some((e) => e.ready && lost.has(poseOf(e.picture))) ? '描き変わった場所を見分けられなかったので、切り抜かずに取り込みました。切り抜くときは「切り抜き済み」を外し、「使う範囲」の楕円を合わせてください。' : '描き変わった場所を見分けられませんでした。「使う範囲」の楕円を動かして合わせてください。', []) : ''].filter(Boolean);
+      const said = [blank.length ? t(BLANK, [blank.join('、')]) : '', over.length ? t('空いている枠がないため、取り込みませんでした：{0}', [over.join('、')]) : '', broken.length ? t('画像として読み込めませんでした：{0}', [broken.join('、')]) : '', misfits.length ? t('立ち絵と縦横比が違うため、重ねる位置が分かりません：{0}', [misfits.join('、')]) : '', lost.size ? t(add.some((e) => e.ready && lost.has(poseOf(e.picture))) ? '描き変わった場所を見分けられなかったので、切り抜かずに取り込みました。切り抜くときは「切り抜き済み」を外し、「使う範囲」の楕円を合わせてください。' : '描き変わった場所を見分けられませんでした。「使う範囲」の楕円を動かして合わせてください。', []) : ''].filter(Boolean);
       if (said.length) onError(said.join(' '));
     } catch (err) {
       if (here.current) onError(err instanceof Error ? err.message : '画像を読み込めませんでした。');
@@ -249,7 +254,9 @@ export const BlinkBatch: React.FC<{
 
   const move = (one: Eyes, picture: string, state: OverlayState) => {
     // The one that had the place takes the other in exchange.
-    const next = eyes.map((e) => (e.uid === one.uid ? { ...e, picture, state } : e.picture === picture && e.state === state ? { ...e, picture: one.picture, state: one.state } : e));
+    // What was cut for one that has been handed over is whole again on one that has not.
+    const to = (e: Eyes, p: string, s: OverlayState): Eyes => ({ ...e, picture: p, state: s, ready: e.ready || (p !== e.picture && !handed.has(p) && !e.whole) });
+    const next = eyes.map((e) => (e.uid === one.uid ? to(e, picture, state) : e.picture === picture && e.state === state ? to(e, one.picture, one.state) : e));
     void remake(next, (e) => stale(e) || eyes.find((x) => x.uid === e.uid)!.picture !== e.picture);
   };
   const lonely = [...new Set(eyes.map((e) => e.picture))].filter((p) => !eyes.some((e) => e.picture === p && e.state === main) && !has(actor.actor, p));
@@ -301,8 +308,6 @@ export const BlinkBatch: React.FC<{
     const timer = window.setTimeout(() => { gaveUp.current = wanted; void remake(eyes, stale); }, moving ? 350 : 0);
     return () => window.clearTimeout(timer);
   });
-  // Chosen while something was being made.
-  const [later, setLater] = useState<File[]>([]);
   useEffect(() => { if (!busy && later.length) { setLater([]); void take(later); } }, [busy, later]);
   // Of the pictures asked for, and of those that have come back for others.
   const seeable = pictures.filter((p) => chosen.includes(p.asset) || eyes.some((e) => e.picture === p.asset));
@@ -331,7 +336,7 @@ export const BlinkBatch: React.FC<{
     try {
       const found = await placeOvals(kind, back.file, await shownOf(shownNow), faceFor(shownNow), cut.feather);
       if (!here.current) return;
-      if (found) { cuts.set(shownNow, found, { own }); handed.add(shownNow); } else onError('変わった場所を見分けられませんでした。楕円を動かして合わせてください。');
+      if (found) cuts.set(shownNow, found, { own }); else onError('変わった場所を見分けられませんでした。楕円を動かして合わせてください。');
     } catch (err) { if (here.current) onError(err instanceof Error ? err.message : '画像を読み込めませんでした。'); }
     finally { if (here.current) setBusy(false); }
   };

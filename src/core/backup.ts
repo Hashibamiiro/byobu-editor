@@ -120,7 +120,9 @@ export interface BackupInfo {
   exportedAt: string;
   works: BackupWorkInfo[];
   assetCount: number;
+  /** Chats; the memories of the reader, which are kept in the same table, are counted by themselves. */
   sessionCount: number;
+  memoryCount?: number;
   audioCount: number;
   prefsCount: number;
   includeMeta: boolean;
@@ -207,6 +209,8 @@ const encoder = new TextEncoder();
 const identity = (c: CartridgeRecord) =>
   // Local reading drafts are excluded from backup identity/matching as well as payloads.
   JSON.stringify([c.name, c.fileName, c.importedAt, c.assetCount, stripTakeDraftsFromCard(c.card), c.sceneManifest]);
+
+const chatsIn = (sessions: readonly { kind?: string }[]): number => sessions.filter((s) => s.kind !== 'memory').length;
 
 function tooManyPrefs(prefs: PrefRecord[]): Error {
   return new Error(
@@ -1024,7 +1028,7 @@ function buildInfo(
   const assetCounts = new Map<string, number>();
   for (const a of manifest.assets) assetCounts.set(a.cartridgeId, (assetCounts.get(a.cartridgeId) ?? 0) + 1);
   const sessionCounts = new Map<string, number>();
-  for (const s of manifest.sessions) sessionCounts.set(s.cartridgeId, (sessionCounts.get(s.cartridgeId) ?? 0) + 1);
+  for (const s of manifest.sessions) if (s.kind !== 'memory') sessionCounts.set(s.cartridgeId, (sessionCounts.get(s.cartridgeId) ?? 0) + 1);
   const audioCounts = new Map<string, number>();
   const projectCounts = new Map<string, number>();
   for (const r of manifest.audio ?? []) {
@@ -1080,7 +1084,8 @@ function buildInfo(
       ...(manifest.kind === 'light' ? { localMatch: lightMatches.get(c.id) ?? false } : {}),
     })),
     assetCount: manifest.assets.length,
-    sessionCount: manifest.sessions.length,
+    sessionCount: chatsIn(manifest.sessions),
+    memoryCount: manifest.sessions.length - chatsIn(manifest.sessions),
     audioCount: manifest.audio?.length ?? 0,
     prefsCount: manifest.prefs.length,
     includeMeta: manifest.includeMeta === true,
@@ -1572,7 +1577,7 @@ export async function restoreOpenedBackup(
       t('復元前の確認（追加ではなく置換） 現在 → 復元後'),
       t('作品 {0} → {1} 件', [before.counts[0], manifest.cartridges.length]),
       t('素材 {0} → {1}', [before.counts[1], kept(afterAssets)]),
-      t('ログ {0} → {1} 件', [before.counts[2], manifest.sessions.length]),
+      t('ログと自分の思い出 {0} → {1} 件', [before.counts[2], manifest.sessions.length]),
       t('音声・制作記録 {0} → {1}', [before.counts[3], kept(afterAudio)]),
       t('設定 {0} → {1} 件', [before.counts[4], manifest.prefs.length]),
       t('ごみ箱 {0} → {1} 件', [before.counts[5], afterTrash]),
@@ -1721,7 +1726,7 @@ export async function restoreOpenedBackup(
         return {
           cartridges: manifest.cartridges.length,
           assets: manifest.kind === 'full' ? media.assets.length : await db.assets.count(),
-          sessions: manifest.sessions.length,
+          sessions: chatsIn(manifest.sessions),
           audio: await db.audio.count(),
           prefs: manifest.prefs.length,
           meta: metaApplied,
@@ -1926,7 +1931,7 @@ export async function restoreOpenedBackup(
         return {
           cartridges: planned.length,
           assets: planned.reduce((n, p) => n + p.assets.length, 0),
-          sessions: planned.reduce((n, p) => n + p.sessions.length, 0),
+          sessions: planned.reduce((n, p) => n + chatsIn(p.sessions), 0),
           audio: planned.reduce((n, p) => n + p.audio.length, 0),
           meta: metaApplied,
           trash: trashAdded,

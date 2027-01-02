@@ -15,6 +15,9 @@ import {CastManagerFeature,ImageGenFeature,LlmSettingsFeature,ScriptEditorFeatur
 import {useSoundNav,setSoundLine,followPreview} from './store/soundNav';
 import { ChatStream } from './components/LeftPane/ChatStream';
 import { RosterPanel } from './components/LeftPane/RosterPanel';
+import { EpisodeView } from './components/LeftPane/EpisodeView';
+import { EpisodeKeep } from './components/EpisodeKeep';
+import { useEpisodes } from './store/episodes';
 import { WorldStatusBar } from './components/LeftPane/WorldStatusBar';
 import { useScriptNav,closeScript } from './store/scriptNav';
 import { StatusPanel } from './components/LeftPane/StatusPanel';
@@ -24,6 +27,7 @@ import { SettingsModal } from './components/SettingsModal';
 import { FloatingPane } from './components/FloatingPane';
 import { EngineConsentBanner } from './components/EngineConsentBanner';
 import './styles/interactiveWorld.css';
+import './styles/episodes.css';
 
 export const App: React.FC = () => {
   const { ready, activeCartridge, activeSession, mobCompact, bootstrap, leftViewMode, boardEditorOpen, setBoardEditorOpen, imageGenOpen, setImageGenOpen, sfxGenOpen, setSfxGenOpen, sceneGenOpen, setSceneGenOpen } = useViewerStore();
@@ -37,6 +41,7 @@ export const App: React.FC = () => {
     return () => window.removeEventListener('byobu-studio-forgot', close);
   }, []);
   const legacyFuf = isLegacyFufCompat(activeCartridge?.card, activeSession);
+  const episode=useEpisodes(s=>!!s.open);
   const soundLine=useSoundNav(s=>s.line);
   const soundOpen=soundLine!==null;
   const scriptOpen=useScriptNav(s=>s.open);
@@ -286,7 +291,7 @@ export const App: React.FC = () => {
         >
           <ViewerBar materials={materials} setMaterials={setMaterials} castOpen={castOpen} setCastOpen={setCastOpen} />
         </header>
-        {leftViewMode === 'roster' ? <RosterPanel /> : <ChatStream />}
+        {episode ? <EpisodeView /> : leftViewMode === 'roster' ? <RosterPanel /> : <ChatStream />}
         <WorldStatusBar />
         {!isMobile ? (
           <div className="byobu-panel-dock">
@@ -393,6 +398,7 @@ export const App: React.FC = () => {
       errorTitle="場面の生成スタジオを読み込めませんでした。"
       dismissLabel="閉じる"
       onDismiss={()=>setSceneGenOpen(false)}/>}
+    <EpisodeKeep />
     <EngineConsentBanner />
     </>
   );

@@ -9,6 +9,7 @@
 
 import { addExtras, type AudienceExtras } from './audienceExtras.ts';
 import { liveScenes } from './worldScene.ts';
+import { EPISODES_KEY, workEpisodes } from './episodes.ts';
 
 /** Top-level card keys kept for an audience export. */
 export const AUDIENCE_CARD_KEYS = ['spec', 'spec_version', 'data'] as const;
@@ -16,8 +17,8 @@ export const AUDIENCE_CARD_KEYS = ['spec', 'spec_version', 'data'] as const;
 /** `card.data` keys kept for an audience export. */
 export const AUDIENCE_DATA_KEYS = ['name', 'assets', 'extensions'] as const;
 
-/** Playback (byobu), interactive boards (byobuWorld) and stage/engine (byobuEngine). */
-export const AUDIENCE_EXTENSION_KEYS = ['byobu', 'byobuWorld', 'byobuEngine'] as const;
+/** Playback (byobu), interactive boards (byobuWorld), stage/engine (byobuEngine) and the episodes of the work. */
+export const AUDIENCE_EXTENSION_KEYS = ['byobu', 'byobuWorld', 'byobuEngine', EPISODES_KEY] as const;
 
 /** Production-only cast prompts/profile fields. Unknown/cast credit fields are preserved. */
 const PRIVATE_CAST_KEYS = ['guestProfile', 'shareGuestProfile', 'imagePrompt', 'imageNegativePrompt'] as const;
@@ -48,6 +49,17 @@ export function stripPrivateForAudience(card: any): any {
     const extensions = data.extensions;
     if (extensions && typeof extensions === 'object' && !Array.isArray(extensions)) {
       pruneToAllowlist(extensions, AUDIENCE_EXTENSION_KEYS);
+
+      if (EPISODES_KEY in extensions) {
+        // Only what playing them needs, whatever else the file they came from had in them.
+        const items = workEpisodes(card).map(({ id, kind, title, group, date, createdAt, cover, who, script: own }) => {
+          const lines = structuredClone(own.lines);
+          for (const line of lines) prunePrivateKeys(line, PRIVATE_LINE_KEYS);
+          return { id, kind, title, ...(group ? { group } : {}), ...(date ? { date } : {}), createdAt, ...(cover ? { cover } : {}), who, script: { ...structuredClone(own), lines } };
+        });
+        if (items.length) extensions[EPISODES_KEY] = { version: 1, items };
+        else delete extensions[EPISODES_KEY];
+      }
 
       const script = extensions.byobu;
       // Only notes for real, current cast members are visible in the roster.

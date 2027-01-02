@@ -1,4 +1,6 @@
 import {useEffect as useLineGesture} from 'react';
+import { closeEpisode, useEpisodes } from '../../store/episodes';
+import { useIsMobile } from '../../hooks/useIsMobile';
 import {useEditorControls} from '../../store/editorControls';
 import {useDirectionNav} from '../../store/directionNav';
 import {useSoundNav,setSoundLine} from '../../store/soundNav';
@@ -12,7 +14,7 @@ import { LanguageSelect } from '../../i18n/runtime';
 import {CastManagerFeature,LlmSettingsFeature,ScriptEditorFeature,SoundAssetsFeature,SoundEditorFeature,TheatreEditorFeature} from '../lazyFeatures';
 
 export const ViewerBar: React.FC<{materials:boolean;setMaterials:(open:boolean)=>void;castOpen:boolean;setCastOpen:(open:boolean)=>void}> = ({materials,setMaterials,castOpen,setCastOpen}) => {
-  const { nativeStage,stagePosition,castTurn,overlayMode,sessions,activeSession,selectSession,activeCartridge, closeCartridge, importChatLog, setOverlayMode, error, notice, clearNotice, chatMode, setChatMode } = useViewerStore();
+  const { nativeStage,castTurn,overlayMode,sessions,activeSession,selectSession,activeCartridge, closeCartridge, importChatLog, setOverlayMode, error, notice, clearNotice, chatMode, setChatMode } = useViewerStore();
   const logInputRef = useRef<HTMLInputElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   useSyncMainHeaderHeight(barRef);
@@ -21,6 +23,8 @@ export const ViewerBar: React.FC<{materials:boolean;setMaterials:(open:boolean)=
   const editing=useDirectionNav(s=>!!s.nav||s.opening);
   const mixing=useSoundNav(s=>s.line!==null);
   const scriptOpen=useScriptNav(s=>s.open);
+  // Above one another there is no room among the lines for what an episode is called: it stands in the place of the work.
+  const episodeTitle=useEpisodes(s=>s.open?.item.episode.title),stacked=useIsMobile(),episodeHere=stacked&&episodeTitle!==undefined;
   const settings=overlayMode==='settings';
   const preload=(label:string)=>{
     if(label==='台本')ScriptEditorFeature.preload();
@@ -49,7 +53,8 @@ export const ViewerBar: React.FC<{materials:boolean;setMaterials:(open:boolean)=
         if(materials)setMaterials(false);
         if(castOpen)setCastOpen(false);
         if(settings)setOverlayMode('');
-        if(chatMode&&(next==='台本'||next==='演出'||next==='音響'))setChatMode(false);
+        if(next!=='設定')closeEpisode(false);
+    if(chatMode&&(next==='台本'||next==='演出'||next==='音響'))setChatMode(false);
         open();
       };
       // Dirty guard: the editor keeps the pending navigation and replays it after save/discard.
@@ -66,10 +71,13 @@ export const ViewerBar: React.FC<{materials:boolean;setMaterials:(open:boolean)=
     if(materials)setMaterials(false);
     if(castOpen)setCastOpen(false);
     if(settings)setOverlayMode('');
+    if(next!=='設定')closeEpisode(false);
     if(chatMode&&(next==='台本'||next==='演出'||next==='音響'))setChatMode(false);
     if((editing&&next==='演出')||(mixing&&next==='音響')||(materials&&next==='素材')||(castOpen&&next==='人物')||(settings&&next==='設定'))return;
     open();
   }
+  // Asked for when it is needed: an episode that was open has just given the place in the script back.
+  const lineNow=()=>{const s=useViewerStore.getState();return s.stagePosition&&s.stagePosition.owner===s.activeCartridge?s.stagePosition.index:0};
   useLineGesture(()=>{
     const handle=(event:Event)=>{
       const {index,script,voice}= (event as CustomEvent).detail;
@@ -128,6 +136,7 @@ export const ViewerBar: React.FC<{materials:boolean;setMaterials:(open:boolean)=
         {!!sessions.length&&nativeVars(activeCartridge.card.data.extensions?.byobu)?<select aria-label="本編・ログ切替" style={{minWidth:55,maxWidth:'15vw'}} value={activeSession?.id??''} onChange={e=>toggle('ログ',()=>void selectSession(e.target.value))}>
           <option value="">本編台本</option>{sessions.map((s,i)=><option key={s.id} value={s.id}>ログ {i+1}：{s.title}</option>)}
         </select>:null}
+        {episodeHere?<span className="episode-mark">回想</span>:null}
         <span
           data-i18n-ignore=""
           style={{
@@ -137,15 +146,15 @@ export const ViewerBar: React.FC<{materials:boolean;setMaterials:(open:boolean)=
             textOverflow: 'ellipsis',
           }}
         >
-          {activeCartridge.name}
+          {episodeHere?episodeTitle:activeCartridge.name}
         </span>
       </div>
 
       <nav className="work-actions" aria-label="作品ツール">
         {canEditByobu&&<>
-          <IconButton icon="script" label="台本" title="台本編集" aria-expanded={scriptOpen} disabled={!!castTurn&&!scriptOpen} onClick={()=>toggle('台本',()=>openScript(stagePosition?.owner===activeCartridge?stagePosition.index:0))} onPointerEnter={()=>preload('台本')} onPointerDown={()=>preload('台本')} onFocus={()=>preload('台本')} />
+          <IconButton icon="script" label="台本" title="台本編集" aria-expanded={scriptOpen} disabled={!!castTurn&&!scriptOpen} onClick={()=>toggle('台本',()=>openScript(lineNow()))} onPointerEnter={()=>preload('台本')} onPointerDown={()=>preload('台本')} onFocus={()=>preload('台本')} />
           <IconButton icon="stage" label="演出" title={stage?'演出編集':'再生を止めて舞台を表示してください'} aria-expanded={editing} disabled={!stage} onClick={()=>toggle('演出',()=>stage?.())} onPointerEnter={()=>preload('演出')} onPointerDown={()=>preload('演出')} onFocus={()=>preload('演出')} />
-          <IconButton icon="sound" label="音響" title="音響編集" aria-expanded={mixing} disabled={!!castTurn&&!mixing} onClick={()=>toggle('音響',()=>setSoundLine(stagePosition?.owner===activeCartridge?stagePosition.index:0))} onPointerEnter={()=>preload('音響')} onPointerDown={()=>preload('音響')} onFocus={()=>preload('音響')} />
+          <IconButton icon="sound" label="音響" title="音響編集" aria-expanded={mixing} disabled={!!castTurn&&!mixing} onClick={()=>toggle('音響',()=>setSoundLine(lineNow()))} onPointerEnter={()=>preload('音響')} onPointerDown={()=>preload('音響')} onFocus={()=>preload('音響')} />
           <IconButton icon="assets" label="素材" title="素材管理" aria-expanded={materials} disabled={!!castTurn&&!mixing} onClick={()=>toggle('素材',()=>setMaterials(true))} onPointerEnter={()=>preload('素材')} onPointerDown={()=>preload('素材')} onFocus={()=>preload('素材')} />
           <IconButton icon="cast" label="人物" title="人物管理" aria-expanded={castOpen} disabled={!!castTurn&&!mixing} onClick={()=>toggle('人物',()=>setCastOpen(true))} onPointerEnter={()=>preload('人物')} onPointerDown={()=>preload('人物')} onFocus={()=>preload('人物')} />
         </>}

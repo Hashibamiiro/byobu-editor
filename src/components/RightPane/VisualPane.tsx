@@ -48,6 +48,9 @@ import { InteractiveBoardView } from './InteractiveBoardView';
 import { WorldAxisBar, type AxisRenderSurface } from './WorldAxisBar';
 import { WorldSceneStage } from './WorldSceneStage';
 import { closeScene, enterScene, useWorldScene } from '../../store/worldScene';
+import { openEpisode, shelfOf, useEpisodes } from '../../store/episodes';
+import { shelfGroups, type StageWork } from '../../core/episodes';
+import { MemoryBoard } from './MemoryBoard';
 import { openTo } from '../../core/cutFrame';
 // Keep the outgoing portrait and caption together while the slot collapses.
 function PortraitSlot(props: React.ComponentProps<'figure'> & {'data-portrait':string}) {
@@ -77,7 +80,19 @@ function PortraitSlot(props: React.ComponentProps<'figure'> & {'data-portrait':s
   return <figure {...props} ref={frame} data-portrait={shown['data-portrait']}>{shown.children}</figure>;
 }
 
+/** What the stage shows while an episode is played: that, and nothing of the chat or the axes around it. */
+function onStage(now: ReturnType<typeof useViewerStore.getState>, work: StageWork | undefined): ReturnType<typeof useViewerStore.getState> {
+  if (!work) return now;
+  const script = work.card.data.extensions?.byobu;
+  return {
+    ...now, activeCartridge: work, activeSession: null, nativeStage: nativeVars(script), chatMode: false, chatStageSnapshot: null, leftViewMode: 'story', activeBoardId: null,
+    clothingConfirmed: {}, clothingPreview: null, scenePreview: null, sceneConfirmed: null, syncOverrideImage: '', worldAxesState: {}, worldAxesPreview: {}, portraitSel: {}, actSel: {},
+    getMergedVars: () => ({ ...(nativeVars(script, now.stagePosition?.owner === work ? now.stagePosition.index : -1) ?? {}), ...now.localVarOverrides }),
+  };
+}
+
 export const VisualPane: React.FC = () => {
+  const episode = useEpisodes((s) => s.open?.work), remembering = useEpisodes((s) => s.board && !s.open);
   const isMobile = useIsMobile();
   const [clean,setClean]=React.useState(false);
   const row=React.useRef<HTMLDivElement>(null);
@@ -139,7 +154,7 @@ export const VisualPane: React.FC = () => {
     boardEditorOpen,
     worldAxesState,
     worldAxesPreview,
-  } = useViewerStore();
+  } = onStage(useViewerStore(), episode);
   const [rosterPreviewAsset, setRosterPreviewAsset] = React.useState('');
   const [showAxesWhileEditing, setShowAxesWhileEditing] = React.useState(false);
   React.useEffect(() => {
@@ -309,7 +324,7 @@ export const VisualPane: React.FC = () => {
   // Phase 4.0a/4.0b/4.1a: Roster preview & unified surface-scoped world axis image override
   // The script decides the backdrop; only while chatting does the last confirmed
   // board action of this session sit on top of it.
-  const backdropSession=useSessionBackdrop();
+  const sessionBackdrop=useSessionBackdrop(), backdropSession=episode?null:sessionBackdrop;
   const bg=nativeStage?applySessionBackdrop(backdropAt(script,activeIndex,renderTiming),backdropSession):'';
   // "Backdrop only" stays available while the current moment happens to be empty.
   const bgMode=!!nativeStage&&(hasBackdrop(script)||!!backdropSession);
@@ -318,7 +333,7 @@ export const VisualPane: React.FC = () => {
     () => (activeCartridge ? extractWorldManifest(activeCartridge.card) : null),
     [activeCartridge],
   );
-  const engineImage = useViewerStore((s) => s.engineImage);
+  const engineImage = useViewerStore((s) => (episode ? null : s.engineImage));
   const engineUi = useViewerStore((s) => s.engineUi);
   const setCurrentVisualSurface = useViewerStore((s) => s.setCurrentVisualSurface);
   // Scenes are entered from the picture of their character.
@@ -328,6 +343,9 @@ export const VisualPane: React.FC = () => {
   const picturedActor = leftViewMode === 'roster' ? rosterSelectedId : viewMode === 'char_portrait' ? getVar(vars, `fuf_sn${activeCharSlot || 1}`) : '';
   const enterable = picturedActor && !castTurn && !previewActive && !activeBoardId && Object.hasOwn(persistedScript?.cast ?? {}, picturedActor)
     ? (worldManifest?.scenes ?? []).filter((s) => s.actor === picturedActor) : [];
+  const memories = useViewerStore((s) => s.memories);
+  const shelf = React.useMemo(() => (episode ? [] : shelfOf(activeCartridge, memories)), [episode, activeCartridge, memories]);
+  const remembered = React.useMemo(() => (picturedActor && !castTurn && !previewActive && !activeBoardId ? shelfGroups(shelf, picturedActor) : []), [shelf, picturedActor, castTurn, previewActive, activeBoardId]);
   const currentSurface: AxisRenderSurface = activeBoardId
     ? `board:${activeBoardId}`
     : leftViewMode === 'roster' || viewMode === 'char_portrait'
@@ -800,11 +818,11 @@ export const VisualPane: React.FC = () => {
       )}
 
       {/* Phase 4.0a/4.0b: 汎用ピン付きマップ／カード一覧ボード */}
-      {activeBoardId ? <InteractiveBoardView /> : null}
+      {activeBoardId ? <InteractiveBoardView /> : remembering ? <MemoryBoard /> : null}
 
       {/* Phase 4.0b: 右ペイン軸・切替バー（表示面・左/右/下ドック・ホバー表示・編集中誤爆防止トグル対応） */}
       {(() => {
-        if (tab || scene) return null;
+        if (tab || scene || episode || remembering) return null;
         const hasAnyAxes =
           (worldManifest?.axes.length ?? 0) > 0 ||
           (engineUi?.axes?.length ?? 0) > 0 ||
@@ -821,6 +839,8 @@ export const VisualPane: React.FC = () => {
                 onSelectActorImage={(asset) => setRosterPreviewAsset(asset)}
                 scenes={enterable}
                 onEnterScene={(s) => enterScene(activeCartridge!.id, s)}
+                memories={remembered}
+                onRemember={(item) => openEpisode(item, false)}
               />
             ) : null}
             {anyEditing && hasAnyAxes ? (

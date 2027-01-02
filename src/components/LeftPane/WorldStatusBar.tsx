@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { useViewerStore } from '../../store/useViewerStore';
 import { extractWorldManifest } from '../../core/interactiveBoard';
+import { closeBoard, closeEpisode, openBoard, shelfOf, useEpisodes } from '../../store/episodes';
 import { changeLayout, useIsMobile, useLayout } from '../../hooks/useIsMobile';
 import { ImageGenFeature, SceneGenFeature, SfxGenFeature } from '../lazyFeatures';
 
@@ -24,6 +25,8 @@ export const WorldStatusBar: React.FC = () => {
   const studioOpen = imageGenOpen || sfxGenOpen || sceneGenOpen;
   const setSfxGenOpen = useViewerStore((s) => s.setSfxGenOpen);
   const isMobile = useIsMobile();
+  const memories = useViewerStore((s) => s.memories), remembering = useEpisodes((s) => s.board || !!s.open), recalling = useEpisodes((s) => !!s.open);
+  const hasMemories = useMemo(() => shelfOf(activeCartridge, memories).length > 0, [activeCartridge, memories]);
   const layout = useLayout();
 
   const world = useMemo(
@@ -108,6 +111,19 @@ export const WorldStatusBar: React.FC = () => {
             onClick={() => setLeftViewMode(leftViewMode === 'roster' ? 'story' : 'roster')}
           >
             人物名簿
+          </button>
+        ) : null}
+
+        {hasMemories || remembering ? (
+          <button
+            type="button"
+            className="byobu-world-pill"
+            data-memory-toggle
+            aria-pressed={remembering}
+            title={recalling ? '元の場所へ戻る' : '残しておいた思い出を並べて見ます'}
+            onClick={() => { if (useEpisodes.getState().open) closeEpisode(true); else if (remembering) closeBoard(); else openBoard(); }}
+          >
+            {recalling ? '✕ 回想' : '回想'}
           </button>
         ) : null}
 

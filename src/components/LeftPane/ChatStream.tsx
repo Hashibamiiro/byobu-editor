@@ -1,4 +1,5 @@
 import {useIsMobile} from '../../hooks/useIsMobile';
+import { isLead, readingTime, voiceLine, type StageWork } from '../../core/episodes';
 import { SoundPlayback } from '../../core/soundPlayback';
 import { db } from '../../db/database';
 import {countdown,isInfoOnlyLine,lineAudioText,audioProgress,previousLineTarget,nextLineTarget} from '../../core/playback';
@@ -24,7 +25,7 @@ import { RangeInput } from '../RangeInput';
 import { stageAt } from '../../core/stage';
 import { setLookPreview } from '../../store/lookPreview';
 import { appearanceAsset } from '../../store/lookPreview';
-import { setCastPreview, clearCastEnded, markCastEnded } from '../../store/castPreview';
+import { setCastPreview, clearCastEnded, markCastEnded, useCastEnd } from '../../store/castPreview';
 import { isVoiceOnlySpeaker } from '../../core/speakerEdit.ts';
 import { parseChatReply } from '../../core/chatStageParser';
 import { ChatScriptShadow, useChatScript } from './ChatScriptShadow';
@@ -111,8 +112,16 @@ function formatProseParagraphs(raw: string): React.ReactNode[] {
   });
 }
 
-const CastStory: React.FC = () => {
-  const { activeCartridge, castTurn, setViewMode, clearScene } = useViewerStore();
+/** `work`: an episode, which is read and played like the script but not edited. `ended`: it was played to its end. */
+export const CastStory: React.FC<{ work?: StageWork; ended?: () => void; head?: React.ReactNode }> = ({ work, ended, head }) => {
+  const { activeCartridge: own, castTurn, setViewMode, clearScene } = useViewerStore();
+  const activeCartridge = work ?? own, reading = !!work;
+  // Takes, checks and lengths are kept by the number of a line; those of an episode are not those of the script.
+  const at = (i: number) => voiceLine(work, i);
+  /** In an episode: lines whose sound cannot be played, and whether none can be made for the others. */
+  const voiceless = React.useRef({ lines: new Set<number>(), made: false, told: '', mute: false });
+  // The stage is cleared at the end, and with it what was said about a missing voice; the reader may want to know still.
+  const finished = () => { ended?.(); if (voiceless.current.told) useViewerStore.setState({ notice: voiceless.current.told }); };
   const script = activeCartridge?.card.data.extensions?.byobu;
   const active = React.useRef<HTMLButtonElement>(null);
   const paused=!!castTurn?.paused;
@@ -193,16 +202,27 @@ const CastStory: React.FC = () => {
 
   const [, refresh] = React.useReducer((i:number)=>i+1,0);
   React.useEffect(()=>ttsClient.setCallbacks({onStatusChange:refresh}),[]);
+  const begin=React.useRef<()=>void>(()=>{}), ready0=reading&&!ttsClient.loadingAudio;
+  React.useEffect(()=>{ if(ready0)begin.current(); },[ready0]);
   React.useEffect(() => {
     active.current?.scrollIntoView({block:'nearest'});
   }, [castTurn?.index]);
   React.useLayoutEffect(()=>{
     if(soundOpen)dock.current?.parentElement?.querySelector('.sound-index[aria-current="true"]')?.scrollIntoView({block:'nearest'});
   },[soundLine,soundOpen]);
-  React.useEffect(() => () => {
-    if (useViewerStore.getState().castTurn) clearScene();
-    clearCastEnded();
-  }, [activeCartridge, clearScene]);
+  React.useEffect(() => () => { if (useViewerStore.getState().castTurn) clearScene(); }, [activeCartridge, clearScene, reading]);
+  React.useEffect(() => {
+    // While developing, React takes every effect back once as soon as it has run: what closing an episode has just restored stays.
+    let begun = false; queueMicrotask(() => { begun = true; });
+    return () => { if (begun && !reading) clearCastEnded(); };
+  }, [reading]);
+  // Who has gone at the end of a line stays gone as long as the script is the same, also when a memory or something else of the work is saved.
+  const played = React.useRef({ id: activeCartridge?.id, script });
+  React.useEffect(() => {
+    const was = played.current; played.current = { id: activeCartridge?.id, script };
+    if (reading || !useCastEnd.getState().end || (was.id === activeCartridge?.id && was.script === script)) return;
+    if (was.id !== activeCartridge?.id || JSON.stringify(was.script) !== JSON.stringify(script)) clearCastEnded();
+  }, [activeCartridge, script, reading]);
   if (!script?.lines.length) return null;
   const ownerId = activeCartridge?.id ?? '';
   const { cast, lines } = script;
@@ -210,8 +230,8 @@ const CastStory: React.FC = () => {
   const audioTexts=lines.map(lineAudioText);
   const jobs=lines.map((l,i)=>({voice:cast[l.speaker]?.voice??'',text:audioTexts[i],quoteIndex:i}));
   // Pending/unreviewed lines stay blocked even when a shared standard cache chunk exists.
-  const stale=jobs.map(j=>!infoOnly[j.quoteIndex]&&ttsClient.isStaleLine(j.quoteIndex));
-  const origins=jobs.map((j,i)=>infoOnly[j.quoteIndex]?'info':stale[i]?'generated':source(!!ttsClient.chosen(j.quoteIndex),lines[j.quoteIndex].audioParts));
+  const stale=jobs.map(j=>!infoOnly[j.quoteIndex]&&ttsClient.isStaleLine(at(j.quoteIndex)));
+  const origins=jobs.map((j,i)=>infoOnly[j.quoteIndex]?'info':stale[i]?'generated':source(!!ttsClient.chosen(at(j.quoteIndex)),lines[j.quoteIndex].audioParts));
   const states=jobs.map(({quoteIndex:i,voice,text})=>{
     if(infoOnly[i])return 'info';
     if(stale[i])return 'stale';
@@ -238,7 +258,7 @@ const CastStory: React.FC = () => {
     setLookPreview(null);
     setCastPreview(null);
     clearCastEnded();
-    if(!infoLine && ttsClient.isStaleLine(index)){
+    if(!infoLine && ttsClient.isStaleLine(at(index))){
       if(useViewerStore.getState().castTurn)clearScene(true);
       else mix.stop();
       useViewerStore.setState({notice:`${index+1}行目は本文または話者の変更後に音声を確認していないため再生できません。`});
@@ -255,7 +275,7 @@ const CastStory: React.FC = () => {
         const cand = lines[seekIndex];
         if (isInfoOnlyLine(cand)) { seekIndex++; continue; }
         const candActor = cast[cand.speaker];
-        const candAudio = !!ttsClient.chosen(seekIndex) || (!!cand.audioParts?.length && source(false, cand.audioParts) === 'embedded');
+        const candAudio = reading || !!ttsClient.chosen(at(seekIndex)) || (!!cand.audioParts?.length && source(false, cand.audioParts) === 'embedded');
         if (candActor && (candActor.voice || candAudio)) break;
         seekIndex++;
       }
@@ -286,14 +306,17 @@ const CastStory: React.FC = () => {
         else {
           useViewerStore.setState({stagePosition:{owner:activeCartridge!,index}});
           clearScene(true);
+          finished();
         }
       } else clearScene(true);
       return;
     }
     const actor = cast[line.speaker];
     const speakText = audioTexts[index];
-    const hasAudio = !!ttsClient.chosen(index) || (!!line.audioParts?.length && source(false, line.audioParts) === 'embedded');
-    if (!actor || (!actor.voice && !hasAudio)) {
+    const hasAudio = !!ttsClient.chosen(at(index)) || (!!line.audioParts?.length && source(false, line.audioParts) === 'embedded');
+    // In an episode everything is read: what has no voice stays for as long as it takes to read.
+    const silent = reading && (voiceless.current.lines.has(index) || (!hasAudio && (!actor?.voice || voiceless.current.made)));
+    if (!silent && (!actor || (!actor.voice && !hasAudio))) {
       if (continuous && index + 1 < lines.length) {
         play(index + 1, true, run);
         return;
@@ -313,19 +336,7 @@ const CastStory: React.FC = () => {
     const current = () => useViewerStore.getState().castTurn === turn;
     useViewerStore.setState({castTurn:turn, stagePosition:{owner:activeCartridge,index}});
     let over = false;
-    const unsubscribe = ttsClient.bindTurn({
-      speaker: line.speaker,
-      // Something else speaks now: the play is over, not waiting for a line that never ends.
-      onRelease: () => { if (!over && current()) clearScene(true); },
-      onPlaybackStart: () => {
-        if (!current()) return;
-        turn.cameraStart??=ttsClient.cameraClock;
-        turn.playing = true;
-        useViewerStore.setState({castTurn:turn});
-      },
-      onLineEnd: () => {
-        over = true;
-        unsubscribe();
+    const lineEnd = () => {
         if (!current()) return;
         // The speech has actually finished (not paused/aborted): apply the
         // line's end cues before the next line or final stop.
@@ -338,6 +349,7 @@ const CastStory: React.FC = () => {
               // Keep the final line (with its applied afterCast) on stage.
               useViewerStore.setState({stagePosition:{owner:activeCartridge!,index}});
               clearScene(true);
+              finished();
             }
           } else clearScene(true);
         };
@@ -350,11 +362,44 @@ const CastStory: React.FC = () => {
         const leave = ttsClient.bindTurn({ onRelease: () => { if (!gone && current()) clearScene(true); } });
         turn.timer=countdown( Math.min(5000,Math.max(0,frame.art.exitMs??frame.art.ms??600))+40,()=>{ gone = true; leave(); finish(); });
         if(turn.paused)turn.timer.pause();
+    };
+    const quiet = silent && !voiceless.current.mute && !!script.sounds?.some((s) => s.enabled);
+    if (silent && !quiet) {
+      turn.playing = true;
+      turn.timer = countdown(readingTime(line.text), lineEnd);
+      useViewerStore.setState({castTurn:turn});
+      return;
+    }
+    const unsubscribe = ttsClient.bindTurn({
+      speaker: quiet ? undefined : line.speaker,
+      // Something else speaks now: the play is over, not waiting for a line that never ends.
+      onRelease: () => { if (!over && current()) clearScene(true); },
+      onPlaybackStart: () => {
+        if (!current()) return;
+        turn.cameraStart??=ttsClient.cameraClock;
+        turn.playing = true;
+        useViewerStore.setState({castTurn:turn});
+      },
+      onLineEnd: () => {
+        over = true;
+        unsubscribe();
+        lineEnd();
       },
       onError: message => {
         over = true;
         unsubscribe();
         if (!current()) return;
+        if (quiet) { voiceless.current.mute = true; ttsClient.cancelTurn(true); play(index, continuous, run); return; }
+        if (reading && !voiceless.current.lines.has(index)) {
+          // The memory goes on without the voice: of this line, or of all that would have to be made.
+          voiceless.current.lines.add(index);
+          if (!hasAudio) voiceless.current.made = true;
+          ttsClient.cancelTurn(true);
+          play(index, continuous, run);
+          voiceless.current.told = t('声を再生できないため、文字だけで続けます。（{0}）',[ui(message)]);
+          useViewerStore.setState({notice:voiceless.current.told});
+          return;
+        }
         clearScene(true); useViewerStore.setState({notice:message});
       }
     }, script.sounds?.length && activeCartridge ? async ctx=>{
@@ -365,15 +410,17 @@ const CastStory: React.FC = () => {
       }, continuous && index+1<lines.length,n=>{
         const l=script.lines[n-1];
         if(isInfoOnlyLine(l))return 0;
-        return ttsClient.knownSeconds(ctx,n-1,l.audioParts,script.cast[l.speaker].voice,lineAudioText(l));
+        return ttsClient.knownSeconds(ctx,at(n-1),l.audioParts,script.cast[l.speaker].voice,lineAudioText(l));
       });
       return (duration,last)=>mix.start(ctx,duration,last);
     } : undefined);
-    const chosen=ttsClient.chosen(index);
+    if(quiet){void ttsClient.playQuiet(at(index),readingTime(line.text));return;}
+    const chosen=ttsClient.chosen(at(index));
     if(chosen) void ttsClient.playTake(chosen);
-    else if(source(false,line.audioParts)==='embedded')void ttsClient.playPacked(index,line.audioParts!);
-    else void ttsClient.speak(actor.voice,speakText,index);
+    else if(source(false,line.audioParts)==='embedded')void ttsClient.playPacked(at(index),line.audioParts!);
+    else void ttsClient.speak(actor.voice,speakText,at(index));
   };
+  begin.current=()=>play(0,true);
   const style: React.CSSProperties = {color:'var(--fuf-text)',background:'var(--fuf-surface2)',border:'1px solid var(--fuf-border)',borderRadius:8,padding:'6px 10px',cursor:'pointer'};
   const pos=Math.max(0,Math.min(soundLine ?? castTurn?.index ?? cursor,lines.length-1));
   const seek=(index:number)=>{
@@ -405,11 +452,11 @@ const CastStory: React.FC = () => {
   };
   const label=castTurn ? paused?'再開':'一時停止' : pos?'ここから再生':'通し再生';
   const openEditor=(i:number)=>{
-    if(ttsClient.loadingAudio||isInfoOnlyLine(lines[i]))return;
+    if(reading||ttsClient.loadingAudio||isInfoOnlyLine(lines[i]))return;
     clearScene(true);seek(i);setEditor(i);
   };
   const lineEdit=(index:number,script:boolean)=>{
-    if(ttsClient.loadingAudio||packing)return;
+    if(reading||ttsClient.loadingAudio||packing)return;
     if(isInfoOnlyLine(lines[index]))return;
     cancelPendingSeek();
     if(script&&castTurn)clearScene(true);
@@ -417,7 +464,7 @@ const CastStory: React.FC = () => {
   };
   // 台本編集からの手動依頼で、既存のテイク編集をその行で開く（音声は生成しない）。
   React.useEffect(()=>{
-    if(takeLine===null||takeLine>=lines.length)return;
+    if(reading||takeLine===null||takeLine>=lines.length)return;
     if(useSoundNav.getState().line!==null)return;
     if(ttsClient.loadingAudio)return;
     useScriptNav.setState({takeLine:null});
@@ -433,7 +480,7 @@ const CastStory: React.FC = () => {
     const backward=previousLineTarget(lines,livePos,i=>{
       const line=lines[i];
       const actor=cast[line.speaker];
-      const candAudio=!!ttsClient.chosen(i)||(!!line.audioParts?.length&&source(false,line.audioParts)==='embedded');
+      const candAudio=reading||!!ttsClient.chosen(at(i))||(!!line.audioParts?.length&&source(false,line.audioParts)==='embedded');
       return !!actor&&(!!actor.voice||candAudio);
     });
     if(!backward)return;
@@ -449,7 +496,7 @@ const CastStory: React.FC = () => {
     const forward=nextLineTarget(lines,livePos,i=>{
       const line=lines[i];
       const actor=cast[line.speaker];
-      const candAudio=!!ttsClient.chosen(i)||(!!line.audioParts?.length&&source(false,line.audioParts)==='embedded');
+      const candAudio=reading||!!ttsClient.chosen(at(i))||(!!line.audioParts?.length&&source(false,line.audioParts)==='embedded');
       return !!actor&&(!!actor.voice||candAudio);
     });
     if(!forward)return;
@@ -477,11 +524,14 @@ const CastStory: React.FC = () => {
   };
   const posLine=lines[pos];
   const posInfoOnly=isInfoOnlyLine(posLine);
-  const posLabel=`${pos+1} / ${lines.length}　${posInfoOnly?'情報のみ':cast[posLine.speaker]?.name??''}`;
+  const ahead=isLead(lines[0])?1:0;
+  const posLabel=`${Math.max(1,pos+1-ahead)} / ${lines.length-ahead}　${posInfoOnly?'情報のみ':cast[posLine.speaker]?.name??''}`;
   return <><div className={nav?"cue-layout":"story-layout"}>
     {nav&&<div className="cue-key" data-i18n-ignore>{nav.name} ｜ {ui('保存先：')}{nav.range}　{ui('● 1行　◆ 開始　┃ 継続　↩ 基本へ　◇ 境界　◈ 場面＋行')}</div>}
     <div className="byobu-chat-scroll byobu-prose-area">
+    {head}
     {lines.map((line,i)=>{
+      if(isLead(line))return null;
       const infoOnlyLine=isInfoOnlyLine(line);
       const actor=cast[line.speaker] ?? {name:'',slot:0,voice:''};
       const speakText=audioTexts[i]; const selected=castTurn?.index===i;
@@ -489,7 +539,7 @@ const CastStory: React.FC = () => {
       const mark=nav?.rows[i];
       const blocked=stale[i];
       const originLabel=infoOnlyLine?'情報のみ':ui(({take:'採用テイク',embedded:'同梱音声',generated:'標準音声'} as Record<string,string>)[origins[i]] ?? '');
-      const hint=ui(stackedLayout?'長押しで音声編集':'右クリックで音声編集・左長押しで台本編集・タッチ長押しで音声編集');
+      const hint=reading?ui('ダブルクリックでここから再生'):ui(stackedLayout?'長押しで音声編集':'右クリックで音声編集・左長押しで台本編集・タッチ長押しで音声編集');
       const buttonTitle=infoOnlyLine
         ? `情報のみ（音声なし）・${hint}`
         : blocked
@@ -516,7 +566,7 @@ const CastStory: React.FC = () => {
             {/^\s*[「『“‘«"']/.test(line.text)?' ':'「'}
             <StoryText text={line.text}/>
             {/^\s*[「『“‘«"']/.test(line.text)?null:'」'}
-          </>) : (<StoryText text={line.text}/>)}
+          </>) : (<>{reading&&line.speaker!=='narrator'&&actor.name?<span className="audio-line-speaker" data-i18n-ignore="">{actor.name}</span>:null}<StoryText text={line.text}/></>)}
         </span>
       </div>;
     })}
@@ -540,7 +590,7 @@ const CastStory: React.FC = () => {
   </section> : <section ref={dock} data-paused={paused} data-minimal={minimalDock?'true':undefined} className={`audio-dock${minimalDock?' audio-dock--minimal':''}`} {...(nav?{inert:''}:{})} aria-label="音声コントロール">
     {minimalDock ? (
       <div className="audio-dock-minimal-row">
-        <span className="audio-dock-minimal-pos" title={posLabel}>{pos+1}/{lines.length} {posInfoOnly?'情報のみ':cast[posLine.speaker]?.name??''}</span>
+        <span className="audio-dock-minimal-pos" title={posLabel}>{Math.max(1,pos+1-ahead)}/{lines.length-ahead} {posInfoOnly?'情報のみ':cast[posLine.speaker]?.name??''}</span>
         <div className="audio-controls audio-controls--minimal">
           <button hidden data-first-line title="最初に戻る" disabled={!pos&&!castTurn} onClick={goHome}>↺</button>
           <button data-prev-line title="前の台詞" disabled={!pos} onClick={()=>playPrevious()}>◀</button>
@@ -563,18 +613,18 @@ const CastStory: React.FC = () => {
       <>
         <div className="audio-track"><b>{posLabel}</b>
         <RangeInput type="range" aria-label="台詞位置" min={0} max={lines.length-1} value={pos} onChange={e=>seek(Number(e.target.value))}/>
-        {!castTurn && <label title="この作品の生成音声をブラウザに保存します。端末保存済みの音声は制作バックアップZIPに含まれます。軽量JSONには含まれません。OFFでも保存済みの音声は残ります。"><input data-store-audio type="checkbox" checked={ttsClient.saveEnabled} disabled={pending||ttsClient.editingTake||ttsClient.loadingAudio} onChange={e=>void ttsClient.setSaving(e.target.checked)}/>端末保存</label>}
-        {!castTurn && editor===null && ttsClient.hasSaved && <button disabled={pending||ttsClient.loadingAudio} title="この作品の生成音声を削除" onClick={()=>{if(window.confirm('この作品の別テイク・採用設定を含む生成音声を端末から削除して保存をOFFにしますか？ 作品本体は残ります。'))void ttsClient.setSaving(false,true)}} className="erase-voice">削除</button>}
+        {!reading && !castTurn && <label title="この作品の生成音声をブラウザに保存します。端末保存済みの音声は制作バックアップZIPに含まれます。軽量JSONには含まれません。OFFでも保存済みの音声は残ります。"><input data-store-audio type="checkbox" checked={ttsClient.saveEnabled} disabled={pending||ttsClient.editingTake||ttsClient.loadingAudio} onChange={e=>void ttsClient.setSaving(e.target.checked)}/>端末保存</label>}
+        {!reading && !castTurn && editor===null && ttsClient.hasSaved && <button disabled={pending||ttsClient.loadingAudio} title="この作品の生成音声を削除" onClick={()=>{if(window.confirm('この作品の別テイク・採用設定を含む生成音声を端末から削除して保存をOFFにしますか？ 作品本体は残ります。'))void ttsClient.setSaving(false,true)}} className="erase-voice">削除</button>}
         </div>
         <div className="audio-controls">
-          {!castTurn && editor===null && <button data-edit-line-audio title="この行の音声を編集" onClick={()=>openEditor(pos)}>編集</button>}
+          {!reading && !castTurn && editor===null && <button data-edit-line-audio title="この行の音声を編集" onClick={()=>openEditor(pos)}>編集</button>}
           <button data-first-line title="最初に戻る" disabled={!pos&&!castTurn} onClick={goHome}>↺</button>
           <button data-prev-line title="前の台詞" disabled={!pos} onClick={()=>playPrevious()}>◀</button>
           <button hidden data-repeat onClick={()=>playManual(pos,false)}>再生し直す</button>
           <button data-cast-play disabled={ttsClient.loadingAudio} title={label} onClick={toggle}>{paused||!castTurn?'▶ ':'Ⅱ '}{label}</button>
           <button data-next-line title="次の台詞" disabled={pos===lines.length-1} onClick={()=>playNext()}>▶</button>
           <button title="停止" disabled={!castTurn} onClick={stop}>■</button>
-        {!castTurn && editor===null && activeCartridge && ready===audioTotal && <button data-pack disabled={!!packing||pending||ttsClient.loadingAudio} onClick={async()=>{
+        {!reading && !castTurn && editor===null && activeCartridge && ready===audioTotal && <button data-pack disabled={!!packing||pending||ttsClient.loadingAudio} onClick={async()=>{
           const count=(kind:string)=>origins.filter(o=>o===kind).length;
           const infoCount=count('info');
           if(!window.confirm(`${activeCartridge.name}（${lines.length}行）\n採用テイク ${count('take')}行 ／ 同梱 ${count('embedded')}行 ／ 標準 ${count('generated')}行${infoCount?` ／ 情報のみ ${infoCount}行`:''}\n鑑賞用の音声付き.charxを書き出します。未採用テイク・編集履歴・追加モジュールは含みません。`))return;
@@ -587,15 +637,15 @@ const CastStory: React.FC = () => {
             useViewerStore.setState({notice:`ダウンロードを開始しました：${file}（ブラウザのダウンロード一覧をご確認ください）`});
           }catch(e){useViewerStore.setState({notice:e instanceof Error?e.message:'書き出しに失敗しました。'})}finally{setPacking('')}
         }}>{packing||'書き出し'}</button>}
-        {!castTurn && editor===null && <button data-prepare disabled={ttsClient.loadingAudio||(!pending&&ready===audioTotal)}
+        {!reading && !castTurn && editor===null && <button data-prepare disabled={ttsClient.loadingAudio||(!pending&&ready===audioTotal)}
           title="未生成の行を最後まで順番に生成します。待機枠は24件。"
           onClick={()=>prepare()}>
           {pending?'■ 生成中止':ready===audioTotal?'✓ 準備完了':'一括事前生成'} {ready}/{audioTotal}{infoTotal?`（音声${audioTotal}行・情報${infoTotal}行）`:''}
         </button>}
         </div>
         {ttsClient.storageWarning && <div role="alert">{ttsClient.storageWarning}</div>}
-        {!!missing.length&&<div role="status" className="failures">同梱音声が不足しています（{missing.length}行）。素材を含む制作ZIPまたは元の作品を読み込んでください。</div>}
-        {!!failed.length && !castTurn && editor===null && <div className="failures" role="status">
+        {!reading&&!!missing.length&&<div role="status" className="failures">同梱音声が不足しています（{missing.length}行）。素材を含む制作ZIPまたは元の作品を読み込んでください。</div>}
+        {!reading && !!failed.length && !castTurn && editor===null && <div className="failures" role="status">
           <button disabled={pending||ttsClient.loadingAudio} onClick={()=>prepare(true)}>失敗分だけ再試行（{failed.length}行）</button>
           {[...new Set(failed.map(j=>ttsClient.failure(j.voice,audioTexts[j.quoteIndex])))].map(msg=><div key={msg}>{failed.filter(j=>ttsClient.failure(j.voice,audioTexts[j.quoteIndex])===msg).map(j=>j.quoteIndex+1).join('・')}行：{msg}</div>)}
         </div>}
@@ -715,7 +765,7 @@ const InteractiveChatView: React.FC = () => {
         {messages.map((msg, idx) => {
           const key = msg.id ?? String(idx);
           const later = messages.length - 1 - idx;
-          const tools = <MessageTools index={idx} later={later} disabled={chatGenerating} onEdit={() => setEditing(key)} />;
+          const tools = <MessageTools index={idx} id={msg.id ?? `#${idx}`} later={later} disabled={chatGenerating} onEdit={() => setEditing(key)} />;
           const editor = editing === key
             ? <MessageEditor index={idx} message={msg} later={later} disabled={chatGenerating} close={() => setEditing((now) => (now === key ? null : now))} />
             : null;

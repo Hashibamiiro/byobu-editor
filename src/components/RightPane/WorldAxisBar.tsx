@@ -16,6 +16,8 @@ import {
 } from '../../core/interactiveBoard';
 
 import type { WorldScene } from '../../core/worldScene';
+import type { shelfGroups, ShelfItem } from '../../core/episodes';
+import { MemoryMenu } from './MemoryMenu';
 
 export type AxisRenderSurface = 'stage' | 'cutin' | 'solo' | `board:${string}`;
 
@@ -27,7 +29,10 @@ export const WorldAxisBar: React.FC<{
   /** Scenes of the character in the picture; their buttons stand first at the left. */
   scenes?: ReadonlyArray<WorldScene>;
   onEnterScene?: (scene: WorldScene) => void;
-}> = ({ surface = 'stage', targetActorId, onSelectActorImage, selectedActorImage, scenes = [], onEnterScene }) => {
+  /** What there is to remember with that character, under its headings. */
+  memories?: ReturnType<typeof shelfGroups>;
+  onRemember?: (item: ShelfItem) => void;
+}> = ({ surface = 'stage', targetActorId, onSelectActorImage, selectedActorImage, scenes = [], onEnterScene, memories = [], onRemember }) => {
   const activeCartridge = useViewerStore((s) => s.activeCartridge);
   const leftViewMode = useViewerStore((s) => s.leftViewMode);
   const worldAxesState = useViewerStore((s) => s.worldAxesState);
@@ -235,7 +240,7 @@ export const WorldAxisBar: React.FC<{
 
   const showRosterImages = leftViewMode === 'roster' && surface === 'solo' && actorImages.length > 0;
 
-  if (!showRosterImages && visibleAxes.length === 0 && visibleButtons.length === 0 && scenes.length === 0) return null;
+  if (!showRosterImages && visibleAxes.length === 0 && visibleButtons.length === 0 && scenes.length === 0 && memories.length === 0) return null;
 
   const groupedAxes: Record<WorldAxisDock, Array<{ axis: WorldAxis; opts: WorldAxisOption[] }>> = {
     bottom: [],
@@ -291,8 +296,8 @@ export const WorldAxisBar: React.FC<{
     const dockButtons = groupedButtons[dock];
     const includeRoster = dock === 'bottom' && showRosterImages;
     const showConfirmHere = confirmHostDock === dock && allPendingAxes.length > 0;
-    const dockScenes = dock === 'left' ? scenes : [];
-    if (!includeRoster && dockAxes.length === 0 && dockButtons.length === 0 && dockScenes.length === 0 && !showConfirmHere) {
+    const dockScenes = dock === 'left' ? scenes : [], remember = dock === 'left' && memories.length > 0;
+    if (!includeRoster && dockAxes.length === 0 && dockButtons.length === 0 && dockScenes.length === 0 && !remember && !showConfirmHere) {
       return null;
     }
 
@@ -301,6 +306,7 @@ export const WorldAxisBar: React.FC<{
       !showConfirmHere &&
       dockButtons.length === 0 &&
       dockScenes.length === 0 &&
+      !remember &&
       dockAxes.length > 0 &&
       dockAxes.every(({ axis }) => axis.reveal === 'hover');
 
@@ -318,6 +324,7 @@ export const WorldAxisBar: React.FC<{
             {s.label}
           </button>
         ))}
+        {remember ? <MemoryMenu groups={memories} onPlay={(item) => onRemember?.(item)} /> : null}
         {includeRoster ? (
           <div className="byobu-axis-row">
             <span className="byobu-axis-label">差分</span>

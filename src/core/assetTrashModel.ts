@@ -5,6 +5,7 @@ import { nativeVars } from './native.ts';
 import { collectEngineAssetRefs, collectWorldAudioRefs, collectWorldImageRefs } from './interactiveBoard.ts';
 import { WARDROBE_KEYS } from './appearance.ts';
 import { declaredAssets, missingAliases } from './assetAliases.ts';
+import { episodeAssets, readEpisode, workEpisodes, type Episode } from './episodes.ts';
 import { AUDIO_EXT_MIMES, audioMimeForExt, audioMimeForFile } from './audioMime.ts';
 export { AUDIO_EXT_MIMES };
 
@@ -53,6 +54,7 @@ export type SoundTrackLike = {
 export type SessionLike = {
   messages?: Array<{ data?: unknown; role?: unknown; time?: unknown }>;
   scriptstate?: Record<string, unknown>;
+  episode?: unknown;
 };
 
 export type DeleteCheck = { ok: boolean; usages: string[]; reason?: string };
@@ -307,9 +309,15 @@ function addVariableTokens(map: Map<string, string[]>, raw: string | undefined, 
   }
 }
 
+function addEpisode(map: Map<string, string[]>, episode: Episode, what: string) {
+  for (const name of episodeAssets(episode)) pushUsage(map, name, `${what}「${episode.title}」`);
+}
+
 function addSessionTokens(map: Map<string, string[]>, sessions: SessionLike[] | undefined, label: string) {
   for (const session of sessions ?? []) {
     if (!session) continue;
+    const kept = session.episode ? readEpisode(session.episode) : null;
+    if (kept) addEpisode(map, kept, '思い出');
     if (session.scriptstate && typeof session.scriptstate === 'object') {
       for (const value of Object.values(session.scriptstate)) {
         if (typeof value === 'string' && value.trim()) {
@@ -406,6 +414,7 @@ export function assetUsages(
     addSoundTracks(map, Array.isArray(script.sounds) ? script.sounds : undefined);
     addSoundTracks(map, rows);
   }
+  for (const episode of workEpisodes(card)) addEpisode(map, episode, '作品の思い出');
   if (data?.extensions?.byobuWorld) {
     for (const ref of [...collectWorldImageRefs(data.extensions.byobuWorld), ...collectWorldAudioRefs(data.extensions.byobuWorld)]) {
       pushUsage(map, ref.asset, ref.label);
@@ -501,13 +510,15 @@ export function canDeleteAsset(
   return { ok: true, usages: [], reason: undefined };
 }
 
-export function tracksForAsset(card: any, rows: SoundTrackLike[] | undefined, name: string): SoundTrackLike[] {
+export function tracksForAsset(card: any, rows: SoundTrackLike[] | undefined, name: string, sessions?: SessionLike[]): SoundTrackLike[] {
   const script = card?.data?.extensions?.byobu;
   const saved = Array.isArray(script?.sounds) ? script.sounds : [];
   // A scene may use part of a sound, too; a replacement has to be long enough for it.
   const voices = collectWorldAudioRefs(card?.data?.extensions?.byobuWorld)
     .map(({ asset, startMs, endMs }) => ({ asset, trimStartMs: startMs, trimEndMs: endMs }) as SoundTrackLike);
-  return [...saved, ...(rows ?? []), ...voices].filter((t: SoundTrackLike) => t && t.asset === name);
+  const own = (sessions ?? []).flatMap((s) => (s?.episode ? readEpisode(s.episode) ?? [] : []));
+  const remembered = [...workEpisodes(card), ...own].flatMap((e) => (e.script.sounds ?? []) as SoundTrackLike[]);
+  return [...saved, ...(rows ?? []), ...remembered, ...voices].filter((t: SoundTrackLike) => t && t.asset === name);
 }
 
 export type TrimRange =

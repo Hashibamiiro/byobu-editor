@@ -58,7 +58,7 @@ test('ChatStream resolves manual backward separately from forward playback and n
   assert.ok(backward.length > 0, 'playPrevious implementation is present');
   assert.match(backward, /cancelPendingSeek\(\);/);
   assert.match(backward, /previousLineTarget\(lines,\s*livePos,\s*i=>\{/);
-  assert.match(backward, /ttsClient\.chosen\(i\)/);
+  assert.match(backward, /ttsClient\.chosen\(at\(i\)\)/);
   assert.match(backward, /candAudio/);
   assert.match(backward, /actor\.voice\s*\|\|\s*candAudio/);
   assert.match(backward, /if\s*\(backward\.voiced\)\s*play\(backward\.index,\s*true\);/);

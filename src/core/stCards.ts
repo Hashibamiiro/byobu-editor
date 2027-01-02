@@ -791,6 +791,7 @@ const INTERNAL_EXTENSION_KEYS = new Set([
   'byobuLore',
   'byobuRegex',
   'byobuTerms',
+  'byobuEpisodes',
   'stCard',
 ]);
 

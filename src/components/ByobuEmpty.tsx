@@ -685,7 +685,7 @@ export const ByobuEmpty: React.FC = () => {
                 <label style={{display:'block',paddingBlock:6}}><input type="checkbox" data-project-take-draft-export checked={projectIncludeTakeDraft} disabled={busy} onChange={e=>setProjectIncludeTakeDraft(e.target.checked)} /> 読み上げ下書きを含める</label>
                 <label>
                   <input type="checkbox" checked={logs} disabled={busy} onChange={(e) => setLogs(e.target.checked)} />
-                  この作品の会話ログをすべて含める
+                  この作品の会話ログと自分の思い出をすべて含める
                 </label>
                 <p>
                   <button type="button" disabled={busy} onClick={() => void save(cartridges.find((c) => c.id === target)!.name)}>.byobu を保存</button>{' '}
@@ -977,7 +977,7 @@ export const ByobuEmpty: React.FC = () => {
                     : '選択作品バックアップ'}
                 {opened.info.exportedAt ? `・書き出し ${opened.info.exportedAt.slice(0, 10)}` : ''}
                 <br />
-                作品 {opened.info.works.length}件・素材 {opened.info.assetCount}件・ログ {opened.info.sessionCount}件・
+                作品 {opened.info.works.length}件・素材 {opened.info.assetCount}件・ログ {opened.info.sessionCount}件・{opened.info.memoryCount ? <span data-backup-memories>{paperLabel('自分の思い出 {0}件・', [opened.info.memoryCount])}</span> : null}
                 音声/制作記録 {opened.info.audioCount}件・設定 {opened.info.prefsCount}件
                 <br />素材の表示名・メモ：{opened.info.includeMeta ? '収録' : 'なし'} ／ 素材のごみ箱：{opened.info.includeTrash ? '収録' : 'なし'} ／ <span data-take-draft-preview data-included={opened.info.includeTakeDraft ? 'true' : 'false'} data-count={opened.info.takeDraftCount ?? 0}>読み上げ下書き：{opened.info.includeTakeDraft ? `収録（${opened.info.takeDraftCount ?? 0}件）` : 'なし'}</span>
                 <br /><span

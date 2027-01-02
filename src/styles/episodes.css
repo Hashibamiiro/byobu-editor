@@ -1,0 +1,47 @@
+/* Episodes: the board of memories, the menu of one character, and the form that keeps them. */
+/* Within the lines, so that the grid of the pane stays as it is; it stays in sight while they are scrolled. */
+.episode-head { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; padding: 6px 10px; border: 1px solid var(--fuf-border); border-radius: 9px; background: color-mix(in srgb, var(--fuf-accent) 12%, var(--fuf-bg)); }
+.byobu-chat-scroll:has(> .episode-head) { scroll-padding-top: 58px; }
+.episode-head strong { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.episode-head button { flex: none; min-height: 34px; }
+.episode-mark { flex: none; padding: 2px 9px; border: 1px solid var(--fuf-accent); border-radius: 999px; color: var(--fuf-accent); font-size: 11px; font-weight: 700; }
+.episode-day { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--fuf-prose); font-size: 12px; }
+
+.memory-board { overflow-y: auto; }
+.memory-board-name { align-self: center; margin-right: 4px; font-size: 14px; }
+.memory-card .byobu-board-card-thumb { display: block; padding: 0; border: 0; color: inherit; font: inherit; cursor: pointer; }
+.memory-card .byobu-board-card-thumb img { object-position: 50% 12%; transition: transform 220ms ease; }
+.memory-card .byobu-board-card-thumb:hover img { transform: scale(1.03); }
+.memory-card .byobu-board-card-thumb::after { content: '▶'; position: absolute; left: 8px; bottom: 8px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(16, 15, 22, 0.78); color: #f4ecd8; font-size: 13px; }
+.memory-card .byobu-board-card-thumb:focus-visible { outline: 2px solid var(--fuf-accent); outline-offset: -2px; }
+.memory-card .byobu-board-card-head strong { overflow-wrap: anywhere; }
+.memory-card .byobu-board-card-foot { flex-wrap: wrap; gap: 6px; margin-top: auto; }
+.memory-card .byobu-board-card-foot button { min-height: 32px; }
+.memory-card .byobu-board-card-badge { max-width: calc(100% - 12px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.memory-blank { display: grid; place-items: center; width: 100%; height: 100%; color: var(--fuf-accent); font-size: 34px; opacity: 0.55; }
+.memory-none { margin: 0; padding: 28px 16px; color: var(--fuf-prose); font-size: 13px; line-height: 1.7; text-align: center; }
+
+.memory-menu, .memory-menu-list { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+/* As wide as the bar is without it: a long title goes on in the next line. Alone in the bar, it has a width of its own, open or not. */
+.byobu-axis-bar > .memory-menu { width: 0; min-width: 100%; }
+.byobu-axis-bar > .memory-menu:only-child { width: 168px; max-width: 100%; min-width: 0; }
+.memory-menu-list { min-width: 0; padding-left: 8px; border-left: 2px solid color-mix(in srgb, var(--fuf-accent) 55%, transparent); }
+.memory-menu .byobu-axis-btn { box-sizing: border-box; min-width: 0; min-height: 36px; white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.memory-menu-text { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+.memory-menu small { opacity: 0.75; font-size: 10.5px; }
+
+.keep-form { display: flex; flex-direction: column; gap: 10px; padding: 12px 14px 14px; }
+.keep-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 12px; color: var(--fuf-prose); }
+.keep-form input:not([type='radio']), .keep-form select { box-sizing: border-box; width: 100%; min-width: 0; min-height: 36px; padding: 6px 9px; border: 1px solid var(--fuf-border); border-radius: 7px; background: var(--fuf-surface2); color: var(--fuf-text); font: inherit; font-size: 13px; }
+.keep-lines { max-height: 30vh; margin: 0; padding: 8px 10px 8px 34px; overflow-y: auto; border: 1px solid var(--fuf-border); border-radius: 8px; font-size: 12.5px; line-height: 1.65; }
+.keep-lines b { margin-right: 6px; color: var(--fuf-accent); }
+.keep-cover { display: flex; align-items: flex-end; gap: 10px; }
+.keep-cover .keep-field { flex: 1 1 auto; }
+.keep-cover img { flex: 0 0 72px; width: 72px; height: 54px; border-radius: 6px; object-fit: cover; object-position: 50% 12%; }
+.keep-place { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 8px 10px; border: 1px solid var(--fuf-border); border-radius: 8px; font-size: 13px; }
+.keep-place label { display: flex; align-items: center; gap: 8px; min-height: 30px; }
+.keep-note { margin: 0; color: var(--fuf-prose); font-size: 12px; line-height: 1.6; }
+.keep-foot { display: flex; justify-content: flex-end; gap: 8px; }
+.keep-foot button { min-height: 38px; padding: 0 16px; border: 1px solid var(--fuf-border); border-radius: 8px; background: var(--fuf-surface2); color: var(--fuf-text); cursor: pointer; }
+.keep-foot .primary { border-color: var(--fuf-accent); background: var(--fuf-accent); color: var(--fuf-bg); font-weight: 700; }
+.keep-foot button:disabled { opacity: 0.5; cursor: default; }

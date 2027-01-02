@@ -5,6 +5,8 @@ import { db, type AssetTrashRecord } from '../db/database';
 import { assetMeta, moveAssetMeta } from './assetMeta';
 import { sameShownTrash, TRASH_CHANGED } from './shownTrash.ts';
 import { uuid } from './stable';
+import { episodeVoices, readEpisode, workEpisodes } from './episodes.ts';
+import type { SessionRecord } from '../types/storage';
 import { tracksForAsset, checkReplacementTrim, canDeleteAsset, guessMimeForName, workSizeError, type SoundTrackLike } from './assetTrashModel';
 import { audioMimeForExt, audioMimeFromBytes, isRelaxedAudioContainer, videoContainerFromBytes } from './audioMime.ts';
 
@@ -173,15 +175,18 @@ export function referencedAsAudio(
   scenes: unknown,
   rows: SoundTrackLike[] | undefined,
   name: string,
+  sessions?: readonly SessionRecord[],
 ): boolean {
   if (!name) return false;
-  if (tracksForAsset(card, rows, name).length) return true;
+  if (tracksForAsset(card, rows, name, sessions as SessionRecord[] | undefined).length) return true;
   const script = card?.data?.extensions?.byobu;
   if (Array.isArray(script?.lines)) {
     for (const line of script.lines) {
       if (Array.isArray(line?.audioParts) && line.audioParts.includes(name)) return true;
     }
   }
+  const own = (sessions ?? []).flatMap((s) => (s.episode ? readEpisode(s.episode) ?? [] : []));
+  if ([...workEpisodes(card), ...own].some((e) => episodeVoices(e).includes(name))) return true;
   const list = (scenes as { scenes?: unknown } | null | undefined)?.scenes;
   if (Array.isArray(list)) {
     for (const scene of list) {
@@ -224,6 +229,7 @@ export async function inspectRestoreAudio(opts: {
   card?: any;
   scenes?: unknown;
   rows?: SoundTrackLike[];
+  sessions?: readonly SessionRecord[];
 }): Promise<RestoreAudioInfo> {
   const rowKnown = knownMime(opts.blob?.type);
   const magic = await sniffAudioBlob(opts.blob);
@@ -232,7 +238,7 @@ export async function inspectRestoreAudio(opts: {
   const generic = !rowKnown;
   const relaxed = isRelaxedAudioContainer(rowKnown);
   const currentAudio = knownMime(opts.currentMime).startsWith('audio/');
-  const referenced = referencedAsAudio(opts.card, opts.scenes, opts.rows, opts.name);
+  const referenced = referencedAsAudio(opts.card, opts.scenes, opts.rows, opts.name, opts.sessions);
   const nameAudio = guessMimeForName(opts.name).startsWith('audio/');
   const magicAudio = !!magic && (!rowKnown || declaredAudio || relaxed);
   const isAudio = magicAudio || declaredAudio ||
@@ -306,6 +312,7 @@ export async function restoreTrash(
     card: workForRefs?.card,
     scenes: workForRefs?.sceneManifest,
     rows,
+    sessions: await db.sessions.where('cartridgeId').equals(owner).toArray(),
   });
   let duration: number | undefined;
   if (media.isAudio) {
@@ -317,7 +324,7 @@ export async function restoreTrash(
       throw Error('音声を読み取れませんでした。');
     }
   }
-  return withMeta((moved) => db.transaction('rw', db.assets, db.assetTrash, db.cartridges, async () => {
+  return withMeta((moved) => db.transaction('rw', db.assets, db.assetTrash, db.cartridges, db.sessions, async () => {
     const row = await db.assetTrash.get(trashId);
     if (!row || row.owner !== owner) throw Error(shown ? TRASH_CHANGED : 'ごみ箱の素材が見つかりません。');
     const current = await db.assets.get([owner, row.name]);
@@ -328,7 +335,7 @@ export async function restoreTrash(
     const issue = workSizeError(assets.reduce((n,a)=>n+a.blob.size,0), current?.blob.size ?? 0, row.blob.size);
     if (issue) throw Error(issue);
     if (duration !== undefined) {
-      const check = checkReplacementTrim(duration, 0, duration, tracksForAsset(work.card, rows, row.name));
+      const check = checkReplacementTrim(duration, 0, duration, tracksForAsset(work.card, rows, row.name, await db.sessions.where('cartridgeId').equals(owner).toArray()));
       if (!check.ok) throw Error(`復元できません。${check.error}`);
     }
     const kept = await db.assetTrash.where('owner').equals(owner).toArray(), { another, outgoing, note } = await swapMaterialFamily(owner, row, kept, !!current);
@@ -385,7 +392,7 @@ export async function deleteUnusedAsset(
     const check = canDeleteAsset(card.card, name, {
       scenes: card.sceneManifest,
       rows,
-      sessions: sessions.map(s => ({ messages: s.messages, scriptstate: s.scriptstate })),
+      sessions: sessions.map(s => ({ messages: s.messages, scriptstate: s.scriptstate, episode: s.episode })),
       archivedLines,
       available: new Set((await db.assets.where('cartridgeId').equals(owner).primaryKeys()).map(([, n]) => n)),
     });

@@ -437,12 +437,6 @@
     "包含朗讀草稿",
     "낭독 초안 포함"
   ],
-  "この作品の会話ログをすべて含める": [
-    "Include all conversation logs for this work",
-    "包含此作品的全部对话日志",
-    "包含此作品的全部對話日誌",
-    "이 작품의 대화 로그 모두 포함"
-  ],
   ".byobu を保存": [
     "Save .byobu",
     "保存 .byobu",
@@ -7012,12 +7006,6 @@
     "已清除此聊天的长期记忆。",
     "已清除此聊天的長期記憶。",
     "이 채팅의 장기 기억을 지웠습니다."
-  ],
-  "長期記憶（HypaMemory 相当）": [
-    "Long-term memory (HypaMemory equivalent)",
-    "长期记忆（相当于 HypaMemory）",
-    "長期記憶（相當於 HypaMemory）",
-    "장기 기억(HypaMemory 상당)"
   ],
   "長くなった会話を一定ターンごとに自動要約してセッションへ保存し、ピン留め・キーワード一致・重要度・新しさのハイブリッド検索でプロンプトへ自動差し込みします。": [
     "Automatically summarizes long conversations every set number of turns and saves them to the session, then inserts them into the prompt via hybrid search combining pins, keyword matches, importance, and recency.",

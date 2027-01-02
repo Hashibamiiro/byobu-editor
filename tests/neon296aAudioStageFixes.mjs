@@ -119,17 +119,17 @@ test('MEDIUM-5: SoundWave.tsx and useCueLengths.ts block stale (pending-review) 
   const cueLengths = read('src/components/RightPane/useCueLengths.ts');
   assert.match(
     cueLengths,
-    /ttsClient\.isStaleLine\(start\+i\)\?null:ttsClient\.measurementKey\(/,
+    /ttsClient\.isStaleLine\(voiceLine\(work,start\+i\)\)\?null:ttsClient\.measurementKey\(/,
     'useCueLengths must treat stale lines as null (unready) in measurement keys',
   );
   assert.match(
     cueLengths,
-    /if\(ttsClient\.isStaleLine\(i\)\)throw Error\(\);/,
+    /if\(ttsClient\.isStaleLine\(at\)\)throw Error\(\);/,
     'useCueLengths must re-check ttsClient.isStaleLine(i) before reading audio in effect',
   );
   assert.match(
     cueLengths,
-    /ttsClient\.original\(l\.audioParts,\s*voice,\s*(?:lineAudioText\(l\)|l\.text),\s*i\)/,
+    /ttsClient\.original\(l\.audioParts,\s*voice,\s*(?:lineAudioText\(l\)|l\.text),\s*at\)/,
     'useCueLengths must pass 0-based line index as 4th arg to ttsClient.original',
   );
 });

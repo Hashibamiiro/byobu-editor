@@ -14,7 +14,7 @@ import { assetResolver } from '../core/assetResolver';
 import { parseChatLogFile } from '../core/logImporter';
 import {clearAssetMeta, pruneAssetMeta} from '../core/assetMeta';
 import {startMaterials, withMeta} from '../core/assetTrash';
-import { imageMimeFromBytes } from '../core/assetTrashModel';
+import { canDeleteAsset, imageMimeFromBytes } from '../core/assetTrashModel';
 import { audioMimeFromBytes, videoContainerFromBytes } from '../core/audioMime';
 import type {
   BackupExportResult,
@@ -57,6 +57,7 @@ import {
   type StructureCursorState,
 } from '../core/structureHistory';
 import { archiveDeletedLine, claimBackdropCue, restoreDeletedLine } from '../core/lineTrash';
+import { EPISODE_VOICE, episodeVoices, sameEpisode, withEpisode, workEpisodes, type Episode, type EpisodePlace } from '../core/episodes';
 import {
   planScriptTextSave,
   sameValue,
@@ -515,6 +516,8 @@ const goneOn = (): (() => boolean) => {
   const seq = activeChatSeq, switches = chatSwitches;
   return () => seq !== activeChatSeq || switches !== chatSwitches;
 };
+/** What the reader has kept from the chats of the work that was read last. */
+let readMemories: { workId: string; rows: SessionRecord[] } = { workId: '', rows: [] };
 /**
  * The chats of a work, newest first. Read again when the list has been changed meanwhile: one that
  * comes late must not take a chat away that has been made since, or bring one back.
@@ -522,11 +525,13 @@ const goneOn = (): (() => boolean) => {
 async function readChats(workId: string): Promise<SessionRecord[]> {
   for (;;) {
     const before = useViewerStore.getState().sessions;
-    const rows = await db.sessions.where('cartridgeId').equals(workId).reverse().sortBy('updatedAt');
+    const all = await db.sessions.where('cartridgeId').equals(workId).reverse().sortBy('updatedAt');
+    const rows = all.filter((s) => s.kind !== 'memory');
     const { sessions, activeCartridge } = useViewerStore.getState();
+    readMemories = { workId, rows: all.filter((s) => s.kind === 'memory') };
     if (activeCartridge?.id !== workId) return rows;
     // Shown at once: until whoever asked can do it, another reading might come to an end in between.
-    if (sessions === before) { useViewerStore.setState({ sessions: rows }); return rows; }
+    if (sessions === before) { useViewerStore.setState({ sessions: rows, memories: readMemories.rows }); return rows; }
   }
 }
 function switchChat(): void {
@@ -1063,6 +1068,8 @@ interface ViewerState {
   cartridges: CartridgeRecord[];
   activeCartridge: CartridgeRecord | null;
   sessions: SessionRecord[];
+  /** Episodes the reader has kept, each in a row of its own among the sessions. */
+  memories: SessionRecord[];
   activeSession: SessionRecord | null;
   nativeStage: Record<string,string> | null;
 
@@ -1108,7 +1115,7 @@ interface ViewerState {
   globalLorebook: LorebookEntry[];
   globalRegex: RegexRule[];
 
-  // Phase 3.1b Long-Term Memory (HypaMemory-equivalent)
+  // Phase 3.1b Long-Term Memory
   memoryConfig: MemoryConfig;
   memorySummarizing: boolean;
   // Phase 4.0a: Interactive Stage & Board state
@@ -1330,6 +1337,8 @@ interface ViewerState {
     targetWorkId?: string,
     opts?: WorldManifestSaveOptions,
   ) => Promise<WorldManifestSaveResult>;
+  /** Puts an episode on the shelf, or takes it off. `make` is given the one that is stored there; what it returns is stored. */
+  saveEpisode: (place: EpisodePlace, id: string, make: (now: Episode | null) => Episode | null, opts?: { voices?: Array<{ name: string; data: ArrayBuffer }>; from?: EpisodePlace; work?: CartridgeRecord; /** What the reader was asked about: nothing is done to another one. */ seen?: Episode; /** It is one that is there already. */ edit?: boolean }) => Promise<void>;
   saveEngineManifest: (
     manifest: ByobuEngineManifest | null,
     targetWorkId?: string,
@@ -1451,6 +1460,7 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
   cartridges: [],
   activeCartridge: null,
   sessions: [],
+  memories: [],
   activeSession: null, nativeStage: null, stagePosition: undefined,
 
   fmIndex: -1,
@@ -4495,6 +4505,7 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
     let updatedRecord: CartridgeRecord | undefined;
     let finalScript: any;
     const savedAssetNames: string[] = [];
+    let remembered: SessionRecord[] | undefined;
     const actorDisplayName = typeof input?.name === 'string' ? input.name.trim() : '';
     const renames = outfitRenames(input);
 
@@ -4548,16 +4559,20 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
         }
 
         // Whatever names an outfit goes along with its new name: the scenes, deleted lines, and who wears it in a chat.
-        let byobuWorld = fresh.card.data.extensions?.byobuWorld;
+        let byobuWorld = fresh.card.data.extensions?.byobuWorld, episodesCard: CartridgeRecord['card'] = fresh.card;
         if (actorId !== null && input.outfits !== undefined) assertSceneOutfits(byobuWorld, actorId, freshScript.cast?.[actorId], finalScript.cast?.[actorId], input);
         if (actorId !== null && input.outfits !== undefined && renames.size) {
           const world = structuredClone(byobuWorld);
           if (renameOutfitsInScenes(world, actorId, renames)) byobuWorld = world;
           for (const row of await db.lineTrash.where('owner').equals(workId).toArray()) if (renameOutfitsOn(row.line, actorId, renames)) await db.lineTrash.put(row);
+          const renamed = (lines: any[]) => lines.map((line) => { const copy = structuredClone(line); return renameOutfitsOn(copy, actorId, renames) ? copy : line; });
+          for (const e of workEpisodes(fresh.card)) episodesCard = withEpisode(episodesCard, e.id, { ...e, script: { ...e.script, lines: renamed(e.script.lines) } });
           for (const row of await db.sessions.where('cartridgeId').equals(workId).toArray()) {
+            if (row.episode) { await db.sessions.put({ ...row, episode: { ...row.episode, script: { ...row.episode.script, lines: renamed(row.episode.script.lines) } } }); continue; }
             const events = eventsRenamed(row.worldManualEvents, actorId, renames);
             if (events !== row.worldManualEvents) await db.sessions.put({ ...row, worldManualEvents: events });
           }
+          remembered = (await db.sessions.where('cartridgeId').equals(workId).toArray()).filter((s) => s.kind === 'memory');
         }
 
         const nextCard = {
@@ -4565,7 +4580,7 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
           data: {
             ...fresh.card.data,
             extensions: {
-              ...(fresh.card.data.extensions ?? {}),
+              ...(episodesCard.data.extensions ?? {}),
               ...(byobuWorld !== undefined ? { byobuWorld } : {}),
               byobu: finalScript,
             },
@@ -4615,6 +4630,7 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
         ...(actorId !== null && renames.size ? {
           activeSession: state.activeSession && { ...state.activeSession, worldManualEvents: eventsRenamed(state.activeSession.worldManualEvents, actorId, renames) },
           sessions: state.sessions.map((s) => ({ ...s, worldManualEvents: eventsRenamed(s.worldManualEvents, actorId, renames) })),
+          ...(remembered ? { memories: remembered } : {}),
           worldAxesState: renameWorn(state.worldAxesState, actorId, renames),
           worldManualAxes: renameWorn(state.worldManualAxes, actorId, renames),
           clothingConfirmed: renames.has(state.clothingConfirmed[actorId]) ? { ...state.clothingConfirmed, [actorId]: renames.get(state.clothingConfirmed[actorId])! } : state.clothingConfirmed,
@@ -7829,6 +7845,71 @@ export const useViewerStore = create<ViewerState>((set, get) => ({
     };
   },
 
+  saveEpisode: async (place, id, make, opts = {}) => {
+    const work = opts.work ?? get().activeCartridge;
+    if (!work) throw Error('作品が開かれていません。');
+    const workId = work.id, { voices = [], from = place } = opts;
+    const files = voices.map(({ name, data }) => {
+      const mime = audioMimeFromBytes(new Uint8Array(data.slice(0, 512)));
+      if (!mime) throw Error('採用した音声を読み取れないため、保存できませんでした。');
+      return { cartridgeId: workId, name, mime, blob: new Blob([data], { type: mime }) };
+    });
+    await enqueueWorkMetaSave(async () => {
+      let record: CartridgeRecord | undefined, memories: SessionRecord[] = [], sounds = false, elsewhere = '';
+      try {
+        await withMeta((moved) => db.transaction('rw', [db.cartridges, db.assets, db.assetTrash, db.sessions, db.lineTrash], async () => {
+          const fresh = await freshWork(workId);
+          if (!fresh || get().activeCartridge?.id !== workId) throw Error('作品が切り替わったため保存を中止しました。');
+          const row = (await db.sessions.where('cartridgeId').equals(workId).toArray()).find((s) => s.kind === 'memory' && s.episode?.id === id);
+          const before = (from === 'work' ? workEpisodes(fresh.card).find((e) => e.id === id) : row?.episode) ?? null;
+          // Another tab may have moved it, deleted it, or written something else in it. Then nothing is done, and only the list is read anew.
+          const moving = place !== from, beside = moving ? place : place === 'work' ? 'own' : 'work';
+          const there = beside === 'work' ? workEpisodes(fresh.card).some((e) => e.id === id) : !!row;
+          const missing = !before && (moving || !!opts.seen || !!opts.edit), other = !!before && !!opts.seen && !sameEpisode(before, opts.seen);
+          if (other || missing || (moving && there)) {
+            elsewhere = other ? '確認している間に、ほかの画面でこの思い出が変更されました。新しい内容を確かめて、もう一度操作してください。' : before ? '同じ思い出がすでに移した先にあります。' : there ? 'この思い出は、ほかの画面ですでに移されています。' : 'この思い出は、ほかの画面で削除されています。';
+            memories = (await db.sessions.where('cartridgeId').equals(workId).toArray()).filter((s) => s.kind === 'memory');
+            record = fresh;
+            return;
+          }
+          const next = make(before ? structuredClone(before) : null);
+          let card = from === 'work' || place === 'work' ? withEpisode(fresh.card, id, place === 'work' ? next : null) : fresh.card;
+          if (place === 'own' && next) {
+            await db.sessions.put({ ...row, id: row?.id ?? uuid(), cartridgeId: workId, kind: 'memory', title: next.title, updatedAt: row?.updatedAt ?? next.createdAt, fmIndex: 0, messages: row?.messages ?? [], scriptstate: row?.scriptstate ?? {}, episode: next });
+          } else if (row && (from === 'own' || place === 'own')) await db.sessions.delete(row.id);
+          let assetCount = fresh.assetCount;
+          if (files.length) {
+            if (assetCount + files.length > 3000) throw Error('この作品の素材数が上限（3000件）に達しています。');
+            await startMaterials(workId, files.map((f) => f.name), moved);
+            await db.assets.bulkAdd(files);
+            assetCount += files.length;
+            sounds = true;
+          }
+          const sessions = await db.sessions.where('cartridgeId').equals(workId).toArray();
+          memories = sessions.filter((s) => s.kind === 'memory');
+          // The sounds that were made for it go with it, unless something else has come to use them.
+          const gone = before ? episodeVoices(before).filter((name) => name.startsWith(EPISODE_VOICE)) : [];
+          if (gone.length) {
+            const archivedLines = await db.lineTrash.where('owner').equals(workId).toArray();
+            for (const name of gone) if (canDeleteAsset(card, name, { scenes: fresh.sceneManifest, sessions, archivedLines }).ok && await db.assets.get([workId, name])) { await db.assets.delete([workId, name]); assetCount -= 1; sounds = true; }
+          }
+          if (card !== fresh.card || assetCount !== fresh.assetCount) await db.cartridges.put(record = { ...fresh, card, assetCount });
+        }));
+      } catch (e) { throw scriptSaveError(e); }
+      if (sounds || elsewhere) await assetResolver.refresh(workId);
+      const saved = record;
+      set((state) => ({
+        ...(state.activeCartridge?.id === workId ? { memories } : {}),
+        ...(saved ? {
+          cartridges: state.cartridges.map((c) => (c.id === workId ? saved : c)),
+          // Another object in its place: whoever reads the script stays on the same line.
+          ...(state.activeCartridge?.id === workId ? { activeCartridge: saved, ...(state.stagePosition?.owner === state.activeCartridge ? { stagePosition: { owner: saved, index: state.stagePosition.index } } : {}) } : {}),
+        } : {}),
+      }));
+      if (elsewhere) throw Error(elsewhere);
+    });
+  },
+
   saveEngineManifest: async (manifest, targetWorkId, baseEngine) => {
     const workId = targetWorkId ?? get().activeCartridge?.id;
     if (!workId) throw Error('作品が開かれていません。');
@@ -8240,6 +8321,7 @@ useViewerStore.subscribe((state) => {
   if (id !== structureHistoryWorkId) {
     structureHistoryWorkId = id;
     invalidateStructureHistory();
+    useViewerStore.setState({ memories: readMemories.workId === id ? readMemories.rows : [] });
   }
 });
 structureHistoryWorkId = useViewerStore.getState().activeCartridge?.id ?? null;
@@ -8249,22 +8331,54 @@ structureHistoryWorkId = useViewerStore.getState().activeCartridge?.id ?? null;
  * is compared with what is stored before anything is sent. The names are enough to see a difference.
  */
 let chatsLooked: ReturnType<typeof setTimeout> | undefined;
+/** The memories of the work as they are stored now. Nothing else of it is read. */
+async function readWorkMemories(workId: string): Promise<void> {
+  // In its turn: what this tab is saving just now is not taken back by what was read before.
+  await enqueueWorkMetaSave(async () => {
+    const stored = await db.cartridges.get(workId), open = useViewerStore.getState().activeCartridge;
+    if (!stored || open?.id !== workId || stored.workFileInstance !== open.workFileInstance) return;
+    const { byobuEpisodes: theirs } = stored.card.data.extensions ?? {}, { byobuEpisodes: ours, ...rest } = open.card.data.extensions ?? {};
+    if (JSON.stringify(theirs) === JSON.stringify(ours)) return;
+    const next = { ...open, card: { ...open.card, data: { ...open.card.data, extensions: { ...rest, ...(theirs === undefined ? {} : { byobuEpisodes: theirs }) } } } } as CartridgeRecord;
+    useViewerStore.setState((state) => ({
+      activeCartridge: next, cartridges: state.cartridges.map((c) => (c.id === workId ? next : c)),
+      ...(state.stagePosition?.owner === open ? { stagePosition: { owner: next, index: state.stagePosition.index } } : {}),
+    }));
+  });
+}
+let workLooked = false, looksLater = false;
 function lookForChats(): void {
   clearTimeout(chatsLooked);
   chatsLooked = setTimeout(async () => {
-    const { activeCartridge, loading, chatGenerating } = useViewerStore.getState();
+    const { activeCartridge, loading, chatGenerating, castTurn } = useViewerStore.getState();
     if (!activeCartridge || loading || document.hidden) return;
-    if (chatGenerating) { lookForChats(); return; }
+    // A work that becomes another object stops what is being played.
+    if (chatGenerating || castTurn) { looksLater = true; return; }
     try {
       const ids = await db.sessions.where('cartridgeId').equals(activeCartridge.id).primaryKeys();
-      const { sessions, activeCartridge: still } = useViewerStore.getState(), known = new Set(sessions.map((s) => s.id));
-      if (still?.id === activeCartridge.id && (ids.length !== known.size || ids.some((id) => !known.has(id)))) await readChats(activeCartridge.id);
+      const { sessions, memories, activeCartridge: still } = useViewerStore.getState(), known = new Set([...sessions, ...memories].map((s) => s.id));
+      if (still?.id === activeCartridge.id && (ids.length !== known.size || ids.some((id) => !known.has(id)))) {
+        // First where it has gone, and then that it is no longer here: a form that is open for it would close in between.
+        if (memories.some((m) => !ids.includes(m.id))) { workLooked = false; await readWorkMemories(activeCartridge.id); }
+        await readChats(activeCartridge.id);
+      } else if (memories.length) {
+        const stored = await db.sessions.bulkGet(memories.map((m) => m.id)), now = new Map(stored.flatMap((s) => (s ? [[s.id, s] as const] : [])));
+        if (memories.some((m) => now.has(m.id) && !sameEpisode(now.get(m.id)!.episode, m.episode)) && useViewerStore.getState().memories === memories) {
+          useViewerStore.setState({ memories: memories.map((m) => now.get(m.id) ?? m) });
+        }
+      }
+      if (workLooked) { workLooked = false; await readWorkMemories(activeCartridge.id); }
     } catch { /* the next change is another chance */ }
   }, 400);
 }
 if (typeof document !== 'undefined') {
-  Dexie.on('storagemutated', (parts) => { if (Object.keys(parts).some((k) => k.startsWith(`idb://${db.name}/sessions/`))) lookForChats(); });
-  document.addEventListener('visibilitychange', lookForChats);
+  Dexie.on('storagemutated', (parts) => {
+    const of = (table: string) => Object.keys(parts).some((k) => k.startsWith(`idb://${db.name}/${table}/`));
+    if (of('cartridges')) workLooked = true;
+    if (workLooked || of('sessions')) lookForChats();
+  });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) lookForChats(); });
+  useViewerStore.subscribe((now) => { if (looksLater && !now.chatGenerating && !now.castTurn) { looksLater = false; lookForChats(); } });
 }
 
 settled(shared.llm, 'llmConfig'); settled(shared.persona, 'personaState'); settled(shared.lore, 'globalLorebook'); settled(shared.regex, 'globalRegex'); settled(shared.memory, 'memoryConfig'); settled(shared.typography, 'typography');

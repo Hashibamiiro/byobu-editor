@@ -1,5 +1,6 @@
 import {unzipSync,strToU8,strFromU8} from 'fflate';
 import {db} from '../db/database';
+import {ownVoices} from './ownVoices';
 import {archive} from './archive';
 import {uuid} from './stable';
 import {checkWorks,projectRecord,verifyProduction} from './projectFormat';
@@ -42,14 +43,17 @@ const quotaLike=(error:unknown)=>{
 };
 export async function saveProject(id:string,includeLogs=false,meta?:{aliases:boolean;memos:boolean},options?:{includeTakeDraft?:boolean}){
  const includeTakeDraft=options?.includeTakeDraft===true;
- const {work,assets,audio,logs}=await db.transaction('r',db.cartridges,db.assets,db.audio,db.sessions,async()=>({
-  work:await db.cartridges.get(id),assets:await db.assets.where('cartridgeId').equals(id).toArray(),
+ const {work,stored,audio,sessions}=await db.transaction('r',db.cartridges,db.assets,db.audio,db.sessions,async()=>({
+  work:await db.cartridges.get(id),stored:await db.assets.where('cartridgeId').equals(id).toArray(),
   audio:await db.audio.where('owner').equals(id).filter(a=>projectRecord(a.key)).toArray(),
-  logs:includeLogs?await db.sessions.where('cartridgeId').equals(id).toArray():[]
+  sessions:await db.sessions.where('cartridgeId').equals(id).toArray()
  }));
- if(!work||assets.length!==work.assetCount)throw Error('作品素材が不足しています');
+ if(!work||stored.length!==work.assetCount)throw Error('作品素材が不足しています');
+ // Without the chats, the memories of the reader stay here, and so do the sounds that only they have.
+ const logs=includeLogs?sessions:[],own=includeLogs?new Set<string>():ownVoices(work.card,work.sceneManifest,stored.map(a=>a.name),sessions);
+ const assets=stored.filter(a=>!own.has(a.name));
  // Local reading drafts are excluded from .byobu by default unless explicitly opted in.
- const cleanWork={...work,card:includeTakeDraft?sanitizeTakeDraftsInCard(work.card):stripTakeDraftsFromCard(work.card)};
+ const cleanWork={...work,assetCount:assets.length,card:includeTakeDraft?sanitizeTakeDraftsInCard(work.card):stripTakeDraftsFromCard(work.card)};
  const {id:_,workFileInstance:_instance,...source}=cleanWork;
  checkWorks([cleanWork],assets,logs,[],false);
  if(assets.length>limits.assets||logs.length>LOG_LIMIT)throw Error('制作ファイルの件数が上限を超えています。');

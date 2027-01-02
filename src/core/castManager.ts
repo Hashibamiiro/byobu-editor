@@ -156,6 +156,9 @@ const NOISE_TOKENS = new Set([
   'gemini', 'chatgpt', 'generated', 'image',
 ]);
 
+// The day and the time that ChatGPT puts into a name: to the second, in words (2時35分), to the minute, or the day alone.
+const MADE_AT = /^(chatgpt[\s_-]+image)[\s_-](?:.*?\d{4}.*[^\d](?:\d{1,2}[_.:]\d{2}[_.:]\d{2}|\d{1,2}[時时시点點]\s?\d{1,2}[分분](?:\s?\d{1,2}[秒초])?)|.*?\d{4}.*?[^\d]\d{1,2}[_.:]\d{2}|[a-z\u00c0-\u024f]{3,9}\.?[\s_]\d{1,2},?[\s_]\d{4}|\d{1,2}\.?[\s_][a-z\u00c0-\u024f]{3,9}\.?[\s_]\d{4})(?!\d)(?:[\s_-]*(?:[ap]\.?\s?m\.?(?![a-z])|[上下]午|午[前後]|오[전후]))?/i;
+
 /**
  * Infer a clean expression key from an image filename, e.g.:
  * - "robbia_standing_normal_transparent.png" -> "normal"
@@ -165,11 +168,13 @@ const NOISE_TOKENS = new Set([
 export function guessExpressionFromFileName(fileName: string, actorHint?: string): string {
   // ChatGPT writes the date in the language of its user: "ChatGPT Image Jan 1, 2027, 02_35_51 PM.png".
   // Some have no seconds, or lines instead of the spaces.
-  const base = fileName.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').trim().replace(/^(chatgpt[\s_-]+image)[\s_-](?:.*?\d{4}.*[^\d]\d{1,2}[_.:]\d{2}[_.:]\d{2}|.*?\d{4}.*?[^\d]\d{1,2}[_.:]\d{2})(?!\d)(?:[\s_-]*(?:[ap]\.?\s?m\.?(?![a-z])|[上下]午|오[전후]))?/i, '$1 ');
+  const base = fileName.replace(/^.*[\\/]/, '').replace(/\.[^.]+$/, '').trim().replace(MADE_AT, '$1 ');
   if (!base) return 'normal';
 
-  const lower = base.toLowerCase();
-  const tokens = lower.split(/[_\-\s.]+/).filter(Boolean);
+  // The id of the character is no expression, though it may sound like one (happy_standing_sad) or be of several words (actor_1).
+  const words = base.split(/[_\-\s]+/).filter(Boolean), own = (actorHint ?? '').trim().toLowerCase().split(/[_\-\s]+/).filter(Boolean);
+  const ownAt = (i: number) => own.length > 0 && own.every((w, j) => words[i + j]?.toLowerCase() === w);
+  const tokens = (ownAt(0) && words.length > own.length ? words.slice(own.length) : words).join('_').toLowerCase().split(/[_.]+/).filter(Boolean);
 
   // 1. Direct match on known expression tokens
   for (const t of tokens) {
@@ -177,8 +182,8 @@ export function guessExpressionFromFileName(fileName: string, actorHint?: string
   }
 
   // 2. Strip actorHint + noise tokens from original-case segments (preserves Japanese like 武装時)
-  const rawTokens = base.split(/[_\-\s]+/).filter(Boolean);
-  const hintLower = (actorHint || '').trim().toLowerCase();
+  const rawTokens: string[] = [];
+  for (let i = 0; i < words.length;) if (ownAt(i)) i += own.length; else rawTokens.push(words[i++]);
   // Services add the time or a code of 16 letters, often a few over and over: "Gemini_Generated_Image - 2027-01-01T143551.254.png",
   // "Gemini_Generated_Image_8kq2h68kq2h68kq2.png". What the author has added to it stays: "Gemini_Generated_Image_衣装2.png".
   const made = /^(?:gemini[\s_-]+generated[\s_-]+image|chatgpt[\s_-]+image)/i.test(base);
@@ -186,7 +191,6 @@ export function guessExpressionFromFileName(fileName: string, actorHint?: string
     const tl = t.toLowerCase();
     if (/^\d{1,8}t\d{4,}(?:\.\d+)?z?$/.test(tl) || (made && (/^\d[\d.,:年月日時分秒]*$/.test(tl) || (/^[a-z\d]{16}$/.test(tl) && (/\d/.test(tl) || tl.slice(6) === tl.slice(0, -6)))))) return false;
     if (NOISE_TOKENS.has(tl)) return false;
-    if (hintLower && tl === hintLower) return false;
     if (/^\(?\d+\)?$/.test(tl)) return false;
     return true;
   });

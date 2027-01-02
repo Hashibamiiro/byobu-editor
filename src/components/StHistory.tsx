@@ -445,11 +445,11 @@ export default function StHistory() {
       if (!saved) throw new StHistoryError('workMissing');
 
       if (useViewerStore.getState().activeCartridge?.id === targetWorkId) {
-        const nextSessions = await db.sessions
+        const nextSessions = (await db.sessions
           .where('cartridgeId')
           .equals(targetWorkId)
           .reverse()
-          .sortBy('updatedAt');
+          .sortBy('updatedAt')).filter((session) => session.kind !== 'memory');
         useViewerStore.setState({ sessions: nextSessions, chatMode: true });
         await useViewerStore.getState().selectSession(plan.session.id);
       }

@@ -220,7 +220,7 @@ export function BatchReplace({work, assets, rows, archivedLines, sessions, onDon
     working.current = true;
     const generation = run.current;
     const key = next.key;
-    const tracks = tracksForAsset(work.card, rows, target);
+    const tracks = tracksForAsset(work.card, rows, target, sessions);
     prepareReplacement(asset, next.file, tracks)
       .then(prepared => {
         if (!mounted.current || generation !== run.current) return;
@@ -239,7 +239,7 @@ export function BatchReplace({work, assets, rows, archivedLines, sessions, onDon
         working.current = false;
         if (mounted.current) setTick(t => t + 1);
       });
-  }, [items, tick, assets, work.card, rows]);
+  }, [items, tick, assets, work.card, rows, sessions]);
 
   // Escape closes the batch panel (or returns from confirm) without closing the materials pane.
   useEffect(() => {

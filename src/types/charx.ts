@@ -38,6 +38,8 @@ export interface CharxCardJson {
         lines: Array<{lineId?:string; takeDraft?:import('../core/takeDraft').TakeDraft; audioParts?:string[]; detachedAudioParts?:string[]; voiceReview?:{originalText:string; status:'pending'|'keep'|'detach'; reviewedText?:string}; speaker: string; text: string; /** Manual information-only line: shown with visual cues but never voiced. */ infoOnly?:boolean; /** Optional explicit reading text used for speech instead of `text`. */ reading?:string; image?: string; expression?:string; outfit?:string; costume?:string; looks?:Record<string,{expression?:string;outfit?:string}>; lineLooks?:Record<string,{expression?:string;outfit?:string}>; enter?:string[]; exit?:string[]; replace?:Record<string,string>; enterAnim?:import('../core/castAnim').CastAnimSpec; exitAnim?:import('../core/castAnim').CastAnimSpec; replaceAnim?:import('../core/castAnim').ReplaceAnimSpec; afterCast?:{enter?:string[];exit?:string[];replace?:Record<string,string>;enterAnim?:import('../core/castAnim').CastAnimSpec;exitAnim?:import('../core/castAnim').CastAnimSpec;replaceAnim?:import('../core/castAnim').ReplaceAnimSpec}; reaction?:Record<string,string>; art?:import('../core/curtain').Art; /** Stage backdrop instructions at the start / end of this line. */ backdrop?:import('../core/backdrop').LineBackdrop}>;
       };
       byobuWorld?: unknown;
+      /** Episodes of the work: core/episodes.ts */
+      byobuEpisodes?: unknown;
       byobuEngine?: unknown;
       risuai?: {
         defaultVariables?: string;

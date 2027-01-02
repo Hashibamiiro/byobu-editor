@@ -128,10 +128,11 @@ export async function replaceBatch(
     }
   }
 
-  await db.transaction('rw', db.assets, db.assetTrash, db.cartridges, async () => {
+  await db.transaction('rw', db.assets, db.assetTrash, db.cartridges, db.sessions, async () => {
     const work = await db.cartridges.get(owner);
     checkOwner?.(work ?? null);
     if (!work) throw Error('作品が見つかりません。');
+    const sessions = await db.sessions.where('cartridgeId').equals(owner).toArray();
     const currentRows: AssetRecord[] = [];
     for (const item of items) {
       const current = await db.assets.get([owner, item.name]);
@@ -145,7 +146,7 @@ export async function replaceBatch(
       validatePrepared(
         currentRows[i],
         item.prepared,
-        tracksForAsset(work.card, undefined, item.name),
+        tracksForAsset(work.card, undefined, item.name, sessions),
         item.prepared?.kind === 'audio' ? magics.get(i) ?? '' : undefined,
       ),
     );
@@ -206,6 +207,7 @@ export async function restoreBatch(owner: string, groupId: string, draftRows?: S
   const work = await db.cartridges.get(owner);
   if (!work) throw Error('作品が見つかりません。');
 
+  const remembered = await db.sessions.where('cartridgeId').equals(owner).toArray();
   // Decode archived audio before the transaction; stale rows are checked again inside.
   const durations = new Map<string, number>();
   const magics = new Map<string, string>();
@@ -219,6 +221,7 @@ export async function restoreBatch(owner: string, groupId: string, draftRows?: S
       card: work.card,
       scenes: work.sceneManifest,
       rows: draftRows,
+      sessions: remembered,
     });
     magics.set(row.id, media.magic);
     if (media.isAudio) {
@@ -232,7 +235,7 @@ export async function restoreBatch(owner: string, groupId: string, draftRows?: S
     }
   }
 
-  await withMeta((moved) => db.transaction('rw', db.assets, db.assetTrash, db.cartridges, async () => {
+  await withMeta((moved) => db.transaction('rw', db.assets, db.assetTrash, db.cartridges, db.sessions, async () => {
     const freshAll = await db.assetTrash.where('owner').equals(owner).toArray();
     let sorted: AssetTrashRecord[];
     try {
@@ -245,12 +248,13 @@ export async function restoreBatch(owner: string, groupId: string, draftRows?: S
     }
     const card = await db.cartridges.get(owner);
     if (!card) throw Error('作品が見つかりません。');
+    const sessions = await db.sessions.where('cartridgeId').equals(owner).toArray();
     // Validate referenced trims before the current-swap checks so a short archived
     // source still reports the audio constraint, even when the live asset is gone.
     for (const row of sorted) {
       const duration = durations.get(row.id);
       if (duration === undefined) continue;
-      const check = checkReplacementTrim(duration, 0, duration, tracksForAsset(card.card, draftRows, row.name));
+      const check = checkReplacementTrim(duration, 0, duration, tracksForAsset(card.card, draftRows, row.name, sessions));
       if (!check.ok) throw Error(`復元できません。${check.error}`);
     }
     const assets = await db.assets.where('cartridgeId').equals(owner).toArray();

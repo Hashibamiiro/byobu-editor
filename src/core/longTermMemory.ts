@@ -1,11 +1,11 @@
 /**
- * Long-Term Memory System (HypaMemory-equivalent, Phase 3.1b).
+ * Long-Term Memory System (Phase 3.1b).
  *
  * Browser-only, zero external embedding server required:
  * - Periodically compresses older chat turns into concise `MemoryChunk` summaries
  *   using either the active LLM preset or a user-selected lighter summarizer preset.
  * - Retrieves relevant memories via hybrid scoring:
- *   pinned (always first) + keyword overlap + importance + recency,
+ *   pinned (always first) + words in common + importance + recency,
  *   then orders selected memories chronologically within a strict token budget.
  * - Memory chunks are stored per-session on `SessionRecord.memory` in IndexedDB;
  *   global memory settings live in `byobu:memory-config:v1` (cleared by `deleteAll`).
@@ -39,6 +39,9 @@ export type SessionMemoryState = {
   summarizedUpTo: number;
   chunks: MemoryChunk[];
 };
+
+/** So much of a word in common is enough: one that is in five of six memories, or in two of eight and was said just before. */
+const ENOUGH = 0.15;
 
 export type MemoryConfig = {
   enabled: boolean;
@@ -166,37 +169,110 @@ export function normalizeSessionMemory(
   return { revision, clearRevision, summarizedUpTo, chunks };
 }
 
-/**
- * Extract simple search tokens (CJK runs >=2 chars and Latin/digit words >=2 chars).
- */
+const CJK = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/;
+/** Hiragana alone: among the short ones are names and things (ねこ, ゆき), and the particles and endings of every sentence. */
+const KANA = /^[\u3040-\u309f\u30fc]+$/;
+/** In every sentence, whatever it is about. */
+const COMMON = new Set(('こと もの ため とき ところ よう ほう ほど だけ まで から より ので のに けど けれど でも って とか など なら たら れば では じゃ には とは への での しか かも かな よね だよ だね さん くん ちゃん さま '
+  + 'です ます まし ました ませ ません でし でした だっ だった てる てた てて いる いた いて ある あっ あった する した して しよう なる なっ なった ない なく なかっ れる られ せる させ たい たく くる きた いく いっ いう いい よう みる みた みて やっ やる できる '
+  + 'これ それ あれ どれ ここ そこ どこ あそこ この その あの どの こう そう どう ああ なに なん だれ いつ また もう まだ すぐ ずっと とても ちょっと もっと そして それで だから べた べる うん ううん ええ はい いや おい ねえ あと まあ ほら '
+  + '事 物 時 今 何 誰 前 後 人 中 方 私 僕 俺 君 話 話し 話す 話そ 言う 言っ 言葉 思う 思っ 思い 覚え 見る 見 見て 見た 行く 行こ 行っ 行 来る 来 出 入 持 聞 知 使 待 会 '
+  + 'the an and or but if of in on at to by for with from as so that this these those there here then than it its is am are was were be been do does did have has had will would can could should may might must not no yes i me my you your he him his she her we us our they them their what when where who why how which some any all just also very much more about into over after before up out').split(' '));
+/** As it is compared: wide and narrow letters are the same, and so are ネコ and ねこ. */
+const plain = (text: string): string => text.normalize('NFKC').toLowerCase();
+const inHiragana = (text: string): string => text.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+const segmenter = typeof Intl !== 'undefined' && 'Segmenter' in Intl ? new Intl.Segmenter('ja', { granularity: 'word' }) : null;
+
+/** The words of a text that it can be found by. Japanese and Chinese are written without spaces: "前に喫茶店で話した" has 喫茶店 in it. */
 export function extractSearchTerms(text: string): string[] {
   if (!text) return [];
-  const matches = text.toLowerCase().match(/[\u3040-\u30ff\u3400-\u9fff]{2,}|[a-z0-9_]{2,}/g) ?? [];
-  return [...new Set(matches)];
+  const lower = plain(text);
+  // Without a dictionary, every two letters that follow each other.
+  const words = segmenter ? Array.from(segmenter.segment(lower)).filter((s) => s.isWordLike).map((s) => s.segment)
+    : (lower.match(/[\u3040-\u30ff\u3400-\u9fff]{2,}|[\uac00-\ud7af]{2,}|[a-z0-9_]{2,}/g) ?? []).flatMap((run) => (CJK.test(run) ? Array.from({ length: run.length - 1 }, (_, i) => run.slice(i, i + 2)) : [run]));
+  return [...new Set(words.filter((w) => !COMMON.has(w) && !COMMON.has(inHiragana(w)) && (KANA.test(inHiragana(w)) ? w.length > (segmenter ? 1 : 2) : w.length > 1 || /[\u3400-\u9fff]/.test(w))))];
+}
+
+/** 走った and 走る, 食べた and 食べよう: the letter that stays the same, marked, so that it is only compared with that of another verb. */
+const STEM = '~';
+const stemsOf = (words: readonly string[]): string[] => words.flatMap((w) => { const kanji = /^([\u3400-\u9fff])[\u3041-\u309f]*$/.exec(w)?.[1]; return kanji && !COMMON.has(w) && !COMMON.has(kanji) ? [kanji + STEM] : []; });
+
+/** Where the words of a text begin and end, looked up once for each text. */
+type Spoken = { text: string; letters: string; ends: ReadonlySet<number> | null };
+const spoken = (text: string): Spoken => ({ text, letters: inHiragana(text), ends: segmenter ? new Set([0, ...Array.from(segmenter.segment(text), (s) => s.index + s.segment.length)]) : null });
+const KATAKANA = /[ァ-ヺー]/;
+/** Made of letters that are words by themselves as well: これはな has no はな in it, and 寂しさよ no さよ. */
+const PARTICLES = /^[はがをにでへとものやかねよなさ]+$/;
+/** What may follow a name or a thing. */
+const FOLLOWS = /^(?:$|[^\u3041-\u309f]|[はがをにへともや]|の|で|か|だ(?![しすさせ])|って|じゃ|さん|さま|くん|ちゃん|たち|なら|まで|より|しか|みたい|ほど|ありがと|[よねなさ](?![\u3041-\u309f]))/;
+/** ... and, unless it is made of particles, also this: けがした, ねこいる？ */
+const DOES = /^(?:し[たてなち]|する|い[るたな]|ない|なか)/;
+/** Nobody says これはなが: after these it is a name or a thing, whatever stands before it. */
+const CASE = /^[がをにのとではも]/;
+/** So may that before it: あのはな, 赤いはな, おはな. */
+const BEFORE = /(?:^|[^\u3041-\u309f\u30a1-\u30ff\u3400-\u9fffa-z0-9]|[^\u3041-\u309f]い|[\u3041-\u309f]い|お|の|な|ねえ|ねぇ)$/;
+/**
+ * Whether a word in kana is in a text. Written in kana alone it is often told apart wrongly (け|が, ね|こと), so for short ones it is
+ * looked at what stands around them. Some can be read in two ways; then it is rather not found than found in every other sentence.
+ */
+function hasKana({ text, letters, ends }: Spoken, word: string): boolean {
+  for (let at = letters.indexOf(word); at >= 0; at = letters.indexOf(word, at + 1)) {
+    const end = at + word.length, alone = !!ends && ends.has(at) && ends.has(end);
+    // A part of a longer word in katakana is another thing: カフェイン, バドミントン.
+    if (KATAKANA.test(text[at])) { if (alone || !(KATAKANA.test(text[at - 1] ?? '') || KATAKANA.test(text[end] ?? ''))) return true; continue; }
+    if (word.length > 2) return true;
+    if (ends && !ends.has(at)) continue;
+    const after = letters.slice(end, end + 4), before = letters.slice(Math.max(0, at - 3), at);
+    if (!PARTICLES.test(word)) {
+      if (FOLLOWS.test(after) || DOES.test(after)) return true;
+    } else if (FOLLOWS.test(after) && (BEFORE.test(before) || (CASE.test(after) && !/^(?:な[にのん]|もの)/.test(word.at(-1) + after)))) return true;
+  }
+  return false;
 }
 
 /**
- * Retrieve the most relevant long-term memory chunks for the current turn.
- * Pinned memories are always included first; remaining chunks are ranked by
- * hybrid score (keyword overlap + importance + recency) and returned in
- * chronological order within `tokenBudget`.
+ * The long-term memories for the next reply, in the order in which they happened, within `tokenBudget`. Pinned ones come first. Then
+ * those that what is being talked about reminds of: a word counts for more the fewer memories it is in, so that the name of the
+ * main character, which is in all of them, decides nothing. The latest one stays as the way to what was said just before. Others
+ * are left out unless they are important: they would only lead away from the subject.
  */
-export function retrieveMemoryChunks(args: {
+export const retrieveMemoryChunks = (args: MemoryQuery): MemoryChunk[] => findMemories(args).map((x) => x.chunk);
+
+/** Why a memory goes along: `by` are the words it was found by. */
+export type FoundMemory = { chunk: MemoryChunk; why: 'pinned' | 'words' | 'important' | 'latest'; by: string[] };
+export type MemoryQuery = {
   memory: SessionMemoryState | null | undefined;
   recentTexts: ReadonlyArray<string>;
   maxChunks?: number;
   tokenBudget?: number;
   /** Leave out what was summarized from this message on. Memos written by hand stay. */
   before?: number;
-}): MemoryChunk[] {
+};
+export function findMemories(args: MemoryQuery): FoundMemory[] {
   const { memory, recentTexts, maxChunks = 4, tokenBudget = 1200, before = Infinity } = args;
   const norm = normalizeSessionMemory(memory);
   norm.chunks = norm.chunks.filter((c) => c.toIndex < before || isMemo(c));
   if (!norm.chunks.length) return [];
 
-  const queryText = recentTexts.slice(-4).join('\n');
-  const queryLower = queryText.toLowerCase();
-  const queryTerms = extractSearchTerms(queryText);
+  // What was said last counts in full, what came before it about a third.
+  const EARLIER = 0.35, texts = recentTexts.slice(-4).map(plain);
+  const asked = new Map<string, number>();
+  texts.forEach((text, i) => { const terms = extractSearchTerms(text); for (const term of [...terms, ...stemsOf(terms)]) asked.set(term, Math.max(asked.get(term) ?? 0, i === texts.length - 1 ? 1 : EARLIER)); });
+  const told = new Map(norm.chunks.map((c) => {
+    const text = plain([c.summary, ...c.keywords].join('\n'));
+    const terms = extractSearchTerms(text), words = [...terms, ...c.keywords.map(plain)].map(inHiragana);
+    return [c.id, { ...spoken(text), words: new Set([...words, ...stemsOf(terms)]), kana: words.filter((w) => KANA.test(w)) }] as const;
+  }));
+  const said = [...told.values()];
+  // Three letters of hiragana are found within other words all the time; they have to be a word there as well.
+  const has = (x: Spoken & { words: ReadonlySet<string> }, term: string) => {
+    const kana = inHiragana(term);
+    return x.words.has(kana) || (KANA.test(kana) ? !(KANA.test(term) && term.length === 3) && hasKana(x, kana) : x.text.includes(term));
+  };
+  const heard = texts.map(spoken);
+  /** From nearly 0, in all of them, to 1, in this one alone. */
+  const rare = (term: string) => { const n = said.filter((x) => has(x, term)).length; return n ? Math.log((said.length + 1) / n) / Math.log(said.length + 1) : 0; };
+  const worth = new Map([...asked].map(([term, weight]) => [term, weight * rare(term)])), counted = new Set([...worth.keys()].map(inHiragana));
 
   const pinned = norm.chunks.filter((c) => c.pinned);
   const unpinned = norm.chunks.filter((c) => !c.pinned);
@@ -204,33 +280,44 @@ export function retrieveMemoryChunks(args: {
   const recencyRank = new Map<string, number>();
   chronoUnpinned.forEach((c, i) => recencyRank.set(c.id, i));
 
+  const latest = chronoUnpinned.at(-1), asking = texts.some((text) => text.trim());
   const scored = unpinned.map((chunk) => {
-    let score = chunk.importance * 1.5;
-    // Recency bonus (0..2) based on chronological order (fromIndex/createdAt), independent of array position
+    const text = told.get(chunk.id)!, by: string[] = [];
+    // However much was said before, it does not outweigh a word of what was said last.
+    let now = 0, earlier = 0;
+    const count = (weight: number, value: number) => { if (weight === 1) now += value; else earlier += value; };
+    for (const [term, value] of worth) {
+      if (value <= 0 || !has(text, term)) continue;
+      // The verb itself, in the same form, has counted already.
+      if (term.endsWith(STEM)) { if (by.some((x) => x.startsWith(term[0]))) continue; by.push(term[0]); } else by.push(term);
+      count(asked.get(term)!, value);
+    }
+    // A keyword may have been told apart otherwise than in the sentence. What its words have counted for is not counted twice.
+    for (const kw of new Set([...chunk.keywords.map(plain), ...text.kana])) {
+      const kana = inHiragana(kw), inKana = KANA.test(kana);
+      if (counted.has(kana) || COMMON.has(kw) || COMMON.has(kana) || (inKana && kana.length < 2)) continue;
+      const said = (x: Spoken) => (inKana ? hasKana(x, kana) : x.text.includes(kw)), weight = heard.length && said(heard.at(-1)!) ? 1 : heard.some(said) ? EARLIER : 0;
+      if (!weight) continue;
+      const more = weight * rare(kw) - [...worth].reduce((sum, [term, value]) => (kana.includes(inHiragana(term)) ? sum + value : sum), 0);
+      if (more > 0) { count(weight, more); by.push(kw); }
+    }
+    const about = now + Math.min(earlier, 0.6);
     const rank = recencyRank.get(chunk.id) ?? 0;
-    score += unpinned.length > 1 ? (rank / (unpinned.length - 1)) * 2 : 1;
-    // Keyword match bonus
-    for (const kw of chunk.keywords) {
-      const k = kw.toLowerCase();
-      if (k && queryLower.includes(k)) score += 4;
-    }
-    // Summary term overlap
-    const sumLower = chunk.summary.toLowerCase();
-    for (const term of queryTerms) {
-      if (sumLower.includes(term)) score += 1.5;
-    }
-    return { chunk, score };
-  });
+    return { chunk, by, about, score: about * 6 + chunk.importance * 0.5 + (unpinned.length > 1 ? rank / (unpinned.length - 1) : 1) };
+  }).filter((x) => !asking || x.about > ENOUGH || x.chunk === latest || x.chunk.importance >= 5);
 
   scored.sort((a, b) => b.score - a.score);
+  // The latest one has a place as soon as there are two.
+  const places = Math.max(maxChunks, pinned.length) - pinned.length, last = scored.findIndex((x) => x.chunk === latest);
+  if (places > 1 && last >= places) scored.splice(places - 1, 0, ...scored.splice(last, 1));
 
-  const chosen: MemoryChunk[] = [];
+  const chosen: FoundMemory[] = [];
   let usedTokens = 0;
 
   for (const c of pinned) {
     const cost = estimateTokens(c.summary) + 6;
     if (usedTokens + cost > tokenBudget && chosen.length > 0) continue;
-    chosen.push(c);
+    chosen.push({ chunk: c, why: 'pinned', by: [] });
     usedTokens += cost;
   }
 
@@ -238,12 +325,12 @@ export function retrieveMemoryChunks(args: {
     if (chosen.length >= Math.max(maxChunks, pinned.length)) break;
     const cost = estimateTokens(item.chunk.summary) + 6;
     if (usedTokens + cost > tokenBudget && chosen.length > 0) continue;
-    chosen.push(item.chunk);
+    chosen.push({ chunk: item.chunk, by: item.by, why: asking && item.about > ENOUGH ? 'words' : item.chunk.importance >= 5 ? 'important' : 'latest' });
     usedTokens += cost;
   }
 
   // Present selected memories in chronological order
-  return chosen.sort((a, b) => a.fromIndex - b.fromIndex || a.createdAt - b.createdAt);
+  return chosen.sort((a, b) => a.chunk.fromIndex - b.chunk.fromIndex || a.chunk.createdAt - b.chunk.createdAt);
 }
 
 export function formatMemoryPromptBlock(chunks: ReadonlyArray<MemoryChunk>): string {
@@ -286,7 +373,7 @@ export function buildSummaryPromptMessages(
         '与えられた会話ログから、今後の展開に必要な出来事・約束・感情の変化・場所・アイテムを簡潔な日本語（150〜300文字程度）で要約してください。',
         '出力形式は以下の2行のみにしてください：',
         '要約: <要約本文>',
-        'キーワード: <カンマ区切りの重要語句 3〜6個>',
+        'キーワード: <カンマ区切り。重要語句3〜6個と、あとで別の言い方をされても思い出せるように、その言い換えやひらがなの書き方2〜4個（例：喫茶店なら、カフェ、きっさてん）>',
       ].join('\n'),
     },
     {
@@ -310,7 +397,7 @@ export function parseSummaryResponse(raw: string): { summary: string; keywords: 
         .split(/[,、・\s]+/)
         .map((k) => k.trim())
         .filter(Boolean)
-        .slice(0, 8)
+        .slice(0, 12)
     : extractSearchTerms(summary).slice(0, 6);
   return { summary, keywords };
 }

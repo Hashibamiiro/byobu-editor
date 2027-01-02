@@ -302,6 +302,21 @@ export function appearanceAt(script: any, index: number, id: string): Look {
   const last = Math.max(0, Math.min(Math.floor(index), lines.length - 1));
   if (!onstageAt(script, last).has(id)) return {};
 
+  const { effective } = looksUntil(lines, last, id);
+  if (!effective.expression && !effective.outfit) {
+    const labels = expressionLabels(script, id);
+    if (labels.normal && assetAllowed(script, labels.normal)) return {expression: 'normal'};
+  }
+  return effective;
+}
+
+/** What a character will wear and look like when line `index` begins, on stage or not: somebody may be given clothes before coming in. */
+export function lookBefore(script: any, index: number, id: string): Look {
+  if (!isObject(script) || !isObject(script.cast) || !hasOwn(script.cast, id) || !Array.isArray(script.lines) || index <= 0) return {};
+  return looksUntil([...script.lines.slice(0, index), {}], Math.min(index, script.lines.length), id).state;
+}
+
+function looksUntil(lines: any[], last: number, id: string): { state: Look; effective: Look } {
   let state: Look = {};
   let effective: Look = {};
   for (let i = 0; i <= last; i += 1) {
@@ -324,11 +339,7 @@ export function appearanceAt(script: any, index: number, id: string): Look {
       if (resetsAtCue(line.afterCast, id)) state = {};
     }
   }
-  if (!effective.expression && !effective.outfit) {
-    const labels = expressionLabels(script, id);
-    if (labels.normal && assetAllowed(script, labels.normal)) effective = {expression: 'normal'};
-  }
-  return effective;
+  return { state, effective };
 }
 
 function cleanLook(look: unknown): Look {

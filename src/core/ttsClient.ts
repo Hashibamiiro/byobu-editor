@@ -12,6 +12,7 @@ import { normalizeTTS } from './ttsText';
 import { buildTtsSpeechPayload } from './ttsCaption.ts';
 import { reach, unanswered } from './reach.ts';
 import { speaks } from './mouth.ts';
+import { lineNumber } from './episodes.ts';
 import { forgetListener, listenAhead, readyToListen } from './mouthAhead.ts';
 import { concatWavBuffers, wrapPcm16LeAsWav } from './ttsWav.ts';
 import {
@@ -598,7 +599,7 @@ export class IrodoriTtsClient {
     } catch { return undefined; }
   }
   async original(parts:string[]|undefined,voice:string,text:string,line?:number){
-    if(line!==undefined && this.staleLines.has(line)) throw Error(`${line+1}行目は音声確認待ちのため再生できません。台本から音声を確認してください。`);
+    if(line!==undefined && this.staleLines.has(line)) throw Error(`${lineNumber(line)}行目は音声確認待ちのため再生できません。台本から音声を確認してください。`);
     if(!parts?.length)return this.standardAudio(this.owner,voice,text,line);
     const rows=await db.assets.bulkGet(parts.map(k=>[this.owner,k] as [string,string]));
     return Promise.all(rows.map(a=>{if(!a)throw Error('音声なし');return a.blob.arrayBuffer()}));
@@ -674,7 +675,7 @@ export class IrodoriTtsClient {
   chosen(line:number){const id=this.choices.get(line);return id?this.takes.find(t=>t.id===id&&t.line===line):undefined;}
   async standardAudio(owner:string,voice:string,text:string,line?:number){
     if(owner!==this.owner) throw Error('作品が切り替わりました。');
-    if(line!==undefined && this.staleLines.has(line)) throw Error(`${line+1}行目は音声確認待ちのため再生できません。台本から音声を確認してください。`);
+    if(line!==undefined && this.staleLines.has(line)) throw Error(`${lineNumber(line)}行目は音声確認待ちのため再生できません。台本から音声を確認してください。`);
     const plan=this.standardPlan(voice,text);
     const loaded=await Promise.all(plan.keys.map(async key=>{
       const data=this.cache.get(key)??(await db.audio.get([owner,key]))?.data;
@@ -689,7 +690,7 @@ export class IrodoriTtsClient {
   }
   async playPacked(line:number,keys:string[]){
     if(this.staleLines.has(line)){
-      this.emit('onError',`${line+1}行目の同梱音声は本文変更後の音声確認が済んでいないため再生できません。`);
+      this.emit('onError',`${lineNumber(line)}行目の同梱音声は本文変更後の音声確認が済んでいないため再生できません。`);
       return;
     }
     this.haltPlayback();const seq=++this.playSeq,owner=this.owner;
@@ -704,7 +705,15 @@ export class IrodoriTtsClient {
         if(result!=='ended')throw Error();
       }
       this.emit('onLineEnd',line);
-    }catch{if(seq===this.playSeq)this.emit('onError',`${line+1}行目の同梱音声を再生できません。`);}
+    }catch{if(seq===this.playSeq)this.emit('onError',`${lineNumber(line)}行目の同梱音声を再生できません。`);}
+  }
+  /** Nobody speaks for so long; what plays under the line is heard. */
+  async playQuiet(line:number,ms:number){
+    this.haltPlayback();const seq=++this.playSeq,rate=8000;
+    this.emit('onLineStart',line);
+    const result=await this.playAudioBuffer(wrapPcm16LeAsWav(new ArrayBuffer(Math.round(ms*rate/1000)*2),rate),seq);
+    if(seq!==this.playSeq)return;
+    if(result==='ended')this.emit('onLineEnd',line);else this.emit('onError','音響を再生できません。');
   }
   /** One material, or part of it. Says how it went; nothing is reported to the reader. */
   async playAsset(owner:string,name:string,range:{startMs?:number;endMs?:number}={}):Promise<'ended'|'stopped'|'error'>{
@@ -1167,7 +1176,7 @@ export class IrodoriTtsClient {
     quoteIndex: number,
   ): Promise<void> {
     if (assetUrl && this.staleLines.has(quoteIndex)) {
-      this.emit('onError',`${quoteIndex+1}行目の音声は本文変更後の音声確認が済んでいないため再生できません。`);
+      this.emit('onError',`${lineNumber(quoteIndex)}行目の音声は本文変更後の音声確認が済んでいないため再生できません。`);
       return;
     }
     if (assetUrl) {
@@ -1254,7 +1263,7 @@ export class IrodoriTtsClient {
     siblings?: Array<{ voice: string; text: string; quoteIndex: number }>,
   ): Promise<void> {
     if (quoteIndex >= 0 && this.staleLines.has(quoteIndex)) {
-      this.emit('onError', `${quoteIndex + 1}行目は本文または話者の変更後に音声を確認していないため再生できません。`);
+      this.emit('onError', `${lineNumber(quoteIndex)}行目は本文または話者の変更後に音声を確認していないため再生できません。`);
       return;
     }
     const hk = makeLineHashKey(voice, text);

@@ -5,6 +5,7 @@ import type { SessionMemoryState } from '../core/longTermMemory';
 import type { WorldManualEvent } from '../core/interactiveBoard';
 import type { SessionBackdrop, SessionBackdropEvent } from '../core/backdrop';
 import type { ChatScriptContext, ScriptSent } from '../core/scriptContext';
+import type { Episode } from '../core/episodes';
 
 export interface ChatMessage extends RisuChatMessage {
   id?: string;
@@ -49,7 +50,9 @@ export interface AssetRecord {
 export interface SessionRecord {
   id: string;
   cartridgeId: string;
-  kind?: 'chat' | 'risu';
+  /** 'memory': no chat, but an episode the reader has kept from one. It is never in the list of chats. */
+  kind?: 'chat' | 'risu' | 'memory';
+  episode?: Episode;
   title: string;
   updatedAt: number;
   fmIndex: number;

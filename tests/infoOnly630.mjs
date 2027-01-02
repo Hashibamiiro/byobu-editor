@@ -46,8 +46,8 @@ test('ChatStream excludes info-only lines from jobs, batch queue, progress count
   assert.match(chat, /const\s+audioTexts=lines\.map\(lineAudioText\)/);
   assert.match(chat, /text:audioTexts\[i\]/);
   assert.match(chat, /ttsClient\.failure\(actor\.voice,\s*speakText\)/);
-  assert.match(chat, /ttsClient\.speak\(actor\.voice,\s*speakText,\s*index\)/);
-  assert.match(chat, /ttsClient\.knownSeconds\(ctx,\s*n-1,\s*l\.audioParts,\s*script\.cast\[l\.speaker\]\.voice,\s*lineAudioText\(l\)\)/);
+  assert.match(chat, /ttsClient\.speak\(actor\.voice,\s*speakText,\s*at\(index\)\)/);
+  assert.match(chat, /ttsClient\.knownSeconds\(ctx,\s*at\(n-1\),\s*l\.audioParts,\s*script\.cast\[l\.speaker\]\.voice,\s*lineAudioText\(l\)\)/);
   assert.doesNotMatch(chat, /ttsClient\.speak\(actor\.voice,\s*line\.text/);
   assert.doesNotMatch(chat, /ttsClient\.failure\(actor\.voice,\s*line\.text/);
   assert.doesNotMatch(chat, /ttsClient\.knownSeconds\([^)]*,\s*l\.text\)/);
@@ -62,7 +62,7 @@ test('ChatStream excludes info-only lines from jobs, batch queue, progress count
   assert.match(chat, /\{ready\}\/\{audioTotal\}/);
   assert.doesNotMatch(chat, /\{ready\}\/\{lines\.length\}/);
   // Direct editor paths refuse info-only lines.
-  assert.match(chat, /const openEditor=\(i:number\)=>\{\s*if\(ttsClient\.loadingAudio\|\|isInfoOnlyLine\(lines\[i\]\)\)return;/);
+  assert.match(chat, /const openEditor=\(i:number\)=>\{\s*if\(reading\|\|ttsClient\.loadingAudio\|\|isInfoOnlyLine\(lines\[i\]\)\)return;/);
 });
 
 test('ChatStream skips audio for info-only lines while applying start/end visual cues and forwarding', () => {
@@ -72,12 +72,12 @@ test('ChatStream skips audio for info-only lines while applying start/end visual
   const play = chat.slice(playStart, playEnd);
   assert.match(play, /const infoLine=isInfoOnlyLine\(line\);/);
   assert.match(play, /if \(!infoLine && ttsClient\.loadingAudio\) return;/);
-  assert.match(play, /if\(!infoLine && ttsClient\.isStaleLine\(index\)\)/);
+  assert.match(play, /if\(!infoLine && ttsClient\.isStaleLine\(at\(index\)\)\)/);
   // Skip info-only/voiceless targets before seeking the mixer.
   assert.match(play, /if \(isInfoOnlyLine\(cand\)\) \{ seekIndex\+\+; continue; \}/);
   // Info-only branch comes before actor/voice rejection and audio playback.
   const infoBranch = play.indexOf('if (infoLine)');
-  const voiceGuard = play.indexOf('if (!actor || (!actor.voice && !hasAudio))');
+  const voiceGuard = play.indexOf('if (!silent && (!actor || (!actor.voice && !hasAudio)))');
   assert.ok(infoBranch > 0 && infoBranch < voiceGuard, 'info-only branch must precede voice guard');
   const branch = play.slice(infoBranch, voiceGuard);
   assert.match(branch, /const turn: NonNullable<typeof castTurn>\s*=\s*\{run,paused:false,leaving:false,index,previousIndex,\s*slot:/);
@@ -127,7 +127,7 @@ test('related audio preview/measurement paths honor reading and skip info-only a
   const lengths = read('src/components/RightPane/useCueLengths.ts');
   assert.match(lengths, /isInfoOnlyLine\(l\)\?'info':/);
   assert.match(lengths, /isInfoOnlyLine\(l\)\)\{lengths\.push\(0\);continue;\}/);
-  assert.match(lengths, /ttsClient\.original\(l\.audioParts,voice,lineAudioText\(l\),i\)/);
+  assert.match(lengths, /ttsClient\.original\(l\.audioParts,voice,lineAudioText\(l\),at\)/);
 
   const wave = read('src/components/RightPane/SoundWave.tsx');
   assert.match(wave, /!isInfoOnlyLine\(l\)/);

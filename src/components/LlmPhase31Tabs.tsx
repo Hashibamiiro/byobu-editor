@@ -23,7 +23,7 @@ import {
   type RegexRule,
   type RegexScope,
 } from '../core/regexEngine';
-import {
+import { findMemories, type FoundMemory,
   normalizeSessionMemory,
   type MemoryChunk,
 } from '../core/longTermMemory';
@@ -1151,6 +1151,37 @@ export const RegexTabPanel: React.FC = () => {
   );
 };
 
+/** What would go along if this were said now. Nothing is sent: in a chat with the AI one cannot tell a memory from what was said further up. */
+const MemoryProbe: React.FC = () => {
+  const lang = useLanguage();
+  const session = useViewerStore((s) => s.activeSession), config = useViewerStore((s) => s.memoryConfig);
+  const [words, setWords] = useState('');
+  const found = useMemo(() => (words.trim() && session ? findMemories({
+    memory: session.memory, maxChunks: config.maxInjectChunks, tokenBudget: config.tokenBudget,
+    recentTexts: [...session.messages.slice(-3).map((m) => m.data), words],
+  }) : []), [words, session, config.maxInjectChunks, config.tokenBudget]);
+  const why = (x: FoundMemory) => x.why === 'words' ? t('言葉が一致：{0}', [x.by.join('、')], lang) : t({ pinned: 'ピン留め', important: '重要度★5', latest: 'いちばん新しい記憶' }[x.why], [], lang);
+  return (
+    <div className="llm-slot-card" data-memory-probe>
+      <label className="llm-settings-field">
+        <span>思い出せるか試す</span>
+        <input type="text" className="llm-settings-input" data-memory-probe-words placeholder="例：前に喫茶店で話したこと、覚えてる？" value={words} onChange={(e) => setWords(e.target.value)} />
+      </label>
+      <p className="llm-settings-help">いまこう話しかけたとき、AIに添える記憶を表示します。AIには送りません。直近3件の発言も手がかりにします。</p>
+      {words.trim() && !config.enabled ? <p className="llm-settings-help" role="note">長期記憶がオフなので、実際の会話ではまだ添えられません。</p> : null}
+      {words.trim() ? (
+        <ol data-memory-probe-found style={{ margin: 0, paddingLeft: 20, fontSize: 12.5, lineHeight: 1.6 }}>
+          {found.map((x) => (
+            <li key={x.chunk.id} data-memory-probe-why={x.why}>
+              <strong data-i18n-ignore style={{ color: 'var(--fuf-accent)' }}>{why(x)}</strong><br /><span data-i18n-ignore>{x.chunk.summary}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </div>
+  );
+};
+
 export const MemoryTabPanel: React.FC = () => {
   const memoryConfig = useViewerStore((s) => s.memoryConfig);
   const updateMemoryConfig = useViewerStore((s) => s.updateMemoryConfig);
@@ -1347,11 +1378,12 @@ export const MemoryTabPanel: React.FC = () => {
     <div role="tabpanel" id="llm-panel-memory" aria-labelledby="llm-tab-memory" style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div className="llm-settings-card">
         <div className="llm-settings-section-title">
-          <span>長期記憶（HypaMemory 相当）</span>
+          <span>長期記憶</span>
         </div>
         <p className="llm-settings-help">
           長くなった会話を一定ターンごとに自動要約してセッションへ保存し、ピン留め・キーワード一致・重要度・新しさのハイブリッド検索でプロンプトへ自動差し込みします。
         </p>
+        <p className="llm-settings-help" data-memory-per-chat>長期記憶はチャットごとに保存します。ほかのチャットや新しいチャットへは引き継がれません。</p>
 
         <label className="llm-settings-check">
           <input
@@ -1474,6 +1506,8 @@ export const MemoryTabPanel: React.FC = () => {
         )}
         <UnsavedNote owner={memoryOwner(sessionId)} discard={() => { cancelAllPendingChunks(); showStoredChunks(); setErrorMsg(''); }} error={errorMsg} left={unsaved} />
         {statusMsg ? <div className="llm-settings-status">{statusMsg}</div> : null}
+
+        {mem.chunks.length > 0 ? <MemoryProbe key={sessionId} /> : null}
 
         {chunksDraft.map((chunk) => (
           <div key={chunk.id} className="llm-slot-card" data-memory-chunk>

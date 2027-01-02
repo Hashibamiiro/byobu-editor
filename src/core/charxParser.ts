@@ -286,12 +286,12 @@ export async function parseAndStoreCharx(
   const assetRecords: AssetRecord[] = [];
   const listed=new Set<Uint8Array>();
   const seenMimes = new Map<string, string>();
-  const { byobu: usedByScript, byobuWorld: usedByWorld, byobuEngine: usedByEngine } = (data.extensions ?? {}) as Record<string, unknown>;
+  const { byobu: usedByScript, byobuWorld: usedByWorld, byobuEngine: usedByEngine, byobuEpisodes: usedByEpisodes } = (data.extensions ?? {}) as Record<string, unknown>;
   const scenesText = files['byobu/scenes.json'] ? new TextDecoder().decode(files['byobu/scenes.json']) : '';
   let usedByScenes: unknown;
   // Reported further below if it cannot be read.
   try { usedByScenes = scenesText ? JSON.parse(scenesText) : undefined; } catch { usedByScenes = undefined; }
-  const used = namesInUse(usedByScript, usedByWorld, usedByEngine, usedByScenes);
+  const used = namesInUse(usedByScript, usedByWorld, usedByEngine, usedByEpisodes, usedByScenes);
 
   for (const entry of assetEntries) {
     const path = [entry.path, `assets/${entry.path}`, entry.path.replace(/^assets\//, '')].find((p) => Object.hasOwn(files, p));

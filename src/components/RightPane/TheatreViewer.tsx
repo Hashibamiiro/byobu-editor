@@ -15,7 +15,7 @@ import {useLiveSprites} from '../../store/liveMotion';
 import {BackdropLayer} from './BackdropLayer';
 import type {BackdropCue} from '../../core/backdrop';
 import {TheatreEditorFeature} from '../lazyFeatures';
-import type {CartridgeRecord} from '../../types/storage';
+import type {StageWork} from '../../core/episodes';
 
 type ActorSnap = {
   id: string;
@@ -40,7 +40,7 @@ type EnterAnimEntry = {
   key: string;
 };
 
-export function TheatreViewer({curtain,work,players,index,kind,bg,lock,playing,run,paused=false,backdropSession=null,select}:{curtain:React.ReactNode;work:CartridgeRecord;players:string[];index:number;kind:string;bg:string;lock:number;playing:boolean;run?:number;paused?:boolean;backdropSession?:{key:string;cue:BackdropCue}|null;select:(i:number)=>void}){
+export function TheatreViewer({curtain,work,players,index,kind,bg,lock,playing,run,paused=false,backdropSession=null,select}:{curtain:React.ReactNode;work:StageWork;players:string[];index:number;kind:string;bg:string;lock:number;playing:boolean;run?:number;paused?:boolean;backdropSession?:{key:string;cue:BackdropCue}|null;select:(i:number)=>void}){
  const persisted=work.card.data.extensions!.byobu!;
  const preview=useLookPreview(s=>s.preview);
  const castPreview=useCastPreview(s=>s.preview);
@@ -74,7 +74,7 @@ export function TheatreViewer({curtain,work,players,index,kind,bg,lock,playing,r
    actors:Map<string,ActorSnap>;
  }|null>(null);
  const guard=useRef<(()=>boolean)|null>(null);
- const canEdit=kind==='stage'&&!playing&&!previewingLook&&!castActive;
+ const canEdit=kind==='stage'&&!work.episode&&!playing&&!previewingLook&&!castActive;
  useEditorControl('stage',editing
   ?()=>{const active=guard.current;if(active)return active();setEditing(false);return true}
   :canEdit?()=>{setEditing(true);return true}:null);

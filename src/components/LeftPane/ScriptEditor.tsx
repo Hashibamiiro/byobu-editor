@@ -8,6 +8,7 @@ import {closeScript, requestTakeEditor, selectScriptLine, setScriptDirty, useScr
 import type {ScriptLeaveGuard} from '../../store/scriptNav';
 import {IconButton} from '../IconControls';
 import {StructureDialog} from './StructureDialog';
+import {useEpisodes} from '../../store/episodes';
 import {DramaAssistant,type DramaPart} from './DramaAssistant';
 import {TranslationPanel} from './TranslationPanel';
 import {MoveDialog} from './MoveDialog';
@@ -1770,6 +1771,7 @@ export function ScriptEditor({work}: {work: CartridgeRecord}) {
         <button type="button" data-delete-open disabled={busy || dupBusy || !!structure || !!move || !!trash || !!speakerChange || readoptDialogOpen} onClick={() => openStructure('delete')}>行を削除</button>
         <button type="button" data-duplicate-open disabled={busy || dupBusy || !!structure || !!move || !!trash || !!speakerChange || readoptDialogOpen} onClick={openDuplicate}>行を複製</button>
         <button type="button" data-line-trash-open disabled={busy || dupBusy || !!structure || !!move || !!trash || !!speakerChange || readoptDialogOpen} onClick={openTrash}>削除した行</button>
+        <button type="button" data-script-keep title={dirty ? '先に本文を保存してください' : 'この行からの場面を、あとで見直せる思い出にします'} disabled={dirty || busy || dupBusy || !!structure || !!move || !!trash || !!speakerChange || readoptDialogOpen} onClick={() => useEpisodes.setState({keep: {from: 'script', index: safeIndex}})}>思い出に残す</button>
         <button type="button" data-script-cancel disabled={busy || readoptDialogOpen} onClick={requestClose}>キャンセル</button>
         <button type="button" className="primary" data-script-save disabled={!dirty || busy || readoptDialogOpen} onClick={() => void save()}>{busy ? '保存中…' : '保存'}</button>
       </footer>

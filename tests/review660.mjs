@@ -54,7 +54,7 @@ test('a breath is small on a large figure and can still be seen on a small one',
 test('the list of chats is read in one way only', () => {
   const store = read('src/store/useViewerStore.ts');
   assert.equal(store.match(/sortBy\('updatedAt'\)/g).length, 1);
-  assert.match(store, /if \(sessions === before\) \{ useViewerStore\.setState\(\{ sessions: rows \}\); return rows; \}/);
+  assert.match(store, /if \(sessions === before\) \{ useViewerStore\.setState\(\{ sessions: rows, memories: readMemories\.rows \}\); return rows; \}/);
 });
 
 test('whoever saves a character says into which state of the work', () => {

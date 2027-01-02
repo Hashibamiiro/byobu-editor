@@ -61,8 +61,8 @@ test('Bug 1: ChatStream allows narrator/empty-voice playback when bundled or ado
 
   const chat = read('src/components/LeftPane/ChatStream.tsx');
   assert.doesNotMatch(chat, /if\s*\(!actor\?\.voice\)\s*return;/);
-  assert.match(chat, /const\s+hasAudio\s*=\s*!!ttsClient\.chosen\(index\)\s*\|\|\s*\(!!line\.audioParts\?\.length\s*&&\s*source\(false,\s*line\.audioParts\)\s*===\s*'embedded'\)/);
-  assert.match(chat, /if\s*\(!actor\s*\|\|\s*\(!actor\.voice\s*&&\s*!hasAudio\)\)/);
+  assert.match(chat, /const\s+hasAudio\s*=\s*!!ttsClient\.chosen\(at\(index\)\)\s*\|\|\s*\(!!line\.audioParts\?\.length\s*&&\s*source\(false,\s*line\.audioParts\)\s*===\s*'embedded'\)/);
+  assert.match(chat, /if\s*\(!silent && \(!actor\s*\|\|\s*\(!actor\.voice\s*&&\s*!hasAudio\)\)\)/);
   assert.match(chat, /if\s*\(continuous\s*&&\s*index\s*\+\s*1\s*<\s*lines\.length\)\s*\{\s*play\(index\s*\+\s*1,\s*true,\s*run\);/);
   // prepare skips empty-voice standard jobs
   assert.match(chat, /origins\[j\.quoteIndex\]==='generated'&&!!j\.voice/);

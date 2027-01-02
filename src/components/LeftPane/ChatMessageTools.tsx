@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import { useViewerStore } from '../../store/useViewerStore';
 import { isSummarized } from '../../core/chatEdit';
 import type { ChatMessage } from '../../types/storage';
+import { useEpisodes } from '../../store/episodes';
 import { t, useLanguage } from '../../i18n/runtime';
 
 const SummaryNote: React.FC<{ index: number }> = ({ index }) => {
@@ -10,7 +11,7 @@ const SummaryNote: React.FC<{ index: number }> = ({ index }) => {
 };
 
 /** What can be done with a message already in the chat, one press away from its footer. */
-export const MessageTools: React.FC<{ index: number; later: number; disabled: boolean; onEdit: () => void }> = ({ index, later, disabled, onEdit }) => {
+export const MessageTools: React.FC<{ index: number; id: string; later: number; disabled: boolean; onEdit: () => void }> = ({ index, id, later, disabled, onEdit }) => {
   const lang = useLanguage();
   const deleteChatMessage = useViewerStore((s) => s.deleteChatMessage);
   const branchChat = useViewerStore((s) => s.branchChat);
@@ -29,6 +30,7 @@ export const MessageTools: React.FC<{ index: number; later: number; disabled: bo
               <button type="button" data-chat-edit onClick={() => act(onEdit)}>編集</button>
               <button type="button" data-chat-delete onClick={() => setOpen('delete')}>削除…</button>
               <button type="button" data-chat-branch title="この発言までを写した別のチャットで続けます。今のチャットは残ります" onClick={() => act(() => void branchChat(index))}>ここから分岐</button>
+              <button type="button" data-chat-keep title="この発言のあたりを、あとで見直せる思い出にします" onClick={() => act(() => useEpisodes.setState({ keep: { from: 'chat', messageId: id } }))}>思い出に残す…</button>
             </>
           ) : (
             <>

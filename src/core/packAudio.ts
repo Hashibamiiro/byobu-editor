@@ -27,6 +27,8 @@ import {collectCastArchiveImageRefs,getCastArchiveRaw} from './castArchive.ts';
 import {isPngBytes,stripAudiencePngMetadata,verifyAudiencePngDecodes} from './audiencePng.ts';
 import {stalePlaybackLines} from './scriptPersist.ts';
 import {source,optionalImages} from './packed';
+import {EPISODES_KEY,episodeAssets,episodeWork,voiceLine,workEpisodes} from './episodes.ts';
+import {ownVoices} from './ownVoices';
 import {collectEngineAssetRefs,collectWorldAudioRefs,missingWorldImage} from './interactiveBoard';
 import type {CartridgeRecord} from '../types/storage';
 
@@ -55,6 +57,8 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
   }
   delete data.character_book;
   if(data.extensions?.risuai)delete data.extensions.risuai.customScripts;
+  // Of these the audience gets what there is: a line without a voice is shown for as long as it takes to read.
+  const episodes=workEpisodes(work.card),episodeReadings=new Map(episodes.flatMap(e=>e.script.lines.map((l,i)=>[`${e.id}:${i}`,l.reading] as const)));
   // Block unresolved pending text/speaker reviews before any dialog, prompt or partial output.
   const blockedLines=stalePlaybackLines(script,i=>!!client.chosen(i)||!!script.lines[i]?.audioParts?.length);
   if(blockedLines.length){
@@ -118,17 +122,20 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
   // The list is checked against the work as it is stored now: a material added in another
   // tab is not a missing one, and is offered like any other that nothing refers to.
   // The card also names what is in the trash by now, or a second name of the same file.
-  const [stored,materials]=await db.transaction('r',db.cartridges,db.assets,()=>Promise.all([
+  const [stored,all,sessions]=await db.transaction('r',db.cartridges,db.assets,db.sessions,()=>Promise.all([
     db.cartridges.get(work.id),
     db.assets.where('cartridgeId').equals(work.id).toArray(),
+    db.sessions.where('cartridgeId').equals(work.id).toArray(),
   ]));
+  if(!stored||all.length!==stored.assetCount)throw Error('作品素材が不足しています。');
+  // A sound that only a memory of the reader has is not even offered.
+  const mine=ownVoices(stored.card,stored.sceneManifest,all.map(a=>a.name),sessions),materials=all.filter(a=>!mine.has(a.name));
   const available=new Set(materials.map(a=>a.name));
-  if(!stored||materials.length!==stored.assetCount)throw Error('作品素材が不足しています。');
-  const gone=known.find(name=>!available.has(name));
+  const gone=known.find(name=>!available.has(name)&&!mine.has(name));
   if(gone!==undefined)throw Error(t('素材「{0}」がほかの画面で削除されています。作品を開き直してから書き出してください。',[gone]));
   // Works read by an earlier version lack the second name of a file, even where they use it.
   // Here it is a material like any other, so that every check and every way of writing knows it.
-  const twins=new Map([...missingAliases(declaredAssets(work.card),available,namesInUse(script,data.extensions?.byobuWorld,work.card.data.extensions?.byobuEngine,work.sceneManifest,getCastArchiveRaw(work.card)),'materialize')].flatMap(([real,names])=>names.map(name=>[name,real] as const)));
+  const twins=new Map([...missingAliases(declaredAssets(work.card),available,namesInUse(script,data.extensions?.byobuWorld,work.card.data.extensions?.byobuEpisodes,work.card.data.extensions?.byobuEngine,work.sceneManifest,getCastArchiveRaw(work.card)),'materialize')].flatMap(([real,names])=>names.map(name=>[name,real] as const)));
   const records=[...materials,...[...twins].map(([name,real])=>({...materials.find(a=>a.name===real)!,name}))];
   for(const name of twins.keys())available.add(name);
   // Real bytes win over a stale stored MIME; video bytes in an audio slot fail closed.
@@ -184,6 +191,8 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
   }
   const review={...script,lines:script.lines.map((l,i)=>takes[i]?{...l,audioParts:undefined}:l)};
   const optional=new Set(optionalImages(records,[...old.keys()],review,work.sceneManifest,true,data.extensions?.byobuWorld,work.card.data.extensions?.byobuEngine));
+  const inEpisodes=new Set(episodes.flatMap(episodeAssets));
+  for(const name of [...optional])if(inEpisodes.has(name)||inEpisodes.has(name.replace(/_0[1-6]$/,'')))optional.delete(name);
   const added=new Set([...(script.addedImages??[]),...(script.addedSounds??[])]);
   const disabled=new Set(tracks.filter(t=>!t.enabled).map(t=>t.asset));
   // Images only a removed (archived) character used must be an explicit choice.
@@ -196,8 +205,9 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
   const engineAudioRefs=collectEngineAssetRefs(work.card.data.extensions?.byobuEngine)
     .map(r=>r.asset)
     .filter(name=>recordMime.get(name)?.startsWith('audio/'));
-  const required=new Set([...voices,...active.map(t=>t.asset),...sceneAudios,...engineAudioRefs,...worldAudio.map(r=>r.asset)]);
-  const fullSources=new Set([...voices,...sceneAudios,...engineAudioRefs,...worldAudio.map(r=>r.asset)]);
+  const episodeSounds=[...inEpisodes].filter(name=>recordMime.get(name)?.startsWith('audio/'));
+  const required=new Set([...voices,...episodeSounds,...active.map(t=>t.asset),...sceneAudios,...engineAudioRefs,...worldAudio.map(r=>r.asset)]);
+  const fullSources=new Set([...voices,...episodeSounds,...sceneAudios,...engineAudioRefs,...worldAudio.map(r=>r.asset)]);
   for(const a of records)if(isAudio(a)&&!required.has(a.name))optional.add(a.name);
   const included=(selected:Set<string>)=>tracks.filter(t=>!optional.has(t.asset)||selected.has(t.asset));
   const aliases=new Map(tracks.map(t=>[t.asset,assetMeta(work.id,t.asset).alias]));
@@ -305,6 +315,37 @@ export async function packAudio(work:CartridgeRecord,progress:(s:string)=>void){
       written.push(name);
     }
     l.audioParts=written;
+  }
+  // What was made for them so far goes along. Nothing is made for the export, and nothing that is missing stops it.
+  for(const item of (data.extensions?.[EPISODES_KEY] as {items?:any[]}|undefined)?.items??[]){
+    const played=episodeWork(work,item as any);
+    for(const [i,l] of item.script.lines.entries()){
+      if(l.audioParts&&!l.audioParts.every((k:string)=>names.has(k)))delete l.audioParts;
+      const voice=script.cast[l.speaker]?.voice;
+      if(l.infoOnly===true||l.audioParts?.length||!voice)continue;
+      progress(t('思い出の音声を確認中'));
+      check();
+      let parts:ArrayBuffer[]=[];
+      try{parts=await client.standardAudio(work.id,voice,episodeReadings.get(`${item.id}:${i}`)||l.text,voiceLine(played,i))}catch{continue}
+      // All of them can be read, or none is written.
+      const decoded:AudioBuffer[]=[];
+      if(compat)try{for(const buf of parts)decoded.push(await decodeContext().decodeAudioData(buf.slice(0)))}catch{continue}
+      // One that would not fit does not stop the export either.
+      const sizes=compat?decoded.map(a=>a.length>0?wavPcm16Bytes(a.length,a.numberOfChannels):Infinity):parts.map(b=>b.byteLength);
+      if(names.size+parts.length>limits.assets||sizes.some(n=>n>limits.singleEntryBytes)||sizes.reduce((n,x)=>n+x,0)>limits.fileBytes-size)continue;
+      const written:string[]=[];
+      for(const [part,buf] of parts.entries()){
+        const name='byobu_voice_'+uuid().replaceAll('-','');
+        if(compat){
+          await asset(name,'wav',segmentWav(decoded[part],0,undefined,Math.min(limits.singleEntryBytes,limits.fileBytes-size)),'audio');
+        }else{
+          const raw=new Uint8Array(buf),magic=audioMimeFromBytes(raw);
+          await asset(name,magic?audioExtForMime(magic):'wav',raw,'audio');
+        }
+        written.push(name);
+      }
+      if(written.length&&written.length===parts.length)l.audioParts=written;
+    }
   }
   if(work.sceneManifest)add('byobu/scenes.json',strToU8(JSON.stringify(work.sceneManifest)));
   add('card.json',strToU8(JSON.stringify(card)));

@@ -149,6 +149,7 @@ test('TDD r3 P1: stripPrivateForAudience rebuilds card/data/extensions by allowl
           statusItems: [],
         },
         byobuEngine: {api: 1, lua: '-- ENGINE-KEEP', assets: ['vo']},
+        byobuEpisodes: {version: 1, items: [{id: 'e1', kind: 'memory', title: 'EPISODE-KEEP', createdAt: 1, who: {}, note: 'FOREIGN-SECRET', script: {initialCast: [], lines: [{speaker: 'narrator', text: 'EPISODE-LINE', reading: 'LINE-READING-SECRET'}]}}]},
         byobuTerms: {ja: [{reading: 'EXT-TERMS-SECRET'}]},
         byobuLore: 'EXT-LORE-SECRET',
         byobuRegex: ['EXT-REGEX-SECRET'],

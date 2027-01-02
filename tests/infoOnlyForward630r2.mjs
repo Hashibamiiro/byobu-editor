@@ -72,7 +72,7 @@ test('ChatStream routes K, the full dock and the folded minimal dock through the
   assert.match(forward, /const live=useViewerStore\.getState\(\);/);
   assert.match(forward, /const livePos=Math\.max\(0,Math\.min\(soundLine \?\? live\.castTurn\?\.index \?\? \(live\.stagePosition\?\.owner===activeCartridge\?live\.stagePosition\.index:0\),lines\.length-1\)\);/);
   assert.match(forward, /nextLineTarget\(lines,\s*livePos,\s*i=>\{/);
-  assert.match(forward, /ttsClient\.chosen\(i\)/);
+  assert.match(forward, /ttsClient\.chosen\(at\(i\)\)/);
   assert.match(forward, /candAudio/);
   assert.match(forward, /actor\.voice\s*\|\|\s*candAudio/);
   assert.match(forward, /if\s*\(!forward\)return;/);

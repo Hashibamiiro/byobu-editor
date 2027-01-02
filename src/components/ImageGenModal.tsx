@@ -50,7 +50,7 @@ import { OUTFIT_KEYS } from '../core/appearance';
 import { FACE_TUNE, tunePatch, type Tune } from '../core/patchTune';
 import { NOTHING, alphaOf, areaOf, cutAlready, cutOvals, cutTold, losesMuch, type Cut } from '../core/ovalCut';
 import { CopyButton, type Copied } from './CopyButton';
-import { AS_IT_IS, AS_WHOLE, CutDesk, FACE, FACE_ONLY, useHanded, copyPicture, faceUse, nearTo, useCuts, type Side } from './CutDesk';
+import { AS_IT_IS, AS_WHOLE, BLANK, CutDesk, FACE, FACE_ONLY, useHanded, copyPicture, faceUse, nearTo, useCuts, type Side } from './CutDesk';
 import { BlinkBatch, TuneChoice, savePictures } from './BlinkBatch';
 import { FloatingPane } from './FloatingPane';
 import { RangeInput } from './RangeInput';
@@ -233,6 +233,8 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
   const givenFaces = useCuts(workKey, 'face.cuts', batchActorId), usedFaces = useCuts(workKey, 'expr.cuts', batchActorId), handed = useHanded(workKey, batchActorId);
   const [faceGive, setFaceGive] = useKept<'face' | 'whole'>(workKey, 'expr.give', 'face', asItIs);
   const [faceCut, setFaceCut] = useKept<boolean | null>(workKey, 'expr.cutting', null, asItIs);
+  // For which picture the box was ticked by hand: others that have not been handed over stay whole.
+  const [faceCutFor, setFaceCutFor] = useKept<string>(workKey, 'expr.cutting.for', '', asItIs);
   const [faceSide, setFaceSide] = useState<Side>('give'), [faceShown, setFaceShown] = useState('');
 
   const uiLanguage=useLanguage();
@@ -919,7 +921,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         </label>
       ) : null}
       <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12 }}>
-        <input type="checkbox" data-cut-first disabled={savingBatch || takingBatch} checked={cutsNow} onChange={(e) => setFaceCut(e.target.checked)} />
+        <input type="checkbox" data-cut-first disabled={savingBatch || takingBatch} checked={cutsNow} onChange={(e) => { setFaceCut(e.target.checked); setFaceCutFor(e.target.checked ? `${batchActorId}\n${batchBaseAsset}` : ''); }} />
         <span>戻ってきた絵から、顔だけを切り抜いて使う</span>
       </label>
       {deskPicture && (faceAt === 'give' || cutsNow) ? (
@@ -953,7 +955,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
       const list = Array.from(files);
       const baseBlob = await resolveReferenceBlob(batchBaseAsset, null);
       const baseCoverage = baseBlob && !isFacePart(batchBaseAsset) ? await coverageOf(baseBlob).catch(() => null) : null;
-      const misfits: string[] = [], broken: string[] = [];
+      const misfits: string[] = [], broken: string[] = [], blank: string[] = [];
       const added: BatchExprResult[] = [];
       const before = batchResultsRef.current.filter((r) => r.actorId === targetActorId), usedKeys = new Set(before.map((r) => r.key)), again = new Set<string>();
       // An expression that one of the files is named after is not given to another.
@@ -963,6 +965,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         // A face alone is told by what is painted, whatever the file is called.
         const seen = await coverageOf(f).catch(() => null);
         if (!seen) { broken.push(f.name); continue; }
+        if (!seen.share && !(await alphaOf(f)).alpha.some((a) => a > 8)) { blank.push(f.name); continue; }
         const kind = baseCoverage ? tellFacePart(seen, baseCoverage) : 'whole';
         const fits = baseCoverage && Math.abs(Math.log((seen.width / seen.height) / (baseCoverage.width / baseCoverage.height))) < 0.02 ? batchBaseAsset : undefined;
         if (kind === 'shape') { misfits.push(f.name); continue; }
@@ -978,16 +981,18 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         const labelJa = EXPRESSION_PRESETS.find((e) => e.key === exprKey)?.labelJa ?? exprKey;
         // Of a whole figure, or one with a background, the face is used once one has been handed over, or the box ticked by hand.
         // Before that it was made elsewhere, and is a picture of its own.
-        const back = handed.has(batchBaseAsset), part = kind === 'part' || (!!fits && facing && cutsFace(batchBaseAsset) && (back || faceCut === true));
+        const back = handed.has(batchBaseAsset), part = kind === 'part' || (!!fits && facing && cutsFace(batchBaseAsset) && (back || (faceCut === true && faceCutFor === `${batchActorId}\n${batchBaseAsset}`)));
+        // A large face with all its hair ends far above the feet: after the picture has been handed over, its shape tells like that of a small one.
+        const head = part && kind === 'whole' && seen.bottom <= baseCoverage!.bottom - 0.1;
         let ready = false;
-        if (kind === 'part') {
+        if (kind === 'part' || head) {
           // Also while nothing is cut: that may be turned on afterwards. 
           const { alpha, w, h } = await alphaOf(f), given = faceGiven(batchBaseAsset);
-          ready = cutAlready(alpha, w, h, { given, use: faceUsed(batchBaseAsset), most: Math.max(0.1, areaOf(given) * 1.5), least: 0, asked: back });
+          ready = cutAlready(alpha, w, h, { given, use: faceUsed(batchBaseAsset), most: head ? 0.75 : Math.max(0.1, areaOf(given) * 1.5), least: 0, asked: back });
         }
         const fitted = await fitBatchImage(f, part ? batchBaseAsset : undefined, ready);
         createdUrls.push(fitted.previewUrl);
-        if (!mountedRef.current || useViewerStore.getState().activeCartridge?.id !== expectedWorkId) {
+        if (useViewerStore.getState().activeCartridge?.id !== expectedWorkId) {
           for (const u of createdUrls) URL.revokeObjectURL(u);
           return;
         }
@@ -999,10 +1004,12 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
           ...fitted,
           selected: true,
           fits,
-          figure: kind === 'whole' && !!fits,
+          figure: kind === 'whole' && !!fits && !head,
           unnamed: !guessed || guessed === 'normal',
         });
       }
+      // The window has been closed meanwhile: they are there when it is opened again.
+      if (!mountedRef.current) { changeKept<BatchExprResult[]>(expectedWorkId, 'batchResults', (all) => [...all, ...added.filter((a) => !all.some((r) => r.actorId === a.actorId && r.key === a.key))]); return; }
       const over = new Set(before.filter((r) => again.has(r.key) && added.some((a) => a.key === r.key)).map((r) => r.previewUrl));
       setBatchResults((prev) => [...prev.filter((r) => !over.has(r.previewUrl)), ...added]);
       for (const url of over) URL.revokeObjectURL(url);
@@ -1011,7 +1018,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
       const asIs = added.filter((r) => r.ready && r.partOf && cutsFace(r.partOf)).length;
       const figures = facing ? added.filter((r) => r.figure) : [], faceOnly = figures.filter((r) => r.cut).length, asWhole = figures.filter((r) => !r.partOf).length;
       if (added.length) setStatusMsg([parts ? [t('外部生成画像 {0} 件を読み込みました。うち {1} 件は、立ち絵に重ねる顔の差分です。', [added.length, parts]), asIs ? t(AS_IT_IS, [asIs]) : ''].filter(Boolean).join(' ') : t('外部生成画像 {0} 件を表情差分候補として読み込みました。', [added.length]), faceOnly ? t(FACE_ONLY, [faceOnly]) : '', asWhole ? t(AS_WHOLE, [asWhole]) : ''].filter(Boolean).join(' '));
-      const said = [broken.length ? t('画像として読み込めませんでした：{0}', [broken.join('、')]) : '', misfits.length ? t('立ち絵と縦横比が違うため、重ねる位置が分かりません：{0}', [misfits.join('、')]) : ''].filter(Boolean);
+      const said = [blank.length ? t(BLANK, [blank.join('、')]) : '', broken.length ? t('画像として読み込めませんでした：{0}', [broken.join('、')]) : '', misfits.length ? t('立ち絵と縦横比が違うため、重ねる位置が分かりません：{0}', [misfits.join('、')]) : ''].filter(Boolean);
       if (said.length) setErrorMsg(said.join(' '));
     } catch (e) {
       for (const u of createdUrls) URL.revokeObjectURL(u);
@@ -1149,6 +1156,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
               type="button"
               className="llm-settings-btn"
               data-switch-to-sfx
+              disabled={held}
               aria-pressed="false"
               style={{ fontSize: 12, padding: '4px 10px' }}
               onClick={() => {
@@ -1162,6 +1170,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
               type="button"
               className="llm-settings-btn"
               data-switch-to-scene
+              disabled={held}
               aria-pressed="false"
               style={{ fontSize: 12, padding: '4px 10px' }}
               onClick={() => {
@@ -1178,7 +1187,7 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
             data-imggen-preset-select
             style={{ width: 'auto', maxWidth: 260 }}
             value={activePreset.id}
-            disabled={eyesHeld}
+            disabled={held}
             onChange={(e) => updateConfig({ ...config, activePresetId: e.target.value })}
           >
             {config.presets.map((p) => (
@@ -1190,13 +1199,13 @@ export const ImageGenModal: React.FC<{ onClose: () => void }> = ({ onClose }) =>
         </div>
 
         <div className="llm-settings-tabs" role="tablist" style={{ padding: 0, borderBottom: 'none' }}>
-          <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'single'} disabled={eyesHeld} onClick={() => setTab('single')}>
+          <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'single'} disabled={held} onClick={() => setTab('single')}>
             🎨 単発生成
           </button>
           <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'expressions'} onClick={() => setTab('expressions')}>
             😊 表情差分バッチ
           </button>
-          <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'providers'} disabled={eyesHeld} onClick={() => setTab('providers')}>
+          <button type="button" role="tab" className="llm-settings-tab" aria-selected={tab === 'providers'} disabled={held} onClick={() => setTab('providers')}>
             ⚙ 接続先・APIキー
           </button>
         </div>

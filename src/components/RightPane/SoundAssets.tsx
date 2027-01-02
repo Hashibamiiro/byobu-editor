@@ -136,7 +136,7 @@ function Inventory({work, rows, imports, standalone}:Props) {
   async function replaceOne(asset: AssetRecord, prepared: PreparedReplacement, trim?: ReplacementTrim, checkOwner?: CheckFileOwner) {
     setActionError(''); setActionNotice('');
     window.dispatchEvent(new Event('byobu-preview-stop'));
-    const built = await buildReplacementBlob(prepared, trim, tracksForAsset(work.card, rows, asset.name));
+    const built = await buildReplacementBlob(prepared, trim, tracksForAsset(work.card, rows, asset.name, sessions));
     await replaceAsset(work.id, asset.name, built, checkOwner);
     setActive(undefined);
     setReplacing(undefined);
@@ -284,7 +284,7 @@ function Inventory({work, rows, imports, standalone}:Props) {
           {selected && <BlobPreview name={asset.name} mime={asset.mime} blob={asset.blob} close={close}/>}
           {isReplacing && <AssetReplace
             asset={asset}
-            tracks={tracksForAsset(work.card, rows, asset.name)}
+            tracks={tracksForAsset(work.card, rows, asset.name, sessions)}
             references={refs}
             work={work}
             onConfirm={(prepared, trim, checkOwner)=>replaceOne(asset, prepared, trim, checkOwner)}

@@ -40,7 +40,7 @@ const chrome = spawn(chromePath, [
   '--headless=new',
   '--lang=ja',
   '--accept-lang=ja,ja-JP',
-  '--disable-gpu',
+  '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
   '--disable-background-networking',
   '--disable-component-update',
   '--disable-sync',

@@ -46,7 +46,7 @@ export function reframe(v:View,z:number,x:number,y:number,dx:number,dy:number):V
  return {zoom,x:axis(v.x,x,dx),y:axis(v.y,y,dy)};
 }
 export function travel(c:Camera,lengths:number[]=[],index=0){
- const useAudio=c.sync&&lengths.length>0&&lengths.every(v=>Number.isFinite(v)&&v>0);
+ const useAudio=c.sync&&lengths.some(v=>v>0)&&lengths.every(v=>Number.isFinite(v)&&v>=0);
  const total=useAudio?lengths.reduce((n,v)=>n+v,0):c.ms;
  const offset=useAudio?lengths.slice(0,index).reduce((n,v)=>n+v,0):0;
  const before=c.before??0,after=c.after??0;

@@ -55,6 +55,8 @@ export function nearTo(cut: string): React.CSSProperties {
 /** Said of what is taken in without being cut. */
 export const AS_IT_IS = 'うち {0} 件は切り抜き済みとみなし、そのまま使います。違うときは、絵の下の「切り抜き済み」を外してください。';
 
+export const BLANK = '何も描かれていない画像なので、取り込みませんでした：{0}';
+
 /** Said of whole figures, and of those with a background. */
 export const AS_WHOLE = '全身や背景のある絵 {0} 件は、1枚の立ち絵として取り込みました。顔だけを使うときは、絵の下の「立ち絵に重ねる」を選んでください。';
 export const FACE_ONLY = '全身や背景のある絵 {0} 件は、顔だけを切り抜きました。1枚の立ち絵として使うときは、絵の下の「立ち絵に重ねる」を外してください。';
